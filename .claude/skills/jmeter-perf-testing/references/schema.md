@@ -70,7 +70,7 @@ Mọi test plan trong skill đều sinh từ **một** file `perf_plan.json` (H1
 | `code` | `equals` | Response Assertion, Response Code, Equals |
 | `contains` / `not_contains` | `text` | Response Assertion, body, Substring (/ NOT) |
 | `equals_body` | `text` | Response Assertion, body, Equals |
-| `json` | `path`, `value` (tuỳ chọn), `regex`, `invert` | JSON Assertion: không có `value` thì chỉ kiểm path tồn tại |
+| `json` | `path`, `value` (tuỳ chọn), `regex`, `invert` | JSON Assertion: không có `value` thì chỉ kiểm path tồn tại. Path lọc mảng (vd `$[?(@.id == ${orderId})]`) phải có **thử âm** ở smoke (giá trị cố ý sai → assertion phải Fail) |
 | `duration` | `ms` | Duration Assertion |
 
 Mọi loại đều nhận thêm `name` và `message` (thông báo khi fail).

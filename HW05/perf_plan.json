@@ -332,8 +332,8 @@
         "equals": "200"
       },
       {
-        "type": "contains",
-        "text": "\"id\":${orderId},",
+        "type": "json",
+        "path": "$[?(@.id == ${orderId})]",
         "name": "Đơn vừa tạo có trong lịch sử"
       },
       {
@@ -614,7 +614,7 @@
   "assumptions": [
     "A1 – Login chạy MỖI vòng lặp (once_per_vu = false) để nhóm auth-heavy chịu tải đúng nghĩa; JWT không hết hạn (server.js:51) nên login một lần/VU cũng chạy được nhưng sẽ gần như bỏ trống nhóm auth.",
     "A2 – Body checkout mô phỏng web: {items, total_amount, coupon_id: null} (Checkout.jsx:45-48); web không gửi shipping_address nên plan cũng không gửi. Backend bỏ qua items/coupon_id và lưu total_amount do client gửi (server.js:299-303).",
-    "A3 – Assertion my-orders dùng chuỗi \"id\":<orderId>, thay vì $[0].id = orderId, vì nhiều VU có thể dùng chung user (CSV share all + recycle) và chèn đơn xen giữa checkout và my-orders.",
+    "A3 – (sửa bước 5, review SV) Assertion my-orders dùng JSONPath lọc $[?(@.id == ${orderId})] (trước đó: chuỗi \"id\":<orderId>,) thay vì $[0].id = orderId, vì nhiều VU có thể dùng chung user (CSV share all + recycle) và chèn đơn xen giữa checkout và my-orders.",
     "A4 – Luồng lockout theo SRS FR-02 (README.md:40-42): 3 lần sai liên tiếp → khoá. Lần sai 1–2 kỳ vọng 401 như code (server.js:63); SRS không nói mã/thông báo khi khoá – chuỗi 'khóa' lấy từ thông báo trong code (server.js:43) là giả định; lần sai thứ 3 chỉ assert không có token vì SRS không nói phản hồi của chính lần đó.",
     "A5 – Mật khẩu user test thoả quy tắc mật khẩu mạnh SRS FR-01 (README.md:33) dù backend không kiểm (server.js:20-30); email dạng perf{i}@eshop.test / lock{i}@eshop.test, duy nhất (users.email không UNIQUE – database.js:52-63).",
     "A6 – (bước 2) users.csv = 400 dòng ≥ VU đỉnh 300; lockout 20 user / 20 vòng / 1 thread, bắt đầu sau 30 s (delay_s) để luồng chính đã chạy.",
