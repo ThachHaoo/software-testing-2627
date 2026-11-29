@@ -194,13 +194,19 @@ def requests_tree(reqs, plan, scale=1.0):
     return out
 
 
+LOOP_CAP_S = 3600  # trần duration cho TG chạy theo loops có delay_s (xem thread_group)
+
+
 def thread_group(name, g, children, setup=False):
     loops = g.get("loops", -1)
     dur = g.get("duration_s")
     delay = g.get("delay_s", 0) or 0
-    # Scheduler bật khi có duration HOẶC có delay > 0. TG chạy theo loops (không duration) vẫn cần
-    # scheduler=true thì JMeter mới áp "Startup delay"; duration để rỗng → JMeter coi 0 = không giới hạn, loops quyết định.
+    # Scheduler bật khi có duration HOẶC có delay > 0: TG chạy theo loops (không duration) vẫn cần
+    # scheduler=true thì JMeter mới áp "Startup delay". JMeter 5.6.3 KHÔNG nhận duration rỗng/0 khi scheduler=true
+    # ("Invalid duration 0", TG không khởi động – smoke S2) → dùng trần an toàn LOOP_CAP_S; loops vẫn quyết định lúc dừng.
     scheduler = dur is not None or delay > 0
+    if scheduler and dur is None:
+        dur = LOOP_CAP_S
     lc =(f'<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" '
           f'testclass="LoopController" testname="Loop Controller">{b("LoopController.continue_forever", False)}'
           f'{s("LoopController.loops", loops)}</elementProp>')

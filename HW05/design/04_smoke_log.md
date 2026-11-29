@@ -42,3 +42,27 @@ Mỗi lỗi được ghi ở đây **trước** khi sửa. Mỗi lần sửa là
   - L3 nhận 403 ở lần sai thứ 3, nghĩa là bị khoá từ lần sai thứ 2. Dữ kiện, chưa kết luận; trùng nội dung issue #280.
 - Tài nguyên: RAM trống lúc bắt đầu chỉ còn 2.729 / 16.017 MB (`RUN.md`). JMeter dùng khoảng 1,2 GB private (heap 1 GB). Đây là rủi ro cho stress 300 thread.
 - **Smoke sạch, dừng trước bước 5 (SV review).**
+
+## Lượt 3 – `runs/23120255_Smoke_20261125_20261129T165726/` (sau review SV, commit `4bca95c`)
+
+- Kết quả: 471 mẫu, 0 lỗi. Không có mẫu L1–L4 nào: luồng lockout **không chạy**.
+- Luồng chính chạy đủ, assertion JSONPath mới của `04_GET_my_orders` qua hết.
+
+### S2 – Lockout Thread Group không khởi động: "Invalid duration 0"
+
+- **Triệu chứng:** `jmeter.log:109-111`, trích nguyên:
+
+  ```
+  ERROR o.a.j.u.JMeterUtils: Error occurred starting thread group :Lockout – user riêng, cố ý sai, error message:Invalid duration 0 set in Thread Group:Lockout – user riêng, cố ý sai,
+  org.apache.jorphan.util.JMeterStopTestException: Invalid duration 0 set in Thread Group:Lockout – user riêng, cố ý sai
+  ```
+
+- **Nguyên nhân:**
+  - Commit `968200b` (việc 1 theo lệnh) bật `scheduler=true` và để `ThreadGroup.duration` rỗng cho Thread Group chạy theo loops.
+  - JMeter 5.6.3 không chấp nhận cấu hình này: khi bật scheduler, duration phải > 0.
+  - Giả định của AI trong comment `gen_jmx.py` ("duration rỗng → JMeter coi 0 = không giới hạn") **sai**.
+- **Loại lỗi:** harness (`gen_jmx.py`). Không phải lỗi SUT.
+- **Cách sửa:**
+  - Khi có `delay_s > 0` mà không có `duration_s`, `gen_jmx.py` ghi `ThreadGroup.duration` = 3600 s, đóng vai trần an toàn.
+  - Loops vẫn quyết định lúc dừng: lockout có 20 vòng, xong trong khoảng 45 s.
+  - `check_plan.py` bổ sung kiểm "scheduler=true thì duration > 0".

@@ -167,6 +167,13 @@ def check_jmx(plan, jdir):
             err(f"{f.name}: listener {guis} ≠ listeners.{scen} {want}")
         if scen in MAIN:
             main_gui[scen] = set(guis)
+        # JMeter 5.6.3: scheduler=true mà duration rỗng/0 → "Invalid duration 0", Thread Group không khởi động (smoke S2)
+        for t in list(root.iter("ThreadGroup")) + list(root.iter("SetupThreadGroup")):
+            pr = {p.get("name"): (p.text or "") for p in t}
+            if pr.get("ThreadGroup.scheduler") == "true":
+                d = pr.get("ThreadGroup.duration", "")
+                if not d.isdigit() or int(d) <= 0:
+                    err(f"{f.name}: TG '{t.get('testname')}' scheduler=true nhưng duration='{d}' (JMeter báo Invalid duration 0)")
         tgs = [t.get("testname", "") for t in root.iter("ThreadGroup")]
         lf_on = (plan.get("lockout_flow") or {}).get("enabled") and plan["scenarios"].get(scen, {}).get("lockout", True)
         if meta.get("lockout_required") and lf_on and not any(n.startswith("Lockout") for n in tgs):

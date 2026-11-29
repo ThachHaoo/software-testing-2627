@@ -1,0 +1,472 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795946270344,55,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,316,253,1,2,http://localhost:3000/api/register,55,0,24
+1795946270344,55,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,316,253,1,2,http://localhost:3000/api/register,55,0,24
+1795946270425,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,316,253,1,2,http://localhost:3000/api/register,4,0,0
+1795946270425,6,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,316,253,1,2,http://localhost:3000/api/register,6,0,0
+1795946270430,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,316,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270432,5,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,316,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270435,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,316,253,1,2,http://localhost:3000/api/register,4,0,0
+1795946270437,5,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270440,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,253,1,2,http://localhost:3000/api/register,6,0,0
+1795946270442,7,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,7,0,0
+1795946270447,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,253,1,2,http://localhost:3000/api/register,4,0,0
+1795946270450,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,4,0,0
+1795946270452,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270455,8,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,8,0,0
+1795946270458,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,253,1,2,http://localhost:3000/api/register,10,0,0
+1795946270465,5,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270468,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,253,1,2,http://localhost:3000/api/register,4,0,0
+1795946270471,5,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,253,1,2,http://localhost:3000/api/register,5,0,0
+1795946270474,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,6,0,0
+1795946270477,8,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,8,0,0
+1795946270483,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270485,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270488,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270490,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270492,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270494,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270496,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,6,0,0
+1795946270499,10,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,10,0,0
+1795946270504,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,12,0,0
+1795946270511,12,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,12,0,0
+1795946270518,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,10,0,0
+1795946270524,7,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,7,0,0
+1795946270529,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270531,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270533,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,5,0,0
+1795946270535,6,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,6,0,0
+1795946270538,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,8,0,0
+1795946270541,13,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,13,0,0
+1795946270550,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,2,http://localhost:3000/api/register,7,0,0
+1795946270555,4,00_setup_register_lockout,200,OK,setUp 2 – đăng ký user lockout (20 dòng) 2-1,text,true,,317,255,1,2,http://localhost:3000/api/register,4,0,0
+1795946270557,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270562,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270565,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270569,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270573,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270577,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270581,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270585,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270589,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270593,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270598,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270601,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270606,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270610,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270614,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270618,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270622,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270627,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270632,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270636,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270641,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270646,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270652,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270658,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,7,0,0
+1795946270666,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,7,0,0
+1795946270674,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270679,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270684,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,11,0,0
+1795946270696,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,7,0,0
+1795946270704,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270709,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270713,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270718,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270724,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270728,2,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,2,0,0
+1795946270731,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270735,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270739,2,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,2,0,0
+1795946270742,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270745,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270749,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270754,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270758,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270762,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270766,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270770,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270774,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270779,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270783,3,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270787,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,3,0,0
+1795946270791,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270796,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270800,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,7,0,0
+1795946270808,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270815,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270821,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270828,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,317,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270835,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,4,0,0
+1795946270840,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270846,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270852,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,5,0,0
+1795946270858,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270865,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270873,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,6,0,0
+1795946270881,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,7,0,0
+1795946270889,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,8,0,0
+1795946270899,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,14,0,0
+1795946270915,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,10,0,0
+1795946270930,25,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,25,0,0
+1795946270955,34,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,33,0,0
+1795946271000,19,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,19,0,0
+1795946271020,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,14,0,0
+1795946271035,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,12,0,0
+1795946271049,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,10,0,0
+1795946271063,34,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,34,0,0
+1795946271112,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,9,0,0
+1795946271125,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,16,0,0
+1795946271143,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,11,0,0
+1795946271155,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,255,1,1,http://localhost:3000/api/register,11,0,0
+1795946271167,21,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,21,0,0
+1795946271189,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946271198,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271212,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271224,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946271236,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271248,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271265,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946271286,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946271307,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946271322,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946271333,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946271342,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271353,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271365,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946271373,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271386,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946271395,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271408,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946271426,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946271443,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946271462,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,17,0,0
+1795946271481,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,17,0,0
+1795946271500,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946271516,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271528,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946271547,20,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,19,0,0
+1795946271569,21,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,21,0,0
+1795946271593,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946271610,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271623,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946271632,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946271639,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946271648,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946271655,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946271664,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946271678,26,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,26,0,0
+1795946271708,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,17,0,0
+1795946271728,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271740,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271751,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946271758,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946271767,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271779,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946271797,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946271808,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946271822,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946271839,18,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946271859,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271872,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946271886,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946271904,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946271917,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946271933,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946271944,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946271958,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946271973,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946271988,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946271999,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946272009,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272021,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272034,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272049,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272064,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272078,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272091,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946272099,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946272108,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272120,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946272136,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272151,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272166,19,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946272191,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946272213,18,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946272236,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946272254,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946272273,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946272290,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946272308,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272323,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946272334,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946272344,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272359,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272373,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272387,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272400,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272414,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946272422,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946272432,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946272439,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272451,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946272458,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272470,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272489,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272501,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946272513,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272524,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272537,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272550,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272564,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272576,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946272596,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272608,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272622,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272636,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272649,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272662,19,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946272684,21,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,21,0,0
+1795946272708,28,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,28,0,0
+1795946272737,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272750,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946272767,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946272782,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946272798,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946272806,16,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946272824,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272835,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946272846,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272858,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946272871,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272884,18,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946272904,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946272915,21,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,21,0,0
+1795946272938,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272950,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946272958,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946272971,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946272982,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946272992,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273004,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273014,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273021,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273033,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273044,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946273058,21,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,21,0,0
+1795946273082,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273107,110,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,108,0,0
+1795946273243,29,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,29,0,0
+1795946273275,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946273289,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273299,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273306,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273317,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273325,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273336,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273347,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273356,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273368,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273381,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273395,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273406,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273417,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273430,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273436,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273442,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273449,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273457,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273466,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946273472,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273480,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273487,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273496,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273502,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273509,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273516,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946273521,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273528,59,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,58,0,0
+1795946273587,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273597,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273606,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273618,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946273624,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273632,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273639,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273647,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273655,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273666,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273673,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273685,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946273701,18,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946273720,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273729,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273738,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273748,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273755,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273765,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946273774,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273784,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273795,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946273808,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273818,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273825,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273836,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946273847,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273858,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946273869,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946273882,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273896,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946273908,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946273923,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,16,0,0
+1795946273943,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946273965,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273973,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946273982,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946273989,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,4,0,0
+1795946273994,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274000,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274005,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274012,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274019,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,4,0,0
+1795946274024,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274032,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274041,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274049,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274057,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274065,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274073,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946274087,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274096,35,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,35,0,0
+1795946274131,35,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,35,0,0
+1795946274166,32,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,32,0,0
+1795946274199,91,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,91,0,0
+1795946274290,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274299,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,17,0,0
+1795946274317,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274324,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274335,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946274346,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274353,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946274362,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274370,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274379,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946274395,18,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,18,0,0
+1795946274414,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274422,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274431,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946274440,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274449,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274455,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,4,0,0
+1795946274460,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274470,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946274483,14,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,14,0,0
+1795946274499,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274506,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274515,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274524,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946274538,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274549,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274561,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946274571,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274578,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,12,0,0
+1795946274591,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274599,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274604,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274611,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274617,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274623,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274631,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274638,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274645,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274652,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274658,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274667,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274690,44,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,42,0,0
+1795946274759,39,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,39,0,0
+1795946274800,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274818,11,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274829,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274835,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274841,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274848,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274855,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274863,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946274873,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274880,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274887,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274893,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946274903,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274908,13,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,13,0,0
+1795946274921,12,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,11,0,0
+1795946274933,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274939,10,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,10,0,0
+1795946274949,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274956,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274964,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946274971,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274977,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946274986,5,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,5,0,0
+1795946274992,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946274999,4,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,4,0,0
+1795946275004,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946275011,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946275018,6,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,6,0,0
+1795946275024,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946275040,15,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,15,0,0
+1795946275055,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,9,0,0
+1795946275064,17,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,17,0,0
+1795946275081,9,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946275090,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946275098,7,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,7,0,0
+1795946275106,8,00_setup_register_user,200,OK,setUp 1 – đăng ký user chính (400 dòng) 1-1,text,true,,318,257,1,1,http://localhost:3000/api/register,8,0,0
+1795946277019,85,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,639,229,2,2,http://localhost:3000/api/login,84,0,49
+1795946278616,54,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,639,229,2,2,http://localhost:3000/api/login,54,0,50
+1795946280104,4,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,3,0,0
+1795946280179,26,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,26,0,0
+1795946282708,24,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,312,457,2,2,http://localhost:3000/api/checkout,24,0,0
+1795946283214,8,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,312,464,2,2,http://localhost:3000/api/checkout,8,0,0
+1795946284313,4,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,392,325,2,2,http://localhost:3000/api/orders/my-orders,4,0,0
+1795946285180,6,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,392,325,2,2,http://localhost:3000/api/orders/my-orders,6,0,0
+1795946286682,5,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,639,229,2,2,http://localhost:3000/api/login,5,0,0
+1795946287264,4,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,639,229,2,2,http://localhost:3000/api/login,4,0,0
+1795946288180,5,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,5,0,0
+1795946289729,9,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,9,0,0
+1795946290814,8,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,312,454,2,2,http://localhost:3000/api/checkout,8,0,0
+1795946292274,13,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,312,461,2,2,http://localhost:3000/api/checkout,13,0,0
+1795946292421,3,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,392,325,2,2,http://localhost:3000/api/orders/my-orders,3,0,0
+1795946293841,7,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,392,325,2,2,http://localhost:3000/api/orders/my-orders,7,0,0
+1795946293897,4,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,642,229,2,2,http://localhost:3000/api/login,4,0,0
+1795946295551,15,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,642,229,2,2,http://localhost:3000/api/login,15,0,0
+1795946296702,15,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,15,0,0
+1795946297222,7,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,7,0,0
+1795946299348,8,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,312,467,2,2,http://localhost:3000/api/checkout,8,0,0
+1795946301132,5,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,393,327,2,2,http://localhost:3000/api/orders/my-orders,5,0,0
+1795946301466,14,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,312,462,2,2,http://localhost:3000/api/checkout,14,0,0
+1795946302988,5,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,392,327,2,2,http://localhost:3000/api/orders/my-orders,5,0,0
+1795946303807,3,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,642,229,2,2,http://localhost:3000/api/login,3,0,0
+1795946304521,4,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,642,229,2,2,http://localhost:3000/api/login,4,0,0
+1795946305243,8,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,8,0,0
+1795946307180,5,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,5,0,0
+1795946307838,23,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,312,466,2,2,http://localhost:3000/api/checkout,23,0,0
+1795946309521,6,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,392,327,2,2,http://localhost:3000/api/orders/my-orders,6,0,0
+1795946311338,28,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,312,459,2,2,http://localhost:3000/api/checkout,28,0,0
+1795946311390,4,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,642,229,2,2,http://localhost:3000/api/login,4,0,0
+1795946312883,3,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,393,327,2,2,http://localhost:3000/api/orders/my-orders,3,0,0
+1795946313024,2,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,2,0,0
+1795946315044,10,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,644,230,2,2,http://localhost:3000/api/login,10,0,0
+1795946315396,9,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,312,459,2,2,http://localhost:3000/api/checkout,9,0,0
+1795946317083,4,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,393,327,2,2,http://localhost:3000/api/orders/my-orders,4,0,0
+1795946318002,4,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,4,0,0
+1795946318661,7,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,644,230,2,2,http://localhost:3000/api/login,7,0,0
+1795946320569,5,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,5,0,0
+1795946320757,10,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,313,466,2,2,http://localhost:3000/api/checkout,10,0,0
+1795946322565,4,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,394,327,2,2,http://localhost:3000/api/orders/my-orders,4,0,0
+1795946323830,6,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,644,230,2,2,http://localhost:3000/api/login,6,0,0
+1795946325512,16,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,313,456,2,2,http://localhost:3000/api/checkout,16,0,0
+1795946326348,3,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,1238,160,2,2,http://localhost:3000/api/products,3,0,0
+1795946327200,8,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,394,327,2,2,http://localhost:3000/api/orders/my-orders,8,0,0
+1795946329631,9,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,644,230,2,2,http://localhost:3000/api/login,9,0,0
+1795946330493,11,03_POST_checkout,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,313,463,2,2,http://localhost:3000/api/checkout,11,0,0
+1795946330907,2,02_GET_products,200,OK,Smoke – smoke (2 VU) 1-1,text,true,,1238,160,2,2,http://localhost:3000/api/products,2,0,0
+1795946332379,5,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,394,327,1,1,http://localhost:3000/api/orders/my-orders,5,0,0
+1795946333798,5,01_POST_login,200,OK,Smoke – smoke (2 VU) 1-2,text,true,,644,230,1,1,http://localhost:3000/api/login,5,0,0

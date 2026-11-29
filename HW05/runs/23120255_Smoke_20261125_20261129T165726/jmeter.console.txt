@@ -1,0 +1,17 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\testplans\23120255_Smoke_20261125.jmx
+Starting standalone test @ 2026 Nov 29 16:57:49 GMT+07:00 (1795946269424)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+Error occurred starting thread group :Lockout – user riêng, c? ý sai, error message:Invalid duration 0 set in Thread Group:Lockout – user riêng, c? ý sai, 
+see log file for more details
+summary +    423 in 00:00:10 =   40.8/s Avg:    10 Min:     2 Max:   110 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary +     28 in 00:00:31 =    0.9/s Avg:     9 Min:     3 Max:    28 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary =    451 in 00:00:42 =   10.8/s Avg:    10 Min:     2 Max:   110 Err:     0 (0.00%)
+summary +     20 in 00:00:22 =    0.9/s Avg:     6 Min:     2 Max:    16 Err:     0 (0.00%) Active: 0 Started: 2 Finished: 2
+summary =    471 in 00:01:04 =    7.4/s Avg:    10 Min:     2 Max:   110 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 29 16:58:53 GMT+07:00 (1795946333810)
+... end of run
