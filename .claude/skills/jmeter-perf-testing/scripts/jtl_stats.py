@@ -8,6 +8,10 @@ Throughput = count / (max(timeStamp+elapsed) − min(timeStamp)) như HTML dashb
 
 --compare <report-dir>/statistics.json : in chênh lệch từng chỉ số so với HTML report (để chứng minh cách tính khớp).
 --exclude-label REGEX : bỏ label (vd setUp đăng ký user) – HTML report KHÔNG bỏ, nên khi so sánh đừng dùng.
+--window-s N [--windows K] : bảng theo cửa sổ N giây (stress bậc thang), gốc = mẫu đầu tiên có label khớp
+  --origin-label (mặc định ^01_), chỉ tính label workflow chính (bỏ --window-skip, mặc định ^(00_|L<số>)).
+Lưu ý: HTML report tính percentile trên cửa sổ trượt jmeter.reportgenerator.statistic_window (mặc định 20000 mẫu
+CUỐI) → jtl > 20000 mẫu thì p50–p99 của statistics.json lệch; số đúng là của script này.
 
 Usage: python jtl_stats.py run.jtl [--json stats_truth.json] [--md stats_truth.md] [--compare html/statistics.json]
 """
@@ -73,6 +77,34 @@ def timeline(rows):
     return out
 
 
+def windows(rows, win_s, k, origin_rx, skip_rx):
+    o = [int(r["timeStamp"]) for r in rows if origin_rx.search(r["label"])]
+    if not o:
+        raise SystemExit(f"không có label khớp {origin_rx.pattern} để làm gốc cửa sổ")
+    t0 = min(o)
+    main_rows = [r for r in rows if not skip_rx.search(r["label"])]
+    labels = sorted({r["label"] for r in main_rows})
+    buckets = defaultdict(list)
+    for r in main_rows:
+        i = (int(r["timeStamp"]) - t0) // (win_s * 1000)
+        if 0 <= i and (k is None or i < k):
+            buckets[i].append(r)
+    out = []
+    for i in sorted(buckets):
+        rs = buckets[i]
+        el = sorted(int(x["elapsed"]) for x in rs)
+        e = sum(1 for x in rs if x["success"].lower() != "true")
+        per = {}
+        for lab in labels:
+            le = sorted(int(x["elapsed"]) for x in rs if x["label"] == lab)
+            per[lab] = pct(le, 95)
+        out.append({"window": i, "from_s": i * win_s, "to_s": (i + 1) * win_s, "count": len(rs), "errors": e,
+                    "errorPct": 100.0 * e / len(rs), "rps": len(rs) / win_s, "mean": sum(el) / len(el),
+                    "p90": pct(el, 90), "p95": pct(el, 95), "p99": pct(el, 99), "max": el[-1],
+                    "maxThreads": max(int(x.get("allThreads") or 0) for x in rs), "p95_by_label": per})
+    return {"origin_ms": t0, "window_s": win_s, "labels": labels, "rows": out}
+
+
 KEYS = [("sampleCount", "count", 0), ("errorCount", "errors", 0), ("errorPct", "error %", 2), ("meanResTime", "mean", 2),
         ("minResTime", "min", 0), ("maxResTime", "max", 0), ("medianResTime", "p50", 2), ("pct1ResTime", "p90", 2),
         ("pct2ResTime", "p95", 2), ("pct3ResTime", "p99", 2), ("throughput", "req/s", 3)]
@@ -89,6 +121,10 @@ def main():
     ap.add_argument("--md", type=Path)
     ap.add_argument("--compare", type=Path)
     ap.add_argument("--exclude-label")
+    ap.add_argument("--window-s", type=int)
+    ap.add_argument("--windows", type=int)
+    ap.add_argument("--origin-label", default=r"^01_")
+    ap.add_argument("--window-skip", default=r"^(00_|L\d)")
     a = ap.parse_args()
     with open(a.jtl, encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
@@ -116,6 +152,16 @@ def main():
     if res["top_errors"]:
         lines += ["", "## Lỗi hay gặp", "", "| Label | code | thông báo | số lần |", "|---|---|---|---|"]
         lines += [f"| {e['label']} | {e['code']} | {e['message'].replace('|', '/')} | {e['count']} |" for e in res["top_errors"]]
+    if a.window_s:
+        w = windows(rows, a.window_s, a.windows, re.compile(a.origin_label), re.compile(a.window_skip))
+        res["windows"] = w
+        labs = w["labels"]
+        lines += ["", f"## Theo cửa sổ {a.window_s} s (gốc = mẫu đầu `{a.origin_label}`, chỉ label workflow chính)", "",
+                  "| Cửa sổ (s) | count | lỗi | error % | req/s | mean | p90 | p95 | p99 | max | max threads | "
+                  + " | ".join(f"p95 {l}" for l in labs) + " |", "|---|" + "---|" * (11 + len(labs))]
+        lines += [f"| {x['from_s']}–{x['to_s']} | {x['count']} | {x['errors']} | {x['errorPct']:.2f} | {x['rps']:.2f} | "
+                  f"{x['mean']:.1f} | {fmt(x['p90'], 1)} | {fmt(x['p95'], 1)} | {fmt(x['p99'], 1)} | {x['max']} | "
+                  f"{x['maxThreads']} | " + " | ".join(fmt(x['p95_by_label'][l], 1) for l in labs) + " |" for x in w["rows"]]
     if a.compare:
         ref = json.loads(a.compare.read_text(encoding="utf-8"))
         cmp_rows, worst = [], 0.0
@@ -137,6 +183,10 @@ def main():
         lines += ["", f"## Đối chiếu `{a.compare}`", "", f"Lệch tương đối lớn nhất: **{worst:.2f}%**"
                   + (f" · label chỉ có trong report: {missing}" if missing else ""), "",
                   "| Label | chỉ số | jtl_stats | statistics.json | chênh | % |", "|---|---|---|---|---|---|", *cmp_rows]
+        if len(rows) > 20000:
+            lines.insert(lines.index("| Label | chỉ số | jtl_stats | statistics.json | chênh | % |") - 1,
+                         f"\n> jtl có {len(rows)} mẫu > 20000: HTML report tính percentile trên 20000 mẫu cuối "
+                         "(`jmeter.reportgenerator.statistic_window`), nên p50–p99 lệch là do report, không do jtl.")
         print(f"Đối chiếu statistics.json: lệch tương đối lớn nhất {worst:.2f}%")
     md = "\n".join(lines) + "\n"
     if a.json:
