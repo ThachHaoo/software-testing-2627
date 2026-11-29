@@ -66,3 +66,23 @@ Mỗi lỗi được ghi ở đây **trước** khi sửa. Mỗi lần sửa là
   - Khi có `delay_s > 0` mà không có `duration_s`, `gen_jmx.py` ghi `ThreadGroup.duration` = 3600 s, đóng vai trần an toàn.
   - Loops vẫn quyết định lúc dừng: lockout có 20 vòng, xong trong khoảng 45 s.
   - `check_plan.py` bổ sung kiểm "scheduler=true thì duration > 0".
+  - Kiểm chứng: chạy trên các `.jmx` cũ thì báo 4 lỗi; sau khi sinh lại thì 0 lỗi.
+
+## Lượt 4 – `runs/23120255_Smoke_20261125_20261129T170033/` (sau S2, commit `96eed11`)
+
+- Kết quả: 551 mẫu, **0 lỗi (0,00%)**, 7,33 req/s. `jtl_stats` lệch `statistics.json` 0,00%.
+- Luồng chính: login 14, products 13, checkout 12, my-orders 12 mẫu, 0 lỗi. Assertion JSONPath `$[?(@.id == ${orderId})]` qua hết.
+- Lockout: L1 401 ×20, L2 401 ×20, L3 403 ×20, L4 403 ×20, mọi assertion qua.
+- **Thời điểm L1 (`delay_s` 30 nay có hiệu lực):**
+  - Mẫu setUp cuối cùng kết thúc ở ts `1795946457172`. Đây là lúc các Thread Group chính bắt đầu.
+  - Mẫu luồng chính đầu tiên (`01_POST_login`) ở ts `1795946458869`, tức t ≈ 1,7 s (timer think 1–3 s).
+  - **L1 đầu tiên ở ts `1795946487834`, tức t ≈ 30,7 s** (delay 30 s cộng timer 500 ms), khoảng 29,0 s sau mẫu luồng chính đầu tiên.
+  - L4 cuối cùng ở ts `1795946528374`.
+  - Lượt 2 (trước sửa) để so sánh: L1 bắt đầu khoảng 0,6 s sau setUp.
+  - Trích jtl, dòng L1 đầu tiên:
+
+    ```
+    1795946487834,10,L1_POST_login_sai_1,401,Unauthorized,"Lockout – user riêng, cố ý sai 2-1",text,true,,314,231,1,3,http://localhost:3000/api/login,10,0,5
+    ```
+
+- Smoke sạch.
