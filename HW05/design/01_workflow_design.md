@@ -33,7 +33,7 @@ Think time (timer chạy trước mỗi request) là giá trị tạm: uniform 1
 
 | File | Cột | Dòng | Phạm vi | Dùng ở |
 |---|---|---|---|---|
-| `data/users.csv` | email, password, name | 200 (tạm, ≥ VU đỉnh – bước 2 chốt) | Thread Group chính, share all, recycle | setUp đăng ký + login |
+| `data/users.csv` | email, password, name | 400 (chốt ở bước 2, ≥ 300 VU đỉnh; bản bước 1 ghi 200 tạm) | Thread Group chính, share all, recycle | setUp đăng ký + login |
 | `data/lockout_users.csv` | email, password, name | 20 | Chỉ luồng lockout, recycle = false, dừng thread khi hết | setUp đăng ký + luồng cố ý sai |
 | `data/orders.csv` | product_id, product_name, unit_price, quantity, total_amount | 8 | Thread Group chính, share all, recycle | body checkout |
 

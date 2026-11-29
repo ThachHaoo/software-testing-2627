@@ -30,6 +30,8 @@
 - Luồng lockout (D2): 1 thread, 20 vòng, mỗi vòng một user riêng, bắt đầu sau 30 s (`delay_s`).
   - Sinh trong smoke, load, stress, spike. Soak tắt luồng này để chỉ đo độ bền.
   - Mọi lượt đều restart backend trước khi chạy, nên trạng thái khoá không mang từ lượt này sang lượt sau.
+  - Phạm vi (sửa theo review SV, bước 5): luồng này chỉ kiểm pha **đang bị khoá** (L4 nhận 403 dù mật khẩu đúng). Không chờ 180 s để kiểm mở khoá, vì thời gian khoá dài hơn cả lượt smoke (thời gian khoá 180 s thay vì 30 s theo SRS: issue #275).
+  - `delay_s` 30 có hiệu lực từ commit `968200b` (trước đó `gen_jmx.py` bỏ qua delay của Thread Group chạy theo loops).
 
 ## 3. Lý do từng con số
 

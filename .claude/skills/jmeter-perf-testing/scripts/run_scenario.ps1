@@ -9,6 +9,8 @@
   [switch]$NoRestart,
   [switch]$StopBackend,
   [switch]$Official,
+  [int]$MinFreeMB = 4000,
+  [switch]$IgnoreRam,
   [string]$Note = ''
 )
 <#
@@ -36,6 +38,16 @@ if (-not (Test-Path $jar)) { throw "Không thấy $jar (sửa -JmeterHome)" }
 $env:JMETER_HOME = $JmeterHome
 
 $plan = [IO.Path]::GetFileNameWithoutExtension($Jmx)
+# Điều kiện RAM (review SV bước 5): Stress/Spike (đỉnh 300 thread, JMeter + backend chung máy) chỉ chạy khi RAM trống
+# ≥ -MinFreeMB. Thiếu → dừng, đóng bớt ứng dụng rồi chạy lại; -IgnoreRam để chạy vẫn và ghi "KHÔNG ĐẠT" vào RUN.md.
+$needRam = $plan -match '_(Stress|Spike)_'
+$freePreMB = [Math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024)
+$ramCheck = if (-not $needRam) { "không áp dụng (chỉ Stress/Spike)" }
+            elseif ($freePreMB -ge $MinFreeMB) { "ĐẠT – $freePreMB MB ≥ $MinFreeMB MB trước khi chạy" }
+            else { "KHÔNG ĐẠT – $freePreMB MB < $MinFreeMB MB (-IgnoreRam)" }
+if ($needRam -and $freePreMB -lt $MinFreeMB -and -not $IgnoreRam) {
+  throw "RAM trống $freePreMB MB < $MinFreeMB MB – đóng trình duyệt/ứng dụng nền rồi chạy lại (hoặc -IgnoreRam)"
+}
 $stamp = Get-Date -Format 'yyyyMMddTHHmmss'
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $run = Join-Path (Resolve-Path $OutDir).Path "$($plan)_$stamp"
@@ -145,6 +157,7 @@ $md = @"
 | JMeter / Java | $JmeterHome / $java |
 | Heap JMeter | ``$Heap`` |
 | RAM trống lúc bắt đầu / tổng | $freeStartMB MB / $totalMB MB |
+| Điều kiện RAM (≥ $MinFreeMB MB cho Stress/Spike) | $ramCheck; sau lượt: xem cột ``avail_mb`` trong ``monitor.csv`` |
 | Exit code JMeter | $exit |
 | jtl | ``$plan.jtl`` – $rows dòng, $jtlBytes byte |
 | HTML report | ``html/index.html`` (số liệu: ``html/statistics.json``) |

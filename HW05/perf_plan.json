@@ -608,7 +608,31 @@
       "step": 4,
       "change": "L3/L4: not_contains thêm ignore_status; harness gen_jmx hỗ trợ ignore_status (code 4xx tự bật)",
       "reason": "Smoke lượt 1 – S1: 80 mẫu lockout bị JMeter tính lỗi vì mã 4xx dù assertion qua (design/04_smoke_log.md)",
-      "commit": "(commit này)"
+      "commit": "b8c96ad"
+    },
+    {
+      "date": "2026-11-29",
+      "by": "AI theo review SV",
+      "step": 5,
+      "change": "Harness gen_jmx: TG có delay_s > 0 mà không có duration_s → scheduler=true, delay=delay_s (lockout_flow delay_s 30 nay có hiệu lực)",
+      "reason": "Review SV (design/review_sv.md #1): 4 .jmx để scheduler=false, delay rỗng – lockout chạy ngay t=0",
+      "commit": "968200b"
+    },
+    {
+      "date": "2026-11-29",
+      "by": "AI theo review SV",
+      "step": 5,
+      "change": "my_orders: assertion contains \"id\":${orderId}, → json path $[?(@.id == ${orderId})]; A3 cập nhật",
+      "reason": "Review SV (design/review_sv.md #4, A3): khớp chuỗi thô phụ thuộc định dạng JSON",
+      "commit": "70619a1"
+    },
+    {
+      "date": "2026-11-29",
+      "by": "AI theo review SV",
+      "step": 5,
+      "change": "Tài liệu: 01_workflow_design users.csv = 400; 02_scenarios ghi chú phạm vi lockout (không chờ 180 s, #275); SKILL/run_scenario: điều kiện RAM trống ≥ 4000 MB trước Stress/Spike, Stress phân tích theo 6 cửa sổ 120 s",
+      "reason": "Review SV (design/review_sv.md #2, #3, #5, ghi chú time-bucket, mục 'Sửa theo review')",
+      "commit": "HW05 T1-5: sửa theo review SV"
     }
   ],
   "assumptions": [

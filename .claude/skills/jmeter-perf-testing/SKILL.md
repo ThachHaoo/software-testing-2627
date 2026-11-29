@@ -104,6 +104,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - lấy mẫu mỗi 1 s theo PID backend + PID JMeter (CPU% cả máy, WorkingSet, PrivateBytes, RAM trống) → `monitor.csv`;
   - `java -jar ApacheJMeter.jar -n -t -l -e -o`;
   - ghi `RUN.md`.
+- **Điều kiện RAM trước Stress/Spike:** RAM trống ≥ 4000 MB (đóng trình duyệt và ứng dụng nền). `run_scenario.ps1` tự dừng nếu thiếu (`-MinFreeMB`, bỏ qua bằng `-IgnoreRam`), ghi kết quả vào dòng "Điều kiện RAM" của `RUN.md`. Sau lượt: xem cột `avail_mb` trong `monitor.csv`.
 - GUI chỉ dùng để chụp hoặc quay ở tải nhỏ (H2 = a), mở cùng khung hình với Task Manager.
 - **Bằng chứng report view** (3 loại listener khác nhau): listener trong `.jmx` không ghi file. Sau lượt chính thức, mở `.jmx` bằng GUI JMeter → chọn listener của scenario (Aggregate / Summary / View Results Tree chỉ lỗi / Response Time Graph) → ô *Write results to file / Read from file* bấm **Browse…** chọn `runs/<plan>_<ts>/<plan>.jtl` → chờ nạp xong → chụp, lưu `evidence/<scenario>/`. Không sửa jtl khi mở.
 - Khi stress hoặc spike làm khoá tài khoản: reset (restart backend) giữa các lượt và ghi các bước vào `RUN.md`.
@@ -113,6 +114,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 - AI đọc jtl, `html/statistics.json` và `monitor.csv`, rồi viết phân tích và đề xuất ngưỡng vào `analysis/ai_analysis_<scenario>.md` (H3 = b: được xem cả jtl lẫn stats_truth).
 - `jtl_stats.py <jtl> --json stats_truth.json --md stats_truth.md --compare html/statistics.json` cho ra số liệu chuẩn, kèm phần trăm lệch với HTML report.
+- **Stress bậc thang:** phân tích theo cửa sổ thời gian của từng bậc (vd 6 cửa sổ 120 s: 0–120, 120–240, …, 600–720 s tính từ lúc Thread Group chính bắt đầu), không đọc số gộp cả lượt và không tách theo từng Thread Group.
 - `freeze.py --step 7` → commit → **dừng**. SV tự đối chiếu và viết chỗ AI đọc sai kèm giá trị đúng từ jtl. AI không chỉ ra chỗ sai của chính mình.
 
 ### 8 – AI đề xuất tối ưu (AI → đóng băng → SV phân loại)
