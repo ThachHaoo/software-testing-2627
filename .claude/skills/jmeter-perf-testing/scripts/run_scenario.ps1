@@ -96,9 +96,32 @@ $freeStartMB = [Math]::Round($os0.FreePhysicalMemory / 1024)
 $totalMB = [Math]::Round($os0.TotalVisibleMemorySize / 1024)
 $ncpu = [Environment]::ProcessorCount
 $start = (Get-Date).ToString('o')
-$jp = Start-Process -FilePath 'java' -ArgumentList $quoted -NoNewWindow -PassThru `
-        -RedirectStandardOutput (Join-Path $run 'jmeter.console.txt') -RedirectStandardError (Join-Path $run 'jmeter.console.err.txt')
+# Console JMeter: java ghi thẳng ra file (Start-Process -Redirect*, UTF-8 nhờ -Dstdout/stderr.encoding), script đọc phần
+# mới của file mỗi vòng lấy mẫu rồi Write-Host → thấy dòng "summary" mỗi 30 s. KHÔNG pipe/Tee-Object: tránh lỗi treo
+# handle pipe và UTF-16 của PS 5.1 đã sửa ở 76abedc.
+$conOut = Join-Path $run 'jmeter.console.txt'; $conErr = Join-Path $run 'jmeter.console.err.txt'
+$jp = Start-Process -FilePath 'java' -ArgumentList (@('-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8') + $quoted) `
+        -NoNewWindow -PassThru -RedirectStandardOutput $conOut -RedirectStandardError $conErr
 $null = $jp.Handle   # PS 5.1: giữ handle để đọc được ExitCode sau khi tiến trình kết thúc
+$tail = @{ $conOut = [long]0; $conErr = [long]0 }
+function Show-NewConsole([switch]$Final) {
+  foreach ($f in @($conOut, $conErr)) {
+    if (-not (Test-Path $f)) { continue }
+    $fs = New-Object IO.FileStream($f, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try {
+      if ($fs.Length -le $tail[$f]) { continue }
+      $null = $fs.Seek($tail[$f], [IO.SeekOrigin]::Begin)
+      $buf = New-Object byte[] ($fs.Length - $tail[$f])
+      $n = $fs.Read($buf, 0, $buf.Length)
+      # chỉ in tới dòng hoàn chỉnh cuối cùng (trừ lần cuối) để không cắt đôi dòng/ký tự UTF-8
+      $cut = if ($Final) { $n } else { [Array]::LastIndexOf($buf, [byte]10, $n - 1) + 1 }
+      if ($cut -le 0) { continue }
+      $tail[$f] += $cut
+      $txt = [Text.Encoding]::UTF8.GetString($buf, 0, $cut).TrimEnd("`r", "`n")
+      if ($txt) { $txt -split "`r?`n" | ForEach-Object { if ($f -eq $conErr) { Write-Host "[stderr] $_" } else { Write-Host $_ } } }
+    } finally { $fs.Close() }
+  }
+}
 
 # 3. lấy mẫu theo PID tới khi JMeter kết thúc
 $mon = Join-Path $run 'monitor.csv'
@@ -122,13 +145,14 @@ while (-not $jp.HasExited) {
       $r[0], $r[1], $pct, [Math]::Round($p.WorkingSet64 / 1MB, 1), [Math]::Round($p.PrivateMemorySize64 / 1MB, 1), $avail))
   }
   $sw.Flush()
+  Show-NewConsole
   Start-Sleep -Seconds $SampleSec
 }
 $sw.Close()
 $jp.WaitForExit()
 $exit = $jp.ExitCode
 $end = (Get-Date).ToString('o')
-Get-Content (Join-Path $run 'jmeter.console.txt') -Tail 8 | ForEach-Object { Write-Host $_ }
+Show-NewConsole -Final
 
 # 4. RUN.md
 $ErrorActionPreference = 'Continue'   # java -version/git ghi ra stderr – PS 5.1 không được coi là lỗi
@@ -168,7 +192,7 @@ $md = @"
 Lệnh JMeter:
 
 ``````
-java $($jargs -join ' ')
+java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 $($jargs -join ' ')
 ``````
 
 Các bước reset trước lượt: $(if ($NoRestart) { 'không reset' } else { "dừng tiến trình nghe cổng $Port → ``node server.js`` (CSDL DROP + seed lại, mất user đăng ký thêm và trạng thái khoá) → chờ ``GET /api/products`` = 200" }).
