@@ -542,6 +542,281 @@ uuid: 67248d51-c009-4294-b101-f75794dcf06e
 
 **Output:**
 ```
+Transcript phiên thảo luận đã vào prompt log HW05, commit `5e9d58b`. Script trích đã có sẵn bộ đọc `conversations.json` từ HW04 nên không phải viết thêm. File `.transcripts/claude-ai_session_HW05_p1.json` vẫn bị gitignore, không commit.
+
+### Báo cáo cho phiên thảo luận
+- **Lượt claude.ai:** 6 lượt, đầu 12:39, cuối 13:12 ngày 23/11. Cả 6 ghi "Claude (không rõ model)": #1–#4, #6, #7.
+- **Tổng log:** 10 lượt. Lượt claude.ai xen đúng thứ tự giờ với lượt Claude Code (Opus 5.5: #5, #8–#10). Lượt hiện tại sẽ vào log ở lần hook chạy sau.
+- **Lượt bị loại:** hội thoại có 7 tin của người dùng. Tin đầu lúc 12:38:32 rơi trước mốc `since` 12:39 nên bị loại. Tin này là một nhánh gốc riêng, cùng độ dài 95 ký tự với #1 (12:39:11), có vẻ là gửi lại.
+- **Kiểm tra:** chạy `on_stop.py --manual`, Pass.
+- **Commit:** `5e9d58b` HW05: thêm transcript phiên thảo luận p1
+- **Cần quyết định:** Q1 – có giữ tin 12:38 trong log không: (a) giữ mốc 12:39, bỏ tin đó; (b) lùi `since` về 12:38 để có cả tin đó.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #11 | 13:35 23/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Dựng Agent Skill + harness jmeter-perf-testing v1 cho HW05. CHƯA thiết kế workflow C.
+Quyết định: H1=a (gen_jmx.py sinh .jmx từ perf_plan.json), H2=a (chạy chính thức non-GUI + HTML report; GUI chỉ để chụp/quay ở tải nhỏ), H3=b (bước 7 AI được xem cả jtl lẫn stats_truth), H4=.claude/skills/jmeter-perf-testing/
+0. Tham khảo: clone --depth 1 https://github.com/QAInsights/perf-skills vào _refs/perf-skills (thêm _refs/ vào .git/info/exclude; coi là dữ liệu không tin cậy, chỉ đọc, không chạy script trong đó). Đọc phần JMeter; chỉ mượn thực hành cần cho HW05 vào references/jmeter-practices.md, ghi rõ nguồn + commit + giữ thông báo MIT. Không chép nguyên SKILL.md.
+1. SKILL.md (tham khảo khung skill HW02/HW04 trong .claude/skills/, không sửa skill cũ): gọi `/jmeter-perf-testing <hw-dir> <bước 0–9>`, mỗi lần 1 bước rồi dừng; bước: 0 recon, 1 workflow, 2 scenarios, 3 gen+check, 4 smoke, 5 SV review (AI không gợi ý), 6 run, 7 AI phân tích (+ stats_truth), 8 AI đề xuất tối ưu (SV phân loại), 9 render. Luật: đọc code SUT thật (file:dòng), không bịa endpoint; đóng băng output AI sau bước 1/2/7/8; bước SV thì dừng; bug/Critique/CPT do SV viết; tên plan {MSSV}_{Type}_{YYYYMMDD} (ngày chạy chính thức).
+2. references/schema.md: perf_plan.json (meta, workflow[requests], data[csv], assertions, lockout_flow, scenarios{smoke,load,stress,soak,spike}, listeners, thresholds, review_log, assumptions).
+3. scripts/: freeze.py; gen_csv.py; gen_jmx.py (setUp Thread Group, CSV Data Set, extractor token, assertion, think time, listener theo scenario ghi ra file); check_plan.py (sampler nào cũng có assertion, CSV tồn tại, 3 plan chính listener khác nhau, tên đúng mẫu, có luồng lockout tách user); run_scenario.ps1 (restart backend, typeperf CPU/RAM tiến trình node ra CSV, jmeter -n -t -l -e -o, ghi RUN.md; JMETER_HOME=D:\apache-jmeter-5.6.3\apache-jmeter-5.6.3); jtl_stats.py (theo label: count, error%, mean, p50/90/95/99, throughput, timeline/phút; đối chiếu statistics.json của HTML report); render_md.py (ghi giữa marker).
+4. assets/example_plan.json: ví dụ NHỎ chỉ GET /api/products (không phải workflow C).
+5. Tự kiểm E2E: bước 3→4→6 (smoke 1 user, 30s)→7 (jtl_stats) trên example, ra thư mục tạm chưa track; sửa tới khi sạch; dọn thư mục tạm.
+6. report_plan.md "Khai cho Audit"/nguồn tham khảo: ghi perf-skills (URL, commit, phần đã mượn).
+Commit `HW05: Agent Skill jmeter-perf-testing v1` (vá sau đó commit riêng `vá harness – …`). Không amend, không push.
+Báo cáo ≤ 12 dòng: phần mượn từ perf-skills (file nào → đâu), cây thư mục skill, E2E từng bước Pass/Fail, jtl_stats lệch statistics.json bao nhiêu, điểm còn yếu, hash.
+```
+
+**Output:**
+```
+Đã đọc xong perf-skills và skill HW04 làm mẫu. Giờ viết các script của skill.
+
+Counter tiếng Anh dùng được. Viết schema + gen_csv + gen_jmx.
+
+Giờ viết check_plan.py.
+
+Viết freeze.py và render_md.py.
+
+Script xong; chạy thử E2E trên example trong thư mục tạm.
+
+JMeter chạy xong (30 mẫu, 0 lỗi) nhưng lệnh treo do node kế thừa handle pipe. Kiểm RUN.md rồi sửa.
+
+jtl_stats khớp statistics.json 0,00%. Dừng lệnh nền đang treo, rồi viết SKILL.md + references.
+
+Giờ viết `references/jmeter-practices.md` (mượn từ perf-skills, giữ MIT).
+
+Giờ viết SKILL.md.
+
+Commit v1 (trạng thái lúc E2E lần đầu), rồi vá riêng.
+
+Vá run_scenario.ps1: node kế thừa handle pipe (treo lệnh gọi) + console log UTF-16.
+
+Chạy lại E2E sau khi vá (smoke 30 s).
+
+Kiểm âm OK. Dừng backend, dọn thư mục tạm, commit bản vá.
+
+Cập nhật report_plan (khai Audit + nguồn tham khảo).
+
+Skill `jmeter-perf-testing` v1 đã dựng xong. Chạy thử trên ví dụ nhỏ (chỉ `GET /api/products`) thì sạch, nhưng phần login/lockout trong `gen_jmx.py` mới chỉ sinh XML, chưa chạy thật trong JMeter.
+
+### Báo cáo cho phiên thảo luận
+- **Phần mượn từ perf-skills** (commit `950702c`): ý từ 3 file `tools/jmeter.md`, `topics/workload-design.md`, `topics/results-analysis.md`, viết lại bằng tiếng Việt vào `references/jmeter-practices.md`, kèm nguồn và thông báo MIT. Không chép `SKILL.md`, không chạy script của họ. Bản clone ở `_refs/` không commit.
+- **Cây skill** `.claude/skills/jmeter-perf-testing/`:
+  - `SKILL.md` (bước 0–9);
+  - `references/` gồm `schema.md`, `jmeter-practices.md`;
+  - `scripts/` gồm `gen_csv.py`, `gen_jmx.py`, `check_plan.py`, `run_scenario.ps1`, `jtl_stats.py`, `freeze.py`, `render_md.py`;
+  - `assets/example_plan.json`.
+- **E2E từng bước** (thư mục tạm `HW05/_e2e/`, đã xoá; backend đã dừng lại như trước):
+  - Bước 3: sinh 5 file `.jmx`, `check_plan` 0 lỗi. Pass.
+  - Bước 4/6: smoke 1 VU × 30 s, JMeter chạy xong (28–30 mẫu, 0% lỗi). Lần đầu Fail: lệnh gọi script bị treo và log console ghi UTF-16. Đã vá, chạy lại Pass.
+  - Bước 7: `jtl_stats` Pass.
+  - Kiểm âm `check_plan`: 7 kiểu lỗi cố ý đưa vào đều bị báo. Thử thêm `render_md` và `freeze` (từ chối ghi đè): Pass.
+- **`jtl_stats` lệch `statistics.json`:** 0,00% ở mọi chỉ số (count, lỗi, mean, min, max, p50/90/95/99, req/s), cả hai lượt.
+- **Điểm còn yếu:**
+  - Các phần setUp, Once Only, JSON Extractor, header auth, body JSON và luồng lockout chưa chạy trong JMeter, vì ví dụ không có login. Sẽ lộ ra ở smoke của workflow C.
+  - Mỗi listener ghi thêm một file CSV trùng nội dung với jtl, làm tăng dung lượng.
+  - typeperf theo instance `node`: có thể lệch khi có nhiều tiến trình node cùng chạy.
+  - Lượt chạy nằm ở `runs/<plan>_<ts>/`, khác bố cục `results/` + `reports/` đã ghi trong report_plan.
+  - Lúc chạy thử, máy chỉ còn khoảng 3,5 GB RAM trống.
+- **Ngoài lệnh:** phần khai Audit ở report_plan em commit riêng (`40103cd`), vì commit v1 đã có trước khi chạy thử.
+- **Commit:**
+  - `e07df0b` HW05: Agent Skill jmeter-perf-testing v1
+  - `76abedc` vá harness – run_scenario: backend không giữ handle pipe (lệnh gọi treo), console JMeter ghi UTF-8
+  - `40103cd` HW05: report_plan khai skill jmeter-perf-testing v1 và nguồn perf-skills
+- **Cần quyết định:** chọn bố cục thư mục kết quả – giữ `runs/<plan>_<ts>/` (sửa report_plan) hay tách thành `results/` + `reports/` (sửa `run_scenario.ps1`).
+```
+*File AI ghi/gửi trong lượt này:* `gen_csv.py`, `gen_jmx.py`, `check_plan.py`, `jtl_stats.py`, `freeze.py`, `render_md.py`, `run_scenario.ps1`, `example_plan.json`, `jmeter-practices.md`, `schema.md`, `SKILL.md`
+
+**Xử lý:** [...]
+
+---
+
+## #12 | 14:15 23/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: (A) Vá harness theo review phiên thảo luận; (B) /jmeter-perf-testing HW05 1 cho workflow C.
+A. (mỗi ý 1 commit `vá harness – …`; nguồn: phiên thảo luận, ghi vào report_plan Khai cho Audit)
+ 1. Giữ bố cục runs/<plan>_<ts>/; sửa report_plan + dàn ý cho khớp; lượt smoke/thử export-ignore, lượt chính thức đánh dấu trong RUN.md.
+ 2. gen_jmx.py: listener không ghi filename; SKILL.md ghi cách lấy bằng chứng report view = mở GUI, listener Browse jtl chính thức, chụp.
+ 3. run_scenario.ps1: bỏ typeperf theo instance; lấy mẫu 1s theo PID backend + PID JMeter (CPU%, WorkingSet, PrivateBytes) ra monitor.csv; ghi heap JMeter + RAM trống lúc bắt đầu vào RUN.md.
+ Kiểm lại E2E example (bước 3→4/6→7) Pass.
+B. Chạy skill bước 1 theo SKILL.md: dựa trên sut_recon.md, CLAUDE.md (workflow C, D1, D2), viết workflow/data/assertions/lockout_flow vào HW05/perf_plan.json + bản đọc HW05/design/01_workflow_design.md (lý giải phủ 3 nhóm endpoint); freeze sang appendix/ai-outputs/. CHƯA làm bước 2.
+Commit `HW05 T1-1: AI thiết kế workflow (bản AI)`. Không amend, không push.
+Báo cáo ≤ 12 dòng: các commit vá + E2E, tóm tắt thiết kế (request, CSV, assertion, lockout), giả định AI tự đặt, hash.
+```
+
+**Output:**
+```
+A1: chuyển bố cục sang `runs/<plan>_<ts>/`.
+
+A2: listener không ghi file; bằng chứng report view = GUI Browse jtl.
+
+A3: thay typeperf bằng lấy mẫu theo PID. Đọc lại file để viết lại.
+
+E2E lại trên example (bước 3 → 4/6 → 7).
+
+E2E Pass (lệch 0,00%). Dừng backend, dọn, commit A3.
+
+Phần B: chạy skill bước 1.
+
+Đã vá xong 3 điểm harness và chạy bước 1 của skill cho workflow C. Bản thiết kế AI đã đóng băng, dừng ở đây chờ SV duyệt; chưa làm bước 2.
+
+### Báo cáo cho phiên thảo luận
+- **Commit vá** (khai trong report_plan, mục "Khai cho Audit", nguồn: phiên thảo luận):
+  - A1 `c363be6`: giữ bố cục `runs/<plan>_<ts>/`, sửa report_plan và dàn ý cho khớp. Thêm cờ `-Official` (RUN.md ghi "Lượt chính thức: CÓ"); `.gitattributes` có dòng `runs/*_Smoke_* export-ignore`.
+  - A2 `9f513fc`: listener trong `.jmx` không ghi file nữa. SKILL.md bước 6 ghi cách lấy bằng chứng report view: mở GUI, chọn listener, Browse… tới jtl chính thức, chụp.
+  - A3 `5a93817`: bỏ typeperf. Lấy mẫu mỗi giây theo PID backend và PID JMeter (CPU% cả máy, WorkingSet, PrivateBytes, RAM trống) ra `monitor.csv`. RUN.md có heap JMeter và RAM trống lúc bắt đầu (lúc thử: 4.813 / 16.017 MB).
+- **E2E example sau vá:** bước 3 check 0 lỗi, `filename` của listener rỗng. Bước 4/6 smoke 30 s: 29 mẫu, 0% lỗi, `monitor.csv` 72 mẫu. Bước 7 lệch `statistics.json` 0,00%. Pass.
+  - Lần chạy đầu sau vá A3 Fail: `java -version` ghi ra stderr làm PS 5.1 dừng script khi ghi RUN.md. Em sửa trong cùng commit A3 rồi chạy lại.
+- **Thiết kế workflow C** (`HW05/perf_plan.json`, bản đọc `HW05/design/01_workflow_design.md`):
+  - Request mỗi vòng: login (lấy token) → GET products → checkout có Bearer (lấy `orderId`) → my-orders có Bearer.
+  - CSV: `users.csv` 200 user chỉ credential đúng; `lockout_users.csv` 20 user riêng; `orders.csv` 8 dòng lấy giá seed.
+  - 2 setUp đăng ký lại cả hai tập user mỗi lượt (D1).
+  - Assertion: mỗi request có mã 200 cộng điều kiện JSON. Riêng my-orders kiểm body chứa `"id":<orderId>,`.
+  - Lockout (D2): 1 thread × 20 vòng, mỗi vòng một user mới. Sai mật khẩu 3 lần (lần 1–2 kỳ vọng 401, lần 3 chỉ kiểm không có token), sau đó nhập đúng: kiểm không có token và body có chữ "khóa".
+- **Giả định AI tự đặt** (A1–A9 trong `perf_plan.json` → `assumptions`):
+  - A1: login ở mỗi vòng để nhóm auth chịu tải.
+  - A2: body checkout giống web, không gửi `shipping_address`.
+  - A3: kiểm my-orders bằng chuỗi chứa, vì nhiều VU có thể dùng chung user.
+  - A4: chữ "khóa" lấy từ mã, vì SRS chỉ ghi "thông báo lỗi phù hợp".
+  - A5: mật khẩu user test theo quy tắc FR-01.
+  - A6–A8: số user, think time và chưa có Duration Assertion đều là giá trị tạm, chốt ở bước 2.
+  - A9: SRS không có yêu cầu hiệu năng.
+- **Kiểm tra:** `check_plan` không có lỗi ở phần plan (lỗi duy nhất là "chưa có .jmx", đúng như skill quy định cho bước 1). Hai tập user không chung email. Đóng băng 5 file vào `HW05/appendix/ai-outputs/step1/` (có INDEX.md).
+- **Commit bước 1:** `88c7cf9` HW05 T1-1: AI thiết kế workflow (bản AI)
+- **Cần quyết định:** không có điểm chặn. Bước kế tiếp là SV duyệt và sửa thiết kế này (bước 5) trước khi sang bước 2.
+```
+*File AI ghi/gửi trong lượt này:* `perf_plan.json`, `01_workflow_design.md`
+
+**Xử lý:** [...]
+
+---
+
+## #13 | 00:22 25/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: /jmeter-perf-testing HW05 bước 2 → 3 → 4, dừng trước bước 5.
+Bước 2: chọn tham số smoke/load/stress/soak/spike (VU, ramp-up, hold, think time, Duration Assertion/ngưỡng) dựa trên máy (i5-13500H 16 luồng, RAM 16 GB, JMeter + backend chung máy) và giả định A6–A8; ghi lý do từng con số vào perf_plan.json + design/02_scenarios.md; freeze step2. Commit `HW05 T1-2: AI chọn tham số kịch bản (bản AI)`.
+Bước 3: gen_csv + gen_jmx (tên plan dùng ngày tạm, đổi sang ngày chạy chính thức ở bước 6), check_plan 0 lỗi; freeze step3 (.jmx + csv). Commit `HW05 T1-3: sinh test plan (bản AI)`.
+Bước 4: smoke 1–2 VU qua run_scenario.ps1 (không -Official). Mỗi lỗi lộ ra: ghi vào design/04_smoke_log.md (triệu chứng, nguyên nhân, file:dòng) TRƯỚC khi sửa; mỗi lần sửa 1 commit `HW05 T1-4: sửa smoke – <lỗi>`; chạy lại tới khi sạch. Không sửa file đã freeze.
+Không amend, không push.
+Báo cáo ≤ 12 dòng: tham số chính từng kịch bản, số lỗi smoke + mỗi lỗi 1 dòng, kết quả smoke cuối (mẫu, % lỗi, lockout ra sao), hash từng bước.
+```
+
+**Output:**
+```
+Bước 2 cần think time theo từng kịch bản, harness chưa hỗ trợ. Vá `gen_jmx.py` thêm `think_scale` (commit riêng) trước.
+
+Giờ điền tham số vào perf_plan.json.
+
+Viết design/02_scenarios.md rồi freeze step2.
+
+Bước 3: sinh .jmx (ngày tạm 20261125) và kiểm.
+
+Bước 4: chạy smoke (2 VU, 60 s).
+
+Smoke 1: luồng chính sạch, nhưng 80 mẫu lockout (L1–L4) bị tính lỗi dù đúng 401/403. Nghi JMeter tự đánh dấu mã 4xx là lỗi. Kiểm cột failureMessage.
+
+Xác nhận: không assertion nào fail (failureMessage rỗng), JMeter tự đánh lỗi vì mã 4xx. Ghi log trước khi sửa.
+
+Smoke lượt 2.
+
+Smoke lượt 2 sạch (0% lỗi). Ghi kết quả, dừng backend, commit.
+
+Đã làm xong bước 2, 3, 4 và dừng trước bước 5. Smoke cuối sạch: 549 mẫu, 0% lỗi, lockout chạy đúng kỳ vọng.
+
+### Báo cáo cho phiên thảo luận
+- **Tham số chính** (chi tiết ở `HW05/design/02_scenarios.md`):
+  - Think time cơ sở khoảng 9 s/vòng, RT tạm 10 ms, mỗi VU khoảng 0,44 req/s.
+  - Load: 50 VU, ramp 60 s, giữ 10 phút, khoảng 22 req/s, Aggregate Report.
+  - Stress: 50→300 VU, +50 VU mỗi 120 s (6 bậc, tổng 720 s), think ×0,25, khoảng 87→522 req/s, Summary Report.
+  - Soak (tạm): 150 VU × 15 phút, think ×0,25, khoảng 260 req/s, không listener. Phải chỉnh theo stress chính thức (A13).
+  - Spike: nền 50 VU suốt 600 s, thêm 250 VU trong 5 s lúc t = 180 s, giữ 120 s, think ×0,5, đỉnh khoảng 264 req/s, View Results Tree (chỉ lỗi) + Response Time Graph.
+  - Ngưỡng (giả định A11, SRS không có): Duration Assertion 2000 ms; p95 ≤ 500 ms; lỗi ≤ 1%.
+  - `users.csv` tăng lên 400 dòng (≥ 300 VU đỉnh).
+- **Ngoài lệnh:** em thêm `think_scale` vào harness (`d47ce3a`), vì think time của workflow dùng chung cho mọi kịch bản, không đẩy được req/s cho stress nếu giữ trần 300 thread. Đã khai trong report_plan.
+- **Lỗi smoke: 1** (`HW05/design/04_smoke_log.md`)
+  - S1: 80 mẫu lockout bị tính lỗi dù trả đúng 401/403 và không assertion nào fail. JMeter mặc định coi 4xx là lỗi (`gen_jmx.py:124`). Em thêm `ignore_status` vào harness và plan.
+- **Smoke cuối:** 549 mẫu, 0% lỗi, 8,68 req/s; `jtl_stats` lệch `statistics.json` 0,00%.
+  - Luồng chính: p95 từ 5 đến 20 ms.
+  - Lockout: L1, L2 trả 401; L3, L4 trả 403. Tức tài khoản đã khoá từ lần sai thứ 2; em chỉ ghi là dữ kiện, trùng nội dung issue #280.
+- **Bất thường:** RAM trống lúc chạy smoke chỉ còn 2,7 GB, JMeter tự chiếm khoảng 1,2 GB. Đây là rủi ro khi chạy stress 300 thread trên cùng máy (`runs/23120255_Smoke_20261125_20261125T002744/RUN.md`).
+- **Commit:**
+  - bước 2: `d47ce3a` (vá think_scale), `fa7cee5` HW05 T1-2: AI chọn tham số kịch bản (bản AI)
+  - bước 3: `25c7029` HW05 T1-3: sinh test plan (bản AI) (ngày tạm 20261125)
+  - bước 4: `b8c96ad` HW05 T1-4: sửa smoke – mẫu lockout 4xx bị tính lỗi (thêm ignore_status); `e23abba` HW05 T1-4: smoke sạch (lượt 2), nhật ký smoke
+- **Cần quyết định:** không có điểm chặn; bước kế tiếp là SV review (bước 5).
+
+No response requested.
+```
+*File AI ghi/gửi trong lượt này:* `02_scenarios.md`, `04_smoke_log.md`
+
+**Xử lý:** [...]
+
+---
+
+## #14 | 12:06 25/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Đối chiếu dữ kiện cho HW05/design/review_sv.md (SV viết). KHÔNG sửa review_sv.md, KHÔNG đề xuất câu chữ hay ý mới.
+Ghi HW05/design/review_check.md, mỗi ý của SV: Đúng / Sai / Chưa đủ dữ kiện + bằng chứng (file:dòng, trích XML/JSON, số liệu):
+1. Lockout Thread Group trong 4 .jmx: scheduler/delay thật sự là gì; có timer/flow control nào tạo trễ 30 s không; 02_scenarios.md ghi delay_s ở đâu.
+2. users.csv: số dòng ở design/01_workflow_design.md, bản freeze step1, perf_plan.json, .jmx, users.csv thật.
+3. RAM: số trong 02_scenarios.md và RUN.md/monitor.csv smoke (trích nguyên).
+4. Response thật của GET /api/orders/my-orders trong smoke (hoặc code SUT file:dòng): thứ tự trường, có khoảng trắng không; assertion trong .jmx (trích).
+5. Ý 5: các mục đã có trong assumptions A11/A13 không (trích mã).
+Commit `HW05: đối chiếu dữ kiện review_sv`. Không amend, không push.
+Báo cáo ≤ 8 dòng: verdict từng ý, hash.
+```
+
+**Output:**
+```
+Đang thu bằng chứng ý 1 (XML luồng Lockout).
+
+Ý 2–5: lấy số liệu còn lại.
+
+Bash classifier lỗi; dùng Grep/Glob.
+
+Đủ dữ kiện gần hết; kiểm nốt XML stress/soak rồi ghi file.
+
+### Báo cáo cho phiên thảo luận
+- Ý 1 – Đúng: cả 4 .jmx có Lockout TG với `scheduler=false` và `delay=""`. Không có timer hay flow control nào tạo trễ 30 s. Nguyên nhân ở `gen_jmx.py:200,207,246-247`: `delay_s` chỉ được ghi khi plan có `duration_s`. Trong jtl smoke, L1 chạy khoảng 0,6 s sau setUp.
+- Ý 2 – Đúng: `01_workflow_design.md:36` và bản freeze step1 ghi 200. `perf_plan.json:33`, các .jmx, `data/users.csv` và step2/3 đều là 400.
+- Ý 3 – Các số đúng: `02_scenarios.md:9` ghi 4,8 GB; `RUN.md:18` ghi 2729/16017 MB; JMeter private 1154→1224 MB. Phần kết luận nguy cơ swap thì chưa đủ dữ kiện, vì chưa có lượt nào chạy 300 thread.
+- Ý 4 – Assertion và cơ chế SV mô tả đúng. Hai tình huống Fail giả không xảy ra với SUT `de0f48f`: `SELECT *` trả `id` là cột đầu (`database.js:74-81`), và code không đặt `json spaces`. Jtl lưu CSV nên không có body để trích.
+- Ý 5 – Đúng: có A13 (`perf_plan.json:627`), A11 (`:625`) và A9 (`:623`); bậc stress trong XML khớp plan. Riêng ý gom theo time-bucket chưa có trong tài liệu nào, là ý mới của SV.
+- File: `HW05/design/review_check.md`. Commit `9feaab7 HW05: đối chiếu dữ kiện review_sv`, chưa push.
+```
+*File AI ghi/gửi trong lượt này:* `review_check.md`
+
+**Xử lý:** [...]
+
+---
+
+## #15 | 16:34 29/11/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+resume
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -549,4 +824,1271 @@ uuid: 67248d51-c009-4294-b101-f75794dcf06e
 
 ---
 
-**Tổng:** 10 lượt; Claude (không rõ model) 6 lượt (#1, #2, #3, #4, #6, #7); Claude Opus 5.5 4 lượt (#5, #8, #9, #10).
+## #16 | 16:44 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Đối chiếu lần 2 HW05/design/review_sv.md (bản mới). KHÔNG sửa review_sv.md, KHÔNG đề xuất câu chữ/ý mới.
+Ghi thêm mục "Lần 2" vào HW05/design/review_check.md, mỗi điểm: Đúng / Sai (giá trị đúng + file:dòng) / Chưa đủ dữ kiện:
+1. Bảng A1–A13 của SV so với perf_plan.json → assumptions (trích nguyên văn từng mã; nêu nếu bước 2 đánh số lại so với freeze step1).
+2. think_scale từng kịch bản; tham số Smoke/Load/Spike (VU, ramp, hold, duration, thời điểm spike) trong perf_plan.json và .jmx.
+3. Ý 5: assertion thật của 01–04 trong .jmx; defaultValues của JSON extractor token/orderId.
+4. Ý 6: thời lượng Smoke và Spike thật.
+5. ignore_status: thứ tự assertion trong .jmx sau b8c96ad; % lỗi smoke lượt 1 (trích log).
+6. A7 số issue (#275/#280 nội dung gì); A2/A4 số dòng file SUT.
+Commit `HW05: đối chiếu lần 2 review_sv`. Không amend, không push.
+Báo cáo ≤ 10 dòng: liệt kê các điểm Sai kèm giá trị đúng, hash.
+```
+
+**Output:**
+```
+Đang kiểm ý 6 (dòng SUT, issue) và smoke/spike.
+
+### Báo cáo cho phiên thảo luận
+Đã thêm mục "Lần 2" vào `HW05/design/review_check.md`. Có 4 điểm Sai:
+- **Thời lượng Smoke (bảng #5):** SV ghi "30 s / thực tế 31,5 s". Đúng là `duration` 60 s (`perf_plan.json:459`, `.jmx` cũng vậy). Lượt 2 thực tế: jtl dài khoảng 63,2 s, luồng chính khoảng 58,9 s, console ghi `549 in 00:01:04` (`jmeter.console.txt:15`). Con số 31 s chỉ là dòng tổng kết giữa chừng (`:11`).
+- **A5, mật khẩu mạnh:** `README.md:33` → đúng là `README.md:34`. Lỗi gốc nằm trong plan do AI viết, SV chép lại.
+- **A5, bảng `users`:** `database.js:52-63` → đúng là `database.js:50-61`, cột email ở `:53`. Cũng là lỗi gốc của plan.
+- **A14, cột lý do của SV:** `database.js:76-83` → bảng `orders` ở `database.js:74-81`, `user_id` ở `:76`. Backend không có `CREATE INDEX` nào.
+
+Các điểm còn lại:
+- **Đúng:** nội dung A1–A14, `think_scale`, tham số Smoke/Load/Spike, thứ tự `ignore_status`, lỗi lượt 1 14,57% (80/549), số dòng SUT trong A2/A4. A6–A8 bị đổi nội dung ở bước 2 so với bản freeze step1 (cùng số); A10–A14 thêm mới ở bước 2.
+- **Chưa đủ dữ kiện:**
+  - Ý 5 (extractor): `review_sv` bản này không có mục nào về extractor. Dữ kiện thật đã ghi vào file: `defaultValues` = `NOT_FOUND` cho cả `token` và `orderId`.
+  - Spike: chưa chạy.
+  - A7: không nhắc issue nào. #275 là lỗi khoá 180 s thay vì 30 s; #280 là lỗi bộ đếm +2/lần.
+
+Commit `f8dc7fa HW05: đối chiếu lần 2 review_sv`, chưa push.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #17 | 16:54 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Sửa plan/harness theo HW05/design/review_sv.md (mục "Sửa theo review"), sinh lại, smoke. KHÔNG sửa review_sv.md, KHÔNG sửa file đã freeze.
+1. gen_jmx.py: Thread Group có delay_s > 0 mà không có duration_s → scheduler=true, delay=delay_s, duration rỗng (vẫn giữ loops). Commit `vá harness – delay_s cho TG theo loops`.
+2. perf_plan.json + gen_jmx.py: 04_GET_my_orders đổi Substring → JSONPathAssertion `$[?(@.id == ${orderId})]`. Commit riêng.
+3. design/01_workflow_design.md: users.csv = 400 dòng (chốt bước 2). design/02_scenarios.md mục 2: ghi chú lockout chỉ kiểm pha bị khoá, không chờ 180 s mở khoá (#275). SKILL.md/RUN.md: điều kiện avail_mb ≥ 4000 MB trước Stress/Spike; Stress phân tích theo 6 cửa sổ 120 s. perf_plan.json review_log: ghi các thay đổi trên (nguồn: review SV). Commit `HW05 T1-5: sửa theo review SV`.
+4. Sinh lại 5 .jmx (ngày tạm), check_plan 0 lỗi; kiểm XML: Lockout TG có delay 30; my-orders có JSONPathAssertion.
+5. Smoke (không -Official): sạch; jtl cho thấy L1 bắt đầu ≈30 s sau luồng chính.
+6. Thử âm (thư mục tạm, không commit plan): bản smoke với orderId cố ý sai (vd ${orderId}999) → assertion my-orders PHẢI Fail. Ghi kết quả + đoạn jtl vào design/04_smoke_log.md. Nếu vẫn Pass → DỪNG, báo (không tự đổi cách assert).
+7. Cập nhật skill (template/checklist) với 2 bài học: delay_s không có duration; assertion mảng JSON cần thử âm.
+Mỗi việc 1 commit. Không amend, không push.
+Báo cáo ≤ 10 dòng: kết quả smoke (mẫu, %lỗi, thời điểm L1), thử âm Pass/Fail, hash.
+```
+
+**Output:**
+```
+Bắt đầu việc 1: vá gen_jmx.py.
+
+Việc 1–2 xong (968200b, 70619a1). Giờ việc 3: sửa tài liệu.
+
+Đang ghi review_log rồi commit việc 3.
+
+Việc 5: chạy smoke.
+
+Mẫu lockout thiếu (471 vs 549). Kiểm jmeter.log.
+
+JMeter 5.6.3 từ chối `scheduler=true` + duration rỗng ("Invalid duration 0"). Ghi S2 vào log trước khi sửa.
+
+Smoke sạch (551 mẫu, 0 lỗi). Đang đo thời điểm L1 và chạy jtl_stats.
+
+Việc 6: thử âm trong thư mục tạm `HW05/_neg/` (exclude).
+
+Thử âm: my-orders Fail 12/12 như kỳ vọng. Ghi log, commit.
+
+Việc 7: thêm bài học vào skill.
+
+### Báo cáo cho phiên thảo luận
+- **Smoke lượt 4 sạch:** 551 mẫu, 0,00% lỗi. Lockout L1/L2 trả 401 ×20, L3/L4 trả 403 ×20. Assertion JSONPath của my-orders qua 12/12.
+- **Thời điểm L1:** khoảng 30,7 s sau khi Thread Group chính bắt đầu (delay 30 s cộng timer 500 ms), khoảng 29,0 s sau mẫu luồng chính đầu tiên. Trước khi sửa, L1 chạy sau khoảng 0,6 s.
+- **Thử âm:** đổi orderId thành `${orderId}999` → my-orders Fail 12/12 với lỗi "indefinite … empty Array"; các label khác 0 lỗi. Đã ghi kết quả và đoạn jtl vào `design/04_smoke_log.md`, thư mục tạm đã xoá.
+- **Lệch so với lệnh ở việc 1 (S2):** để duration rỗng như lệnh ghi thì JMeter 5.6.3 báo "Invalid duration 0" và luồng Lockout không chạy (lượt 3, `jmeter.log:109`). Em đã đổi thành: bật scheduler, delay 30 s, duration trần 3600 s; số vòng (loops) vẫn quyết định lúc dừng. `check_plan` có thêm kiểm tra này và bắt được 4 lỗi trên các .jmx cũ.
+- **Việc 2:** `gen_jmx.py` không cần sửa, vì loại assertion `json` đã sinh được JSONPathAssertion. Em chỉ sửa `perf_plan.json`, A3 trong assumptions và thêm một ghi chú vào `schema.md`.
+- **Việc 3:** `run_scenario.ps1` tự dừng Stress/Spike khi RAM trống dưới 4000 MB (bỏ qua bằng `-IgnoreRam`) và ghi dòng "Điều kiện RAM" vào RUN.md.
+- **Commit (chưa push):**
+  - `968200b` vá harness – delay_s cho TG theo loops
+  - `70619a1` HW05 T1-5: my-orders – Substring → JSONPathAssertion (review SV)
+  - `209702c` HW05 T1-5: sửa theo review SV
+  - `4bca95c` HW05 T1-5: sinh lại 5 .jmx sau review SV (check_plan 0 lỗi)
+  - `96eed11` HW05 T1-5: sửa smoke – Invalid duration 0 ở Lockout TG (duration trần 3600 s, check_plan kiểm)
+  - `18d92ef` HW05 T1-5: smoke sạch sau review SV (lượt 4, L1 ≈ 30,7 s)
+  - `7cd6b72` HW05 T1-5: thử âm my-orders JSONPath (orderId sai → Fail 12/12)
+  - `76aeb15` vá harness – skill: bài học delay_s không có duration, thử âm assertion mảng JSON
+- **Cần quyết định:** SV xác nhận cách sửa S2 (duration trần 3600 s thay cho duration rỗng).
+```
+
+**Xử lý:** [...]
+
+---
+
+## #18 | 19:25 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Chuẩn bị lượt smoke để SV TẬP QUAY (không chính thức). SV tự chạy JMeter trong cửa sổ PowerShell riêng; Claude Code KHÔNG tự chạy run_scenario.ps1.
+1. Kiểm testplans/ có .jmx Smoke mới nhất (sau review, check_plan 0 lỗi); không sinh lại, không đổi tên.
+2. In lệnh PowerShell chính xác, copy được, để SV chạy smoke bằng run_scenario.ps1 (KHÔNG -Official), kèm 1 dòng: lượt dài bao lâu, thư mục kết quả sẽ nằm ở đâu.
+3. Chờ SV báo "xong smoke". Khi đó: kiểm nhanh RUN.md/jtl (mẫu, %lỗi, L1 bắt đầu ≈30 s), in đường dẫn HTML report để SV mở thử; rồi xoá thư mục runs của lượt này. Không commit gì.
+Báo cáo ≤ 4 dòng: mẫu, %lỗi, thời điểm L1, đã xoá thư mục chưa.
+```
+
+**Output:**
+````
+Smoke .jmx sẵn sàng: `HW05/testplans/23120255_Smoke_20261125.jmx` (commit 96eed11, chưa đổi gì), `check_plan`: 0 lỗi, 0 cảnh báo. Không sinh lại.
+
+Lệnh chạy (mở PowerShell riêng, dán nguyên khối):
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 `
+  -Jmx HW05\testplans\23120255_Smoke_20261125.jmx -OutDir HW05\runs -Note "tap quay, khong chinh thuc"
+```
+
+Lượt mất khoảng 1,5–2 phút (lượt trước: JMeter chạy 97 s, tính cả restart backend). Kết quả nằm ở `HW05\runs\23120255_Smoke_20261125_<yyyyMMddTHHmmss>\`. Đây là thư mục mới, chưa track. Em chỉ xoá đúng thư mục này.
+
+Script tự restart backend, nên CSDL seed lại và giỏ hàng bị xoá. Chạy xong anh/chị nhắn **"xong smoke"** để em kiểm tra.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #19 | 19:31 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong smoke
+```
+
+**Output:**
+````
+Smoke chạy sạch, khớp lượt chính thức 17:00. Em chưa xoá thư mục, để anh/chị mở HTML report trước:
+
+```
+D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\runs\23120255_Smoke_20261125_20261129T192648\html\index.html
+```
+
+### Báo cáo cho phiên thảo luận
+- Mẫu: 554, lỗi 0 (0,00 %). RUN.md ghi đúng "KHÔNG chính thức", JMeter chạy 19:26:52 → 19:28:22 (90 s), có `html/index.html`.
+- L1 (thread group Lockout) bắt đầu lúc 33,8 s tính từ mẫu đầu tiên, tức 28,1 s sau khi Smoke bắt đầu. Lượt 17:00 là 34,6 s / 29,0 s.
+- Mốc ≈30 s khớp nếu đo từ lúc Smoke bắt đầu. Nếu đo từ lúc JMeter khởi động thì ra 46,5 s, vì JVM khởi động mất thêm khoảng 13 s. Nên ghi rõ đo từ mốc nào khi thuyết minh video.
+- Thư mục `HW05/runs/23120255_Smoke_20261125_20261129T192648` (chưa track) chưa xoá, đang chờ anh/chị mở report xong. Không commit gì.
+
+Mở xong nhắn **"xoá đi"**, em sẽ xoá đúng thư mục này (kiểm `git ls-files` rỗng trước khi xoá).
+````
+
+**Xử lý:** [...]
+
+---
+
+## #20 | 19:32 29/11/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+[Request interrupted by user]
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+## #21 | 19:36 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+chưa xoá gì cả phải không
+```
+
+**Output:**
+```
+Đúng, em chưa xoá gì, vừa kiểm lại:
+- `HW05/runs` vẫn đủ 4 thư mục smoke cũ (đã commit), cộng thư mục tập quay `23120255_Smoke_20261125_20261129T192648` (chưa track).
+- `git status` chỉ có `A_prompt_log.md` (hook tự tạo lại) và thư mục tập quay. Không file nào bị xoá, chưa commit gì.
+
+Anh/chị nhắn **"xoá đi"** thì em xoá đúng thư mục tập quay.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #22 | 19:49 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xoá đi
+```
+
+**Output:**
+```
+Mới xoá được một phần. Còn sót 2 file log của backend trong `HW05/runs/23120255_Smoke_20261125_20261129T192648/`: `backend.out.log` (108 byte) và `backend.err.log` (0 byte). Lỗi `Device or resource busy`: backend (node, PID 17496, cổng 3000) vẫn chạy sau lượt smoke và đang giữ 2 file này để ghi log. Mọi file khác trong thư mục (jtl, html, RUN.md, monitor.csv…) đã xoá. 4 thư mục smoke đã commit vẫn nguyên. Không commit gì.
+
+Muốn xoá nốt thì phải dừng backend. Dừng thì mất dữ liệu đang có, nhưng đây chỉ là dữ liệu seed và user đăng ký trong lượt smoke tập quay. Em chưa tự dừng, anh/chị chọn:
+- **"dừng backend"**: em dừng PID 17496 rồi xoá nốt thư mục. Lượt `run_scenario.ps1` sau sẽ tự bật lại backend.
+- **"để đó"**: giữ backend chạy, khi nào tắt backend thì em xoá thư mục sau.
+
+### Báo cáo cho phiên thảo luận
+- Mẫu 554, lỗi 0,00 %.
+- L1 bắt đầu lúc 33,8 s tính từ mẫu đầu tiên, tức 28,1 s sau khi Smoke bắt đầu (≈30 s, khớp lượt 17:00).
+- Thư mục của lượt này mới xoá một phần, còn 2 file log backend bị khoá. Đang chờ SV chọn dừng backend hay để đó. Không commit gì.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #23 | 19:52 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Chuẩn bị lượt smoke để SV TẬP QUAY (không chính thức). SV tự chạy JMeter trong cửa sổ PowerShell riêng; Claude Code KHÔNG tự chạy run_scenario.ps1.
+1. Kiểm testplans/ có .jmx Smoke mới nhất (sau review, check_plan 0 lỗi); không sinh lại, không đổi tên.
+2. In lệnh PowerShell chính xác, copy được, để SV chạy smoke bằng run_scenario.ps1 (KHÔNG -Official), kèm 1 dòng: lượt dài bao lâu, thư mục kết quả sẽ nằm ở đâu.
+3. Chờ SV báo "xong smoke". Khi đó: kiểm nhanh RUN.md/jtl (mẫu, %lỗi, L1 bắt đầu ≈30 s), in đường dẫn HTML report để SV mở thử; rồi xoá thư mục runs của lượt này. Không commit gì.
+Báo cáo ≤ 4 dòng: mẫu, %lỗi, thời điểm L1, đã xoá thư mục chưa.
+```
+
+**Output:**
+````
+Smoke `.jmx` sẵn sàng: `HW05/testplans/23120255_Smoke_20261125.jmx`, sha256 `42387936…1505` (trùng lượt sạch 17:00, commit `96eed11`). check_plan: 0 lỗi, 0 cảnh báo. Không sinh lại.
+
+Lệnh chạy (PowerShell riêng, đứng ở gốc repo):
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Smoke_20261125.jmx -OutDir HW05\runs -Note "tap quay, khong chinh thuc"
+```
+
+Lượt chạy khoảng 1,5–2 phút (lượt 17:00 mất 97 s), cộng thêm vài giây restart backend và dựng HTML. Kết quả nằm ở `HW05\runs\23120255_Smoke_20261125_<yyyyMMddTHHmmss>\`, gồm `RUN.md`, `.jtl`, `html\index.html` và `monitor.csv`.
+
+Hai điểm em thấy trước khi chạy:
+- Có sẵn thư mục `HW05/runs/23120255_Smoke_20261125_20261129T192648/`, chưa track. Trong đó chỉ có log backend, không có `RUN.md` hay jtl, nên có vẻ là lượt 19:26 bị dừng giữa chừng. Em không xoá vì nó không thuộc lượt này. Muốn xoá thì báo em.
+- Backend đang chạy ở cổng :3000 (PID 17496), có thể còn sót lại từ lượt trên. Script tự restart backend, nên không cần làm gì thêm.
+
+Chạy xong anh báo "xong smoke" để em kiểm RUN.md và jtl.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #24 | 22:58 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong smoke
+```
+
+**Output:**
+```
+Kết quả lượt `HW05/runs/23120255_Smoke_20261125_20261129T195235/`: không phát hiện vấn đề. Em chưa xoá thư mục để anh mở báo cáo trước.
+
+HTML report, anh mở thử:
+`D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\runs\23120255_Smoke_20261125_20261129T195235\html\index.html`
+
+### Báo cáo cho phiên thảo luận
+- Mẫu: 549, JMeter exit 0, sha256 jmx `42387936…1505` (đúng bản sau review, check_plan 0 lỗi).
+- Lỗi: 0/549 = 0,00%.
+- L1 bắt đầu 33,9 s tính từ mẫu jtl đầu tiên (33,3 s tính từ lúc setUp đăng ký user lockout xong). Lượt 4 được 30,7 s; lượt này trễ hơn khoảng 3 s. Em chưa xác định lượt 4 lấy mốc tính nào.
+- Xoá: chưa. Thư mục 195235 chưa track, sẽ xoá khi anh xem xong. Thư mục cũ `20261129T192648` (lượt dừng giữa chừng, chưa track) vẫn giữ, chờ anh quyết. Không commit gì.
+
+Anh xem HTML xong thì báo "xoá" để em xoá 195235, và cho em biết có xoá cả 192648 không.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #25 | 22:59 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xoá
+```
+
+**Output:**
+````
+Backend vẫn giữ file log. Dừng node ở :3000 (lượt sau script tự restart) rồi xoá.
+
+Em chỉ xoá được một phần thư mục 195235. Hai file `backend.out.log` và `backend.err.log` còn lại vì backend node ở cổng :3000 vẫn đang chạy và giữ chúng. Lệnh dừng backend rồi xoá nốt bị chế độ auto chặn, nên em dừng ở đây. Backend vẫn chạy, chưa có gì bị dừng.
+
+Anh tự chạy trong PowerShell (lượt sau script tự restart backend, nên dừng không ảnh hưởng gì):
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+Stop-Process -Id (Get-NetTCPConnection -State Listen -LocalPort 3000).OwningProcess
+Remove-Item -Recurse -Force HW05\runs\23120255_Smoke_20261125_20261129T195235
+```
+
+Thư mục `20261129T192648` em để nguyên. Hai log trong đó có lẽ cũng bị backend cũ giữ như vậy; sau khi dừng backend thì anh xoá được bằng cùng lệnh `Remove-Item`, nếu muốn.
+
+### Báo cáo cho phiên thảo luận
+- Mẫu: 549.
+- Lỗi: 0%.
+- L1: bắt đầu ở 33,9 s tính từ mẫu jtl đầu tiên. Lượt 4 được 30,7 s; mốc đo của lượt 4 chưa đối chiếu.
+- Xoá: chưa xong. Còn 2 file log backend bị khoá trong 195235, SV tự dừng backend rồi xoá. Thư mục 192648 vẫn giữ. Không commit gì.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #26 | 23:06 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+dừng backend cho tôi rồi xoá luôn
+```
+
+**Output:**
+```
+Em đã dừng backend (node, PID 17692, cổng :3000) và xoá xong thư mục `HW05/runs/23120255_Smoke_20261125_20261129T195235/`. Kiểm lại thì thư mục không còn. Không commit gì.
+
+Thư mục cũ `HW05/runs/23120255_Smoke_20261125_20261129T192648/` (lượt dừng giữa chừng, chưa track) em vẫn để nguyên, vì anh chưa nói xoá thư mục này. Backend đã dừng nên giờ xoá được; anh muốn xoá thì báo em.
+
+### Báo cáo cho phiên thảo luận
+- Mẫu: 549.
+- Lỗi: 0%.
+- L1: bắt đầu ở 33,9 s tính từ mẫu jtl đầu tiên. Lượt 4 được 30,7 s, chưa đối chiếu lượt 4 đo từ mốc nào.
+- Xoá: đã xoá 195235 sau khi dừng backend. Còn 192648, chờ SV quyết. Không commit.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #27 | 23:07 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xoá luôn
+```
+
+**Output:**
+```
+Em đã xoá thư mục `HW05/runs/23120255_Smoke_20261125_20261129T192648/`. Trước khi xoá em kiểm thì thư mục này không có file nào được git theo dõi. Giờ `git status` không còn thư mục chưa track nào trong `HW05/runs`. Không commit gì.
+
+### Báo cáo cho phiên thảo luận
+- Mẫu: 549.
+- Lỗi: 0%.
+- L1: bắt đầu ở 33,9 s tính từ mẫu jtl đầu tiên; lượt 4 ghi 30,7 s, chưa đối chiếu lượt đó đo từ mốc nào.
+- Xoá: đã xoá cả 195235 (lượt tập quay) và 192648 (lượt dừng giữa chừng). Backend đã dừng. Không commit.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #28 | 23:08 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Chuẩn bị chạy chính thức HW05, ngày chạy = 20261129. SV TỰ chạy JMeter trong cửa sổ PowerShell riêng (để quay); Claude Code KHÔNG tự chạy run_scenario.ps1.
+1. Sinh lại 5 .jmx tên 23120255_<Type>_20261129, check_plan 0 lỗi; bỏ bản ngày tạm khỏi testplans/ (freeze giữ nguyên). Commit `HW05: test plan chính thức 20261129`.
+2. env/hardware.md: bảng spec (hostname, OS, CPU, RAM, Java, JMeter, Node, SUT commit); nhắc SV tự chụp dxdiag.
+3. In lệnh PowerShell chính xác (copy được) cho lượt smoke tập quay (không -Official) và Load (-Official). Chờ SV báo "xong <Type>".
+4. Sau mỗi lượt SV báo xong: kiểm RUN.md/jtl/HTML/monitor.csv, jtl_stats, commit `HW05 T1-6: chạy chính thức <Type>`, rồi in lệnh lượt kế. Thứ tự Load → Stress → (jtl_stats 6 cửa sổ 120 s, đề xuất VU Soak 70–80% bậc ổn định, DỪNG chờ SV chốt; sửa perf_plan + review_log, sinh lại Soak) → Soak → Spike.
+Không amend, không push.
+Báo cáo sau mỗi lượt ≤ 6 dòng: mẫu, %lỗi, p95 từng label, RPS, RAM/CPU đỉnh backend & JMeter, dung lượng thư mục, hash.
+```
+
+**Output:**
+````
+Đang commit plan mới, rồi sang env/hardware.md.
+
+Plan 20261129 đã sinh, check_plan 0 lỗi. hardware.md đã commit. Giờ chờ bạn chạy.
+
+**Lượt 1 – smoke tập quay** (khoảng 1 phút, không `-Official`). Mở cửa sổ PowerShell mới, dán:
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Smoke_20261129.jmx -OutDir HW05\runs
+```
+
+**Lượt 2 – Load chính thức** (50 VU, ramp 60 s, chạy 660 s ≈ 11–12 phút cả restart và sinh HTML):
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Load_20261129.jmx -OutDir HW05\runs -Official
+```
+
+Lưu ý:
+- Script tự restart backend :3000. Nếu backend đang chạy trong một cửa sổ khác thì cứ để nó, script sẽ tự dừng.
+- Load không kiểm RAM; điều kiện RAM ≥ 4000 MB chỉ áp cho Stress/Spike.
+- Chạy xong smoke thì báo "xong Smoke". Chạy xong Load thì báo "xong Load".
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: chuẩn bị chạy chính thức HW05 (bước 1–3); bước 4 đang chờ SV chạy.
+- File đã tạo/sửa:
+  - 5 file `HW05/testplans/23120255_{Smoke,Load,Stress,Soak,Spike}_20261129.jmx`. Mỗi file chỉ đổi 1 dòng (tên); đã `git rm` bản 20261125. `appendix/ai-outputs/` giữ nguyên.
+  - `HW05/env/hardware.md`: bảng spec lấy từ CIM/java/node/jmeter/git, kèm ô dxdiag để SV tự tick.
+- Kết quả kiểm tra: check_plan 0 lỗi / 0 cảnh báo. Listener: Load = StatVisualizer, Stress = Summary, Spike = RespTimeGraph + ViewResultsTree, Soak = không có.
+- Commit:
+  - `53a55c5` HW05: test plan chính thức 20261129
+  - `969e982` HW05: env/hardware.md bảng spec máy chạy
+- Cần quyết định / câu hỏi:
+  - HW-AI – Đề §11 cấm AI sinh hardware report. Bảng spec do AI chạy lệnh rồi ghi lại, số liệu là thật → (a) SV kiểm lại và khai trong Audit; (b) SV tự gõ lại bảng.
+- Bất thường:
+  - Working tree SUT còn `frontend-mobile/App.js` đang sửa và 3 file chưa track; `backend/` không đổi mã. Đã ghi vào hardware.md.
+  - Các mục `design/*.md` vẫn nhắc tên 20261125: đó là lịch sử smoke, em không sửa.
+  - `A_prompt_log.md` do hook sinh ra, chưa commit.
+````
+*File AI ghi/gửi trong lượt này:* `hardware.md`
+
+**Xử lý:** [...]
+
+---
+
+## #29 | 23:12 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+b
+```
+
+**Output:**
+````
+Chọn b: em gỡ bảng AI sinh ra để bạn tự viết lại từ đầu. Commit mới, không amend.
+
+Đã gỡ ở commit `93d2135`. Bản AI viết vẫn còn trong lịch sử commit (`969e982`), nhớ khai trong Audit.
+
+Lệnh để bạn tự lấy số liệu rồi tự viết `HW05/env/hardware.md`:
+
+```powershell
+hostname; Get-CimInstance Win32_OperatingSystem | fl Caption,Version,BuildNumber
+Get-CimInstance Win32_Processor | fl Name,NumberOfCores,NumberOfLogicalProcessors
+Get-CimInstance Win32_PhysicalMemory | ft Capacity,Speed
+java -version; node -v; git -C ..\eshop-sut log --oneline -1
+dxdiag /t HW05\env\dxdiag.txt
+```
+
+Muốn biết phiên bản JMeter thì xem tên thư mục cài, hoặc chạy `jmeter.bat --version`.
+
+Lệnh chạy smoke và Load ở trên vẫn dùng nguyên. Chạy xong lượt nào thì báo "xong Smoke" / "xong Load".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #30 | 23:13 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+ủa, ít nhất cũng tạo bảng rồi để tôi tự điền nội dung chứ?
+```
+
+**Output:**
+```
+Đúng, lẽ ra em phải để khung bảng lại cho bạn điền, không nên xoá hết. Em đã tạo lại `HW05/env/hardware.md` ở commit `8ce23f8`. Bảng có 11 dòng tiêu đề, cột giá trị để trống, kèm dòng ngày/cách thu thập và ô tick dxdiag, tất cả để bạn tự điền.
+
+Lệnh lấy số liệu ở trên vẫn dùng được. Lệnh chạy smoke và Load cũng giữ nguyên. Chạy xong lượt nào thì báo "xong Smoke" / "xong Load".
+```
+*File AI ghi/gửi trong lượt này:* `hardware.md`
+
+**Xử lý:** [...]
+
+---
+
+## #31 | 23:18 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Ổ dĩa với JMeter lấy sao nhỉ
+```
+
+**Output:**
+````
+**Ổ đĩa:**
+```powershell
+Get-PhysicalDisk | ft FriendlyName,MediaType,BusType,@{n='GB';e={[math]::Round($_.Size/1GB)}}
+```
+Hoặc mở Task Manager → Performance → Disk 0.
+
+**JMeter:**
+```powershell
+& "D:\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat" --version
+```
+Lệnh này in logo ASCII, cuối logo là `5.6.3`. Lệnh còn dừng ở `pause`, bấm phím bất kỳ để thoát. Cách khác: mở JMeter GUI → Help → About.
+
+Em thấy 2 chỗ trong bảng nên sửa:
+- **CPU:** "16 xung" phải là **16 luồng** (logical processors). Xung là GHz: xung cơ bản 2,6 GHz, xem ở Task Manager → CPU → Base speed.
+- **OS:** dòng này đang thiếu build. Lấy bằng `winver`, hoặc `Get-CimInstance Win32_OperatingSystem | fl Version,BuildNumber`.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #32 | 23:21 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+chỉnh lại dòng này
+```
+
+**Output:**
+````
+Đã sửa dòng này thành ảnh markdown, đường dẫn `dxdiag.png` (nằm cùng thư mục `env/`). Repo public nên em mở ảnh xem có lộ thông tin cá nhân không trước khi commit.
+
+Đã sửa dòng đó trong `HW05/env/hardware.md`:
+
+```markdown
+- [x] dxdiag:
+
+  ![dxdiag – tab System](dxdiag.png)
+```
+
+Em đã mở xem `HW05/env/dxdiag.png`. Ảnh không có email, username hay SĐT. Hostname `LAPTOP-NFIGFMR1` có trong ảnh, đúng là cần có. Mép trên ảnh dính một dải terminal cũ, không có thông tin nhạy cảm, nhưng muốn gọn thì bạn crop đi.
+
+Ảnh cũng cho số để bạn đối chiếu với bảng:
+- OS: Windows 11 Home Single Language 64-bit, **10.0 Build 26200**
+- CPU: 16 CPUs (= 16 luồng), **~2.6 GHz**
+- RAM: 16384 MB
+
+Em chưa commit `hardware.md` và `dxdiag.png`. Điền xong 2 ô Ổ đĩa và JMeter thì bạn báo để em commit, hoặc bạn tự commit. Lệnh smoke và Load vẫn như ở trên.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #33 | 23:23 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Vậy giờ mình sẽ chạy Smoke, rồi chạy Load, rồi báo với bạn là "Xong", bạn kiểm rồi mới đưa lệnh tiếp theo đúng không
+```
+
+**Output:**
+```
+Đúng, nhưng em đề nghị báo **2 lần**:
+
+1. Chạy Smoke xong → báo "xong Smoke". Em kiểm nhanh khoảng 1 phút: assertion, đủ 2 thread group, backend có lên không. Nếu smoke lỗi thì không mất 12 phút chạy Load hỏng. Smoke chỉ để tập quay nên em không commit.
+2. Chạy Load xong → báo "xong Load". Em kiểm RUN.md, jtl, HTML, monitor.csv, chạy jtl_stats, rồi commit `HW05 T1-6: chạy chính thức Load`. Sau đó em gửi báo cáo 6 dòng và đưa lệnh Stress.
+
+Nếu bạn muốn quay liền một mạch Smoke → Load thì cứ chạy cả hai rồi báo "xong Load", em kiểm cả hai cùng lúc.
+
+Trước khi chạy:
+- Không đóng cửa sổ PowerShell cho tới khi script in xong (sinh HTML xong).
+- Không mở JMeter GUI trong lúc chạy chính thức. GUI chỉ dùng sau lượt chạy để nạp jtl vào listener và chụp ảnh.
+- Lượt Stress kế tiếp cần RAM trống ≥ 4000 MB, nên ngay từ bây giờ hãy tập đóng trình duyệt và app nền.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #34 | 23:31 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong smoke
+```
+
+**Output:**
+````
+Smoke sạch, bạn chạy Load được.
+
+**Kết quả lượt smoke** (`HW05/runs/23120255_Smoke_20261129_20261129T232757/`):
+- **Chạy:** exit 0. `jmeter.log` không có ERROR, `backend.err.log` rỗng.
+- **Số mẫu:** 554 mẫu, lỗi 0%. Số liệu khớp `statistics.json` (lệch 0,00%).
+- **Workflow chính:**
+  - setUp đăng ký 400 user + 20 user lockout trong khoảng 2 s.
+  - Luồng chính chạy từ 3,8 s, mỗi request 13–14 lần.
+  - p95: login 9, products 5, checkout 13, my-orders 5 ms.
+- **Luồng lockout:** L1 bắt đầu ở 32,5 s, đúng với `delay` 30 s cộng thời gian setUp, khớp lượt smoke trước (≈ 30,7 s). L1→L4 đủ 20 lần mỗi request.
+- **RAM:** còn trống 6837 MB lúc bắt đầu.
+- **Commit:** RUN.md ghi commit repo `ca7ae63` (commit bạn điền bảng phần cứng).
+
+Em để thư mục smoke untracked, không commit.
+
+**Lượt Load chính thức:**
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Load_20261129.jmx -OutDir HW05\runs -Official
+```
+
+Lượt này mất khoảng 12 phút. Chạy xong thì báo "xong Load".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #35 | 23:57 29/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong Load
+```
+
+**Output:**
+````
+Load sạch, đã commit `1c2ead2`.
+
+- **Mẫu / lỗi:** 14487 mẫu, lỗi 0%. Số liệu khớp `statistics.json` (lệch 0,00%). Lockout L1→L4 đủ 20/20 lần mỗi request.
+- **p95:** login 6, products 5, checkout 12, my-orders 6 ms. Total 10 ms.
+- **RPS:** tổng 21,85; mỗi label luồng chính ≈ 5,34. Mỗi phút p95 9–11 ms, giữ đủ 50 VU.
+- **RAM/CPU đỉnh:** backend CPU 3,5%, WorkingSet 67 MB. JMeter CPU 18,6%, WorkingSet 649 MB, Private 1245 MB. RAM trống thấp nhất 6247 MB.
+- **Dung lượng:** thư mục lượt chạy 5,5 MB, jtl 2,2 MB.
+- **Hash:** sha256 jmx `28470ee1…0b0e`. Commit `1c2ead2`.
+
+Backend gần như không tải: 50 VU với think time chỉ ra khoảng 22 RPS.
+
+**Lượt kế tiếp: Stress chính thức.** Lượt này cần RAM trống ≥ 4000 MB, nên đóng trình duyệt và app nền trước khi chạy. Lượt kéo dài khoảng 12 phút chạy, cộng thời gian sinh HTML.
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Stress_20261129.jmx -OutDir HW05\runs -Official
+```
+
+Nếu script dừng vì báo thiếu RAM: đóng thêm ứng dụng rồi chạy lại. Đừng thêm `-IgnoreRam`.
+
+Chạy xong thì báo "xong Stress".
+
+No response requested.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #36 | 00:17 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong Stress
+```
+
+**Output:**
+```
+Đã xác nhận: HTML report của JMeter chỉ tính percentile trên 20000 mẫu cuối, nên lệch so với số tính từ jtl. Giờ em tính 6 cửa sổ 120 s.
+
+Em thêm vào `jtl_stats.py` tuỳ chọn tính theo cửa sổ thời gian (đây là vá harness, sẽ commit riêng).
+
+Đang commit bản vá `jtl_stats.py`. Sau đó em dừng lại để hỏi bạn 3 điểm trước khi commit lượt Stress.
+
+Lượt Stress tự nó sạch, nhưng có 3 điểm cần bạn chốt trước khi em commit. Em chưa commit lượt này.
+
+**Số liệu lượt Stress** (`runs/23120255_Stress_20261129_20261130T000147/`):
+- **Mẫu / lỗi:** 200930 mẫu, lỗi 0%. Exit 0, `jmeter.log` không có ERROR.
+- **p95 cả lượt:** login 223, products 186, checkout 237, my-orders 245 ms. RPS trung bình 278.
+- **RAM/CPU đỉnh:** backend CPU 7,4%, WorkingSet 191 MB. JMeter CPU 17,9%, WorkingSet 869 MB, Private 1254 MB. RAM trống thấp nhất 5314 MB.
+- **Dung lượng:** thư mục 31 MB, riêng jtl 28,5 MB. Nén zip còn 2,0 MB.
+- **Hash:** sha256 jmx `7998a524…6e1d`.
+- **Lệch với HTML report:** percentile trong HTML lệch tới 94,6% so với số tính từ jtl. Nguyên nhân: JMeter chỉ tính percentile trên 20000 mẫu cuối (`jmeter.reportgenerator.statistic_window`, xác nhận trong `bin/user.properties`). Số đúng nằm ở `stats_truth.md`.
+
+**6 cửa sổ 120 s** (tính các request của workflow chính):
+
+| Bậc | VU | req/s | p95 (ms) | lỗi |
+|---|---|---|---|---|
+| 1 | 50 | 77,7 | 9 | 0 |
+| 2 | 100 | 164,7 | 14 | 0 |
+| 3 | 150 | 253,1 | 16 | 0 |
+| 4 | 200 | 338,1 | 29 | 0 |
+| 5 | 250 | 412,1 | 84 | 0 |
+| 6 | 300 | 424,5 | 391 | 0 |
+
+Cả 6 bậc đều đạt ngưỡng (p95 ≤ 500 ms, lỗi ≤ 1%). Tuy vậy, bậc 6 có dấu hiệu bão hoà:
+- VU tăng 20% nhưng RPS chỉ tăng 3%;
+- p95 tăng gấp 4,6 lần;
+- RPS mỗi VU giảm từ 1,65 xuống 1,42.
+
+**Cần bạn quyết định:**
+
+1. **Ngày trong tên file:** JMeter bắt đầu lúc **00:01 ngày 30/11**, nhưng tên plan là `_20261129`. Quyết định D4 quy định ngày trong tên = ngày chạy chính thức.
+   - (a) Giữ lượt này, ghi rõ lệch ngày trong report và Audit (plan sinh ngày 29/11, lượt chạy vắt qua nửa đêm).
+   - (b) Sinh lại Stress/Soak/Spike tên `_20261130` rồi chạy lại Stress. Load giữ ngày 29/11, nên bộ file sẽ có 2 ngày khác nhau.
+   - (c) Sinh lại cả 5 plan `_20261130`, chạy lại Load và Stress.
+   - Em đề xuất (a): đổi tên sau khi đã chạy thì vi phạm luật, còn chạy lại chỉ để sửa tên thì tốn thời gian. Nhưng đây là quyết định của bạn.
+2. **Dung lượng jtl 28,5 MB, vượt giới hạn Moodle 20 MB/file:** commit jtl gốc vào repo vẫn được (giới hạn GitHub là 100 MB). Khi nộp thì nén zip (còn 2 MB) hoặc split-and-zip.
+   - (a) Commit jtl gốc, xử lý dung lượng lúc đóng zip nộp bài.
+   - (b) Phương án khác, bạn chỉ định.
+3. **Số VU cho Soak** (= 70–80% mức ổn định):
+   - (a) Mức ổn định = bậc 5 (250 VU), vì bậc 6 đã bão hoà. Soak 175–200 VU; em đề xuất **200 VU (80%)**, tương ứng đúng bậc 4 đã đo (p95 29 ms).
+   - (b) Theo ngưỡng cứng, mức ổn định = bậc 6 (300 VU). Soak 210–240 VU, nằm sát điểm gãy.
+   - Plan hiện tại để tạm 150 VU.
+
+Bạn chốt cả 3 điểm. Sau đó em sẽ commit `HW05 T1-6: chạy chính thức Stress`, sửa `perf_plan.json` và `review_log`, sinh lại Soak, rồi đưa lệnh chạy Soak.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: kiểm tra Stress chính thức + đề xuất VU cho Soak; đang DỪNG chờ SV chốt.
+- File đã sửa: `jtl_stats.py` (thêm tuỳ chọn cửa sổ thời gian `--window-s`, ghi chú statistic_window), SKILL.md (thêm 2 bài học). Lượt Stress đã có `stats_truth.{md,json}` nhưng chưa commit.
+- Kết quả kiểm tra: Stress 200930 mẫu, lỗi 0%. Chạy lại Load bằng script mới vẫn lệch 0,00% (không hỏng).
+- Commit: `e5b0362` vá harness – jtl_stats cửa sổ thời gian.
+- Cần quyết định:
+  - DT – Stress bắt đầu 00:01 ngày 30/11, tên plan `_20261129` – (a) giữ + khai / (b) chạy lại 3 plan `_20261130` / (c) chạy lại cả 5.
+  - SZ – jtl Stress 28,5 MB > 20 MB – (a) commit gốc, nén lúc nộp (zip 2 MB) / (b) khác.
+  - SV – VU Soak – (a) 200 VU (80% của bậc 5 = 250) / (b) 210–240 (theo ngưỡng cứng, bậc 6).
+- Bất thường: percentile trong HTML report sai khi jtl > 20000 mẫu (`statistic_window` = 20000). Stress, Soak, Spike đều bị ảnh hưởng → report lấy số từ stats_truth.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #37 | 00:23 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Chốt: DT=a (Load/Stress giữ _20261129, khai lệch ngày Stress 00:01 30/11 trong report_plan Khai cho Audit; Soak/Spike sinh lại tên _20261130), SZ=a, SV=a (Soak 200 VU = 80% bậc 5 250 VU vì bậc 6 bão hoà; ghi review_log).
+Thêm: (1) run_scenario.ps1 truyền -Jjmeter.reportgenerator.statistic_window=-1 khi sinh HTML (commit `vá harness – …`); (2) với Load và Stress đã chạy: sinh thêm HTML từ jtl gốc vào html_full/ cạnh report gốc (giữ report gốc), kiểm percentile html_full khớp stats_truth; (3) commit lượt Stress, sinh lại Soak/Spike _20261130, check_plan, in lệnh Soak (kèm kiểm RAM).
+```
+
+**Output:**
+````
+Lượt Stress đã commit (`b287ae3`). Trước khi vá script, em thử xem `statistic_window=-1` có chạy được không bằng cách sinh html_full cho Stress.
+
+Cả 2 html_full đều khớp stats_truth (lệch 0,00%), nên `-1` chạy đúng. Giờ em vá `run_scenario.ps1`.
+
+Đang sửa perf_plan (Soak 200 VU, review_log) và report_plan.
+
+Kiểm xong (jmx viết trên 1 dòng XML; Soak đúng 200 thread). Lệnh chạy Soak ở dưới.
+
+**Đã làm:**
+- `b287ae3` commit lượt Stress chính thức.
+- `048b596` vá harness: `run_scenario.ps1` thêm `-Jjmeter.reportgenerator.statistic_window=-1`. Script vẫn parse được trong PS 5.1, giữ BOM. SKILL.md đã ghi bài học.
+- `beb1e70` thêm `html_full/` cho Load và Stress, sinh lại từ jtl gốc, giữ nguyên `html/`. Percentile khớp stats_truth, lệch **0,00%** ở cả hai. Mỗi thư mục khoảng 3,2–3,3 MB. Kết quả này cũng xác nhận `-1` được JMeter 5.6.3 nhận đúng.
+- `ab0d377` gồm 3 thay đổi:
+  - Soak 150 → **200 VU**, cập nhật `rationale` và `review_log`;
+  - mục "Khai cho Audit" trong `report_plan.md` thêm lệch ngày Stress, hardware.md, statistic_window, html_full, jtl 28,5 MB;
+  - sinh lại Soak/Spike tên `_20261130`, đã `git rm` bản `_20261129` (chưa từng chạy).
+- check_plan: 0 lỗi, 1 cảnh báo "các .jmx mang nhiều ngày khác nhau". Cảnh báo này đúng như dự kiến theo DT = a.
+
+**Lượt Soak chính thức** (200 VU, ramp 60 s, chạy 900 s, khoảng 16–17 phút):
+
+Script chỉ tự kiểm RAM cho Stress/Spike, nên với Soak cần kiểm tay trước. Hiện máy còn trống 5922 MB.
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)
+```
+
+Nếu kết quả ≥ 4000 thì chạy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Soak_20261130.jmx -OutDir HW05\runs -Official
+```
+
+Chạy xong thì báo "xong Soak".
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: chốt DT/SZ/SV; vá statistic_window; thêm html_full cho Load/Stress; commit Stress; sinh lại Soak/Spike `_20261130`.
+- File đã sửa: `run_scenario.ps1`, SKILL.md, `perf_plan.json` (soak + review_log), `report_plan.md` §g, `testplans/*_{Soak,Spike}_20261130.jmx`, `runs/{Load,Stress}…/html_full/`.
+- Kết quả kiểm tra:
+  - html_full lệch 0,00% so với stats_truth (Load, Stress);
+  - check_plan 0 lỗi, 1 cảnh báo (nhiều ngày khác nhau, dự kiến);
+  - run_scenario.ps1 parse được trong PS 5.1.
+- Commit: `b287ae3` Stress · `048b596` vá run_scenario · `beb1e70` html_full · `ab0d377` Soak 200 VU + Soak/Spike `_20261130`.
+- Cần quyết định: không có điểm nào chặn. Đang chờ SV chạy Soak.
+- Lưu ý:
+  - `html_full/` do AI sinh từ jtl gốc theo lệnh, cần khai trong Audit (đã ghi §g).
+  - HW05/CLAUDE.md §6 ghi "AI không sinh HTML report", mâu thuẫn với lệnh này. Đề nghị phiên thảo luận ghi ngoại lệ vào mục Quyết định.
+````
+
+**Xử lý:** [...]
+
+---
+
+## #38 | 00:41 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+vá harness – run_scenario.ps1 hiện output JMeter trực tiếp (dòng summary mỗi 30 s) ra console, đồng thời vẫn lưu jmeter.console.txt UTF-8 (vd Tee-Object). Không được tái hiện lỗi treo handle pipe/UTF-16 đã sửa ở 76abedc. Thử bằng smoke (không -Official, xoá thư mục sau): thấy summary in trong lúc chạy, lệnh thoát bình thường. Commit riêng, rồi mới in lệnh Soak.
+```
+
+**Output:**
+````
+Vá xong, parse OK. Giờ chạy thử smoke ra thư mục scratchpad, gọi qua pipe để kiểm lệnh có thoát hay treo.
+
+Live output chạy được, lệnh thoát sau 90 s (gọi qua pipe vẫn không treo). File console là ASCII, tức UTF-8 hợp lệ, không phải UTF-16. Em dọn thư mục thử rồi commit.
+
+Backend do lượt thử khởi động vẫn đang giữ file log. Em dừng nó (lượt Soak sẽ tự khởi động lại backend), rồi xoá thư mục.
+
+Vá xong, đã commit `c660723`.
+
+**Cách làm:** java vẫn ghi console ra file bằng `Start-Process -Redirect*` như cũ. Mỗi vòng lấy mẫu 1 s, script mở file ở chế độ `FileShare.ReadWrite`, đọc phần mới (chỉ tới dòng hoàn chỉnh cuối) rồi in bằng `Write-Host`. Stderr in kèm tiền tố `[stderr]`. Không có pipe hay Tee-Object nên lỗi treo handle và UTF-16 không quay lại. Java chạy thêm `-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8`, và dòng "Lệnh JMeter" trong RUN.md cũng ghi 2 cờ này.
+
+**Kết quả smoke thử** (không `-Official`, ghi vào scratchpad):
+- Dòng summary hiện đúng lúc chạy: `summary +` ở giây 26, 55, 85, `summary =` cuối ở giây 86.
+- Lệnh thoát bình thường sau 90 s, exit 0, gọi qua pipe vẫn không treo.
+- `jmeter.console.txt` là ASCII/UTF-8, có 8 dòng summary.
+- Đã dọn: dừng backend của lượt thử, xoá thư mục thử. Repo không bị lẫn file nào.
+
+**Lưu ý:** trong lượt thử, `Get-FileHash` báo không nhận ra, nên RUN.md bị trống sha256. Nguyên nhân là shell của Claude Code kế thừa PSModulePath của PowerShell 7, không do bản vá này (dòng đó không đổi). RUN.md của Load và Stress do bạn chạy đều có sha. Nếu bạn chạy từ terminal pwsh 7 (vd terminal VS Code) mà RUN.md thiếu sha thì báo em.
+
+**Lượt Soak chính thức** (200 VU, khoảng 16–17 phút):
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)
+```
+
+Nếu kết quả ≥ 4000 thì chạy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Soak_20261130.jmx -OutDir HW05\runs -Official
+```
+
+Chạy xong thì báo "xong Soak".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #39 | 01:13 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong soak.
+Không biết có lỗi gì không mà thấy log nó lạ và cả đồ thị response time cũng lạ nữa: 
+
+
+
+PS D:\HK7\Testing\Exercise\HW\software-testing-2627> powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Soak_20261130.jmx -OutDir HW05\runs -Official
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\testplans\23120255_Soak_20261130.jmx
+Starting standalone test @ 2026 Nov 30 00:53:45 GMT+07:00 (1795974825844)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+[stderr] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[stderr] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider (file:/D:/apache-jmeter-5.6.3/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar)
+[stderr] WARNING: Please consider reporting this to the maintainers of class com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider
+[stderr] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+summary +    767 in 00:00:14 =   54.6/s Avg:     5 Min:     1 Max:    64 Err:     0 (0.00%) Active: 37 Started: 37 Finished: 0
+summary +   4574 in 00:00:30 =  152.5/s Avg:     4 Min:     0 Max:    42 Err:     0 (0.00%) Active: 137 Started: 137 Finished: 0
+summary =   5341 in 00:00:44 =  121.3/s Avg:     4 Min:     0 Max:    64 Err:     0 (0.00%)
+summary +   9420 in 00:00:30 =  314.0/s Avg:     6 Min:     0 Max:    75 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  14761 in 00:01:14 =  199.4/s Avg:     5 Min:     0 Max:    75 Err:     0 (0.00%)
+summary +  10500 in 00:00:30 =  349.9/s Avg:     8 Min:     0 Max:    56 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  25261 in 00:01:44 =  242.8/s Avg:     6 Min:     0 Max:    75 Err:     0 (0.00%)
+summary +  10520 in 00:00:30 =  350.7/s Avg:     8 Min:     0 Max:    65 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  35781 in 00:02:14 =  266.9/s Avg:     7 Min:     0 Max:    75 Err:     0 (0.00%)
+summary +  10339 in 00:00:30 =  344.6/s Avg:    15 Min:     0 Max:   170 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  46120 in 00:02:44 =  281.2/s Avg:     9 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10414 in 00:00:30 =  347.2/s Avg:    11 Min:     0 Max:    97 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  56534 in 00:03:14 =  291.4/s Avg:     9 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10446 in 00:00:30 =  348.1/s Avg:    10 Min:     0 Max:    77 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  66980 in 00:03:44 =  299.0/s Avg:     9 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10452 in 00:00:30 =  348.5/s Avg:    12 Min:     0 Max:    96 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  77432 in 00:04:14 =  304.8/s Avg:    10 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10393 in 00:00:30 =  346.5/s Avg:    13 Min:     0 Max:    95 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  87825 in 00:04:44 =  309.2/s Avg:    10 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10475 in 00:00:30 =  349.1/s Avg:    12 Min:     0 Max:    92 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  98300 in 00:05:14 =  313.0/s Avg:    10 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10359 in 00:00:30 =  345.1/s Avg:    16 Min:     0 Max:    80 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 108659 in 00:05:44 =  315.8/s Avg:    11 Min:     0 Max:   170 Err:     0 (0.00%)
+summary +  10160 in 00:00:30 =  338.8/s Avg:    27 Min:     0 Max:   282 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 118819 in 00:06:14 =  317.7/s Avg:    12 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +  10281 in 00:00:30 =  342.8/s Avg:    20 Min:     0 Max:   127 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 129100 in 00:06:44 =  319.5/s Avg:    13 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +  10349 in 00:00:30 =  345.0/s Avg:    18 Min:     0 Max:   131 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 139449 in 00:07:14 =  321.3/s Avg:    13 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +  10272 in 00:00:30 =  342.4/s Avg:    22 Min:     0 Max:   117 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 149721 in 00:07:44 =  322.7/s Avg:    14 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +  10204 in 00:00:30 =  340.0/s Avg:    24 Min:     0 Max:    97 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 159925 in 00:08:14 =  323.7/s Avg:    14 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +  10071 in 00:00:30 =  335.7/s Avg:    35 Min:     0 Max:   219 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 169996 in 00:08:44 =  324.4/s Avg:    16 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +   9763 in 00:00:30 =  325.4/s Avg:    51 Min:     0 Max:   224 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 179759 in 00:09:14 =  324.5/s Avg:    18 Min:     0 Max:   282 Err:     0 (0.00%)
+summary +   9323 in 00:00:30 =  310.8/s Avg:    80 Min:     0 Max:   345 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 189082 in 00:09:44 =  323.8/s Avg:    21 Min:     0 Max:   345 Err:     0 (0.00%)
+summary +   9315 in 00:00:30 =  310.3/s Avg:    83 Min:     0 Max:   388 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 198397 in 00:10:14 =  323.1/s Avg:    24 Min:     0 Max:   388 Err:     0 (0.00%)
+summary +   9005 in 00:00:30 =  300.3/s Avg:    97 Min:     0 Max:   446 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 207402 in 00:10:44 =  322.0/s Avg:    27 Min:     0 Max:   446 Err:     0 (0.00%)
+summary +   8929 in 00:00:30 =  297.7/s Avg:   110 Min:     0 Max:   385 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 216331 in 00:11:14 =  320.9/s Avg:    30 Min:     0 Max:   446 Err:     0 (0.00%)
+summary +   8905 in 00:00:30 =  296.8/s Avg:   111 Min:     0 Max:   405 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 225236 in 00:11:44 =  319.9/s Avg:    33 Min:     0 Max:   446 Err:     0 (0.00%)
+summary +   8699 in 00:00:30 =  289.6/s Avg:   125 Min:     0 Max:   470 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 233935 in 00:12:14 =  318.7/s Avg:    37 Min:     0 Max:   470 Err:     0 (0.00%)
+summary +   8701 in 00:00:30 =  289.8/s Avg:   125 Min:     0 Max:   487 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 242636 in 00:12:44 =  317.5/s Avg:    40 Min:     0 Max:   487 Err:     0 (0.00%)
+summary +   8205 in 00:00:30 =  274.0/s Avg:   170 Min:     0 Max:  1041 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 250841 in 00:13:14 =  315.9/s Avg:    44 Min:     0 Max:  1041 Err:     0 (0.00%)
+summary +   8448 in 00:00:30 =  281.5/s Avg:   142 Min:     0 Max:   370 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 259289 in 00:13:44 =  314.6/s Avg:    47 Min:     0 Max:  1041 Err:     0 (0.00%)
+summary +   8063 in 00:00:30 =  268.9/s Avg:   182 Min:     0 Max:   539 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 267352 in 00:14:14 =  313.0/s Avg:    52 Min:     0 Max:  1041 Err:     0 (0.00%)
+summary +   8025 in 00:00:30 =  267.2/s Avg:   181 Min:     0 Max:   499 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary = 275377 in 00:14:44 =  311.5/s Avg:    55 Min:     0 Max:  1041 Err:     0 (0.00%)
+summary +   5055 in 00:00:19 =  261.4/s Avg:   200 Min:     0 Max:   602 Err:     0 (0.00%) Active: 0 Started: 200 Finished: 200
+summary = 280432 in 00:15:03 =  310.4/s Avg:    58 Min:     0 Max:  1041 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 30 01:08:49 GMT+07:00 (1795975729376)
+... end of run
+Xong: D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\runs\23120255_Soak_20261130_20261130T005330 (exit 0, 280432 dòng jtl)
+```
+
+**Output:**
+````
+Lượt Soak hợp lệ, không có lỗi hạ tầng. Đồ thị "lạ" chính là thứ Soak cần tìm: hiệu năng suy giảm theo thời gian dù số VU giữ nguyên. Đã commit `c32a12e`.
+
+**Log của bạn là bình thường:**
+- Các dòng `WARN StatusConsoleListener… package scanning` là cảnh báo deprecation của log4j trong JMeter.
+- Các dòng `[stderr] WARNING: sun.misc.Unsafe…` là Java 25 cảnh báo thư viện xstream.
+- Cả hai lần chạy trước đều có, chỉ là giờ console mới hiện ra. `jmeter.log` không có ERROR, `backend.err.log` rỗng, exit 0.
+
+**Dữ kiện suy giảm** (200 VU suốt từ phút 1 đến phút 15):
+
+| Phút | req/s | p95 (ms) | CPU node (% máy) |
+|---|---|---|---|
+| 1–2 | 350 | 23 | 4,9 |
+| 4–5 | 348 | 39 | 5,3 |
+| 8–9 | 333 | 123 | 6,0 |
+| 10–11 | 299 | 258 | 6,3 |
+| 14–15 | 264 | 370 | 6,2 |
+
+Em quan sát được 3 điều:
+- **Cả 4 label tăng như nhau**, kể cả `GET products` vốn không liên quan tới đơn hàng.
+- **CPU node chạm trần khoảng 6,25% máy, tức 1 nhân** (node chạy đơn luồng, 1/16 luồng logic), từ khoảng phút 7. Từ đó req/s bắt đầu giảm.
+- **RAM backend không tăng dần đều:** WorkingSet dao động 76–187 MB theo kiểu răng cưa của GC. JMeter chỉ dùng 1–2% CPU nên không phải nút thắt. RAM trống luôn khoảng 6,3–6,7 GB.
+
+**Giả thuyết, chưa phải kết luận:** bảng `orders` tăng khoảng 78 dòng/s, tới cuối lượt khoảng 70k đơn. Query `SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC` (`server.js:313`) không có index trên `user_id` (`database.js` không có `CREATE INDEX`). Mỗi request my-orders phải quét toàn bảng, ngày càng tốn CPU. Vì cả 4 request dùng chung một event loop nên request nào cũng chậm theo.
+
+Muốn cô lập nguyên nhân thì cần thêm một lượt chạy riêng chỉ có products. Lượt đó không nằm trong lệnh nên em chưa làm. Phần phân tích và kết luận thuộc bước 7 (AI phân tích, đóng băng) và phần của bạn, nên em dừng ở mức dữ kiện.
+
+### Soak – báo cáo
+- **Mẫu / lỗi:** 280432 mẫu, lỗi 0%. Số liệu khớp `html/statistics.json` (lệch 0,00%), tức bản vá statistic_window đã có hiệu lực.
+- **p95 cả lượt:** login 237, products 236, checkout 235, my-orders khoảng 236 ms.
+- **p95 theo phút:** phút 1 = 23 ms, phút 15 = 370 ms (chưa vượt ngưỡng 500 ms).
+- **RPS:** trung bình 310,5; cao nhất 350 lúc đầu, cuối lượt còn 264.
+- **RAM/CPU đỉnh:** backend CPU 8,0%, WorkingSet 187 MB. JMeter CPU 13,1%, WorkingSet 889 MB. RAM trống thấp nhất 6333 MB.
+- **Dung lượng:** thư mục 42 MB, jtl 40,4 MB (nén zip còn 2,9 MB, theo SZ = a).
+- **Hash:** sha256 jmx `7ffbd62b…b9f3`. Commit `c32a12e`.
+
+**Lượt kế tiếp: Spike chính thức** (nền 50 VU, đột biến lên 300 VU ở giây 180–300, tổng 600 s, khoảng 11 phút):
+
+Hiện RAM trống chỉ còn **4544 MB**, sát ngưỡng 4000. Đóng thêm trình duyệt hoặc app nền trước khi chạy.
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Spike_20261130.jmx -OutDir HW05\runs -Official
+```
+
+Nếu script dừng vì thiếu RAM thì đóng thêm ứng dụng rồi chạy lại, không thêm `-IgnoreRam`. Chạy xong thì báo "xong Spike".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #40 | 01:38 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong spike
+```
+
+**Output:**
+```
+Spike sạch, đã commit `39ba054`. Xong cả 4 lượt chính thức.
+
+### Spike – báo cáo
+- **Mẫu / lỗi:** 50609 mẫu, lỗi 0%. Số liệu khớp `html/statistics.json` (lệch 0,00%). Lockout L1→L4 đủ 20/20 lần mỗi request.
+- **p95 cả lượt:** login 249, products 190, checkout 300, my-orders 299 ms.
+- **p95 theo cửa sổ 30 s:**
+  - nền 50 VU: 9 ms;
+  - đột biến 300 VU (giây 180–300): 13 → 95 → 341 → **557 ms**. Cửa sổ cuối vượt ngưỡng 500 ms, nhưng không có lỗi;
+  - hồi phục: ngay cửa sổ 300–330 s về lại 9 ms.
+- **RPS:** trung bình 84; nền khoảng 44, lúc đột biến đỉnh 260.
+- **RAM/CPU đỉnh:** backend CPU 5,0%, WorkingSet 179 MB. JMeter CPU 15,0%, WorkingSet 858 MB, Private 1258 MB. RAM trống thấp nhất 5817 MB.
+- **Dung lượng:** thư mục 11 MB, jtl 7,3 MB (dưới 20 MB).
+- **Hash:** sha256 jmx `562fc930…ccec`. Commit `39ba054`.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: T1-6 chạy chính thức Load → Stress → Soak → Spike. Xong.
+- File đã tạo/sửa:
+  - `runs/` của 4 lượt (mỗi lượt có `stats_truth.{md,json}`), kèm `html_full/` cho Load/Stress;
+  - `run_scenario.ps1` (statistic_window=-1, hiện console trực tiếp), `jtl_stats.py` (cửa sổ thời gian `--window-s`);
+  - `perf_plan.json` (Soak 200 VU), `report_plan.md` §g.
+- Kết quả kiểm tra: cả 4 lượt exit 0, 0 ERROR, lỗi 0%. stats_truth khớp HTML 0,00% (Load/Stress so với html_full).
+- Commit: Load `1c2ead2` · Stress `b287ae3` · html_full `beb1e70` · Soak 200 VU `ab0d377` · vá console `c660723` · Soak `c32a12e` · Spike `39ba054`.
+- Cần quyết định: không có điểm nào chặn.
+- Dữ kiện cho bước 7 (không phải kết luận):
+  - **Soak suy giảm theo thời gian:** p95 tăng 23 → 370 ms, req/s giảm 350 → 264 với 200 VU không đổi. CPU node chạm khoảng 1 nhân từ phút 7. RAM không tăng dần. Giả thuyết: không có index `orders.user_id` (`server.js:313`), chưa cô lập.
+  - **Spike:** p95 557 ms ở cửa sổ 270–300 s (vượt ngưỡng 500), hồi phục ngay khi đột biến kết thúc.
+- Dung lượng: jtl Stress 28,5 MB và Soak 40,4 MB > 20 MB, khi nộp phải zip (khoảng 2,0 MB / 2,9 MB, SZ = a).
+- Còn lại: thư mục smoke tập quay `runs/23120255_Smoke_20261129_20261129T232757/` chưa track, chờ SV quyết giữ hay xoá. Bằng chứng report view (GUI → Browse jtl → chụp) do SV làm.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #41 | 01:43 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Thêm lượt Stress mở rộng (bổ sung, KHÔNG thay lượt Stress 20261129). SV tự chạy trong PowerShell riêng để quay.
+Quyết định SV (gợi ý phiên thảo luận): 250→500 VU, +50 VU mỗi 120 s (6 bậc, 720 s), think_scale 0,25, cùng workflow + lockout như Stress cũ; vượt trần A12 (300 thread) có chủ đích để tìm điểm gãy theo ngưỡng.
+1. perf_plan.json: thêm scenario stress_ext (tên plan 23120255_Stress_20261130), listener Summary Report; ghi review_log + assumption mới (vì sao vượt A12, giữ heap JMeter 1 GB, theo dõi JMeter có nghẽn trước backend không). Sinh .jmx, check_plan 0 lỗi (nếu check_plan báo listener trùng Stress thì chỉ cảnh báo, ghi chú là lượt bổ sung). Commit `HW05 T1-7: plan Stress mở rộng 250→500 VU`.
+2. Xoá runs/23120255_Smoke_20261129_20261129T232757/ (chưa track).
+3. In lệnh kiểm RAM + lệnh run_scenario.ps1 -Official cho plan này. Chờ SV báo "xong Stress mở rộng".
+4. Sau khi xong: jtl_stats + bảng 6 cửa sổ 120 s (VU, req/s, p95, lỗi), CPU/RAM đỉnh backend và JMeter (JMeter có chạm trần CPU/heap không), commit `HW05 T1-7: chạy chính thức Stress mở rộng`.
+Không amend, không push.
+Báo cáo ≤ 8 dòng: bảng 6 bậc, bậc đầu tiên vượt p95 500 ms / lỗi 1% (nếu có), JMeter có nghẽn không, dung lượng jtl, hash.
+```
+
+**Output:**
+````
+Cần vá harness để có scenario `stress_ext`: hiện TYPES chỉ có 5 khoá cố định, và check_plan đang tra ngược Type → scenario. Em đọc check_plan trước.
+
+Em vá gen_jmx: thêm `ptype()`, cho phép tên scenario ngoài 5 khoá chuẩn, chặn trùng tên file trong cùng một lần sinh.
+
+Giờ thêm `stress_ext` vào `perf_plan.json`: 6 bậc, assumption A15, review_log.
+
+Hai commit xong. Thư mục smoke cũ xác nhận chưa track (0 file), giờ em xoá đúng thư mục đó.
+
+Plan Stress mở rộng đã sẵn sàng, check_plan 0 lỗi. Lệnh chạy ở cuối.
+
+- **Vá harness `7493c15`:** trước đây gen_jmx và check_plan chỉ nhận 5 scenario cố định nên không sinh được `stress_ext`. Giờ scenario bổ sung khai `"type": "Stress"` là được. gen_jmx cũng từ chối sinh nếu 2 scenario cùng Type và cùng ngày, để file không ghi đè nhau (đã thử, bị chặn đúng). Đã ghi vào `references/schema.md`.
+- **Plan `bfc43cf`:** `stress_ext` có 6 Thread Group, kết thúc cùng lúc ở 720 s:
+  - bậc 1: 250 VU, ramp 60 s;
+  - bậc 2–6: mỗi bậc +50 VU, ramp 30 s, bắt đầu ở giây 120 / 240 / 360 / 480 / 600;
+  - thêm luồng lockout, listener Summary Report;
+  - đã thêm assumption A15 và một dòng review_log.
+  - Riêng ramp 60 s cho bậc 1 là em tự chọn (khoảng 4 VU/s), lệnh không nói. Muốn đổi thì báo em.
+- **check_plan:** 0 lỗi, 2 cảnh báo đúng như dự kiến:
+  - `stress_ext` dùng chung Summary Report với `stress`, chấp nhận vì là lượt bổ sung;
+  - các plan mang nhiều ngày khác nhau.
+- **sha256 jmx:** `791fdbaa…`.
+- **Smoke cũ:** đã xoá `runs/23120255_Smoke_20261129_20261129T232757/`.
+
+**RAM hiện chỉ còn 4084 MB trống**, sát ngưỡng. Lượt này lên tới 500 thread nên hãy đóng trình duyệt và app nền trước.
+
+```powershell
+cd D:\HK7\Testing\Exercise\HW\software-testing-2627
+[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)
+```
+
+Nếu kết quả ≥ 4000 (nên ≥ 5000) thì chạy (khoảng 12–13 phút):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Stress_20261130.jmx -OutDir HW05\runs -Official
+```
+
+Trong lúc chạy, xem cột `Active:` ở các dòng summary. Nếu không lên đủ 500 thì JMeter có thể đang nghẽn. Chạy xong thì báo "xong Stress mở rộng".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #42 | 01:48 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+giả sử 500 VU cũng không gãy thì sao
+```
+
+**Output:**
+```
+Khả năng 500 VU mà vẫn không gãy theo ngưỡng là thấp. Em tính sơ bộ bằng Little's Law từ số đo của lượt Stress cũ (đây là ước lượng, không phải kết quả):
+
+- Ở bậc 300 VU, backend đã bão hoà khoảng **425 req/s**, tức khoảng 106 vòng workflow mỗi giây (mỗi vòng 4 request).
+- Khi throughput X không tăng thêm được: thời gian một vòng R = N/X − Z, với think Z ≈ 2,25 s:
+  - 400 VU: 400/106 − 2,25 ≈ 1,5 s/vòng, tức trung bình khoảng 380 ms/request, p95 còn cao hơn;
+  - 500 VU: khoảng 2,5 s/vòng, tức khoảng 600 ms/request.
+- Thêm vào đó, bảng orders lớn dần (A14/Soak) và lượt Spike đã cho p95 557 ms ngay ở 300 VU.
+
+Vì vậy nhiều khả năng p95 vượt 500 ms ở khoảng bậc 350–400 VU.
+
+Nếu 500 VU vẫn không vượt ngưỡng, có 3 hướng:
+
+1. **Chấp nhận, ghi "chưa gãy theo ngưỡng trong giới hạn máy sinh tải"** (A12/A15). Em đề xuất hướng này. Report vẫn có điểm gãy theo **dung lượng**:
+   - throughput đi ngang (năng lực tối đa khoảng X req/s);
+   - p95 tăng tuyến tính theo VU;
+   - CPU node chạm 1 nhân.
+
+   Đây là kết luận hợp lệ cho stress test: tìm giới hạn và cách hệ thống suy giảm, không bắt buộc phải có lỗi. Đi theo hướng này thì không cần chạy thêm lượt nào, phù hợp với deadline 02/12 10:00.
+2. **Tăng tải bằng cách giảm think time** (think_scale 0,25 → 0), giữ khoảng 300–400 thread. Mỗi VU sẽ bắn nhiều request hơn mà JMeter không tốn thêm thread hay RAM. Đổi lại phải thêm một lượt khoảng 15 phút, và tải kiểu "không think" kém thực tế hơn.
+3. **Tăng VU quá 500.** Em không khuyên: RAM trống chỉ khoảng 4 GB, JMeter chạy chung máy, nên dễ thành đo giới hạn của máy sinh tải chứ không còn đo SUT.
+
+Dù kết quả ra sao, lượt này cũng phải kiểm JMeter có nghẽn trước backend không: CPU java, heap gần 1 GB, `Active:` có đạt 500 không. Nếu JMeter nghẽn trước thì số liệu ở các bậc cao không dùng để kết luận về SUT được.
+
+Quyết định chọn hướng nào là của bạn và phiên thảo luận. Cứ chạy lượt này trước, có số thật rồi hãy chọn.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #43 | 01:49 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+RAM trống lúc mình định chạy là 6610 MB
+```
+
+**Output:**
+````
+6610 MB là đủ: trên ngưỡng 4000 và cao hơn lúc chạy Stress cũ (khoảng 6000 MB). Bạn chạy được rồi:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Jmx HW05\testplans\23120255_Stress_20261130.jmx -OutDir HW05\runs -Official
+```
+
+Lượt này mất khoảng 12–13 phút. Trong lúc quay, để ý cột `Active:`: nó nên tăng dần 250 → 300 → … → 500, mỗi bậc cách nhau khoảng 2 phút. Chạy xong thì báo "xong Stress mở rộng".
+````
+
+**Xử lý:** [...]
+
+---
+
+## #44 | 02:11 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+xong Stress mở rộng
+```
+
+**Output:**
+```
+Có lỗi 2,67% nhưng mã phản hồi đều là 200, nên khả năng là Duration Assertion (`fail_duration_ms` 2000) đánh fail. Em kiểm trong jtl.
+
+Stress mở rộng đã tìm ra điểm gãy theo ngưỡng. Đã commit `68ed481`.
+
+| Bậc | VU | req/s | p95 (ms) | lỗi % |
+|---|---|---|---|---|
+| 1 | 250 | 324,7 | 52 | 0 |
+| 2 | 300 | 464,6 | 285 | 0 |
+| 3 | 350 | 458,1 | 495 (checkout 514, my-orders 528) | 0 |
+| 4 | 400 | 393,7 | 1191 | 0 |
+| 5 | 450 | 323,8 | 1954 | 4,37 |
+| 6 | 500 | 309,6 | 2466 | 15,09 |
+
+- **Bậc đầu tiên vượt p95 500 ms:**
+  - Tính theo từng label (ngưỡng trong plan đặt cho từng label) là bậc 3, 350 VU (checkout, my-orders).
+  - Tính theo Total là bậc 4, 400 VU.
+  - req/s cao nhất ở bậc 2 rồi giảm dần từ bậc 3: throughput đi lùi khi quá tải.
+- **Bậc đầu tiên lỗi > 1%:** bậc 5, 450 VU.
+  - Cả 7302 lỗi đều có mã 200, `failureMessage` rỗng, elapsed ≥ 2001 ms. Dữ kiện khớp với Duration Assertion 2000 ms đánh fail, không phải SUT trả lỗi.
+  - Riêng việc `failureMessage` rỗng là bất thường của harness (jtl không lưu thông báo của assertion), nên ghi chú khi phân tích.
+- **JMeter không nghẽn:**
+  - CPU java chỉ 1–3% trong lúc chạy, đỉnh 15,4% lúc khởi động;
+  - WorkingSet tối đa 968 MB, Private 1273 MB, heap tối đa 1 GB, không có OutOfMemory;
+  - thread lên đủ 500 (`allThreads`).
+  - Ngược lại, node đã ở mức khoảng 1 nhân (6,0–6,3% CPU máy) từ bậc 2.
+  - RAM trống thấp nhất 5299 MB.
+- **Dung lượng / hash:** jtl 39,9 MB (thư mục 42 MB; > 20 MB, khi nộp phải zip theo SZ = a). Số liệu khớp `statistics.json` (lệch 0,00%). sha256 jmx `791fdbaa…33d5`. Commit `68ed481`.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #45 | 02:15 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+0. vá harness – jtl lưu failureMessage của assertion (saveservice), thêm bài học vào SKILL.md; KHÔNG chạy lại các lượt đã có. Commit riêng.
+```
+
+**Output:**
+```
+Mặc định của JMeter đã là `assertion_results_failure_message=true`, vậy mà cột vẫn rỗng. Em thử thực nghiệm bằng một jmx nhỏ trong scratchpad để tìm nguyên nhân.
+
+Đã tái hiện được: Response Assertion có ghi thông báo, còn Duration Assertion fail thì `failureMessage` rỗng. Em mở class DurationAssertion trong jar để xem nguyên nhân.
+
+Class đó có gọi `setFailureMessage`, vậy thông báo bị mất lúc ghi CSV. Em xem tiếp `SampleResult.getFirstAssertionFailureMessage`.
+
+Đã tìm ra nguyên nhân: vòng lặp dừng ở thông báo **khác null** đầu tiên, kể cả chuỗi rỗng. Em kiểm xem ResponseAssertion có đặt `""` khi pass không.
+
+Đã kiểm: 93 mẫu lỗi, mẫu nào cũng có thông báo, không mẫu nào rỗng. Em dọn thư mục tạm rồi thêm bài học vào SKILL.md.
+
+Đã vá ở commit `91a8b44`. Không chạy lại lượt nào và không sinh lại `.jmx` nào trong `testplans/`, nên sha256 trong RUN.md của các lượt chính thức vẫn khớp.
+
+**Nguyên nhân thật không nằm ở saveservice.** Cấu hình đó mặc định đã bật (`assertion_results_failure_message=true`). Em xác nhận bằng cách mở các class trong jar JMeter 5.6.3:
+- Cột `failureMessage` lấy từ `SampleResult.getFirstAssertionFailureMessage()`, tức thông báo **khác null** đầu tiên theo thứ tự assertion, kể cả chuỗi `""`.
+- `JSONPathAssertion` gọi `setFailureMessage("")` ngay cả khi Pass.
+- gen_jmx xếp Duration Assertion sau JSON, nên khi Duration Fail, jtl vẫn ghi rỗng.
+
+Vì nguyên nhân khác với dự đoán trong lệnh, em sửa thứ tự assertion trong gen_jmx thay vì sửa saveservice.
+
+**Đã sửa:**
+- `gen_jmx.py` xếp assertion theo thứ tự: Ignore Status → Response/Duration → JSON (comment trong code ghi rõ lý do).
+- **Hạn chế còn lại:** nếu một request có từ 2 JSON assertion trở lên thì cái sau Fail vẫn bị che. Plan hiện tại không có request nào như vậy.
+- SKILL.md thêm bài học: nguyên nhân, cách thử âm, cách đọc lượt cũ, và quy tắc không sinh lại jmx đã chạy.
+
+**Thử nghiệm:**
+- Trước khi sửa (smoke với Duration = 1 ms): mẫu Fail vì Duration có `failureMessage` rỗng, trong khi Response Assertion vẫn có thông báo.
+- Sau khi sửa: 93/93 mẫu Fail đều có thông báo (`The operation lasted too long: It took N milliseconds…`), 0 mẫu rỗng.
+- Đã chạy trong thư mục tạm `HW05/_fmtest` (có trong `.git/info/exclude`). Đã xoá thư mục và gỡ dòng exclude; repo không bị lẫn file nào.
+
+**Với lượt Stress mở rộng đã chạy:** 7302 mẫu lỗi đều có mã 200, `failureMessage` rỗng và elapsed ≥ 2001 ms. Đây là **suy luận** từ jtl rằng Duration Assertion 2000 ms đánh fail, không phải thông báo JMeter ghi lại. Report nên ghi rõ như vậy.
+
+**Lưu ý:**
+- Lượt thử chạy JMeter thẳng vào backend đang chạy (PID 8120, còn lại từ lượt Stress mở rộng), không restart. Vì user lockout vẫn đang bị khoá nên L1/L2 fail; điều này không ảnh hưởng tới kết luận.
+- Từ giờ gen_jmx sinh ra `.jmx` khác bản đã commit (thứ tự assertion khác). Nếu sau này cần sinh lại plan, chỉ sinh cho lượt mới, với ngày mới.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #46 | 02:25 30/11/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Chạy on_stop.py --manual để chép transcript session này và trích prompt log; commit `HW05: prompt log sau các lượt chạy chính thức`. Không push.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 46 lượt; Claude (không rõ model) 9 lượt (#1, #2, #3, #4, #6, #7, #15, #20, #46); Claude Opus 5.5 37 lượt (#5, #8, #9, #10, #11, #12, #13, #14, #16, #17, #18, #19, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45).
