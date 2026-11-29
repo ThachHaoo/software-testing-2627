@@ -54,6 +54,11 @@ Xem `HW05/report_plan.md` mục d (SK, AS, G9, K6, VD, DL, HN, GR, CA).
 | D2 | CSV chính chỉ chứa credential đúng; thêm một luồng nhỏ cố ý nhập sai với tập user riêng, assert thông báo khoá | 23/11 |
 | D3 | Load: Aggregate Report · Stress: Summary Report · Spike: View Results Tree (chỉ lỗi) / Response Time Graph | 23/11 |
 | D4 | `YYYYMMDD` trong tên file = ngày chạy chính thức | 23/11 |
+| DT = a | Load và Stress giữ tên `_20261129`; Stress thực tế bắt đầu 00:01:50 ngày 30/11, khai lệch trong report và Audit. Soak, Spike, Stress mở rộng mang tên `_20261130` | 30/11 |
+| SZ = a | Commit jtl gốc (Stress 28,5 MB, Soak 40,4 MB, Stress mở rộng 39,9 MB > 20 MB); nén zip khi nộp | 30/11 |
+| SV = a | Soak 200 VU = 80% của bậc 5 (250 VU), vì bậc 6 (300 VU) của Stress đã bão hoà | 30/11 |
+| SE | Thêm lượt Stress mở rộng 250 → 500 VU (scenario `stress_ext`, +50 VU mỗi 120 s, 720 s, think ×0,25). Vượt trần A12 có chủ đích (A15); lượt bổ sung, không thay Stress chính | 30/11 |
+| HF | Thêm `html_full/` cho Load/Stress, sinh lại từ jtl gốc với `statistic_window=-1` (ngoại lệ của §6, theo lệnh). Từ nay `run_scenario.ps1` tự truyền cờ này | 30/11 |
 
 Chi tiết LK (lockout và reset):
 
@@ -70,6 +75,30 @@ Chi tiết LK (lockout và reset):
   - Tên `23120255_Soak_YYYYMMDD`, không gắn listener.
   - `run_scenario.ps1` lấy mẫu 1 s theo PID backend + JMeter ra `monitor.csv` (thay typeperf).
 - **Trước mỗi lượt:** restart backend và ghi lại các bước reset.
+
+## 5b. Trạng thái (30/11, sau session chạy chính thức)
+
+5 lượt chính thức, SV chạy bằng `run_scenario.ps1 -Official`:
+
+| Lượt | Thư mục `runs/` | Commit |
+|---|---|---|
+| Load | `23120255_Load_20261129_20261129T234328/` (+ `html_full/`) | `1c2ead2`, `beb1e70` |
+| Stress | `23120255_Stress_20261129_20261130T000147/` (+ `html_full/`) | `b287ae3`, `beb1e70` |
+| Soak (200 VU) | `23120255_Soak_20261130_20261130T005330/` | `c32a12e` |
+| Spike | `23120255_Spike_20261130_20261130T012210/` | `39ba054` |
+| Stress mở rộng | `23120255_Stress_20261130_20261130T015156/` | `68ed481` |
+
+- **Bài học harness** (đã ghi vào SKILL.md):
+  - `statistic_window` 20000 làm sai percentile HTML khi jtl > 20000 mẫu (`048b596`);
+  - console JMeter in trực tiếp lúc chạy (`c660723`);
+  - scenario bổ sung có `type` (`7493c15`);
+  - `failureMessage` rỗng do JSONPathAssertion đặt `""` khi Pass. Đã sửa thứ tự assertion (`91a8b44`); jmx đã chạy không sinh lại, lỗi Stress mở rộng ghi là suy luận (elapsed ≥ 2001 ms).
+- **Task 1:** phần AI xong (report §1.2, §2, §3.2–3.10 điền dữ kiện ở `90272c9`). Phần SV còn lại:
+  - các chỗ `<SV viết>` / `<SV chụp>` / `<SV điền>` trong report;
+  - ảnh JMeter + Task Manager lấy từ video;
+  - thuyết minh video;
+  - §3.1, §3.11, §3.12.
+- **Việc tiếp:** Task 2 (skill bước 7 → 8: AI phân tích, đóng băng, SV tìm chỗ đọc sai; AI đề xuất tối ưu, SV phân loại), rồi Task 3.
 
 ## 6. Giới hạn riêng HW05 (bổ sung mục 3 của `CLAUDE.md` gốc)
 

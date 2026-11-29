@@ -36,24 +36,24 @@ Video, soak, hardware report và bug không có dòng điểm riêng. Theo §6 T
 
 ## c. Danh sách nộp (đề §14) – trạng thái
 
-| # | Mục (đề §14) | Đường dẫn dự kiến | Trạng thái (`ls` 23/11) | Ghi chú |
+| # | Mục (đề §14) | Đường dẫn dự kiến | Trạng thái (`ls` 30/11) | Ghi chú |
 |---|---|---|---|---|
-| 1 | Main report (.md + PDF): performance-testing report + AI-analysis critique | `HW05/23120255_HW05_Report.md` / `.pdf` | .md: ĐÃ CÓ (dàn ý) · PDF: THIẾU | 🔒 Critique, "vì sao AI sai", tự đánh giá |
+| 1 | Main report (.md + PDF): performance-testing report + AI-analysis critique | `HW05/23120255_HW05_Report.md` / `.pdf` | .md: ĐÃ CÓ (Task 1 đã có dữ kiện, `90272c9`; còn `<SV viết>`) · PDF: THIẾU | 🔒 Critique, "vì sao AI sai", tự đánh giá |
 | 2 | Link repo GitHub public (test plan + data) | README + report §1 | THIẾU (ô `[...]`) | repo `ThachHaoo/software-testing-2627`, SV điền link |
-| 3 | 3 test plan Load / Stress / Spike, tên `23120255_<Scenario>_<YYYYMMDD>.jmx` | `HW05/testplans/` | THIẾU (thư mục rỗng) | YYYYMMDD = ngày chạy chính thức (D4) |
-| 4 | 3 file `.jtl` thô + 3 thư mục HTML report | `HW05/runs/<plan>_<ts>/<plan>.jtl`, `HW05/runs/<plan>_<ts>/html/` (lượt có `RUN.md` ghi "Lượt chính thức: CÓ") | THIẾU | Nộp đủ file, không chỉ summary (§11); lượt smoke/thử export-ignore; xem rủi ro dung lượng ở mục f |
-| 5 | Ảnh resource monitor + hardware spec | `HW05/evidence/<scenario>/`, `HW05/env/` | THIẾU | Mỗi lượt chạy: ảnh công cụ + mức dùng tài nguyên của tiến trình backend; dxdiag/screenfetch + bảng spec |
+| 3 | 3 test plan Load / Stress / Spike, tên `23120255_<Scenario>_<YYYYMMDD>.jmx` | `HW05/testplans/` | ĐÃ CÓ: `Load_20261129`, `Stress_20261129`, `Spike_20261130` (+ `Smoke_20261129`, `Soak_20261130`, `Stress_20261130` mở rộng) | YYYYMMDD = ngày chạy chính thức (D4); lệch ngày Stress (DT = a) |
+| 4 | 3 file `.jtl` thô + 3 thư mục HTML report | `HW05/runs/<plan>_<ts>/<plan>.jtl`, `HW05/runs/<plan>_<ts>/html/` (lượt có `RUN.md` ghi "Lượt chính thức: CÓ") | ĐÃ CÓ: 5 lượt chính thức (Load, Stress, Soak, Spike, Stress mở rộng), mỗi lượt có jtl + `html/`; Load/Stress có thêm `html_full/` | Nộp đủ file, không chỉ summary (§11). jtl Stress 28,5 MB, Soak 40,4 MB, Stress mở rộng 39,9 MB > 20 MB → zip (SZ = a) |
+| 5 | Ảnh resource monitor + hardware spec | `HW05/evidence/<scenario>/`, `HW05/env/` | MỘT PHẦN: `env/dxdiag.png` + `env/hardware.md` (SV điền); 5 ảnh report view trong `evidence/report_view/`; `monitor.csv` mỗi lượt. THIẾU ảnh JMeter + Task Manager (lấy từ video) | Mỗi lượt chạy: ảnh công cụ + mức dùng tài nguyên của tiến trình backend; dxdiag/screenfetch + bảng spec |
 | 6 | Link video YouTube unlisted (≥ 6 phút, công cụ + resource monitor cùng khung hình, giọng SV) | README, report §3.11 | THIẾU | 🔒 thuyết minh do SV |
 | 7 | AI Critique + AI Audit Report (.md + PDF) | report §9, §10; `HW05/ai-forms/AI-02…` | THIẾU | Critique 🔒 200–300 từ |
 | 8 | Git commit log (text) | `HW05/commit_log.txt` (`tools/export_commit_log.ps1`) | THIẾU | Chạy sau commit cuối |
 | 9 | Bug report + ảnh trang GitHub Issues (nếu có) | `HW05/bugs/` | THIẾU (thư mục rỗng) | Bug do SV viết; trùng issue cũ (#275, #279–#281, #283) xem mục e |
 | 10 | README.md: bảng tự chấm + test summary (scenario đã chạy, nhóm endpoint, endurance threshold có số, số bug/perf issue, link video) | `HW05/README.md` | THIẾU | |
 | 11a | Supporting – Agent Skill + video dùng skill | `HW05/skills/<tên-skill>/`, `HW05/skills/VideoLinks.md` | THIẾU | Video riêng chạy skill trên trọn một nhóm endpoint (§7) |
-| 11b | Supporting – dữ liệu CSV | `HW05/data/` | THIẾU (thư mục rỗng) | |
-| 11c | Supporting – soak (jtl, monitor.csv, ảnh) | `HW05/runs/23120255_Soak_<YYYYMMDD>_<ts>/`, `HW05/evidence/soak/` | THIẾU | Không nằm trong danh sách 3 jtl, xem mục d |
-| 11d | Supporting – smoke | `HW05/runs/23120255_Smoke_*` (export-ignore, không nộp), `HW05/evidence/smoke/` | THIẾU | Chỉ trích số liệu vào report |
+| 11b | Supporting – dữ liệu CSV | `HW05/data/` | ĐÃ CÓ: `users.csv` (400), `lockout_users.csv` (20), `orders.csv` (8) | |
+| 11c | Supporting – soak (jtl, monitor.csv, ảnh) | `HW05/runs/23120255_Soak_<YYYYMMDD>_<ts>/`, `HW05/evidence/soak/` | ĐÃ CÓ: `runs/23120255_Soak_20261130_20261130T005330/`; ảnh: THIẾU | Không nằm trong danh sách 3 jtl, xem mục d |
+| 11d | Supporting – smoke | `HW05/runs/23120255_Smoke_*` (export-ignore, không nộp), `HW05/evidence/smoke/` | ĐÃ CÓ: 4 lượt `_20261125` (lượt 4 dùng trích số liệu); ảnh: THIẾU | Chỉ trích số liệu vào report |
 | 11e | Supporting – Task 2 (prompt, output AI, bảng đối chiếu) | `HW05/analysis/` | THIẾU (thư mục rỗng) | |
-| 11f | Supporting – prompt log | `HW05/appendix/A_prompt_log.md` | ĐÃ CÓ (tự trích) | Còn thiếu transcript claude.ai của phiên thảo luận |
+| 11f | Supporting – prompt log | `HW05/appendix/A_prompt_log.md` | ĐÃ CÓ (tự trích; trích lại cuối session 30/11) | Còn thiếu transcript claude.ai của phiên thảo luận |
 | 11g | Supporting – khảo sát SUT | `HW05/notes/sut_recon.md` | ĐÃ CÓ | |
 | — | Kế hoạch nộp bài (file này) | `HW05/report_plan.md` | — | Không nộp (export-ignore) |
 
@@ -158,6 +158,18 @@ Thứ tự: **smoke → load → stress → soak → spike**.
   - Với Load/Stress đã chạy, AI sinh thêm `html_full/` từ jtl gốc theo lệnh, giữ nguyên `html/` gốc. Lệch 0,00% so với stats_truth (`beb1e70`).
   - `jtl_stats.py` có thêm tuỳ chọn cửa sổ thời gian `--window-s` cho stress bậc thang (`e5b0362`). AI tự thêm khi lệnh yêu cầu "6 cửa sổ 120 s".
   - jtl Stress 28,5 MB > 20 MB: commit bản gốc, khi nộp nén zip (≈ 2 MB) – SZ = a.
+- **Bổ sung khi kết thúc session chạy chính thức (30/11):**
+  - **Lệch ngày Stress:** đã ghi ở mục T1-6; report §1.2 và §3.8 cũng ghi rõ.
+  - **`env/hardware.md`:** Claude Code (CC) tạo khung bảng ô trống (`8ce23f8`) sau khi gỡ bảng AI viết (`93d2135`). Số liệu do SV điền (`ca7ae63`).
+  - **Thử `failureMessage`:** CC chạy JMeter (bản sao smoke, Duration = 1 ms, trong thư mục tạm `HW05/_fmtest`) thẳng vào backend đang chạy (PID 8120, còn lại từ lượt Stress mở rộng). Lượt thử không restart backend nên L1/L2 fail vì user lockout vẫn đang bị khoá. Không ảnh hưởng lượt chính thức; thư mục tạm đã xoá.
+  - **Phiên thảo luận đoán sai nguyên nhân `failureMessage` rỗng** là do saveservice. CC kiểm bằng `javap` trên jar 5.6.3: `assertion_results_failure_message` mặc định đã bật. Nguyên nhân thật là `JSONPathAssertion` đặt `""` khi Pass, kèm `getFirstAssertionFailureMessage()` dừng ở chuỗi khác null đầu tiên. CC sửa thứ tự assertion trong gen_jmx (`91a8b44`) thay vì sửa saveservice.
+  - **Tham số Stress mở rộng** (250 → 500 VU, +50 VU/120 s, think ×0,25) do phiên thảo luận gợi ý, SV chốt. Riêng ramp 60 s cho bậc 1 do CC tự chọn (lệnh không nêu), đã báo SV.
+  - **Điều kiện RAM ≥ 4000 MB trước Stress/Spike** trong `run_scenario.ps1`: CC tự thêm theo ghi chú review SV (bước 5, commit `209702c`); lệnh không yêu cầu cụ thể cơ chế dừng `-MinFreeMB` / `-IgnoreRam`.
+  - **Harness CC sửa trong session** (mỗi bản vá một commit riêng `vá harness – …`):
+    - `jtl_stats.py --window-s` (`e5b0362`);
+    - `run_scenario.ps1`: `statistic_window=-1` (`048b596`), console trực tiếp (`c660723`);
+    - gen_jmx/check_plan: scenario bổ sung (`7493c15`), thứ tự assertion (`91a8b44`).
+  - **CC tự dừng backend** do lượt thử console khởi động (lúc dọn thư mục thử), trước lượt Soak. Lượt Soak tự restart backend.
 - Lỗi do AI, phát hiện sau: `[...]`
 
 ## g2. Nguồn tham khảo bên ngoài

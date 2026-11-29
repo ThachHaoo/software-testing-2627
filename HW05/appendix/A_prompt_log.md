@@ -2074,7 +2074,7 @@ Vì nguyên nhân khác với dự đoán trong lệnh, em sửa thứ tự asse
 
 ---
 
-## #46 | 02:25 30/11/2026 | Claude (không rõ model) | [...]
+## #46 | 02:25 30/11/2026 | Claude Opus 5.5 | [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2084,11 +2084,113 @@ Chạy on_stop.py --manual để chép transcript session này và trích prompt
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Đã chạy `on_stop.py --manual` và commit `4d83729` `HW05: prompt log sau các lượt chạy chính thức`. Không push.
+
+- **Transcript:** đã chép các session vào `.transcripts/`, trong đó có session này (`f40e9e01-….jsonl`). `.transcripts/` không bị track (0 file trong git).
+- **Prompt log:** `HW05/appendix/A_prompt_log.md` có 46 lượt: 37 lượt Claude Opus 5.5, 9 lượt "Claude (không rõ model)" (#1–#4, #6, #7, #15, #20, #46).
+- **Lượt #46 là chính lệnh này (02:25).** Lúc trích log, lượt này chưa có câu trả lời nên chưa có model và bị ghi "không rõ model". Sau khi em trả lời xong, hook Stop sẽ trích lại log: #46 sẽ có model, nhưng file sẽ lại ở trạng thái modified, cần một commit nữa. Có thể gộp vào lần trích log cuối trước khi nộp.
+- **#1–#7 (23/11) và #15, #20 (29/11):** "không rõ model" giữ nguyên theo quy tắc; lý do do bạn ghi trong `prompt_log_notes.toml`.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 46 lượt; Claude (không rõ model) 9 lượt (#1, #2, #3, #4, #6, #7, #15, #20, #46); Claude Opus 5.5 37 lượt (#5, #8, #9, #10, #11, #12, #13, #14, #16, #17, #18, #19, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45).
+## #47 | 02:38 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+0b. Report mục Task 1: điền phần DỮ KIỆN từ repo (tên plan thật, tham số, listener, số liệu stats_truth từng lượt + bảng cửa sổ Stress/Stress mở rộng/Soak/Spike, RAM/CPU đỉnh, heap, ứng dụng nền, ảnh dxdiag env/dxdiag.png, ảnh report view, link runs/); thêm mục "Reset lockout giữa các lượt" mô tả các bước thật (restart backend → DROP/seed → setUp đăng ký lại; trích run_scenario.ps1:dòng). Phần nhận định/kết luận/ngưỡng chịu tải bằng lời để `<SV viết>`. Ghi lệch ngày Stress (DT=a). Commit riêng.
+```
+
+**Output:**
+```
+Phần việc khá lớn. Em gom dữ kiện từ perf_plan, stats_truth và monitor của từng lượt trước khi viết.
+
+Giờ em sinh các bảng số liệu từ stats_truth.json và monitor.csv của từng lượt.
+
+Đã có số liệu. Giờ lấy số dòng chính xác cho mục reset lockout.
+
+Viết nội dung report. Em thay đúng các khối 1.2, 2.1 (2 dòng), 2.2 và 3.2–3.10. Giữ nguyên 3.1, 3.11, 3.12.
+
+Lệnh hỏng vì backtick trong heredoc không đặt trong ngoặc kép bị bash thực thi. Em chuyển sang viết file bằng Write rồi chèn bằng script Python riêng.
+
+Trước khi chèn, em kiểm lại vài khẳng định: mã phản hồi của L3/L4 trong các lượt chính thức, và câu nói về CPU JMeter.
+
+Em đã điền phần dữ kiện của mục Task 1 vào report (commit `90272c9`); mọi nhận định, kết luận và lý do vẫn để chỗ trống cho bạn viết.
+
+**Các mục đã điền:**
+- **§1.2 Kịch bản đã chạy:**
+  - tên plan thật, listener, link `runs/` của từng lượt;
+  - thứ tự và giờ chạy thật;
+  - ghi rõ lệch ngày ở Stress (DT = a).
+- **§2.1:** dòng heap/tham số JMeter đã điền. Dòng ứng dụng nền để `<SV điền>`, chỉ kèm số RAM trống. Em không biết lúc chạy bạn mở những app nào nên không tự điền.
+- **§2.2:** ảnh `env/dxdiag.png`, trỏ thêm tới `env/hardware.md`.
+- **§3.2–3.4:**
+  - tham số 6 kịch bản (có Stress mở rộng): VU, ramp, thời lượng, think, lockout;
+  - 3 file CSV: cột, số dòng, cách dùng;
+  - assertion của từng request.
+- **§3.5 + mục con "Reset lockout giữa các lượt":**
+  - 5 bước reset, trích file:dòng: `run_scenario.ps1:69-70, 75, 58-63, 78, 198`, `database.js:15-20, 91-113`, cùng setUp đăng ký 400 + 20 user;
+  - bảng giờ restart backend của từng lượt.
+- **Mục "Thông số chung":** heap, RAM trống lúc bắt đầu và thấp nhất, CPU/RAM đỉnh của node và JMeter, dung lượng jtl của 5 lượt.
+- **§3.6–3.10:** số liệu từ stats_truth của từng label, kèm:
+  - bảng 6 bậc cho Stress và Stress mở rộng (có CPU/RAM node; Stress mở rộng có thêm CPU JMeter);
+  - bảng 15 phút cho Soak;
+  - bảng các pha của Spike;
+  - link ảnh report view trong `evidence/report_view/`.
+
+**Em đã kiểm lại số liệu trước khi chèn:**
+- Mã phản hồi L1/L2 = 401 và L3/L4 = 403 (20/20 mỗi request) đếm trực tiếp từ jtl của 4 lượt có luồng lockout.
+- Câu về CPU JMeter: bản nháp ghi "1–3%" là sai với Load (đỉnh tới 5,8%), đã sửa thành "trung bình ≤ 3%, đỉnh ≤ 8%".
+- Stress mở rộng ghi "So với ngưỡng" là số liệu, chưa phải kết luận. Lỗi ở lượt đó ghi rõ là **suy luận** từ jtl (Duration Assertion).
+
+**Còn 22 chỗ chờ bạn:**
+- `<SV viết>`: mục đích, lý do chọn tham số, nhận xét, điểm gãy, endurance threshold;
+- `<SV chụp>`: ảnh JMeter + Task Manager của smoke, load, stress (2 ảnh), soak, spike;
+- `<SV điền>`: ứng dụng nền.
+
+**Em không đụng tới:** §1.1 (lý do), §3.1 (bảng prompt), §3.11 (review), §3.12 (video).
+
+**Lưu ý:**
+- Gốc cửa sổ jtl (mẫu `01_POST_login` đầu tiên) lệch vài giây so với gốc của `monitor.csv` (lúc JMeter khởi động). Report đã ghi chú, và chỗ này giải thích vì sao cửa sổ 150–180 s của Spike có tới 115 thread.
+- Smoke lấy số từ lượt 4 (plan `_20261125`) vì thư mục smoke tập quay ngày 29/11 đã bị xoá theo lệnh T1-7.
+```
+*File AI ghi/gửi trong lượt này:* `sec12.md`, `sec3.md`, `apply.py`
+
+**Xử lý:** [...]
+
+---
+
+## #48 | 02:51 30/11/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+NHIỆM VỤ: Kết thúc session (chạy chính thức Task 1). Không chạy test, không sinh lại .jmx.
+1. on_stop.py --manual (chép transcript session này vào .transcripts/, trích prompt log).
+2. HW05/CLAUDE.md "Quyết định đã chốt" + "Trạng thái": thêm DT=a (Load/Stress _20261129, Stress bắt đầu 00:01 30/11; Soak/Spike/Stress mở rộng _20261130), SZ=a (jtl gốc commit, nén khi nộp), SV=a (Soak 200 VU = 80% bậc 5), Stress mở rộng 250→500 VU (vượt A12 có chủ đích); 5 lượt chính thức + thư mục runs + commit; html_full (statistic_window); bài học failureMessage; Task 1 phần AI xong, còn phần SV (<SV viết>, ảnh từ video, thuyết minh); việc tiếp = Task 2 (skill bước 7→8) rồi Task 3.
+3. report_plan.md: cập nhật trạng thái file nộp (ls), mục "Khai cho Audit" (lệch ngày Stress; hardware.md khung CC – số SV điền; CC thử failureMessage chạy thẳng vào backend đang chạy; phiên thảo luận đoán sai nguyên nhân failureMessage là saveservice; tham số Stress mở rộng do phiên thảo luận gợi ý, SV chốt; RAM guard CC tự thêm).
+4. SKILL.md: kiểm đã có đủ bài học session này (delay_s, statistic_window, console trực tiếp, thứ tự assertion, scenario bổ sung); thiếu thì thêm.
+Commit `HW05: kết thúc session chạy chính thức – CLAUDE.md, report_plan, prompt log`. Không amend, không push.
+Báo cáo ≤ 6 dòng: số lượt prompt log, file đã sửa, hash.
+```
+
+**Output:**
+```
+SKILL.md đã có delay_s, statistic_window, thứ tự assertion. Còn thiếu console trực tiếp và scenario bổ sung, em thêm vào bước 6.
+
+Giờ cập nhật bảng trạng thái file nộp trong report_plan theo kết quả `ls` thật.
+
+Bảng `ls` không có `23120255_Stress_20261130.jmx`. Em kiểm ngay.
+
+File vẫn có, chỉ do lệnh `head -40` cắt mất dòng. Giờ cập nhật report_plan.
+```
+*File AI ghi/gửi trong lượt này:* `rp.py`
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 48 lượt; Claude (không rõ model) 8 lượt (#1, #2, #3, #4, #6, #7, #15, #20); Claude Opus 5.5 40 lượt (#5, #8, #9, #10, #11, #12, #13, #14, #16, #17, #18, #19, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48).

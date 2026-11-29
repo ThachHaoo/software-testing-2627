@@ -123,6 +123,18 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - `java -jar ApacheJMeter.jar -n -t -l -e -o`;
   - ghi `RUN.md`.
 - **Điều kiện RAM trước Stress/Spike:** RAM trống ≥ 4000 MB (đóng trình duyệt và ứng dụng nền). `run_scenario.ps1` tự dừng nếu thiếu (`-MinFreeMB`, bỏ qua bằng `-IgnoreRam`), ghi kết quả vào dòng "Điều kiện RAM" của `RUN.md`. Sau lượt: xem cột `avail_mb` trong `monitor.csv`.
+- **Console khi quay (bài học HW05):**
+  - `run_scenario.ps1` in output JMeter ngay trong lúc chạy, có dòng `summary` mỗi 30 s. Xem cột `Active:` để biết đủ thread chưa.
+  - Cách làm: java ghi ra `jmeter.console.txt` (UTF-8 qua `-Dstdout.encoding`), script đọc phần mới của file mỗi 1 s.
+  - **Không** dùng pipe/Tee-Object: gây treo handle và ghi UTF-16 (`76abedc`).
+  - Các dòng `WARN StatusConsoleListener` và `sun.misc.Unsafe` là cảnh báo bình thường của JMeter 5.6.3 trên Java 25.
+  - Soak không được script kiểm RAM; kiểm tay trước khi chạy.
+- **Scenario bổ sung (bài học HW05, Stress mở rộng):**
+  - Lượt mở rộng không thay lượt chính thì thêm khoá riêng (vd `stress_ext`) có `"type": "Stress"` và `listeners.stress_ext`, rồi ghi `review_log` và assumption.
+  - Sinh riêng bằng `gen_jmx.py --scenario stress_ext --date <ngày chạy>`.
+  - gen_jmx chặn nếu hai scenario cùng Type và ngày (file sẽ ghi đè nhau). check_plan chỉ cảnh báo khi trùng listener với scenario chuẩn.
+  - Chi tiết: `references/schema.md`.
+- **Lượt chạy qua nửa đêm:** ngày trong tên plan khác ngày bắt đầu JMeter thì giữ nguyên tên (không đổi tên sau khi chạy), ghi lệch ngày vào report và Audit. Plan chưa chạy thì sinh lại với ngày mới.
 - GUI chỉ dùng để chụp hoặc quay ở tải nhỏ (H2 = a), mở cùng khung hình với Task Manager.
 - **Bằng chứng report view** (3 loại listener khác nhau): listener trong `.jmx` không ghi file. Sau lượt chính thức, mở `.jmx` bằng GUI JMeter → chọn listener của scenario (Aggregate / Summary / View Results Tree chỉ lỗi / Response Time Graph) → ô *Write results to file / Read from file* bấm **Browse…** chọn `runs/<plan>_<ts>/<plan>.jtl` → chờ nạp xong → chụp, lưu `evidence/<scenario>/`. Không sửa jtl khi mở.
 - Khi stress hoặc spike làm khoá tài khoản: reset (restart backend) giữa các lượt và ghi các bước vào `RUN.md`.
