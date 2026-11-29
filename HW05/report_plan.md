@@ -150,6 +150,14 @@ Thứ tự: **smoke → load → stress → soak → spike**.
   - A2: listener trong `.jmx` không ghi file (trước ghi CSV trùng jtl); bằng chứng report view = GUI → listener → Browse jtl chính thức → chụp.
   - A3: bỏ typeperf theo tên instance (dễ lệch khi nhiều node); lấy mẫu 1 s theo PID backend + PID JMeter → `monitor.csv`; RUN.md ghi heap JMeter + RAM trống lúc bắt đầu.
   - T1-2 (AI tự thêm khi làm bước 2, 25/11): `gen_jmx.py` hỗ trợ `scenarios.<s>.think_scale` – think time chung của workflow không cho stress/soak đạt req/s cao với số thread máy chịu được.
+- **T1-6 – chạy chính thức (29–30/11):**
+  - Plan chính thức sinh ngày 29/11, tên `_20261129` (`53a55c5`). Load chạy 23:43 ngày 29/11, trùng ngày trong tên.
+  - **Lệch ngày ở Stress:** JMeter bắt đầu **00:01:50 ngày 30/11** (RUN.md `runs/23120255_Stress_20261129_20261130T000147/`), tên plan vẫn `_20261129`. SV chốt DT = a: giữ tên (không đổi tên sau khi chạy). Soak/Spike sinh lại thành `_20261130`.
+  - `env/hardware.md`: AI viết bảng spec (`969e982`). SV chọn tự viết, nên AI gỡ (`93d2135`), tạo khung ô trống (`8ce23f8`), SV điền (`ca7ae63`).
+  - **HTML report sai percentile khi jtl > 20000 mẫu:** JMeter mặc định `jmeter.reportgenerator.statistic_window = 20000`, chỉ tính trên 20000 mẫu cuối. Với Stress, `html/` lệch tới 94,6% so với stats_truth. Đã vá `run_scenario.ps1` thêm `-Jjmeter.reportgenerator.statistic_window=-1` (`048b596`).
+  - Với Load/Stress đã chạy, AI sinh thêm `html_full/` từ jtl gốc theo lệnh, giữ nguyên `html/` gốc. Lệch 0,00% so với stats_truth (`beb1e70`).
+  - `jtl_stats.py` có thêm tuỳ chọn cửa sổ thời gian `--window-s` cho stress bậc thang (`e5b0362`). AI tự thêm khi lệnh yêu cầu "6 cửa sổ 120 s".
+  - jtl Stress 28,5 MB > 20 MB: commit bản gốc, khi nộp nén zip (≈ 2 MB) – SZ = a.
 - Lỗi do AI, phát hiện sau: `[...]`
 
 ## g2. Nguồn tham khảo bên ngoài
