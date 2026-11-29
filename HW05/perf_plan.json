@@ -560,6 +560,56 @@
       "lockout": true,
       "think_scale": 0.5,
       "rationale": "Nền 50 VU suốt 600 s; t = 180 s thêm 250 VU trong 5 s (×6 số VU), giữ 120 s, rồi về nền 300 s để xem hồi phục. think_scale 0,5 (W ≈ 4,55 s → 0,88 req/s/VU): nền ≈ 44 req/s, đỉnh ≈ 264 req/s, tức vào vùng bậc 3 của stress – đủ đột ngột (×6 trong 5 s) mà không vượt trần máy sinh tải. 180 s nền đầu cho baseline ổn định (> 2 phút)."
+    },
+    "stress_ext": {
+      "type": "Stress",
+      "groups": [
+        {
+          "name": "bậc 1",
+          "threads": 250,
+          "ramp_s": 60,
+          "delay_s": 0,
+          "duration_s": 720
+        },
+        {
+          "name": "bậc 2",
+          "threads": 50,
+          "ramp_s": 30,
+          "delay_s": 120,
+          "duration_s": 600
+        },
+        {
+          "name": "bậc 3",
+          "threads": 50,
+          "ramp_s": 30,
+          "delay_s": 240,
+          "duration_s": 480
+        },
+        {
+          "name": "bậc 4",
+          "threads": 50,
+          "ramp_s": 30,
+          "delay_s": 360,
+          "duration_s": 360
+        },
+        {
+          "name": "bậc 5",
+          "threads": 50,
+          "ramp_s": 30,
+          "delay_s": 480,
+          "duration_s": 240
+        },
+        {
+          "name": "bậc 6",
+          "threads": 50,
+          "ramp_s": 30,
+          "delay_s": 600,
+          "duration_s": 120
+        }
+      ],
+      "lockout": true,
+      "think_scale": 0.25,
+      "rationale": "Lượt BỔ SUNG (không thay Stress 20261129): bậc thang 250 → 300 → 350 → 400 → 450 → 500 VU, +50 VU mỗi 120 s, cùng kết thúc ở 720 s; bậc 1 ramp 60 s (250 VU ≈ 4 VU/s), các bậc sau ramp 30 s như Stress cũ. think_scale 0,25, cùng workflow + luồng lockout như Stress cũ. Stress 20261129 cả 6 bậc (≤ 300 VU) đều dưới ngưỡng nhưng bão hoà ở 300 VU (req/s +3%, p95 ×4,6) → lượt này vượt trần A12 có chủ đích để tìm bậc đầu tiên p95 > 500 ms hoặc lỗi > 1% (điểm gãy theo ngưỡng). Bậc 1 = 250 VU để so trực tiếp với bậc 5 của Stress cũ. Xem A15. SV chốt (T1-7)."
     }
   },
   "listeners": {
@@ -586,6 +636,11 @@
       },
       {
         "type": "response_time_graph"
+      }
+    ],
+    "stress_ext": [
+      {
+        "type": "summary"
       }
     ]
   },
@@ -641,6 +696,14 @@
       "change": "soak.groups[0].threads 150 → 200; rationale cập nhật theo Stress chính thức",
       "reason": "SV chốt SV = a: mức ổn định = bậc 5 (250 VU) vì bậc 6 bão hoà; Soak = 80% = 200 VU (A13)",
       "commit": "HW05 T1-6: Soak 200 VU theo Stress chính thức"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "AI theo quyết định SV",
+      "step": 6,
+      "change": "thêm scenario stress_ext (type Stress, 250→500 VU, +50 VU/120 s, 720 s, think_scale 0,25, lockout), listener summary, A15; harness: gen_jmx/check_plan hỗ trợ scenario bổ sung có 'type'",
+      "reason": "SV chốt T1-7: Stress 20261129 chưa vượt ngưỡng ở 300 VU (đã bão hoà) → lượt bổ sung tìm điểm gãy theo ngưỡng",
+      "commit": "HW05 T1-7: plan Stress mở rộng 250→500 VU"
     }
   ],
   "assumptions": [
@@ -657,6 +720,7 @@
     "A11 – Ngưỡng p95 ≤ 500 ms, lỗi ≤ 1%, hỏng > 2000 ms: giả định thông dụng cho API web nội bộ, không có trong SRS (A9).",
     "A12 – Trần 300 thread vì JMeter và backend chung máy (RAM trống ~4,8 GB lúc thử E2E, heap JMeter 1 GB); req/s tăng bằng think_scale thay vì thêm thread.",
     "A13 – Tham số soak là tạm; chỉnh theo kết quả stress chính thức (70–80% mức ổn định) – thay đổi đó ghi review_log.",
-    "A14 – Bảng orders lớn dần trong lượt (stress ước ≈ 50 nghìn đơn) làm my-orders trả mảng dài dần (~100+ đơn/user) – RT tăng theo thời gian là đặc điểm dữ liệu, cần tách khi đọc kết quả."
+    "A14 – Bảng orders lớn dần trong lượt (stress ước ≈ 50 nghìn đơn) làm my-orders trả mảng dài dần (~100+ đơn/user) – RT tăng theo thời gian là đặc điểm dữ liệu, cần tách khi đọc kết quả.",
+    "A15 – Stress mở rộng (stress_ext, 250→500 VU) vượt trần 300 thread của A12 có chủ đích: Stress 20261129 chưa chạm ngưỡng p95/lỗi nên cần tải cao hơn để tìm điểm gãy theo ngưỡng. Giữ heap JMeter 1 GB (-Xms1g -Xmx1g) như các lượt trước để số liệu so được; JMeter chạy chung máy nên phải theo dõi JMeter có nghẽn trước backend không (CPU java trong monitor.csv, heap gần 1 GB / GC, allThreads không đạt số VU dự kiến) – nếu có thì ghi 'giới hạn máy sinh tải', không quy cho SUT. Listener Summary Report trùng Stress là chấp nhận vì đây là lượt bổ sung, không thuộc 3 plan chính."
   ]
 }
