@@ -78,6 +78,11 @@ Soi thiết kế, tham số, `.jmx` và log smoke:
 | Commit | Mục |
 |---|---|
 | `b8c96ad` | (Bước 4 – S1) Thêm `ignore_status: true` (`Assertion.assume_success = true`) trong `gen_jmx.py` và `perf_plan.json` để các mẫu 401/403 của luồng Lockout được đánh giá đúng |
-| `<chờ thực hiện>` | Sửa `gen_jmx.py` để xuất `ThreadGroup.scheduler = true` và `ThreadGroup.delay = 30` cho luồng Lockout (kể cả khi không có `duration_s`), đổi assertion ở `04_GET_my_orders` sang `JSONPathAssertion` `$[?(@.id == ${orderId})]` (kèm thử âm sai `orderId` ở Smoke để xác nhận Fail), và sinh lại các file `.jmx` |
-| `<chờ thực hiện>` | Cập nhật số dòng `users.csv` thành `400 dòng` trong `design/01_workflow_design.md` (giữ nguyên bản đóng băng ở `step1`), bổ sung ghi chú phạm vi Lockout trong `design/02_scenarios.md`, thêm điều kiện dọn RAM `≥ 4.000 MB` và quy tắc tách 6 cửa sổ `120 s` cho `Stress` trong `RUN.md` |
+| `968200b` | Sửa `gen_jmx.py`: bật `ThreadGroup.scheduler = true` và đặt `ThreadGroup.delay = 30` cho luồng Lockout (ý 1) |
+| `96eed11` | **(S2 – Nguồn phát hiện: Claude Code)** Để `ThreadGroup.duration` rỗng như đề xuất ở ý 1 khiến JMeter 5.6.3 báo `"Invalid duration 0"` và luồng Lockout không chạy ở smoke lượt 3. Claude Code đổi sang đặt `duration` trần `3600 s` (giữ `loops = 20` quyết định thời điểm dừng) và bổ sung kiểm tra vào `check_plan` |
+| `70619a1` | Đổi assertion ở `04_GET_my_orders` từ Substring `"id":${orderId},` sang `JSONPathAssertion` `$[?(@.id == ${orderId})]` (ý 4) |
+| `7cd6b72` | Chạy thử âm với sai `orderId` ở Smoke để xác nhận assertion Fail (`12/12` mẫu lỗi, tránh Pass giả) (ý 4) |
+| `209702c` | Cập nhật số dòng `users.csv` thành `400 dòng` trong `design/01_workflow_design.md` (ý 2); bổ sung ghi chú phạm vi Lockout trong `design/02_scenarios.md` (ý 5); thêm điều kiện dọn RAM `≥ 4.000 MB` (ý 3) và quy tắc tách 6 cửa sổ `120 s` cho `Stress` trong `RUN.md` |
+| `4bca95c`, `18d92ef` | Sinh lại toàn bộ 5 file `.jmx` và chạy smoke sạch lượt 4 (`L1` bắt đầu sau ~`30,7 s`, luồng Lockout hoạt động đúng trễ `30 s`) |
+| `76aeb15` | Cập nhật Agent Skill với 2 bài học rút ra từ quá trình review và sửa lỗi (`S1`, `S2`) |
 | `<sau Stress>` | Cập nhật `num_threads` của kịch bản `Soak` từ `150 VU (tạm)` sang `70–80%` mức tải ổn định cao nhất đo được từ lượt chạy `Stress` chính thức (theo A13) |
