@@ -1,0 +1,59 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\testplans\23120255_Stress_20261130.jmx
+Starting standalone test @ 2026 Nov 30 01:52:13 GMT+07:00 (1795978333533)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    999 in 00:00:16 =   61.2/s Avg:     6 Min:     1 Max:    58 Err:     0 (0.00%) Active: 53 Started: 53 Finished: 0
+summary +   5939 in 00:00:30 =  198.0/s Avg:    11 Min:     0 Max:   651 Err:     0 (0.00%) Active: 179 Started: 179 Finished: 0
+summary =   6938 in 00:00:46 =  149.8/s Avg:    11 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  11927 in 00:00:30 =  397.5/s Avg:    14 Min:     0 Max:   142 Err:     0 (0.00%) Active: 250 Started: 251 Finished: 1
+summary =  18865 in 00:01:16 =  247.2/s Avg:    13 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  12767 in 00:00:30 =  425.6/s Avg:    22 Min:     0 Max:   223 Err:     0 (0.00%) Active: 250 Started: 251 Finished: 1
+summary =  31632 in 00:01:46 =  297.5/s Avg:    17 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  13181 in 00:00:30 =  439.3/s Avg:    14 Min:     0 Max:   118 Err:     0 (0.00%) Active: 271 Started: 272 Finished: 1
+summary =  44813 in 00:02:16 =  328.7/s Avg:    16 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  14705 in 00:00:30 =  490.1/s Avg:    34 Min:     0 Max:   191 Err:     0 (0.00%) Active: 300 Started: 301 Finished: 1
+summary =  59518 in 00:02:46 =  357.9/s Avg:    20 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  14277 in 00:00:30 =  476.0/s Avg:    65 Min:     0 Max:   547 Err:     0 (0.00%) Active: 300 Started: 301 Finished: 1
+summary =  73795 in 00:03:16 =  375.9/s Avg:    29 Min:     0 Max:   651 Err:     0 (0.00%)
+summary +  12745 in 00:00:30 =  424.6/s Avg:   140 Min:     0 Max:   664 Err:     0 (0.00%) Active: 300 Started: 301 Finished: 1
+summary =  86540 in 00:03:46 =  382.4/s Avg:    45 Min:     0 Max:   664 Err:     0 (0.00%)
+summary +  14128 in 00:00:30 =  470.3/s Avg:    82 Min:     0 Max:   286 Err:     0 (0.00%) Active: 321 Started: 322 Finished: 1
+summary = 100668 in 00:04:16 =  392.7/s Avg:    50 Min:     0 Max:   664 Err:     0 (0.00%)
+summary +  14471 in 00:00:30 =  483.2/s Avg:   147 Min:     0 Max:   514 Err:     0 (0.00%) Active: 350 Started: 351 Finished: 1
+summary = 115139 in 00:04:46 =  402.1/s Avg:    63 Min:     0 Max:   664 Err:     0 (0.00%)
+summary +  14218 in 00:00:30 =  473.1/s Avg:   174 Min:     0 Max:   739 Err:     0 (0.00%) Active: 350 Started: 351 Finished: 1
+summary = 129357 in 00:05:16 =  408.9/s Avg:    75 Min:     0 Max:   739 Err:     0 (0.00%)
+summary +  13159 in 00:00:30 =  438.6/s Avg:   230 Min:     0 Max:   704 Err:     0 (0.00%) Active: 350 Started: 351 Finished: 1
+summary = 142516 in 00:05:46 =  411.5/s Avg:    89 Min:     0 Max:   739 Err:     0 (0.00%)
+summary +  12142 in 00:00:30 =  405.3/s Avg:   307 Min:     0 Max:  1033 Err:     0 (0.00%) Active: 371 Started: 372 Finished: 1
+summary = 154658 in 00:06:16 =  411.0/s Avg:   106 Min:     0 Max:  1033 Err:     0 (0.00%)
+summary +  13894 in 00:00:30 =  463.4/s Avg:   289 Min:     0 Max:  1094 Err:     0 (0.00%) Active: 400 Started: 401 Finished: 1
+summary = 168552 in 00:06:46 =  414.8/s Avg:   121 Min:     0 Max:  1094 Err:     0 (0.00%)
+summary +  12305 in 00:00:30 =  410.1/s Avg:   405 Min:     0 Max:  1461 Err:     0 (0.00%) Active: 400 Started: 401 Finished: 1
+summary = 180857 in 00:07:16 =  414.5/s Avg:   141 Min:     0 Max:  1461 Err:     0 (0.00%)
+summary +  10164 in 00:00:30 =  338.5/s Avg:   611 Min:     7 Max:  1543 Err:     0 (0.00%) Active: 400 Started: 401 Finished: 1
+summary = 191021 in 00:07:46 =  409.6/s Avg:   166 Min:     0 Max:  1543 Err:     0 (0.00%)
+summary +  10062 in 00:00:30 =  335.7/s Avg:   640 Min:    21 Max:  1637 Err:     0 (0.00%) Active: 421 Started: 422 Finished: 1
+summary = 201083 in 00:08:16 =  405.2/s Avg:   189 Min:     0 Max:  1637 Err:     0 (0.00%)
+summary +  10717 in 00:00:30 =  357.1/s Avg:   660 Min:     0 Max:  1901 Err:     0 (0.00%) Active: 450 Started: 451 Finished: 1
+summary = 211800 in 00:08:46 =  402.4/s Avg:   213 Min:     0 Max:  1901 Err:     0 (0.00%)
+summary +   9443 in 00:00:30 =  313.3/s Avg:   857 Min:     0 Max:  2583 Err:   464 (4.91%) Active: 450 Started: 451 Finished: 1
+summary = 221243 in 00:09:16 =  397.6/s Avg:   241 Min:     0 Max:  2583 Err:   464 (0.21%)
+summary +   9419 in 00:00:30 =  314.2/s Avg:   890 Min:     0 Max:  2784 Err:   547 (5.81%) Active: 450 Started: 451 Finished: 1
+summary = 230662 in 00:09:46 =  393.3/s Avg:   267 Min:     0 Max:  2784 Err:  1011 (0.44%)
+summary +   8832 in 00:00:30 =  295.6/s Avg:   992 Min:     0 Max:  2935 Err:  1337 (15.14%) Active: 471 Started: 472 Finished: 1
+summary = 239494 in 00:10:16 =  388.6/s Avg:   294 Min:     0 Max:  2935 Err:  2348 (0.98%)
+summary +   8976 in 00:00:30 =  299.2/s Avg:  1067 Min:     1 Max:  3046 Err:  1381 (15.39%) Active: 500 Started: 501 Finished: 1
+summary = 248470 in 00:10:46 =  384.4/s Avg:   322 Min:     0 Max:  3046 Err:  3729 (1.50%)
+summary +  10019 in 00:00:30 =  332.4/s Avg:   864 Min:     0 Max:  2575 Err:   848 (8.46%) Active: 500 Started: 501 Finished: 1
+summary = 258489 in 00:11:16 =  382.1/s Avg:   343 Min:     0 Max:  3046 Err:  4577 (1.77%)
+summary +   9214 in 00:00:30 =  308.5/s Avg:  1173 Min:     0 Max:  3784 Err:  1862 (20.21%) Active: 500 Started: 501 Finished: 1
+summary = 267703 in 00:11:46 =  379.0/s Avg:   371 Min:     0 Max:  3784 Err:  6439 (2.41%)
+summary +   5753 in 00:00:19 =  303.0/s Avg:  1029 Min:     1 Max:  3347 Err:   863 (15.00%) Active: 0 Started: 501 Finished: 501
+summary = 273456 in 00:12:05 =  377.0/s Avg:   385 Min:     0 Max:  3784 Err:  7302 (2.67%)
+Tidying up ...    @ 2026 Nov 30 02:04:18 GMT+07:00 (1795979058995)
+... end of run

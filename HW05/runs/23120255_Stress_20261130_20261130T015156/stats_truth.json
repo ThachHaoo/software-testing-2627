@@ -1,0 +1,469 @@
+{
+  "source": "HW05/runs/23120255_Stress_20261130_20261130T015156/23120255_Stress_20261130.jtl",
+  "rows": 273456,
+  "percentile_method": "commons-math legacy p(n+1)",
+  "statistics": {
+    "Total": {
+      "sampleCount": 273456,
+      "errorCount": 7302,
+      "errorPct": 2.6702650517816395,
+      "meanResTime": 385.77885290503775,
+      "minResTime": 0,
+      "maxResTime": 3784,
+      "medianResTime": 138.0,
+      "pct1ResTime": 1224.0,
+      "pct2ResTime": 1655.0,
+      "pct3ResTime": 2397.0,
+      "throughput": 377.1614414160932,
+      "receivedKBytesPerSec": 1235.6326014978372,
+      "sentKBytesPerSec": 108.74506447601983,
+      "start_ms": 1795978333953,
+      "end_ms": 1795979058990
+    },
+    "00_setup_register_lockout": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 13.35,
+      "minResTime": 6,
+      "maxResTime": 58,
+      "medianResTime": 10.0,
+      "pct1ResTime": 18.9,
+      "pct2ResTime": 56.04999999999997,
+      "pct3ResTime": 58.0,
+      "throughput": 57.142857142857146,
+      "receivedKBytesPerSec": 17.681361607142858,
+      "sentKBytesPerSec": 14.179687500000002,
+      "start_ms": 1795978333953,
+      "end_ms": 1795978334303
+    },
+    "00_setup_register_user": {
+      "sampleCount": 400,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 7.3975,
+      "minResTime": 3,
+      "maxResTime": 58,
+      "medianResTime": 7.0,
+      "pct1ResTime": 10.0,
+      "pct2ResTime": 11.949999999999989,
+      "pct3ResTime": 17.980000000000018,
+      "throughput": 115.97564511452596,
+      "receivedKBytesPerSec": 35.99293952957379,
+      "sentKBytesPerSec": 29.04600971296028,
+      "start_ms": 1795978333953,
+      "end_ms": 1795978337402
+    },
+    "01_POST_login": {
+      "sampleCount": 68374,
+      "errorCount": 1802,
+      "errorPct": 2.6355047240179017,
+      "meanResTime": 385.0042560037441,
+      "minResTime": 0,
+      "maxResTime": 3758,
+      "medianResTime": 137.0,
+      "pct1ResTime": 1233.0,
+      "pct2ResTime": 1646.0,
+      "pct3ResTime": 2361.25,
+      "throughput": 94.8482267457184,
+      "receivedKBytesPerSec": 59.93263108927585,
+      "sentKBytesPerSec": 21.371402412232026,
+      "start_ms": 1795978338112,
+      "end_ms": 1795979058990
+    },
+    "02_GET_products": {
+      "sampleCount": 68244,
+      "errorCount": 628,
+      "errorPct": 0.9202274192603013,
+      "meanResTime": 230.2894466912842,
+      "minResTime": 0,
+      "maxResTime": 3762,
+      "medianResTime": 86.0,
+      "pct1ResTime": 637.0,
+      "pct2ResTime": 1095.0,
+      "pct3ResTime": 1969.550000000003,
+      "throughput": 94.70612153702467,
+      "receivedKBytesPerSec": 114.49822115511382,
+      "sentKBytesPerSec": 14.797831490160107,
+      "start_ms": 1795978338395,
+      "end_ms": 1795979058982
+    },
+    "03_POST_checkout": {
+      "sampleCount": 68211,
+      "errorCount": 960,
+      "errorPct": 1.407397633812728,
+      "meanResTime": 396.16346337101055,
+      "minResTime": 2,
+      "maxResTime": 3521,
+      "medianResTime": 175.0,
+      "pct1ResTime": 1146.0,
+      "pct2ResTime": 1476.0,
+      "pct3ResTime": 2126.8800000000047,
+      "throughput": 94.80386270389273,
+      "receivedKBytesPerSec": 29.24080547789703,
+      "sentKBytesPerSec": 42.86884146810754,
+      "start_ms": 1795978339408,
+      "end_ms": 1795979058904
+    },
+    "04_GET_my_orders": {
+      "sampleCount": 68127,
+      "errorCount": 3912,
+      "errorPct": 5.742216742260777,
+      "meanResTime": 534.6870990943385,
+      "minResTime": 0,
+      "maxResTime": 3784,
+      "medianResTime": 209.0,
+      "pct1ResTime": 1647.0,
+      "pct2ResTime": 2084.0,
+      "pct3ResTime": 2586.720000000001,
+      "throughput": 94.71791920051386,
+      "receivedKBytesPerSec": 1041.310000899794,
+      "sentKBytesPerSec": 30.319609772325663,
+      "start_ms": 1795978339726,
+      "end_ms": 1795979058988
+    },
+    "L1_POST_login_sai_1": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 6.5,
+      "minResTime": 1,
+      "maxResTime": 19,
+      "medianResTime": 4.0,
+      "pct1ResTime": 17.799999999999997,
+      "pct2ResTime": 18.95,
+      "pct3ResTime": 19.0,
+      "throughput": 0.5144959226198133,
+      "receivedKBytesPerSec": 0.15776535127209118,
+      "sentKBytesPerSec": 0.11633938562755641,
+      "start_ms": 1795978368256,
+      "end_ms": 1795978407129
+    },
+    "L2_POST_login_sai_2": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 12.05,
+      "minResTime": 1,
+      "maxResTime": 53,
+      "medianResTime": 6.0,
+      "pct1ResTime": 42.599999999999966,
+      "pct2ResTime": 52.599999999999994,
+      "pct3ResTime": 53.0,
+      "throughput": 0.514615067929189,
+      "receivedKBytesPerSec": 0.15780188606422396,
+      "sentKBytesPerSec": 0.11636632712793331,
+      "start_ms": 1795978368772,
+      "end_ms": 1795978407636
+    },
+    "L3_POST_login_sai_3": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 14.2,
+      "minResTime": 1,
+      "maxResTime": 46,
+      "medianResTime": 8.5,
+      "pct1ResTime": 44.09999999999999,
+      "pct2ResTime": 45.95,
+      "pct3ResTime": 46.0,
+      "throughput": 0.5144562197756971,
+      "receivedKBytesPerSec": 0.17182033902664884,
+      "sentKBytesPerSec": 0.11633040789947525,
+      "start_ms": 1795978369280,
+      "end_ms": 1795978408156
+    },
+    "L4_POST_login_dung_khi_khoa": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 8.65,
+      "minResTime": 1,
+      "maxResTime": 27,
+      "medianResTime": 7.5,
+      "pct1ResTime": 20.599999999999994,
+      "pct2ResTime": 26.699999999999996,
+      "pct3ResTime": 27.0,
+      "throughput": 0.5143371480005143,
+      "receivedKBytesPerSec": 0.1717805709142343,
+      "sentKBytesPerSec": 0.11529891828468562,
+      "start_ms": 1795978369786,
+      "end_ms": 1795978408671
+    }
+  },
+  "timeline_per_minute": [
+    {
+      "minute": 0,
+      "count": 11954,
+      "errors": 0,
+      "mean": 11.559979923038313,
+      "p95": 28.0,
+      "maxThreads": 237
+    },
+    {
+      "minute": 1,
+      "count": 25731,
+      "errors": 0,
+      "mean": 18.711670747347558,
+      "p95": 59.0,
+      "maxThreads": 251
+    },
+    {
+      "minute": 2,
+      "count": 28855,
+      "errors": 0,
+      "mean": 29.18603361635765,
+      "p95": 79.0,
+      "maxThreads": 300
+    },
+    {
+      "minute": 3,
+      "count": 26715,
+      "errors": 0,
+      "mean": 110.92371326969867,
+      "p95": 387.0,
+      "maxThreads": 300
+    },
+    {
+      "minute": 4,
+      "count": 28573,
+      "errors": 0,
+      "mean": 139.52791096489693,
+      "p95": 357.0,
+      "maxThreads": 350
+    },
+    {
+      "minute": 5,
+      "count": 26756,
+      "errors": 0,
+      "mean": 225.76850052324713,
+      "p95": 535.1500000000015,
+      "maxThreads": 350
+    },
+    {
+      "minute": 6,
+      "count": 26531,
+      "errors": 0,
+      "mean": 303.54637970675816,
+      "p95": 760.0,
+      "maxThreads": 400
+    },
+    {
+      "minute": 7,
+      "count": 20870,
+      "errors": 0,
+      "mean": 596.4236703402013,
+      "p95": 1293.0,
+      "maxThreads": 400
+    },
+    {
+      "minute": 8,
+      "count": 20408,
+      "errors": 217,
+      "mean": 720.3328596628774,
+      "p95": 1620.0,
+      "maxThreads": 450
+    },
+    {
+      "minute": 9,
+      "count": 18491,
+      "errors": 1480,
+      "mean": 900.1323887296522,
+      "p95": 2150.0,
+      "maxThreads": 450
+    },
+    {
+      "minute": 10,
+      "count": 18090,
+      "errors": 2878,
+      "mean": 1053.8491431730238,
+      "p95": 2376.0,
+      "maxThreads": 500
+    },
+    {
+      "minute": 11,
+      "count": 19836,
+      "errors": 2232,
+      "mean": 936.05938697318,
+      "p95": 2456.0,
+      "maxThreads": 500
+    },
+    {
+      "minute": 12,
+      "count": 646,
+      "errors": 495,
+      "mean": 2420.346749226006,
+      "p95": 3049.6,
+      "maxThreads": 500
+    }
+  ],
+  "top_errors": [
+    {
+      "label": "04_GET_my_orders",
+      "code": "200",
+      "message": "OK",
+      "count": 3912
+    },
+    {
+      "label": "01_POST_login",
+      "code": "200",
+      "message": "OK",
+      "count": 1802
+    },
+    {
+      "label": "03_POST_checkout",
+      "code": "200",
+      "message": "OK",
+      "count": 960
+    },
+    {
+      "label": "02_GET_products",
+      "code": "200",
+      "message": "OK",
+      "count": 628
+    }
+  ],
+  "windows": {
+    "origin_ms": 1795978338112,
+    "window_s": 120,
+    "labels": [
+      "01_POST_login",
+      "02_GET_products",
+      "03_POST_checkout",
+      "04_GET_my_orders"
+    ],
+    "rows": [
+      {
+        "window": 0,
+        "from_s": 0,
+        "to_s": 120,
+        "count": 38967,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 324.725,
+        "mean": 16.542818282136167,
+        "p90": 37.0,
+        "p95": 52.0,
+        "p99": 119.0,
+        "max": 651,
+        "maxThreads": 251,
+        "p95_by_label": {
+          "01_POST_login": 51.0,
+          "02_GET_products": 50.0,
+          "03_POST_checkout": 56.0,
+          "04_GET_my_orders": 50.0
+        }
+      },
+      {
+        "window": 1,
+        "from_s": 120,
+        "to_s": 240,
+        "count": 55757,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 464.64166666666665,
+        "mean": 70.41643201750453,
+        "p90": 177.0,
+        "p95": 285.0,
+        "p99": 470.0,
+        "max": 664,
+        "maxThreads": 301,
+        "p95_by_label": {
+          "01_POST_login": 246.0,
+          "02_GET_products": 198.0,
+          "03_POST_checkout": 337.0,
+          "04_GET_my_orders": 315.0
+        }
+      },
+      {
+        "window": 2,
+        "from_s": 240,
+        "to_s": 360,
+        "count": 54970,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 458.0833333333333,
+        "mean": 189.54518828451882,
+        "p90": 415.0,
+        "p95": 495.0,
+        "p99": 646.0,
+        "max": 967,
+        "maxThreads": 352,
+        "p95_by_label": {
+          "01_POST_login": 488.0,
+          "02_GET_products": 432.0,
+          "03_POST_checkout": 514.0,
+          "04_GET_my_orders": 528.0
+        }
+      },
+      {
+        "window": 3,
+        "from_s": 360,
+        "to_s": 480,
+        "count": 47246,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 393.71666666666664,
+        "mean": 440.9279092409939,
+        "p90": 978.0,
+        "p95": 1191.0,
+        "p99": 1371.0,
+        "max": 1637,
+        "maxThreads": 404,
+        "p95_by_label": {
+          "01_POST_login": 1178.0,
+          "02_GET_products": 1001.0,
+          "03_POST_checkout": 1119.8999999999996,
+          "04_GET_my_orders": 1279.7000000000007
+        }
+      },
+      {
+        "window": 4,
+        "from_s": 480,
+        "to_s": 600,
+        "count": 38861,
+        "errors": 1697,
+        "errorPct": 4.366845938087028,
+        "rps": 323.84166666666664,
+        "mean": 809.2683667430072,
+        "p90": 1701.0,
+        "p95": 1954.0,
+        "p99": 2347.0,
+        "max": 2826,
+        "maxThreads": 454,
+        "p95_by_label": {
+          "01_POST_login": 1908.0,
+          "02_GET_products": 1615.0,
+          "03_POST_checkout": 1736.2999999999993,
+          "04_GET_my_orders": 2261.0
+        }
+      },
+      {
+        "window": 5,
+        "from_s": 600,
+        "to_s": 720,
+        "count": 37155,
+        "errors": 5605,
+        "errorPct": 15.085452832727762,
+        "rps": 309.625,
+        "mean": 1028.6178979948863,
+        "p90": 2233.0,
+        "p95": 2466.0,
+        "p99": 3019.0,
+        "max": 3784,
+        "maxThreads": 500,
+        "p95_by_label": {
+          "01_POST_login": 2436.0,
+          "02_GET_products": 2016.0,
+          "03_POST_checkout": 2260.2999999999993,
+          "04_GET_my_orders": 2752.0
+        }
+      }
+    ]
+  },
+  "compare": {
+    "file": "HW05/runs/23120255_Stress_20261130_20261130T015156/html/statistics.json",
+    "max_rel_diff_pct": 2.4774540441480903e-06,
+    "labels_only_in_report": []
+  }
+}
