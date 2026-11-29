@@ -86,3 +86,24 @@ Mỗi lỗi được ghi ở đây **trước** khi sửa. Mỗi lần sửa là
     ```
 
 - Smoke sạch.
+
+## Thử âm – assertion `04_GET_my_orders` (JSONPath) phải Fail khi `orderId` sai
+
+- **Cách làm:**
+  - Bản sao `testplans/23120255_Smoke_20261125.jmx` được đặt trong thư mục tạm `HW05/_neg/` (có trong `.git/info/exclude`, không commit, đã xoá sau khi chạy).
+  - Trong bản sao, thay đúng 1 chỗ: `$[?(@.id == ${orderId})]` → `$[?(@.id == ${orderId}999)]`.
+  - Chạy bằng `run_scenario.ps1` (restart backend, không có `-Official`). Plan chính thức không bị sửa.
+- **Kết quả: assertion FAIL đúng kỳ vọng.**
+  - 549 mẫu, lỗi 2,19% (12 mẫu).
+  - Cả 12 mẫu lỗi đều là `04_GET_my_orders`; 12/12 mẫu my-orders Fail, 0 Pass.
+  - Mọi label khác 0 lỗi.
+- Trích jtl (2 mẫu my-orders đầu tiên):
+
+  ```
+  1795946583369,14,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-1,text,false,"JSONPath '$[?(@.id == 1999)]' is indefinite and the extracted Value is an empty Array. Please use an assertion value, to be sure to get a correct result. Expected value was ''",392,325,2,2,http://localhost:3000/api/orders/my-orders,14,0,0
+  1795946586673,12,04_GET_my_orders,200,OK,Smoke – smoke (2 VU) 1-2,text,false,"JSONPath '$[?(@.id == 2999)]' is indefinite and the extracted Value is an empty Array. Please use an assertion value, to be sure to get a correct result. Expected value was ''",392,325,2,2,http://localhost:3000/api/orders/my-orders,12,0,0
+  ```
+
+- **Ghi nhận:**
+  - JMeter 5.6.3 coi path lọc (indefinite) trả về mảng rỗng là Fail, kể cả khi không khai `EXPECTED_VALUE`. Vì vậy assertion không Pass giả khi đơn không có trong lịch sử.
+  - Ở lượt 4, khi `orderId` đúng, assertion Pass 12/12.
