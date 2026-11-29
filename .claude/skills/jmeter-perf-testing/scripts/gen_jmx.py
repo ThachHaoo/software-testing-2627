@@ -180,7 +180,11 @@ def sampler(r, asserts, auth_header, scale=1.0):
     # assertion có Ignore Status phải chạy TRƯỚC: nó đặt lại success = true, chạy sau sẽ che lỗi của assertion trước nó
     def _ign(a):
         return a.get("ignore_status", a["type"] == "code" and not str(a.get("equals", "")).startswith(("2", "3")))
-    ordered = sorted(asserts, key=lambda a: not _ign(a))
+    # cột failureMessage của jtl CSV = getFirstAssertionFailureMessage(): lấy thông báo KHÁC NULL đầu tiên, kể cả "".
+    # JSONPathAssertion đặt "" ngay cả khi Pass → mọi assertion đứng sau nó (vd Duration 2000 ms) Fail mà jtl ghi rỗng
+    # (Stress mở rộng HW05: 7302 mẫu lỗi, failureMessage trống). Response/Duration Assertion để null khi Pass → xếp
+    # trước, JSON xếp cuối. Còn hạn chế: ≥ 2 JSON assertion thì cái sau Fail vẫn bị che bởi cái trước Pass.
+    ordered = sorted(asserts, key=lambda a: (not _ign(a), a["type"] == "json"))
     kids += "".join(assertion(a, i) for i, a in enumerate(ordered))
     return el("HTTPSamplerProxy", "HttpTestSampleGui", "HTTPSamplerProxy", r["label"], props, kids)
 

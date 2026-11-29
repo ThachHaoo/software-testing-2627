@@ -96,6 +96,14 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - assertion **phải Fail** ở mọi mẫu, ghi kết quả và trích jtl vào nhật ký smoke, rồi xoá thư mục tạm;
   - nếu vẫn Pass thì dừng, báo lại; không tự đổi cách assert.
   - Ở JMeter 5.6.3, path lọc trả mảng rỗng tính là Fail.
+- **Bài học (HW05, Stress mở rộng): `failureMessage` trong jtl rỗng dù mẫu Fail.**
+  - Nguyên nhân không phải saveservice: `assertion_results_failure_message` mặc định đã bật.
+  - Cột này lấy từ `SampleResult.getFirstAssertionFailureMessage()`, là thông báo **khác null** đầu tiên theo thứ tự assertion, kể cả chuỗi `""`.
+  - `JSONPathAssertion` đặt `""` ngay cả khi Pass, nên Duration Assertion đứng sau nó Fail thì jtl vẫn ghi rỗng.
+  - `gen_jmx.py` nay xếp assertion theo thứ tự: Ignore Status → Response/Duration → JSON. Còn hạn chế: nếu có ≥ 2 JSON assertion, cái sau Fail vẫn bị che.
+  - Thử âm khi đổi harness: đặt Duration = 1 ms trong bản sao smoke → mọi mẫu Fail phải có `failureMessage` "The operation lasted too long…".
+  - Lượt cũ (jmx sinh trước bản vá): mẫu Fail có mã 2xx, `failureMessage` rỗng và `elapsed` > `fail_duration_ms` thì suy ra là Duration Assertion Fail. Ghi rõ đây là suy luận từ jtl.
+  - **Không sinh lại `.jmx` đã chạy chính thức** chỉ vì sửa thứ tự assertion: sha256 trong `RUN.md` sẽ không còn khớp.
 - Lỗi do plan (không phải do SUT) thì sửa `perf_plan.json`, sinh lại, ghi `review_log`.
 - Báo kết quả → dừng.
 
