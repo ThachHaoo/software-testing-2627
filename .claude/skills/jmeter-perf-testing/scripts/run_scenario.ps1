@@ -87,7 +87,9 @@ if (-not $NoRestart) {
 $jtl = Join-Path $run "$plan.jtl"
 $html = Join-Path $run 'html'
 $jargs = @($Heap -split ' ' | Where-Object { $_ }) + @('-jar', $jar, '-n', '-t', $Jmx, '-l', $jtl, '-e', '-o', $html,
-          '-j', (Join-Path $run 'jmeter.log'), '-Jjmeter.save.saveservice.output_format=csv')
+          '-j', (Join-Path $run 'jmeter.log'), '-Jjmeter.save.saveservice.output_format=csv',
+          # HTML report mặc định tính percentile trên 20000 mẫu CUỐI → -1 = mọi mẫu (bài học Stress HW05)
+          '-Jjmeter.reportgenerator.statistic_window=-1')
 $quoted = $jargs | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
 $os0 = Get-CimInstance Win32_OperatingSystem
 $freeStartMB = [Math]::Round($os0.FreePhysicalMemory / 1024)
