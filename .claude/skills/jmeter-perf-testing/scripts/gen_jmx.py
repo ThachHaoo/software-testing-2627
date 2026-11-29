@@ -31,6 +31,14 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 TYPES = {"smoke": "Smoke", "load": "Load", "stress": "Stress", "soak": "Soak", "spike": "Spike"}
+
+
+def ptype(plan, scen):
+    """Type trong tên plan: scenario chuẩn theo TYPES; scenario bổ sung (vd stress_ext) khai "type" trong scenario."""
+    t = plan["scenarios"][scen].get("type") or TYPES.get(scen)
+    if t not in TYPES.values():
+        raise SystemExit(f"scenarios.{scen}: thiếu/sai 'type' (một trong {list(TYPES.values())})")
+    return t
 LISTENERS = {  # type -> (guiclass, tên hiển thị)
     "summary": ("SummaryReport", "Summary Report"),
     "aggregate": ("StatVisualizer", "Aggregate Report"),
@@ -235,7 +243,7 @@ def listener(lst, plan_name):
 def build(plan, scen, date, jmx_dir, hw_dir):
     meta = plan["meta"]
     sc = plan["scenarios"][scen]
-    name = f"{meta['mssv']}_{TYPES[scen]}_{date}"
+    name = f"{meta['mssv']}_{ptype(plan, scen)}_{date}"
     data = {d["id"]: d for d in plan.get("data", [])}
     body = http_defaults(meta["base"]) + header_manager("Header JSON", {"Content-Type": "application/json"})
     for i, st in enumerate(plan.get("setup", []), 1):
@@ -246,7 +254,7 @@ def build(plan, scen, date, jmx_dir, hw_dir):
     main_csv = "".join(csv_dataset(d, jmx_dir, hw_dir) for d in plan.get("data", []) if d.get("scope", "main") == "main")
     for i, g in enumerate(sc["groups"], 1):
         label = g.get("name") or f"Nhóm {i}"
-        body += thread_group(f"{TYPES[scen]} – {label} ({g['threads']} VU)", g, main_csv + requests_tree(plan["workflow"], plan, sc.get("think_scale", 1.0)))
+        body += thread_group(f"{ptype(plan, scen)} – {label} ({g['threads']} VU)", g, main_csv + requests_tree(plan["workflow"], plan, sc.get("think_scale", 1.0)))
     lf = plan.get("lockout_flow") or {}
     if lf.get("enabled") and sc.get("lockout", True):
         d = data[lf["data"]]
@@ -269,7 +277,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan", type=Path)
     ap.add_argument("--date", required=True, help="YYYYMMDD = ngày chạy chính thức")
-    ap.add_argument("--scenario", action="append", choices=list(TYPES), help="mặc định: mọi scenario có trong plan")
+    ap.add_argument("--scenario", action="append", help="mặc định: mọi scenario có trong plan (cả scenario bổ sung có 'type')")
     ap.add_argument("--out", type=Path, help="thư mục .jmx (mặc định <hw-dir>/<meta.plan_dir|testplans>)")
     ap.add_argument("--hw-dir", type=Path)
     a = ap.parse_args()
@@ -279,7 +287,15 @@ def main():
     hw = a.hw_dir or a.plan.parent
     out = a.out or hw / plan["meta"].get("plan_dir", "testplans")
     out.mkdir(parents=True, exist_ok=True)
-    for scen in a.scenario or [k for k in TYPES if k in plan["scenarios"]]:
+    scens = a.scenario or [k for k in TYPES if k in plan["scenarios"]] + [k for k in plan["scenarios"] if k not in TYPES]
+    bad = [x for x in scens if x not in plan["scenarios"]]
+    if bad:
+        raise SystemExit(f"không có scenario {bad} trong plan")
+    names = [f"{plan['meta']['mssv']}_{ptype(plan, x)}_{a.date}" for x in scens]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise SystemExit(f"{dup}: nhiều scenario cùng Type và ngày sẽ ghi đè nhau – sinh riêng bằng --scenario")
+    for scen in scens:
         name, xml = build(plan, scen, a.date, out, hw)
         (out / f"{name}.jmx").write_text(xml, encoding="utf-8")
         print(f"ĐÃ SINH {out / (name + '.jmx')}")

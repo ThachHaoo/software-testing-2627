@@ -106,6 +106,7 @@ Scenario có thể tắt luồng này bằng `"lockout": false` (vd smoke, soak)
 
 - Stress dạng bậc thang: các group bắt đầu lệch nhau theo `delay_s` và cùng kết thúc.
 - Spike: một group nền chạy suốt lượt, cộng một group đột biến có `ramp_s` nhỏ, bắt đầu ở `delay_s`.
+- **Scenario bổ sung** (vd `stress_ext`, lượt mở rộng không thay lượt chính): khoá tuỳ ý, phải có `"type": "Smoke|Load|Stress|Soak|Spike"` (Type trong tên plan) và `listeners.<khoá>`. Sinh riêng bằng `gen_jmx.py --scenario <khoá> --date <ngày>`; gen_jmx từ chối nếu hai scenario cùng Type + ngày (ghi đè nhau). check_plan nhận scenario qua `TestPlan.comments` và chỉ *cảnh báo* nếu trùng listener với scenario chuẩn cùng Type.
 
 ## listeners.<scenario>
 

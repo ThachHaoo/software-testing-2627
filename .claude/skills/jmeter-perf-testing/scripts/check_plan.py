@@ -131,13 +131,18 @@ def check_jmx(plan, jdir):
     files = sorted(jdir.glob("*.jmx"))
     if not files:
         err(f"không có .jmx trong {jdir}")
-    main_gui, dates = {}, set()
+    main_gui, extra_gui, dates = {}, {}, set()
     for f in files:
         m = pat.match(f.stem)
         if not m:
             err(f"{f.name}: tên không đúng mẫu {meta['mssv']}_<Type>_YYYYMMDD")
             continue
         scen = rev[m.group(1)]
+        cm = re.search(r"– scenario (\S+)</stringProp>", f.read_text(encoding="utf-8"))
+        if cm and cm.group(1) in plan.get("scenarios", {}):
+            scen = cm.group(1)   # scenario bổ sung (vd stress_ext) cùng Type với scenario chuẩn
+        if plan.get("scenarios", {}).get(scen, {}).get("type", TYPES.get(scen)) != m.group(1):
+            err(f"{f.name}: Type trong tên ≠ type của scenario {scen}")
         dates.add(m.group(2))
         try:
             root = ET.parse(f).getroot()
@@ -167,6 +172,8 @@ def check_jmx(plan, jdir):
             err(f"{f.name}: listener {guis} ≠ listeners.{scen} {want}")
         if scen in MAIN:
             main_gui[scen] = set(guis)
+        elif scen not in TYPES:
+            extra_gui[scen] = (rev[m.group(1)], set(guis))
         # JMeter 5.6.3: scheduler=true mà duration rỗng/0 → "Invalid duration 0", Thread Group không khởi động (smoke S2)
         for t in list(root.iter("ThreadGroup")) + list(root.iter("SetupThreadGroup")):
             pr = {p.get("name"): (p.text or "") for p in t}
@@ -185,6 +192,10 @@ def check_jmx(plan, jdir):
             both = main_gui[sc[i]] & main_gui[sc[j]]
             if both:
                 err(f"{sc[i]} và {sc[j]} dùng chung listener {sorted(both)}")
+    for x, (base, g) in extra_gui.items():
+        if g & main_gui.get(base, set()):
+            warn(f"{x}: dùng chung listener {sorted(g & main_gui[base])} với {base} – chấp nhận vì là lượt bổ sung, "
+                 "không tính vào 3 plan chính")
     if len(dates) > 1:
         warn(f"các .jmx mang nhiều ngày khác nhau: {sorted(dates)} – YYYYMMDD phải là ngày chạy chính thức của từng plan")
 
