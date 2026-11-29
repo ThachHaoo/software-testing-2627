@@ -1,0 +1,589 @@
+{
+  "source": "HW05/runs/23120255_Soak_20261130_20261130T005330/23120255_Soak_20261130.jtl",
+  "rows": 280432,
+  "percentile_method": "commons-math legacy p(n+1)",
+  "statistics": {
+    "Total": {
+      "sampleCount": 280432,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 58.41688537684715,
+      "minResTime": 0,
+      "maxResTime": 1041,
+      "medianResTime": 21.0,
+      "pct1ResTime": 178.0,
+      "pct2ResTime": 236.0,
+      "pct3ResTime": 339.0,
+      "throughput": 310.5242876694733,
+      "receivedKBytesPerSec": 1040.1173017342778,
+      "sentKBytesPerSec": 89.5377861817373,
+      "start_ms": 1795974826279,
+      "end_ms": 1795975729371
+    },
+    "00_setup_register_lockout": {
+      "sampleCount": 20,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 13.8,
+      "minResTime": 5,
+      "maxResTime": 64,
+      "medianResTime": 12.0,
+      "pct1ResTime": 15.0,
+      "pct2ResTime": 61.54999999999997,
+      "pct3ResTime": 64.0,
+      "throughput": 55.09641873278237,
+      "receivedKBytesPerSec": 17.045454545454547,
+      "sentKBytesPerSec": 13.671875,
+      "start_ms": 1795974826279,
+      "end_ms": 1795974826642
+    },
+    "00_setup_register_user": {
+      "sampleCount": 400,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 5.6125,
+      "minResTime": 3,
+      "maxResTime": 64,
+      "medianResTime": 5.0,
+      "pct1ResTime": 8.0,
+      "pct2ResTime": 10.0,
+      "pct3ResTime": 15.990000000000009,
+      "throughput": 149.64459408903852,
+      "receivedKBytesPerSec": 46.44243359521137,
+      "sentKBytesPerSec": 37.47837167976057,
+      "start_ms": 1795974826279,
+      "end_ms": 1795974828952
+    },
+    "01_POST_login": {
+      "sampleCount": 70078,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 57.91759182625075,
+      "minResTime": 0,
+      "maxResTime": 1041,
+      "medianResTime": 20.0,
+      "pct1ResTime": 178.0,
+      "pct2ResTime": 237.0,
+      "pct3ResTime": 341.0,
+      "throughput": 77.88850333769764,
+      "receivedKBytesPerSec": 49.216469781777036,
+      "sentKBytesPerSec": 17.549942466603575,
+      "start_ms": 1795974829649,
+      "end_ms": 1795975729371
+    },
+    "02_GET_products": {
+      "sampleCount": 70040,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 56.1096087949743,
+      "minResTime": 0,
+      "maxResTime": 1020,
+      "medianResTime": 18.0,
+      "pct1ResTime": 176.0,
+      "pct2ResTime": 236.0,
+      "pct3ResTime": 339.0,
+      "throughput": 77.8894667952221,
+      "receivedKBytesPerSec": 94.16714833250485,
+      "sentKBytesPerSec": 12.170229186753453,
+      "start_ms": 1795974830147,
+      "end_ms": 1795975729370
+    },
+    "03_POST_checkout": {
+      "sampleCount": 69961,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 59.719257872243105,
+      "minResTime": 2,
+      "maxResTime": 1013,
+      "medianResTime": 22.0,
+      "pct1ResTime": 177.0,
+      "pct2ResTime": 235.0,
+      "pct3ResTime": 336.0,
+      "throughput": 77.86534474065847,
+      "receivedKBytesPerSec": 24.016687654495836,
+      "sentKBytesPerSec": 35.209932911870176,
+      "start_ms": 1795974830882,
+      "end_ms": 1795975729369
+    },
+    "04_GET_my_orders": {
+      "sampleCount": 69933,
+      "errorCount": 0,
+      "errorPct": 0.0,
+      "meanResTime": 60.23991534754694,
+      "minResTime": 0,
+      "maxResTime": 1014,
+      "medianResTime": 22.0,
+      "pct1ResTime": 181.0,
+      "pct2ResTime": 239.0,
+      "pct3ResTime": 340.0,
+      "throughput": 77.871535850771,
+      "receivedKBytesPerSec": 878.1793098004885,
+      "sentKBytesPerSec": 24.92743157685879,
+      "start_ms": 1795974831306,
+      "end_ms": 1795975729362
+    }
+  },
+  "timeline_per_minute": [
+    {
+      "minute": 0,
+      "count": 9982,
+      "errors": 0,
+      "mean": 5.074133440192346,
+      "p95": 13.0,
+      "maxThreads": 191
+    },
+    {
+      "minute": 1,
+      "count": 20986,
+      "errors": 0,
+      "mean": 8.238730582292957,
+      "p95": 23.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 2,
+      "count": 20767,
+      "errors": 0,
+      "mean": 13.194057880290845,
+      "p95": 45.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 3,
+      "count": 20944,
+      "errors": 0,
+      "mean": 10.805242551566081,
+      "p95": 29.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 4,
+      "count": 20845,
+      "errors": 0,
+      "mean": 13.191460781962101,
+      "p95": 40.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 5,
+      "count": 20597,
+      "errors": 0,
+      "mean": 20.372190124775454,
+      "p95": 60.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 6,
+      "count": 20582,
+      "errors": 0,
+      "mean": 19.799242056165582,
+      "p95": 54.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 7,
+      "count": 20576,
+      "errors": 0,
+      "mean": 21.489405132192847,
+      "p95": 58.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 8,
+      "count": 20066,
+      "errors": 0,
+      "mean": 36.633409747832154,
+      "p95": 118.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 9,
+      "count": 18933,
+      "errors": 0,
+      "mean": 71.86880050705118,
+      "p95": 185.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 10,
+      "count": 17980,
+      "errors": 0,
+      "mean": 102.1710233592881,
+      "p95": 254.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 11,
+      "count": 17666,
+      "errors": 0,
+      "mean": 118.16687422166875,
+      "p95": 279.65000000000146,
+      "maxThreads": 200
+    },
+    {
+      "minute": 12,
+      "count": 17343,
+      "errors": 0,
+      "mean": 129.31205673758865,
+      "p95": 299.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 13,
+      "count": 16446,
+      "errors": 0,
+      "mean": 165.57789128055455,
+      "p95": 324.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 14,
+      "count": 15987,
+      "errors": 0,
+      "mean": 186.40270219553386,
+      "p95": 368.0,
+      "maxThreads": 200
+    },
+    {
+      "minute": 15,
+      "count": 732,
+      "errors": 0,
+      "mean": 201.81967213114754,
+      "p95": 397.35,
+      "maxThreads": 200
+    }
+  ],
+  "top_errors": [],
+  "windows": {
+    "origin_ms": 1795974829649,
+    "window_s": 60,
+    "labels": [
+      "01_POST_login",
+      "02_GET_products",
+      "03_POST_checkout",
+      "04_GET_my_orders"
+    ],
+    "rows": [
+      {
+        "window": 0,
+        "from_s": 0,
+        "to_s": 60,
+        "count": 10733,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 178.88333333333333,
+        "mean": 5.259666449268611,
+        "p90": 11.0,
+        "p95": 14.0,
+        "p99": 22.0,
+        "max": 42,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 13.0,
+          "02_GET_products": 12.0,
+          "03_POST_checkout": 16.0,
+          "04_GET_my_orders": 12.0
+        }
+      },
+      {
+        "window": 1,
+        "from_s": 60,
+        "to_s": 120,
+        "count": 20989,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 349.81666666666666,
+        "mean": 8.328743627614465,
+        "p90": 18.0,
+        "p95": 23.0,
+        "p99": 36.0,
+        "max": 75,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 23.0,
+          "02_GET_products": 22.0,
+          "03_POST_checkout": 25.0,
+          "04_GET_my_orders": 21.0
+        }
+      },
+      {
+        "window": 2,
+        "from_s": 120,
+        "to_s": 180,
+        "count": 20768,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 346.1333333333333,
+        "mean": 13.286113251155625,
+        "p90": 31.0,
+        "p95": 45.0,
+        "p99": 73.0,
+        "max": 170,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 44.350000000000364,
+          "02_GET_products": 42.0,
+          "03_POST_checkout": 48.0,
+          "04_GET_my_orders": 44.0
+        }
+      },
+      {
+        "window": 3,
+        "from_s": 180,
+        "to_s": 240,
+        "count": 20924,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 348.73333333333335,
+        "mean": 11.043012808258458,
+        "p90": 24.0,
+        "p95": 30.0,
+        "p99": 48.0,
+        "max": 96,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 29.899999999999636,
+          "02_GET_products": 28.0,
+          "03_POST_checkout": 34.0,
+          "04_GET_my_orders": 30.0
+        }
+      },
+      {
+        "window": 4,
+        "from_s": 240,
+        "to_s": 300,
+        "count": 20852,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 347.53333333333336,
+        "mean": 13.14147323997698,
+        "p90": 29.0,
+        "p95": 39.0,
+        "p99": 61.470000000001164,
+        "max": 95,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 39.0,
+          "02_GET_products": 38.0,
+          "03_POST_checkout": 42.0,
+          "04_GET_my_orders": 38.0
+        }
+      },
+      {
+        "window": 5,
+        "from_s": 300,
+        "to_s": 360,
+        "count": 20595,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 343.25,
+        "mean": 20.615974751153193,
+        "p90": 46.0,
+        "p95": 60.0,
+        "p99": 103.0,
+        "max": 282,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 59.0,
+          "02_GET_products": 58.0,
+          "03_POST_checkout": 62.0,
+          "04_GET_my_orders": 59.0
+        }
+      },
+      {
+        "window": 6,
+        "from_s": 360,
+        "to_s": 420,
+        "count": 20562,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 342.7,
+        "mean": 20.305223227312517,
+        "p90": 44.0,
+        "p95": 56.0,
+        "p99": 84.0,
+        "max": 131,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 55.0,
+          "02_GET_products": 51.0,
+          "03_POST_checkout": 58.0,
+          "04_GET_my_orders": 58.0
+        }
+      },
+      {
+        "window": 7,
+        "from_s": 420,
+        "to_s": 480,
+        "count": 20577,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 342.95,
+        "mean": 21.48539631627545,
+        "p90": 48.0,
+        "p95": 58.0,
+        "p99": 77.0,
+        "max": 117,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 57.0,
+          "02_GET_products": 57.0,
+          "03_POST_checkout": 59.0,
+          "04_GET_my_orders": 60.0
+        }
+      },
+      {
+        "window": 8,
+        "from_s": 480,
+        "to_s": 540,
+        "count": 20004,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 333.4,
+        "mean": 38.474755048990204,
+        "p90": 94.0,
+        "p95": 123.0,
+        "p99": 170.0,
+        "max": 224,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 127.0,
+          "02_GET_products": 114.0,
+          "03_POST_checkout": 127.0,
+          "04_GET_my_orders": 126.0
+        }
+      },
+      {
+        "window": 9,
+        "from_s": 540,
+        "to_s": 600,
+        "count": 18896,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 314.93333333333334,
+        "mean": 73.80562023708721,
+        "p90": 161.0,
+        "p95": 189.0,
+        "p99": 235.0,
+        "max": 345,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 191.0,
+          "02_GET_products": 183.0,
+          "03_POST_checkout": 189.0,
+          "04_GET_my_orders": 192.94999999999982
+        }
+      },
+      {
+        "window": 10,
+        "from_s": 600,
+        "to_s": 660,
+        "count": 17943,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 299.05,
+        "mean": 103.9985509669509,
+        "p90": 220.0,
+        "p95": 258.0,
+        "p99": 314.0,
+        "max": 446,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 264.0,
+          "02_GET_products": 252.0,
+          "03_POST_checkout": 254.0,
+          "04_GET_my_orders": 262.0
+        }
+      },
+      {
+        "window": 11,
+        "from_s": 660,
+        "to_s": 720,
+        "count": 17604,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 293.4,
+        "mean": 118.71813224267213,
+        "p90": 237.0,
+        "p95": 282.0,
+        "p99": 360.90000000000146,
+        "max": 470,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 288.6999999999998,
+          "02_GET_products": 278.0,
+          "03_POST_checkout": 279.0,
+          "04_GET_my_orders": 281.25
+        }
+      },
+      {
+        "window": 12,
+        "from_s": 720,
+        "to_s": 780,
+        "count": 17326,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 288.76666666666665,
+        "mean": 130.4612143599215,
+        "p90": 250.0,
+        "p95": 297.0,
+        "p99": 386.72999999999956,
+        "max": 491,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 300.0,
+          "02_GET_products": 288.0,
+          "03_POST_checkout": 292.5500000000002,
+          "04_GET_my_orders": 303.0
+        }
+      },
+      {
+        "window": 13,
+        "from_s": 780,
+        "to_s": 840,
+        "count": 16419,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 273.65,
+        "mean": 167.11163895486936,
+        "p90": 288.0,
+        "p95": 331.0,
+        "p99": 500.59999999999854,
+        "max": 1041,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 335.0,
+          "02_GET_products": 331.0,
+          "03_POST_checkout": 331.0,
+          "04_GET_my_orders": 326.0
+        }
+      },
+      {
+        "window": 14,
+        "from_s": 840,
+        "to_s": 900,
+        "count": 15820,
+        "errors": 0,
+        "errorPct": 0.0,
+        "rps": 263.6666666666667,
+        "mean": 187.01257901390645,
+        "p90": 328.0,
+        "p95": 370.0,
+        "p99": 445.7900000000009,
+        "max": 602,
+        "maxThreads": 200,
+        "p95_by_label": {
+          "01_POST_login": 364.4000000000001,
+          "02_GET_products": 376.0,
+          "03_POST_checkout": 366.0,
+          "04_GET_my_orders": 374.0
+        }
+      }
+    ]
+  },
+  "compare": {
+    "file": "HW05/runs/23120255_Soak_20261130_20261130T005330/html/statistics.json",
+    "max_rel_diff_pct": 5.888720549500933e-13,
+    "labels_only_in_report": []
+  }
+}
