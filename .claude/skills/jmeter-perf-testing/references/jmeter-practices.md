@@ -49,6 +49,17 @@ Nguồn tham khảo: **QAInsights/perf-skills**, https://github.com/QAInsights/p
 - Trích số liệu từ jtl bằng script.
   - → skill này: `jtl_stats.py` tính percentile theo cách của JMeter và đối chiếu với `statistics.json` của HTML report.
 
+## 5. Bài học rút ra khi dùng skill (HW05, không lấy từ nguồn tham khảo)
+
+- **`delay_s` không đi kèm duration.**
+  - Thread Group chạy theo loops chỉ áp "Startup delay" khi bật scheduler.
+  - JMeter 5.6.3 không nhận duration rỗng/0 khi bật scheduler. TG đó không khởi động; `jmeter.log` ghi "Invalid duration 0".
+  - `gen_jmx.py` ghi duration trần 3600 s; `check_plan.py` từ chối `scheduler=true` khi duration ≤ 0.
+  - Smoke phải kiểm thời điểm TG bắt đầu trong jtl, không chỉ đếm % lỗi.
+- **Assertion tìm phần tử trong mảng JSON cần thử âm.**
+  - Đổi biến thành giá trị cố ý sai thì assertion phải Fail.
+  - Ở JMeter 5.6.3, JSONPath lọc (indefinite) trả mảng rỗng tính là Fail ("is indefinite and the extracted Value is an empty Array"), dù không khai giá trị kỳ vọng.
+
 ---
 
 ## Thông báo bản quyền (MIT) của nguồn tham khảo

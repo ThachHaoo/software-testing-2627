@@ -79,13 +79,23 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - CSV tồn tại;
   - tên đúng mẫu;
   - listener 3 plan chính khác nhau;
-  - có luồng lockout với user tách riêng.
+  - có luồng lockout với user tách riêng;
+  - Thread Group có `scheduler=true` thì `duration` > 0 (JMeter 5.6.3 báo "Invalid duration 0" và bỏ qua TG đó).
+- **Bài học (HW05, review SV):**
+  - `delay_s` của Thread Group chạy theo `loops` (không có `duration_s`) chỉ có hiệu lực khi bật scheduler. `gen_jmx.py` tự bật scheduler và ghi duration trần 3600 s.
+  - Sau khi sinh, kiểm XML: `ThreadGroup.delay` đúng giá trị, và jtl smoke cho thấy TG bắt đầu đúng lúc.
 - Không sửa `.jmx` bằng tay. Muốn đổi gì thì sửa `perf_plan.json` rồi sinh lại. Commit → dừng.
 
 ### 4 – Smoke (AI chạy được)
 
 - `run_scenario.ps1 -Jmx …Smoke….jmx -OutDir <hw-dir>/runs`, với 1–2 VU, khoảng 30 giây.
 - Kiểm assertion, token, dữ liệu CSV và đơn được tạo. `jtl_stats.py` lấy RT nền cho bước 2.
+- Kiểm **thời điểm** từng Thread Group trong jtl (vd luồng lockout bắt đầu sau `delay_s`). Thiếu hẳn mẫu của một TG thì đọc `jmeter.log`, tìm `ERROR`.
+- **Thử âm** cho assertion tìm trong mảng JSON (JSONPath lọc như `$[?(@.id == ${orderId})]`, hoặc chuỗi con):
+  - chép `.jmx` smoke vào thư mục chưa track, đổi biến thành giá trị cố ý sai (vd `${orderId}999`), chạy smoke;
+  - assertion **phải Fail** ở mọi mẫu, ghi kết quả và trích jtl vào nhật ký smoke, rồi xoá thư mục tạm;
+  - nếu vẫn Pass thì dừng, báo lại; không tự đổi cách assert.
+  - Ở JMeter 5.6.3, path lọc trả mảng rỗng tính là Fail.
 - Lỗi do plan (không phải do SUT) thì sửa `perf_plan.json`, sinh lại, ghi `review_log`.
 - Báo kết quả → dừng.
 
