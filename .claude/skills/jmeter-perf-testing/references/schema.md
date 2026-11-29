@@ -90,7 +90,7 @@ Mọi loại đều nhận thêm `name` và `message` (thông báo khi fail).
 |---|---|
 | `enabled` | Bật Thread Group "Lockout – user riêng, cố ý sai" |
 | `data` | id CSV có `scope: "lockout"`; **không chung user** với CSV chính (check_plan kiểm cột đầu) |
-| `threads`, `ramp_s`, `loops`, `delay_s`, `duration_s` | Như Thread Group |
+| `threads`, `ramp_s`, `loops`, `delay_s`, `duration_s` | Như Thread Group. Có `delay_s > 0` mà không có `duration_s`: `gen_jmx.py` vẫn bật scheduler (`ThreadGroup.delay` = `delay_s`, duration rỗng), loops quyết định lúc dừng |
 | `requests` | Chuỗi request cố ý sai, có assertion trong `assertions` |
 
 Scenario có thể tắt luồng này bằng `"lockout": false` (vd smoke, soak).

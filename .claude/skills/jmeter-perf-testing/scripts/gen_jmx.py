@@ -197,14 +197,17 @@ def requests_tree(reqs, plan, scale=1.0):
 def thread_group(name, g, children, setup=False):
     loops = g.get("loops", -1)
     dur = g.get("duration_s")
-    scheduler = dur is not None
-    lc = (f'<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" '
+    delay = g.get("delay_s", 0) or 0
+    # Scheduler bật khi có duration HOẶC có delay > 0. TG chạy theo loops (không duration) vẫn cần
+    # scheduler=true thì JMeter mới áp "Startup delay"; duration để rỗng → JMeter coi 0 = không giới hạn, loops quyết định.
+    scheduler = dur is not None or delay > 0
+    lc =(f'<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" '
           f'testclass="LoopController" testname="Loop Controller">{b("LoopController.continue_forever", False)}'
           f'{s("LoopController.loops", loops)}</elementProp>')
     props = [s("ThreadGroup.on_sample_error", g.get("on_error", "continue")), lc,
              s("ThreadGroup.num_threads", g["threads"]), s("ThreadGroup.ramp_time", g.get("ramp_s", 1)),
-             b("ThreadGroup.scheduler", scheduler), s("ThreadGroup.duration", dur if scheduler else ""),
-             s("ThreadGroup.delay", g.get("delay_s", 0) if scheduler else ""), b("ThreadGroup.same_user_on_next_iteration", True)]
+             b("ThreadGroup.scheduler", scheduler), s("ThreadGroup.duration", dur if dur is not None else ""),
+             s("ThreadGroup.delay", delay if scheduler else ""), b("ThreadGroup.same_user_on_next_iteration", True)]
     if setup:
         return el("SetupThreadGroup", "SetupThreadGroupGui", "SetupThreadGroup", name, props, children)
     return el("ThreadGroup", "ThreadGroupGui", "ThreadGroup", name, props, children)
