@@ -59,6 +59,7 @@ Xem `HW05/report_plan.md` mục d (SK, AS, G9, K6, VD, DL, HN, GR, CA).
 | SV = a | Soak 200 VU = 80% của bậc 5 (250 VU), vì bậc 6 (300 VU) của Stress đã bão hoà | 30/11 |
 | SE | Thêm lượt Stress mở rộng 250 → 500 VU (scenario `stress_ext`, +50 VU mỗi 120 s, 720 s, think ×0,25). Vượt trần A12 có chủ đích (A15); lượt bổ sung, không thay Stress chính | 30/11 |
 | HF | Thêm `html_full/` cho Load/Stress, sinh lại từ jtl gốc với `statistic_window=-1` (ngoại lệ của §6, theo lệnh). Từ nay `run_scenario.ps1` tự truyền cờ này | 30/11 |
+| GR | Không trùng workflow (đề §5): bạn Nguyễn Phúc Hoàng 23120264 chọn workflow A; em chọn workflow C. Nguồn: SV xác nhận 30/11 | 30/11 |
 
 Chi tiết LK (lockout và reset):
 
