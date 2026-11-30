@@ -2,6 +2,7 @@
 
     python tools/forms_hw05.py            # ghi file
     python tools/forms_hw05.py --check    # chỉ kiểm commit/đường dẫn trong form tồn tại, không ghi
+    python tools/forms_hw05.py --until <hash>  # mốc cắt AI-02: commit sau mốc gom 1 dòng, không chấm (mốc lưu trong AI-02)
 
 - Artifact = mỗi commit HW05 (git log từ mốc prompt log 2026-11-23 12:39). Phân loại AI / SV theo bảng AI, SV dưới đây;
   commit mới chưa có trong bảng: message có "SV" → SV, còn lại → AI (prompt = message, cần bổ sung tay vào bảng).
@@ -339,8 +340,29 @@ def old_cells():
     return keep
 
 
+AFTER = []  # commit sau mốc cắt (không thành hàng chấm)
+
+
+def until_hash():
+    """Mốc cắt AI-02: --until <hash>; không truyền → đọc lại dòng "Sau mốc `<hash>`" đã ghi trong AI-02 (giữ mốc giữa các lần chạy)."""
+    if "--until" in sys.argv:
+        return git("rev-parse", "--short=7", sys.argv[sys.argv.index("--until") + 1])
+    if AI02.exists():
+        m = re.search(r"^- Sau mốc `([0-9a-f]{7})`", AI02.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return None
+
+
 def build_rows():
     cs = commits()
+    u = until_hash()
+    if u:
+        cut = next((i for i, (h, _, _) in enumerate(cs) if h.startswith(u) or u.startswith(h)), None)
+        if cut is None:
+            raise SystemExit(f"mốc {u} không có trong git log từ {SINCE}")
+        AFTER[:] = [(u, cs[cut + 1:])]
+        cs = cs[:cut + 1]
     kinds = {h: kind(h, s) for h, _, s in cs}
     keep = old_cells()
     rows = []
@@ -369,6 +391,10 @@ def audit_lines(rows):
            "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         out.append(f"| {r['n']} | {r['d']} | `{r['h']}` | {esc(r['s'])} | {esc(r['prompt'])} | {esc(r['out'])} | {r['v']} | {r['why']} | {esc(r['fix'])} |")
+    if AFTER:
+        u, rest = AFTER[0]
+        hs = ", ".join(f"`{h}`" for h, _, _ in rest) or "chưa có"
+        out += ["", f"- Sau mốc `{u}`: các commit đóng gói (PDF, commit log, zip) – không chấm từng commit ({len(rest)} commit: {hs})."]
     return out
 
 
