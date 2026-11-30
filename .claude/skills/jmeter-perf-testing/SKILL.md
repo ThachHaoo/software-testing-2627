@@ -178,17 +178,29 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 ## Chế độ demo – quay video skill hoặc chạy thử
 
-- Copy `assets/example_plan.json` vào một thư mục chưa track (thêm thư mục đó vào `.git/info/exclude`).
-- Chạy lần lượt bước 3 → 4 → 7 với `--date` bất kỳ. Không chạm `perf_plan.json`, `testplans/` hay `runs/` chính thức.
-- Xong thì xoá thư mục đó.
+Hai kiểu. Cả hai làm trong thư mục chưa track (`D=<hw-dir>_demo` hoặc `<hw-dir>/_demo`, thêm vào `.git/info/exclude`, không sửa `.gitignore`), **không commit** (luật "mỗi bước một commit" không áp dụng), không chạm `perf_plan.json`, `testplans/`, `runs/` chính thức. Xong thì xoá thư mục đó và gỡ dòng exclude.
+
+**Lệnh giao demo phải ghi rõ nhóm endpoint bằng tên** (vd "auth: register/login/users-me", "read: products/categories", "transactional: cart/checkout/orders"), kèm scenario và tham số tải. Lệnh chỉ ghi mã (vd `DEMO=a`) mà skill/bài không định nghĩa thì **dừng, hỏi lại**, không tự đoán.
+
+### Kiểu A – nhanh (bước 3 → 4 → 7, plan ví dụ)
+
+- Copy `assets/example_plan.json` (chỉ `GET /api/products?search=`) vào `$D/perf_plan.json`, chạy bước 3 → 4 → 7 với `--date` bất kỳ.
 
 ```bash
-S=.claude/skills/jmeter-perf-testing/scripts; D=HW05/_demo
+S=.claude/skills/jmeter-perf-testing/scripts; D=HW05_demo
 mkdir -p $D && cp .claude/skills/jmeter-perf-testing/assets/example_plan.json $D/perf_plan.json
 python $S/gen_csv.py $D/perf_plan.json && python $S/gen_jmx.py $D/perf_plan.json --date 20261123 && python $S/check_plan.py $D/perf_plan.json
-powershell -ExecutionPolicy Bypass -File $S/run_scenario.ps1 -Jmx $D/testplans/23120255_Smoke_20261123.jmx -OutDir $D/runs
-python $S/jtl_stats.py $D/runs/<run>/23120255_Smoke_20261123.jtl --md $D/runs/<run>/stats_truth.md --compare $D/runs/<run>/html/statistics.json
+powershell -ExecutionPolicy Bypass -File $S/run_scenario.ps1 -Jmx $D/testplans/23120255_Smoke_20261123.jmx -OutDir $D/runs -StopBackend
+python $S/jtl_stats.py $D/runs/<run>/23120255_Smoke_20261123.jtl --md $D/runs/<run>/stats_truth.md --compare $D/runs/<run>/html/statistics.json --monitor $D/runs/<run>/monitor.csv
 ```
+
+### Kiểu B – E2E đủ bước 0 → 9 (plan tự viết theo nhóm endpoint của lệnh)
+
+- `<hw-dir>` = `$D`; mọi đường dẫn trong bảng đầu skill tính từ `$D` (vd `$D/notes/sut_recon.md`, `$D/appendix/ai-outputs/step1/`).
+- Bước của SV (5, phân loại ở 7–8): in "bỏ qua (demo)", không điền thay.
+- Phạm vi rút gọn (vd chỉ smoke + load): `check_plan.py --scenarios smoke,load`; bước 6 AI chạy lượt nhỏ **không** `-Official`.
+- Ghi mọi chỗ thiếu chỉ dẫn / lỗi script / phải đoán vào `$D/E2E_ISSUES.md` (bước, triệu chứng, file:dòng skill, cách vượt qua).
+- Kiểm cuối: `git status --short <hw-dir>/` **chụp trước khi bắt đầu** rồi so lại sau khi xong, không đòi "sạch tuyệt đối": hook Stop tự sinh lại `appendix/A_prompt_log.md` sau mỗi lượt nên file này có thể đã ở trạng thái M từ trước.
 
 ## Lệnh
 
