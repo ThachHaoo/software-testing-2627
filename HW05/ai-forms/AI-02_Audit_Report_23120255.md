@@ -164,8 +164,8 @@
 | 128 | 30/11/2026 19:32 | `ca851a0` | HW05: trích lại prompt log theo notes SV | Trích lại prompt log theo notes SV (0 khoá không khớp) · #180 | `HW05/appendix/A_prompt_log.md` | `VALID` | Sinh lại `A_prompt_log.md` đầy đủ ghi chú của sinh viên với 0 khóa bị lệch. | không có |
 | 129 | 30/11/2026 19:35 | `f8f18da` | HW05: forms sinh lại sau trích log theo notes SV (phân loại commit mới, #n lượt đang chạy) | Sinh lại forms sau trích log theo notes SV (phân loại commit mới, #n lượt đang chạy) · #180 | `HW05/23120255_HW05_Report.md`, `HW05/ai-forms/AI-02_Audit_Report_23120255.md`, `HW05/ai-forms/AI-03_Disclosure_Form_23120255.md` … (+1) | `VALID` | Sinh lại đồng bộ các biểu mẫu (AI-02, AI-03, AI-05) và báo cáo chính sau khi cập nhật prompt log theo ghi chú của sinh viên, phân loại đúng commit mới và giữ nguyên toàn bộ phần nội dung do sinh viên đã điền (`c1e72c7`). | [SV] `c1e72c7` HW05: SV viết AI-02; [AI] `fe7b3e1` HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict; [SV] `d3cc92b` HW05: SV sửa theo review AI |
 | 130 | 30/11/2026 19:47 | `c1e72c7` | HW05: SV viết AI-02 | — | — | — (SV làm, không thuộc phạm vi audit AI) | — | — |
-| 131 | 30/11/2026 19:53 | `05f588a` | HW05: prompt log trích lại (181 lượt, gồm lượt đang chạy) | HW05: prompt log trích lại (181 lượt, gồm lượt đang chạy) · #181 | — | `<SV chấm>` | `<SV viết>` | không có |
-| 132 | 30/11/2026 19:53 | `fe7b3e1` | HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict | HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict · #181 | `HW05/23120255_HW05_Report.md`, `HW05/ai-forms/AI-02_Audit_Report_23120255.md`, `HW05/ai-forms/AI-03_Disclosure_Form_23120255.md` … (+2) | `<SV chấm>` | `<SV viết>` | [SV] `d3cc92b` HW05: SV sửa theo review AI |
+| 131 | 30/11/2026 19:53 | `05f588a` | HW05: prompt log trích lại (181 lượt, gồm lượt đang chạy) | HW05: prompt log trích lại (181 lượt, gồm lượt đang chạy) · #181 | — | `VALID` | Trích xuất lại đầy đủ 181 lượt hội thoại (bao gồm lượt đang chạy) vào phụ lục prompt log chính xác, không có lỗi phát sinh sau đó. | không có |
+| 132 | 30/11/2026 19:53 | `fe7b3e1` | HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict | HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict · #181 | `HW05/23120255_HW05_Report.md`, `HW05/ai-forms/AI-02_Audit_Report_23120255.md`, `HW05/ai-forms/AI-03_Disclosure_Form_23120255.md` … (+2) | `VALID` | Bổ sung chính xác phần khai lỗi phiên thảo luận, cập nhật bảng đếm verdict và đồng bộ số liệu sang các biểu mẫu, báo cáo chính mà không làm mất phần nội dung của sinh viên (`d3cc92b`). | [SV] `d3cc92b` HW05: SV sửa theo review AI |
 | 133 | 30/11/2026 19:58 | `d3cc92b` | HW05: SV sửa theo review AI | — | — | — (SV làm, không thuộc phạm vi audit AI) | — | — |
 <!-- FORMS:audit:END -->
 
@@ -327,7 +327,16 @@ I use AI tools for the following tasks,
 
 ## 4. Kết luận chung
 
-`<SV viết: verdict tổng + lý do>`
+* **Verdict tổng thể:** **`VALID` có kiểm soát (không tin cậy mặc định — 100% đầu ra của AI đều qua bước rà soát, đối chiếu số liệu gốc và kiểm thử thực nghiệm trước khi sử dụng).**
+* **Tổng hợp kết quả rà soát:**
+  * Trên tổng số **94 commit AI** trong lịch sử git (`91` commit ban đầu cộng `3` commit bổ sung cuối phiên `f8f18da`, `05f588a`, `fe7b3e1`): có **62 `VALID`**, **31 `INCOMPLETE`** và **1 `INVALID`** (`969e982`).
+  * Trên **4 artifact AI không có commit** (`X1–X4`): có **2 `VALID`** (`X2`, `X4`) và **2 `INCOMPLETE`** (`X1`, `X3`).
+* **Lý do đánh giá:**
+  * **1 trường hợp `INVALID` duy nhất (`969e982`):** AI tự điền bảng cấu hình phần cứng `HW05/env/hardware.md` thay cho phần sinh viên phải tự đo đạc thực tế. Tệp này đã bị gỡ bỏ hoàn toàn ngay sau đó (`93d2135`) và thay bằng khung bảng trống (`8ce23f8`) để sinh viên tự đo và nhập dữ liệu (`ca7ae63`).
+  * **Các trường hợp `INCOMPLETE` tập trung ở hai nhóm chính:**
+    1. *Thiết kế, phân tích và tổng hợp ban đầu của AI:* Bản thiết kế workflow/tham số/test plan bước 1–3 (`88c7cf9`, `fa7cee5`, `25c7029`, `4bca95c`) còn thiếu assertion chặt chẽ cho `/api/orders/my-orders` (dùng substring thay vì `JSONPathAssertion`), tính sai lỗi cho mã lockout 4xx (`b8c96ad`) và thiếu `duration` đi kèm `delay_s` gây lỗi `Invalid duration 0` trên JMeter 5.6.3 (`968200b`, `96eed11`). Bản phân tích bước 7 (`5c55523`) mắc 3 sai lệch số liệu/diễn giải (`E1–E3`) được phát hiện khi đối chiếu với `stats_truth.md` và sửa trong `task2_review_sv.md`. Bản nháp kết luận §8 (`fcaeebf`) viết nhận định *"trần 1 nhân"* trái ngược với phát hiện `E3` và đã được sinh viên sửa trực tiếp ở `b2fe569`.
+    2. *Quá trình hoàn thiện Agent Skill qua 3 lượt chạy thử E2E (`1ac5eb3`, `a0c3134`, `d786e17`):* Làm lộ tổng cộng 26 điểm vướng kỹ thuật (`E1–E17`, `N1–N5`, `F1–F4`) cùng lỗi thứ tự assertion làm rỗng cột `failureMessage` trong `.jtl` (`91a8b44`) và lỗi `check_refs.py` báo nhầm 3/36 tham chiếu (`9705d37`, `1252fa9`). Tất cả các lỗi ảnh hưởng đến tính đúng đắn của dữ liệu đo đều đã được vá trước khi chạy chính thức hoặc trước khi đóng gói bàn giao.
+  * **Độ tin cậy của dữ liệu và sản phẩm cuối:** Toàn bộ các lượt chạy chính thức (Load, Stress, Soak, Spike, Stress mở rộng) đều do sinh viên trực tiếp thực thi trên máy cục bộ; các file báo cáo HTML đầy đủ (`html_full/`) được sinh từ `.jtl` gốc với `statistic_window=-1` khớp `0,00%` sai lệch so với `stats_truth.md`. Mọi phần nhận định, phân tích lỗi (`BUG-104`, `BUG-105`), phản biện Task 2 và thiết kế Task 3 trong báo cáo cuối đều do sinh viên tự viết hoặc duyệt sửa trước khi chốt.
 
 ## 5. AI Critique
 
