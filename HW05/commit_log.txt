@@ -1,0 +1,2051 @@
+Ghi chú (dữ kiện, đối chiếu git):
+- 3ebd8b9 "HW08: SV thêm nhận định vào kết luận Report": gõ nhầm tiền tố, đúng là HW05 (commit chạm HW05/).
+- 365b977 "HW02: SV cập nhật AI-02": gõ nhầm tiền tố, đúng là HW05.
+- 5d45bd9 "HW05: SV viết AI Critique": sửa nhầm file HW04 (không có trong log này vì không chạm HW05/); khôi phục HW04 ở 5610942.
+
+2dbc8d3 | 12:53 23/11/2026 | TonKnight | HW05: chuyển hook prompt log sang HW05
+A	HW05/appendix/A_prompt_log.md
+A	HW05/prompt_log_extra.toml
+A	HW05/prompt_log_notes.toml
+
+46d12b3 | 12:56 23/11/2026 | TonKnight | HW05: khảo sát SUT và môi trường
+A	HW05/notes/sut_recon.md
+
+b67caae | 13:20 23/11/2026 | TonKnight | HW05: chuyển notes/extra prompt log vào HW05/appendix
+R100	HW05/prompt_log_extra.toml	HW05/appendix/prompt_log_extra.toml
+R100	HW05/prompt_log_notes.toml	HW05/appendix/prompt_log_notes.toml
+
+bb89545 | 13:22 23/11/2026 | TonKnight | HW05: report_plan và dàn ý
+A	HW05/.gitattributes
+A	HW05/23120255_HW05_Report.md
+A	HW05/CLAUDE.md
+A	HW05/ai-forms/.gitkeep
+A	HW05/analysis/.gitkeep
+A	HW05/bugs/.gitkeep
+A	HW05/data/.gitkeep
+A	HW05/env/.gitkeep
+A	HW05/evidence/load/.gitkeep
+A	HW05/evidence/smoke/.gitkeep
+A	HW05/evidence/soak/.gitkeep
+A	HW05/evidence/spike/.gitkeep
+A	HW05/evidence/stress/.gitkeep
+A	HW05/report_plan.md
+A	HW05/reports/.gitkeep
+A	HW05/results/.gitkeep
+A	HW05/skills/.gitkeep
+A	HW05/testplans/.gitkeep
+
+5e9d58b | 13:25 23/11/2026 | TonKnight | HW05: thêm transcript phiên thảo luận p1
+M	HW05/appendix/A_prompt_log.md
+
+40103cd | 13:51 23/11/2026 | TonKnight | HW05: report_plan khai skill jmeter-perf-testing v1 và nguồn perf-skills
+M	HW05/report_plan.md
+
+c363be6 | 14:16 23/11/2026 | TonKnight | vá harness – bố cục runs/<plan>_<ts>/, -Official đánh dấu lượt chính thức, smoke export-ignore
+M	HW05/.gitattributes
+M	HW05/23120255_HW05_Report.md
+M	HW05/report_plan.md
+D	HW05/results/.gitkeep
+R100	HW05/reports/.gitkeep	HW05/runs/.gitkeep
+
+9f513fc | 14:16 23/11/2026 | TonKnight | vá harness – listener không ghi file, bằng chứng report view qua GUI Browse jtl
+M	HW05/report_plan.md
+
+5a93817 | 14:19 23/11/2026 | TonKnight | vá harness – giám sát CPU/RAM theo PID backend + JMeter ra monitor.csv (bỏ typeperf), RUN.md ghi heap + RAM trống
+M	HW05/CLAUDE.md
+M	HW05/report_plan.md
+
+88c7cf9 | 14:21 23/11/2026 | TonKnight | HW05 T1-1: AI thiết kế workflow (bản AI)
+A	HW05/appendix/ai-outputs/INDEX.md
+A	HW05/appendix/ai-outputs/step1/01_workflow_design.md
+A	HW05/appendix/ai-outputs/step1/lockout_users.csv
+A	HW05/appendix/ai-outputs/step1/orders.csv
+A	HW05/appendix/ai-outputs/step1/perf_plan.json
+A	HW05/appendix/ai-outputs/step1/users.csv
+D	HW05/data/.gitkeep
+A	HW05/data/lockout_users.csv
+A	HW05/data/orders.csv
+A	HW05/data/users.csv
+A	HW05/design/01_workflow_design.md
+A	HW05/perf_plan.json
+
+d47ce3a | 00:23 25/11/2026 | TonKnight | vá harness – think_scale theo scenario (nhân think time của workflow)
+M	HW05/report_plan.md
+
+fa7cee5 | 00:24 25/11/2026 | TonKnight | HW05 T1-2: AI chọn tham số kịch bản (bản AI)
+M	HW05/appendix/ai-outputs/INDEX.md
+A	HW05/appendix/ai-outputs/step2/02_scenarios.md
+A	HW05/appendix/ai-outputs/step2/perf_plan.json
+A	HW05/appendix/ai-outputs/step2/users.csv
+M	HW05/data/users.csv
+A	HW05/design/02_scenarios.md
+M	HW05/perf_plan.json
+
+25c7029 | 00:25 25/11/2026 | TonKnight | HW05 T1-3: sinh test plan (bản AI)
+M	HW05/appendix/ai-outputs/INDEX.md
+A	HW05/appendix/ai-outputs/step3/23120255_Load_20261125.jmx.txt
+A	HW05/appendix/ai-outputs/step3/23120255_Smoke_20261125.jmx.txt
+A	HW05/appendix/ai-outputs/step3/23120255_Soak_20261125.jmx.txt
+A	HW05/appendix/ai-outputs/step3/23120255_Spike_20261125.jmx.txt
+A	HW05/appendix/ai-outputs/step3/23120255_Stress_20261125.jmx.txt
+A	HW05/appendix/ai-outputs/step3/lockout_users.csv
+A	HW05/appendix/ai-outputs/step3/orders.csv
+A	HW05/appendix/ai-outputs/step3/users.csv
+D	HW05/testplans/.gitkeep
+A	HW05/testplans/23120255_Load_20261125.jmx
+A	HW05/testplans/23120255_Smoke_20261125.jmx
+A	HW05/testplans/23120255_Soak_20261125.jmx
+A	HW05/testplans/23120255_Spike_20261125.jmx
+A	HW05/testplans/23120255_Stress_20261125.jmx
+
+b8c96ad | 00:27 25/11/2026 | TonKnight | HW05 T1-4: sửa smoke – mẫu lockout 4xx bị tính lỗi (thêm ignore_status)
+A	HW05/design/04_smoke_log.md
+M	HW05/perf_plan.json
+M	HW05/testplans/23120255_Load_20261125.jmx
+M	HW05/testplans/23120255_Smoke_20261125.jmx
+M	HW05/testplans/23120255_Spike_20261125.jmx
+M	HW05/testplans/23120255_Stress_20261125.jmx
+
+e23abba | 00:29 25/11/2026 | TonKnight | HW05 T1-4: smoke sạch (lượt 2), nhật ký smoke
+M	HW05/design/04_smoke_log.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/23120255_Smoke_20261125.jtl
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/RUN.md
+R100	HW05/runs/.gitkeep	HW05/runs/23120255_Smoke_20261125_20261125T002509/backend.err.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/backend.out.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/dashboard.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/legends.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/customGraph.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/dashboard.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/graph.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/hashtable.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/index.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/html/statistics.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/jmeter.console.err.txt
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/jmeter.console.txt
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/jmeter.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/monitor.csv
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/stats_truth.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002509/stats_truth.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/23120255_Smoke_20261125.jtl
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/RUN.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/backend.err.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/backend.out.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/dashboard.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/legends.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/customGraph.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/dashboard.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/graph.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/hashtable.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/index.html
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/html/statistics.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/jmeter.console.err.txt
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/jmeter.console.txt
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/jmeter.log
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/monitor.csv
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/stats_truth.json
+A	HW05/runs/23120255_Smoke_20261125_20261125T002744/stats_truth.md
+
+91051ae | 12:04 25/11/2026 | TonKnight | HW05: SV viết review_sv.md
+A	HW05/design/review_sv.md
+
+9feaab7 | 12:10 25/11/2026 | TonKnight | HW05: đối chiếu dữ kiện review_sv
+A	HW05/design/review_check.md
+
+5d1920f | 12:16 25/11/2026 | TonKnight | HW05: SV sửa review_sv theo review_check
+M	HW05/design/review_sv.md
+
+cc44e92 | 12:26 25/11/2026 | TonKnight | HW05: SV sửa tiếp reviwe_sv
+M	HW05/design/review_sv.md
+
+90ccced | 16:44 29/11/2026 | TonKnight | HW05: SV sửa tiếp reviwe_sv
+M	HW05/design/review_sv.md
+
+f8dc7fa | 16:46 29/11/2026 | TonKnight | HW05: đối chiếu lần 2 review_sv
+M	HW05/design/review_check.md
+
+80cff7a | 16:50 29/11/2026 | TonKnight | HW05: SV sửa tiếp review_sv theo đối chiếu
+M	HW05/design/review_sv.md
+
+5ae5a11 | 16:54 29/11/2026 | TonKnight | HW05: SV sửa tiếp review_sv theo đối chiếu
+M	HW05/design/review_sv.md
+
+70619a1 | 16:55 29/11/2026 | TonKnight | HW05 T1-5: my-orders – Substring → JSONPathAssertion (review SV)
+M	HW05/perf_plan.json
+
+209702c | 16:56 29/11/2026 | TonKnight | HW05 T1-5: sửa theo review SV
+M	HW05/design/01_workflow_design.md
+M	HW05/design/02_scenarios.md
+M	HW05/perf_plan.json
+
+4bca95c | 16:57 29/11/2026 | TonKnight | HW05 T1-5: sinh lại 5 .jmx sau review SV (check_plan 0 lỗi)
+M	HW05/testplans/23120255_Load_20261125.jmx
+M	HW05/testplans/23120255_Smoke_20261125.jmx
+M	HW05/testplans/23120255_Soak_20261125.jmx
+M	HW05/testplans/23120255_Spike_20261125.jmx
+M	HW05/testplans/23120255_Stress_20261125.jmx
+
+96eed11 | 17:00 29/11/2026 | TonKnight | HW05 T1-5: sửa smoke – Invalid duration 0 ở Lockout TG (duration trần 3600 s, check_plan kiểm)
+M	HW05/design/04_smoke_log.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/23120255_Smoke_20261125.jtl
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/RUN.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/backend.err.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/backend.out.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/dashboard.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/legends.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/customGraph.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/dashboard.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/graph.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/hashtable.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/index.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/html/statistics.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/jmeter.console.err.txt
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/jmeter.console.txt
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/jmeter.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T165726/monitor.csv
+M	HW05/testplans/23120255_Load_20261125.jmx
+M	HW05/testplans/23120255_Smoke_20261125.jmx
+M	HW05/testplans/23120255_Spike_20261125.jmx
+M	HW05/testplans/23120255_Stress_20261125.jmx
+
+18d92ef | 17:04 29/11/2026 | TonKnight | HW05 T1-5: smoke sạch sau review SV (lượt 4, L1 ≈ 30,7 s)
+M	HW05/design/04_smoke_log.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/23120255_Smoke_20261125.jtl
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/RUN.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/backend.err.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/backend.out.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/dashboard.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/legends.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/customGraph.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/dashboard.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/graph.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/hashtable.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/index.html
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/html/statistics.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/jmeter.console.err.txt
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/jmeter.console.txt
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/jmeter.log
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/monitor.csv
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/stats_truth.json
+A	HW05/runs/23120255_Smoke_20261125_20261129T170033/stats_truth.md
+
+7cd6b72 | 17:04 29/11/2026 | TonKnight | HW05 T1-5: thử âm my-orders JSONPath (orderId sai → Fail 12/12)
+M	HW05/design/04_smoke_log.md
+
+e297c55 | 17:15 29/11/2026 | TonKnight | HW05: SV thêm vào Sửa theo reviwe
+M	HW05/design/review_sv.md
+
+53a55c5 | 23:09 29/11/2026 | TonKnight | HW05: test plan chính thức 20261129
+R099	HW05/testplans/23120255_Load_20261125.jmx	HW05/testplans/23120255_Load_20261129.jmx
+R099	HW05/testplans/23120255_Smoke_20261125.jmx	HW05/testplans/23120255_Smoke_20261129.jmx
+R099	HW05/testplans/23120255_Soak_20261125.jmx	HW05/testplans/23120255_Soak_20261129.jmx
+R099	HW05/testplans/23120255_Spike_20261125.jmx	HW05/testplans/23120255_Spike_20261129.jmx
+R099	HW05/testplans/23120255_Stress_20261125.jmx	HW05/testplans/23120255_Stress_20261129.jmx
+
+969e982 | 23:10 29/11/2026 | TonKnight | HW05: env/hardware.md bảng spec máy chạy
+A	HW05/env/hardware.md
+
+93d2135 | 23:12 29/11/2026 | TonKnight | HW05: gỡ env/hardware.md do AI sinh – SV tự viết bảng spec (§11)
+D	HW05/env/hardware.md
+
+8ce23f8 | 23:13 29/11/2026 | TonKnight | HW05: khung bảng env/hardware.md (ô trống, SV điền)
+A	HW05/env/hardware.md
+
+ca7ae63 | 23:22 29/11/2026 | TonKnight | HW05: SV điền bảng phần cứng
+A	HW05/env/dxdiag.png
+M	HW05/env/hardware.md
+
+1c2ead2 | 23:58 29/11/2026 | TonKnight | HW05 T1-6: chạy chính thức Load
+A	HW05/runs/23120255_Load_20261129_20261129T234328/23120255_Load_20261129.jtl
+A	HW05/runs/23120255_Load_20261129_20261129T234328/RUN.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/backend.err.log
+A	HW05/runs/23120255_Load_20261129_20261129T234328/backend.out.log
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/dashboard.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/legends.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/customGraph.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/dashboard.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/graph.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/hashtable.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/index.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html/statistics.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/jmeter.console.err.txt
+A	HW05/runs/23120255_Load_20261129_20261129T234328/jmeter.console.txt
+A	HW05/runs/23120255_Load_20261129_20261129T234328/jmeter.log
+A	HW05/runs/23120255_Load_20261129_20261129T234328/monitor.csv
+A	HW05/runs/23120255_Load_20261129_20261129T234328/stats_truth.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/stats_truth.md
+
+b287ae3 | 00:24 30/11/2026 | TonKnight | HW05 T1-6: chạy chính thức Stress
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/23120255_Stress_20261129.jtl
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/RUN.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/backend.err.log
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/backend.out.log
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/dashboard.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/legends.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/customGraph.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/dashboard.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/graph.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/hashtable.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/index.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html/statistics.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/jmeter.console.err.txt
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/jmeter.console.txt
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/jmeter.log
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/monitor.csv
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/stats_truth.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/stats_truth.md
+
+beb1e70 | 00:25 30/11/2026 | TonKnight | HW05 T1-6: html_full cho Load và Stress (sinh lại từ jtl gốc, statistic_window=-1; khớp stats_truth 0,00%)
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full.log
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/dashboard.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/legends.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/css/theme.blue.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/curvedLines.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/customGraph.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/dashboard.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/graph.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/hashtable.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/pages/OverTime.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/pages/Throughput.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/content/pages/icon-apache.png
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/index.html
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Load_20261129_20261129T234328/html_full/statistics.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full.log
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/dashboard.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/legends.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/css/theme.blue.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/curvedLines.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/customGraph.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/dashboard.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/graph.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/hashtable.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/pages/OverTime.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/pages/Throughput.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/content/pages/icon-apache.png
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/index.html
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Stress_20261129_20261130T000147/html_full/statistics.json
+
+ab0d377 | 00:25 30/11/2026 | TonKnight | HW05 T1-6: Soak 200 VU theo Stress chính thức; sinh lại Soak/Spike _20261130
+M	HW05/perf_plan.json
+M	HW05/report_plan.md
+R099	HW05/testplans/23120255_Soak_20261129.jmx	HW05/testplans/23120255_Soak_20261130.jmx
+R099	HW05/testplans/23120255_Spike_20261129.jmx	HW05/testplans/23120255_Spike_20261130.jmx
+
+c32a12e | 01:14 30/11/2026 | TonKnight | HW05 T1-6: chạy chính thức Soak
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/23120255_Soak_20261130.jtl
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/RUN.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/backend.err.log
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/backend.out.log
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/dashboard.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/legends.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/customGraph.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/dashboard.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/graph.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/hashtable.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/index.html
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/html/statistics.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/jmeter.console.err.txt
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/jmeter.console.txt
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/jmeter.log
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/monitor.csv
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/stats_truth.json
+A	HW05/runs/23120255_Soak_20261130_20261130T005330/stats_truth.md
+
+39ba054 | 01:38 30/11/2026 | TonKnight | HW05 T1-6: chạy chính thức Spike
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/23120255_Spike_20261130.jtl
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/RUN.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/backend.err.log
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/backend.out.log
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/dashboard.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/legends.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/customGraph.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/dashboard.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/graph.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/hashtable.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/index.html
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/html/statistics.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/jmeter.console.err.txt
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/jmeter.console.txt
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/jmeter.log
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/monitor.csv
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/stats_truth.json
+A	HW05/runs/23120255_Spike_20261130_20261130T012210/stats_truth.md
+
+bfc43cf | 01:45 30/11/2026 | TonKnight | HW05 T1-7: plan Stress mở rộng 250→500 VU
+M	HW05/perf_plan.json
+A	HW05/testplans/23120255_Stress_20261130.jmx
+
+68ed481 | 02:11 30/11/2026 | TonKnight | HW05 T1-7: chạy chính thức Stress mở rộng
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/23120255_Stress_20261130.jtl
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/RUN.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/backend.err.log
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/backend.out.log
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/dashboard.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/jquery-ui.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/jquery-ui.structure.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/jquery-ui.theme.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/legends.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/css/theme.blue.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/curvedLines.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/customGraph.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/dashboard-commons.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/dashboard.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/graph.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/hashtable.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/jquery-ui.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/jquery.cookie.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/jquery.numberformatter-1.2.3.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/js/jquery.tablesorter.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/pages/CustomsGraphs.html
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/pages/OverTime.html
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/pages/ResponseTimes.html
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/pages/Throughput.html
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/content/pages/icon-apache.png
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/index.html
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/README.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/API.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/Makefile
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/README.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/component.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/flot/package.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/jquery/bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/less/mixins.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/less/sb-admin-2.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/sbadmin2-1.0.7/less/variables.less
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/html/statistics.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/jmeter.console.err.txt
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/jmeter.console.txt
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/jmeter.log
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/monitor.csv
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/stats_truth.json
+A	HW05/runs/23120255_Stress_20261130_20261130T015156/stats_truth.md
+
+4d83729 | 02:25 30/11/2026 | TonKnight | HW05: prompt log sau các lượt chạy chính thức
+M	HW05/appendix/A_prompt_log.md
+
+ae48a97 | 02:35 30/11/2026 | TonKnight | HW05: ảnh report view (GUI Browse jtl)
+A	HW05/evidence/report_view/Load_AggregateReport.png
+A	HW05/evidence/report_view/Spike_ResponseTimeGraph.png
+A	HW05/evidence/report_view/Spike_ResultsTree.png
+A	HW05/evidence/report_view/StressMoRong_SummaryReport.png
+A	HW05/evidence/report_view/Stress_SummaryReport.png
+
+90272c9 | 02:43 30/11/2026 | TonKnight | HW05 report: Task 1 – dữ kiện từ repo (plan, tham số, stats_truth, cửa sổ, RAM/CPU, reset lockout); nhận định để SV viết
+M	HW05/23120255_HW05_Report.md
+
+1ee4d6b | 02:53 30/11/2026 | TonKnight | HW05: kết thúc session chạy chính thức – CLAUDE.md, report_plan, prompt log
+M	HW05/CLAUDE.md
+M	HW05/appendix/A_prompt_log.md
+M	HW05/report_plan.md
+
+5c55523 | 10:49 30/11/2026 | TonKnight | HW05 T2-7: AI phân tích kết quả (bản AI)
+A	HW05/analysis/07_ai_analysis.md
+M	HW05/appendix/ai-outputs/INDEX.md
+A	HW05/appendix/ai-outputs/step7/07_ai_analysis.md
+
+d365afb | 10:50 30/11/2026 | TonKnight | HW05 T2-8: AI đề xuất tối ưu (bản AI)
+A	HW05/analysis/08_ai_optimizations.md
+M	HW05/appendix/ai-outputs/INDEX.md
+A	HW05/appendix/ai-outputs/step8/08_ai_optimizations.md
+
+1e7cba7 | 11:35 30/11/2026 | TonKnight | HW05: AI dựng format task2_review_sv.md
+A	HW05/analysis/task2_review_sv.md
+
+8709b47 | 11:35 30/11/2026 | TonKnight | HW05: SV viết task2_review_sv.md
+M	HW05/analysis/task2_review_sv.md
+
+b75965c | 11:49 30/11/2026 | TonKnight | HW05: SV sửa task2_review_sv.md theo review của AI
+M	HW05/analysis/task2_review_sv.md
+
+4d8c2d0 | 11:57 30/11/2026 | TonKnight | HW05: SV sửa tiếp task2_review_sv.md theo review của AI
+M	HW05/analysis/task2_review_sv.md
+
+5ef2c0f | 12:02 30/11/2026 | TonKnight | HW05: SV lại sửa tiếp task2_review_sv.md theo review của AI
+M	HW05/analysis/task2_review_sv.md
+
+22a5a7b | 12:08 30/11/2026 | TonKnight | HW05: SV lại tiếp tục sửa task2_review_sv.md theo review của AI
+M	HW05/analysis/task2_review_sv.md
+
+7118988 | 13:02 30/11/2026 | TonKnight | HW05: AI dựng format task3_cpt_sv.md
+A	HW05/analysis/task3_cpt_sv.md
+
+61bc777 | 13:19 30/11/2026 | TonKnight | HW05: SV viết task3_cpt_sv.md
+M	HW05/analysis/task3_cpt_sv.md
+
+80680a0 | 13:23 30/11/2026 | TonKnight | HW05: SV update task3_cpt_sv.md
+M	HW05/analysis/task3_cpt_sv.md
+
+191df78 | 13:30 30/11/2026 | TonKnight | HW05: SV sửa task3_cpt_sv.md theo dữ kiện của AI
+M	HW05/analysis/task3_cpt_sv.md
+
+04d42c3 | 13:43 30/11/2026 | TonKnight | HW05: SV sửa tiếp task3_cpt_sv.md theo dữ kiện của AI
+M	HW05/analysis/task3_cpt_sv.md
+
+5b3fd36 | 13:46 30/11/2026 | TonKnight | HW05 T3: CC vẽ Mermaid theo bảng 2.1 của SV
+M	HW05/analysis/task3_cpt_sv.md
+
+0771dc8 | 13:54 30/11/2026 | TonKnight | HW05: chép nguyên văn Task 2, Task 3 của SV vào report (AI chép)
+M	HW05/23120255_HW05_Report.md
+
+c5c2d00 | 13:57 30/11/2026 | TonKnight | HW05: SV viết phần §1–§3 Report
+M	HW05/23120255_HW05_Report.md
+
+ac122ec | 14:13 30/11/2026 | TonKnight | HW05: Bổ sung các evidence cho task 1
+M	HW05/23120255_HW05_Report.md
+A	HW05/evidence/load/evidence_Load.png
+A	HW05/evidence/smoke/evidence_Smoke.png
+A	HW05/evidence/soak/evidence_Soak.png
+A	HW05/evidence/spike/evidence_Spike.png
+A	HW05/evidence/stress/evidence_Stress.png
+A	HW05/evidence/stress/evidence_StressMoRong.png
+
+51609d5 | 14:19 30/11/2026 | TonKnight | HW05: điền dữ kiện §1–§4 report (AI điền/chép)
+M	HW05/23120255_HW05_Report.md
+M	HW05/report_plan.md
+
+789b959 | 14:24 30/11/2026 | TonKnight | HW05: bổ sung nguồn phát hiện §3.11, sửa trích dẫn §2.1, ghi quyết định workflow
+M	HW05/23120255_HW05_Report.md
+M	HW05/CLAUDE.md
+
+f1dfb80 | 14:28 30/11/2026 | TonKnight | HW05: SV viết 3.11
+M	HW05/23120255_HW05_Report.md
+
+a9b4fc0 | 14:49 30/11/2026 | TonKnight | W05: AI dựng khung BUG-104, BUG-105
+A	HW05/bugs/BUG-104.md
+A	HW05/bugs/BUG-105.md
+
+8d37707 | 14:51 30/11/2026 | TonKnight | HW05: SV viết BUG
+M	HW05/bugs/BUG-104.md
+M	HW05/bugs/BUG-105.md
+
+20169f1 | 14:56 30/11/2026 | TonKnight | HW05: SV sửa BUG theo nhận định AI
+M	HW05/bugs/BUG-104.md
+M	HW05/bugs/BUG-105.md
+
+c0e94fb | 15:00 30/11/2026 | TonKnight | HW05: SV sửa BUG-104 theo nhận định AI
+M	HW05/bugs/BUG-104.md
+
+db1fa86 | 16:31 30/11/2026 | TonKnight | HW05: điền link 5 clip vào report
+M	HW05/23120255_HW05_Report.md
+
+60ea56a | 16:35 30/11/2026 | TonKnight | HW05: SV cập nhật BUG
+M	HW05/bugs/BUG-104.md
+M	HW05/bugs/BUG-105.md
+
+686d466 | 16:36 30/11/2026 | TonKnight | HW05: điền thời lượng clip §3.12 (SV cung cấp)
+M	HW05/23120255_HW05_Report.md
+
+1e9181f | 16:37 30/11/2026 | TonKnight | HW05: tạo issue BUG-104, BUG-105 từ file SV viết; điền §4 (AI chép)
+M	HW05/23120255_HW05_Report.md
+M	HW05/bugs/BUG-104.md
+M	HW05/bugs/BUG-105.md
+
+bd2ad89 | 16:41 30/11/2026 | TonKnight | HW05: thêm ảnh trang GitHub Issues §4
+M	HW05/23120255_HW05_Report.md
+A	HW05/bugs/github_issues_page.png
+
+1ac5eb3 | 16:55 30/11/2026 | TonKnight | HW05: lưu kết quả chạy thử E2E skill lần 1
+A	HW05/notes/skill_e2e_issues.md
+
+0f36af1 | 17:01 30/11/2026 | TonKnight | HW05: thêm trạng thái vá skill vào skill_e2e_issues, ghi chú hồi quy gen_jmx
+M	HW05/notes/skill_e2e_issues.md
+
+a0c3134 | 17:11 30/11/2026 | TonKnight | HW05: lưu kết quả chạy thử E2E skill lần 2
+A	HW05/notes/skill_e2e_issues_2.md
+
+96fdf57 | 17:14 30/11/2026 | TonKnight | HW05: cập nhật trạng thái vá E16, E17, N1–N5 trong skill_e2e_issues_2
+M	HW05/notes/skill_e2e_issues_2.md
+
+d786e17 | 17:52 30/11/2026 | TonKnight | HW05: lưu kết quả E2E lần 3 (lượt quay video)
+A	HW05/notes/skill_e2e_issues_3.md
+
+69aeecb | 17:57 30/11/2026 | TonKnight | HW05: cập nhật trạng thái vá F1–F4 và hồi quy trong skill_e2e_issues_3
+M	HW05/notes/skill_e2e_issues_3.md
+
+0f56450 | 18:00 30/11/2026 | TonKnight | HW05: điền §7 Agent Skill + link video skill
+M	HW05/23120255_HW05_Report.md
+M	HW05/report_plan.md
+
+5dc9870 | 18:13 30/11/2026 | TonKnight | HW05: chốt trạng thái cuối session (CLAUDE.md)
+M	HW05/CLAUDE.md
+
+fcaeebf | 18:21 30/11/2026 | TonKnight | HW05: AI nháp §8 Kết luận (SV duyệt)
+M	HW05/23120255_HW05_Report.md
+M	HW05/report_plan.md
+
+3ebd8b9 | 18:26 30/11/2026 | TonKnight | HW08: SV thêm nhận định vào kết luận Report
+M	HW05/23120255_HW05_Report.md
+
+b2fe569 | 18:29 30/11/2026 | TonKnight | HW05: SV sửa 2 điểm trong kết luận
+M	HW05/23120255_HW05_Report.md
+
+5d5c988 | 18:33 30/11/2026 | TonKnight | HW05: Sửa 3.9
+M	HW05/23120255_HW05_Report.md
+
+5610942 | 18:49 30/11/2026 | TonKnight | HW05: SV sửa AI Critique theo đề xuất AI
+M	HW05/23120255_HW05_Report.md
+
+6172dc2 | 19:02 30/11/2026 | TonKnight | HW05: AI-02 Audit – khung 1 hàng/commit, bản đóng băng, khai Audit (verdict/lý do chờ SV, #n chờ chốt log)
+A	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+d46422f | 19:02 30/11/2026 | TonKnight | HW05: AI-03 Disclosure – khung (số lượt/#n chờ chốt log)
+A	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+57292e3 | 19:02 30/11/2026 | TonKnight | HW05: AI-05 Privacy – tick mục có bằng chứng, mục cam kết để SV
+A	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+b2fa39a | 19:02 30/11/2026 | TonKnight | HW05: report §10 tóm tắt Audit, §11 Mandatory Disclosure (từ report_plan mục h)
+M	HW05/23120255_HW05_Report.md
+
+d5b36ed | 19:02 30/11/2026 | TonKnight | HW05: README – tự chấm (chờ SV), test summary, cấu trúc thư mục, cách chạy lại
+A	HW05/README.md
+
+89268d7 | 19:09 30/11/2026 | TonKnight | HW05: chép Agent Skill jmeter-perf-testing (snapshot @1252fa9) vào HW05/skills + VideoLinks; §7, README ghi đường dẫn
+M	HW05/23120255_HW05_Report.md
+M	HW05/README.md
+A	HW05/skills/README.md
+A	HW05/skills/VideoLinks.md
+A	HW05/skills/jmeter-perf-testing/SKILL.md
+A	HW05/skills/jmeter-perf-testing/assets/example_plan.json
+A	HW05/skills/jmeter-perf-testing/references/jmeter-practices.md
+A	HW05/skills/jmeter-perf-testing/references/schema.md
+A	HW05/skills/jmeter-perf-testing/scripts/check_plan.py
+A	HW05/skills/jmeter-perf-testing/scripts/check_refs.py
+A	HW05/skills/jmeter-perf-testing/scripts/freeze.py
+A	HW05/skills/jmeter-perf-testing/scripts/gen_csv.py
+A	HW05/skills/jmeter-perf-testing/scripts/gen_jmx.py
+A	HW05/skills/jmeter-perf-testing/scripts/jtl_stats.py
+A	HW05/skills/jmeter-perf-testing/scripts/render_md.py
+A	HW05/skills/jmeter-perf-testing/scripts/run_scenario.ps1
+
+f9c495e | 19:11 30/11/2026 | TonKnight | HW05: prompt log trích lại với transcript claude.ai p1 + p2 (179 lượt)
+M	HW05/appendix/A_prompt_log.md
+
+6c3bced | 19:11 30/11/2026 | TonKnight | HW05: report_plan mục h – thay dòng 'Dự kiến' bằng artifact AI theo git (R2)
+M	HW05/report_plan.md
+
+9f17435 | 19:17 30/11/2026 | TonKnight | HW05: AI-02 – điền #n (84 commit AI + X1–X4), số lượt 179, R1
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+91a4085 | 19:17 30/11/2026 | TonKnight | HW05: AI-03 – số lượt theo model/nguồn, #n lượt chính
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+1e609f9 | 19:17 30/11/2026 | TonKnight | HW05: AI-05 – số lượt prompt log
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+5e51d2b | 19:17 30/11/2026 | TonKnight | HW05: report §3.1 bảng bước + #n, §5.1 #n, §10 dải # và số lượt, §11 theo report_plan h mới
+M	HW05/23120255_HW05_Report.md
+
+bebd1ea | 19:28 30/11/2026 | TonKnight | HW05: SV viết prompt_log_notes
+M	HW05/appendix/prompt_log_notes.toml
+
+37068ed | 19:30 30/11/2026 | TonKnight | HW05: SV sửa prompt_log_notes.toml
+M	HW05/appendix/prompt_log_notes.toml
+
+a5574ee | 19:32 30/11/2026 | TonKnight | HW05: sửa khoá notes #99 (10:42#1 → 10:42, cú pháp; theo quyết định SV)
+M	HW05/appendix/prompt_log_notes.toml
+
+ca851a0 | 19:32 30/11/2026 | TonKnight | HW05: trích lại prompt log theo notes SV
+M	HW05/appendix/A_prompt_log.md
+
+f8f18da | 19:35 30/11/2026 | TonKnight | HW05: forms sinh lại sau trích log theo notes SV (phân loại commit mới, #n lượt đang chạy)
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+c1e72c7 | 19:47 30/11/2026 | TonKnight | HW05: SV viết AI-02
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+05f588a | 19:53 30/11/2026 | TonKnight | HW05: prompt log trích lại (181 lượt, gồm lượt đang chạy)
+M	HW05/appendix/A_prompt_log.md
+
+fe7b3e1 | 19:53 30/11/2026 | TonKnight | HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+d3cc92b | 19:58 30/11/2026 | TonKnight | HW05: SV sửa theo review AI
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+46d373c | 20:01 30/11/2026 | TonKnight | HW05: Chạy tool điền form
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+138b9de | 20:04 30/11/2026 | TonKnight | HW05: SV update AI-02
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+7bc5826 | 20:07 30/11/2026 | TonKnight | HW05: SV update 3.1 Report
+M	HW05/23120255_HW05_Report.md
+
+ca64e5d | 20:08 30/11/2026 | TonKnight | HW05: SV viết AI Audit Report trong Report
+M	HW05/23120255_HW05_Report.md
+
+bc04e19 | 20:09 30/11/2026 | TonKnight | HW05: SV thêm phần xem xét và sửa của Mandatory Closure
+M	HW05/23120255_HW05_Report.md
+
+9d172f7 | 20:13 30/11/2026 | TonKnight | HW05: SV tự chấm điểm
+M	HW05/23120255_HW05_Report.md
+M	HW05/README.md
+
+3e3c12c | 22:19 30/11/2026 | TonKnight | HW05: SV cập nhật AI-03
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+f1cbf36 | 22:21 30/11/2026 | TonKnight | HW05: SV cập nhật AI-05 và thêm chữ ký
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+A	HW05/ai-forms/signature.png
+
+d80369d | 22:28 30/11/2026 | TonKnight | HW05:  Cho tool cập nhật
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+b8e6588 | 22:36 30/11/2026 | TonKnight | HW05: khôi phục chữ SV bị forms_hw05.py ghi đè ở d80369d (AI chép nguyên văn từ f1cbf36: §3.1 bước 0/4, §10 verdict + dòng Bảng đủ, §11 SV xem xét và sửa; chép §11 vào report_plan mục h)
+M	HW05/23120255_HW05_Report.md
+M	HW05/report_plan.md
+
+aad5fbd | 22:41 30/11/2026 | TonKnight | HW05: AI-02 khai lỗi forms_hw05.py ghi đè ở d80369d (khôi phục b8e6588, vá 5424fb2), thêm hàng 46d373c, d80369d, b8e6588, 5424fb2
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+365b977 | 22:49 30/11/2026 | TonKnight | HW02: SV cập nhật AI-02
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+8909e0c | 22:49 30/11/2026 | TonKnight | HW05: SV cập nhật Audit Report của report
+M	HW05/23120255_HW05_Report.md
+
+ce38c3a | 22:51 30/11/2026 | TonKnight | HW05: SV cập nhật AI-02
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+e544125 | 22:52 30/11/2026 | TonKnight | HW05: SV bỏ các [...] dư trong AI-03 và AI-05
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+f0cccee | 22:53 30/11/2026 | TonKnight | HW05: SV cập nhật các ngày ký
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+df01432 | 23:02 30/11/2026 | TonKnight | HW05: loại html_full Load trùng html/ khỏi zip
+M	HW05/.gitattributes
+M	HW05/23120255_HW05_Report.md
+
+7614c68 | 23:03 30/11/2026 | TonKnight | HW05: nén ảnh evidence cho giới hạn 20 MB
+M	HW05/evidence/load/evidence_Load.png
+M	HW05/evidence/report_view/Load_AggregateReport.png
+M	HW05/evidence/report_view/Spike_ResponseTimeGraph.png
+M	HW05/evidence/report_view/Spike_ResultsTree.png
+M	HW05/evidence/report_view/StressMoRong_SummaryReport.png
+M	HW05/evidence/report_view/Stress_SummaryReport.png
+M	HW05/evidence/smoke/evidence_Smoke.png
+M	HW05/evidence/soak/evidence_Soak.png
+M	HW05/evidence/spike/evidence_Spike.png
+M	HW05/evidence/stress/evidence_Stress.png
+M	HW05/evidence/stress/evidence_StressMoRong.png
+
+a8c0951 | 23:04 30/11/2026 | TonKnight | HW05: report §10 dòng 'Bảng đủ' – số verdict theo SV đồng ý (54/41/1)
+M	HW05/23120255_HW05_Report.md
+
+6d6bfaf | 23:04 30/11/2026 | TonKnight | HW05: prompt log trích lại (lượt đang chạy)
+M	HW05/appendix/A_prompt_log.md
+
+d7b00cb | 23:05 30/11/2026 | TonKnight | HW05: forms sinh lại (phân loại 5 commit mới, đếm verdict 54/1/41)
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+d0aaac5 | 23:05 30/11/2026 | TonKnight | HW05: chèn ảnh chữ ký vào ô Chữ ký AI-02/03/05 (theo lệnh, chép dạng từ f1cbf36)
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+637e46f | 23:06 30/11/2026 | TonKnight | HW05: report_plan mục g điền dòng lỗi do AI (trỏ AI-02 nhóm d, e); forms sinh lại
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/report_plan.md
+
+a5aaec6 | 23:08 30/11/2026 | TonKnight | HW05: xuất PDF report (sơ đồ mermaid) + AI-02/03/05
+A	HW05/23120255_HW05_Report.pdf
+A	HW05/ai-forms/AI-02_Audit_Report_23120255.pdf
+A	HW05/ai-forms/AI-03_Disclosure_Form_23120255.pdf
+A	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
+
+50b7282 | 23:10 30/11/2026 | TonKnight | HW05: report_plan điền điểm (report §12), cấp độ AI 4, link repo, trạng thái theo ls 30/11
+M	HW05/report_plan.md
+
