@@ -6,3 +6,141 @@
 #   ["YYYY-MM-DD HH:MM"]                        một lượt (lượt thứ k cùng phút: "YYYY-MM-DD HH:MM#k")
 #   ["YYYY-MM-DD HH:MM .. YYYY-MM-DD HH:MM"]    mọi lượt trong khoảng, hai đầu tính cả (theo phút)
 # Khoá giờ đơn ưu tiên hơn khoá khoảng, ghi đè từng trường.
+# Lượt phiên thảo luận claude.ai (bản xuất không ghi model) – chỉ áp cho lượt claude.ai
+["2026-11-23 12:39 .. 2026-12-02 10:00"]
+nguon_luot    = "claude.ai"
+ghi_chu_model = "Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5."
+
+# 1. #1–#12 · Phân tích đề, khảo sát SUT, hook log, report_plan (2dbc8d3, 46d12b3, b67caae, bb89545, 5e9d58b)
+["2026-11-23 12:39 .. 2026-11-23 13:26"]
+section  = "Chuẩn bị: đề + khảo sát SUT"
+muc_dich = "Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md)."
+xu_ly    = "Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04."
+
+# 2. #13–#16 · Agent Skill v1 + vá harness (e07df0b, 76abedc, 40103cd, c363be6, 9f513fc, 5a93817)
+["2026-11-23 13:28 .. 2026-11-23 14:00"]
+section  = "Agent Skill v1"
+muc_dich = "Xây dựng Agent Skill jmeter-perf-testing (10 bước dựa trên perf_plan.json) cùng bộ harness chạy JMeter tự động, tham khảo có ghi nguồn MIT kiến thức JMeter từ repo QAInsights/perf-skills và chạy kiểm thử E2E trên kế hoạch mẫu."
+xu_ly    = "Kiểm tra độ lệch thống kê E2E (0,00% so với statistics.json); yêu cầu AI vá lỗi treo handle pipe/UTF-16 trong PowerShell, bỏ ghi CSV trùng ở listener và chuyển sang giám sát CPU/RAM theo đúng PID tiến trình."
+
+# 3. #17 · Bước 1 workflow (88c7cf9)
+["2026-11-23 14:15"]
+section  = "Task 1 – bước 1 workflow"
+muc_dich = "Chạy bước 1 của Agent Skill để AI phân tích chi tiết luồng nghiệp vụ, dữ liệu đầu vào, biến tương quan (correlation) và các điểm kiểm tra (assertion) cho Workflow C."
+xu_ly    = "Rà soát bản thiết kế 01_workflow_design.md đã đóng băng; quyết định cho AI chạy tiếp bước 2–4 để có số liệu Smoke thực tế trước khi thực hiện review tổng thể."
+
+# 4. #18–#21 · Bước 2–4: tham số, sinh plan, smoke (d47ce3a, fa7cee5, 25c7029, b8c96ad, e23abba)
+["2026-11-25 00:19 .. 2026-11-25 00:37"]
+section  = "Task 1 – bước 2–4 tham số, plan, smoke"
+muc_dich = "Cho AI chọn bộ tham số cho các kịch bản tải (Load, Stress, Soak, Spike), sinh các file test plan .jmx và chạy thử Smoke test để kiểm chứng kịch bản."
+xu_ly    = "Ghi nhận phát hiện lỗi S1 từ lượt chạy Smoke (80 mẫu lockout trả mã 401/403 bị JMeter mặc định đánh fail) và việc AI bổ sung cờ ignore_status; đóng phiên để chuyển sang bước sinh viên tự review."
+
+# 5. #22–#26 · Bước 5 SV review + đối chiếu (91051ae, 9feaab7, 5d1920f, cc44e92)
+["2026-11-25 11:15 .. 2026-11-25 12:27"]
+section  = "Task 1 – bước 5 review SV"
+muc_dich = "Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML."
+xu_ly    = "Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao)."
+
+# 6. #27–#35 · Đối chiếu lần 2, sửa theo review, smoke lại, thử âm (90ccced … e297c55). #27 là lượt CC không ghi model
+["2026-11-29 16:34 .. 2026-11-29 17:31"]
+section  = "Task 1 – bước 5 sửa theo review"
+muc_dich = "Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion."
+xu_ly    = "Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng."
+
+# Khoá đơn ghi đè lượt #27 không ghi model
+["2026-11-29 16:34"]
+ghi_chu_model = "Lượt khôi phục phiên làm việc (resume) trên Claude Code nên CLI không ghi kèm model tag; xác nhận sử dụng Claude Opus 5.5."
+
+# 7. #36–#46 · Tập dượt quay màn hình, kiểm tra HTML report & dọn thư mục nháp. #43 là lượt CC không ghi model
+["2026-11-29 18:25 .. 2026-11-29 19:52"]
+section  = "Task 1 – tập dượt quay màn hình & dọn nháp"
+muc_dich = "Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report."
+xu_ly    = "Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức."
+
+# Khoá đơn ghi đè lượt #43 bị ngắt ngang
+["2026-11-29 19:27"]
+ghi_chu_model = "Lượt chạy trên Claude Code bị người dùng ngắt ngang (interrupted) trước khi hoàn tất phản hồi nên không ghi model tag."
+xu_ly         = "Ngắt thao tác xóa file nháp đang dở để kiểm tra lại trạng thái khóa tiến trình ở lượt kế tiếp."
+
+# 8. #47–#59 · Plan chính thức 20261129, env/hardware.md (53a55c5, 969e982, 93d2135, 8ce23f8, ca7ae63)
+["2026-11-29 22:58 .. 2026-11-29 23:31"]
+section  = "Task 1 – chuẩn bị chạy chính thức"
+muc_dich = "Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải."
+xu_ly    = "Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi."
+
+# 9. #60–#83 · Chạy chính thức Load, Stress, Soak, Spike, Stress mở rộng + vá harness (1c2ead2 … 68ed481)
+["2026-11-29 23:57 .. 2026-11-30 02:15"]
+section  = "Task 1 – bước 6 chạy chính thức"
+muc_dich = "Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng."
+xu_ly    = "Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU)."
+
+# 10. #84–#97 · Vá failureMessage, ảnh report view, report Task 1, chốt session (91a8b44, 4d83729, ae48a97, 90272c9, 1ee4d6b)
+["2026-11-30 02:21 .. 2026-11-30 02:54"]
+section  = "Task 1 – report dữ kiện"
+muc_dich = "Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc."
+xu_ly    = "Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết."
+
+# 11. #98–#101 · Task 2 bước 7–8 (5c55523, d365afb). #98, #99 là lượt CC không ghi model
+["2026-11-30 10:41 .. 2026-11-30 10:51"]
+section  = "Task 2 – bước 7–8 AI phân tích, tối ưu"
+muc_dich = "Mở phiên làm việc mới cho Task 2, yêu cầu AI phân tích kết quả thực nghiệm của 5 lượt chạy (07_ai_analysis.md) và đề xuất các phương án tối ưu hóa hệ thống (08_ai_optimizations.md)."
+xu_ly    = "Kiểm tra tính toàn vẹn dữ liệu gốc trong runs/ bằng git diff trước khi đọc bản phân tích và 9 đề xuất tối ưu của AI."
+
+# Khoá đơn ghi đè lượt #98, #99 bị gián đoạn
+["2026-11-30 10:41 .. 2026-11-30 10:43"]
+ghi_chu_model = "Lượt khởi chạy bị gián đoạn trước khi tạo phản hồi trên Claude Code nên CLI không ghi model tag."
+xu_ly         = "Gửi lại đầy đủ prompt khởi chạy Task 2 ở lượt kế tiếp (#100) để AI thực thi trọn vẹn."
+
+# 12. #102–#107 · Khung + review Task 2, đối chiếu (1e7cba7 … 22a5a7b)
+["2026-11-30 10:55 .. 2026-11-30 12:08"]
+section  = "Task 2 – review SV"
+muc_dich = "Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện."
+xu_ly    = "Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính."
+
+# 13. #108–#116 · Task 3: khung, đối chiếu, Mermaid, chép report (7118988 … 0771dc8)
+["2026-11-30 12:55 .. 2026-11-30 13:52"]
+section  = "Task 3 – CPT"
+muc_dich = "Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính."
+xu_ly    = "Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân."
+
+# 14. #117–#124 · Report §1–§4 (c5c2d00, ac122ec, 51609d5, 789b959, f1dfb80)
+["2026-11-30 13:55 .. 2026-11-30 14:29"]
+section  = "Report §1–§4"
+muc_dich = "Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên)."
+xu_ly    = "Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu."
+
+# 15. #125–#131 · BUG-104/105: khung, đối chiếu, tạo issue (a9b4fc0 … c0e94fb)
+["2026-11-30 14:32 .. 2026-11-30 15:02"]
+section  = "Bug hiệu năng BUG-104, BUG-105"
+muc_dich = "Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues."
+xu_ly    = "Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm."
+
+# 16. #132–#139 · Link 5 clip, issue #317/#318, ảnh trang Issues (db1fa86 … bd2ad89)
+["2026-11-30 16:28 .. 2026-11-30 16:41"]
+section  = "Video Task 1 + issue"
+muc_dich = "Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo."
+xu_ly    = "Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản."
+
+# 17. #140–#156 · Agent Skill: 3 lượt chạy thử E2E, vá skill, quay video, §7 (1ac5eb3 … 0f56450)
+["2026-11-30 16:44 .. 2026-11-30 18:00"]
+section  = "Agent Skill – chạy thử E2E + video"
+muc_dich = "Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo."
+xu_ly    = "Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7."
+
+# 18. #157–#167 · Chuyển session, chốt CLAUDE.md (5dc9870). Các lượt CC 18:04, 18:06, 18:09 là cùng 1 lệnh dán 3 lần
+["2026-11-30 18:01 .. 2026-11-30 18:14"]
+section  = "Chuyển session"
+muc_dich = "Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI."
+xu_ly    = "Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3."
+
+# 19. #168–#177 · §8 Kết luận, §9 Critique (fcaeebf … 5610942)
+["2026-11-30 18:18 .. 2026-11-30 18:51"]
+section  = "Report §8–§9"
+muc_dich = "Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên)."
+xu_ly    = "Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan."
+
+# 20. #178– · Form AI, prompt log, đóng gói (để mở tới hạn nộp)
+["2026-11-30 18:54 .. 2026-12-02 10:00"]
+section  = "Form AI + đóng gói"
+muc_dich = "Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài."
+xu_ly    = "Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp."
