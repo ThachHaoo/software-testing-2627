@@ -9091,7 +9091,70 @@ Kiểm tham chiếu và số đều sạch. Commit từng file.
 
 ---
 
-## #179 | 19:08 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #179 | 19:07 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- AI-02: 111 commit tính từ 23/11 12:39: 76 do AI làm (mỗi hàng ghi <SV chấm>, <SV viết>, #[...]), 35 do SV làm. Thêm 18 hàng bản đóng băng và 4 việc AI làm không commit (X1–X4). Mục khai cho Audit chép nguyên văn report_plan g, g2 và CLAUDE.md §5c. Tỉ lệ VALID/INVALID/INCOMPLETE do tools/forms_hw05.py đếm; hiện 0/0/0, chờ chấm 76.
+- Ô chờ SV:
+  - verdict và lý do của 76 hàng AI-02 + X1–X4; §4 Kết luận chung;
+  - verdict 11 nhóm ở report §10;
+  - AI-03: cấp độ AI, ngày, model của lượt claude.ai, <SV bổ sung>; mục 5 là bản AI nháp chờ SV duyệt;
+  - AI-05: 7 mục cam kết [ ] (em tự xác nhận);
+  - README: 7 ô điểm <SV>; report_plan h "SV xem xét và sửa"; chữ ký ×3.
+- Ô chờ #n: cột #n cả 76 hàng AI-02 và 11 dòng §10; số lượt/dải # trong AI-03 (mục 1 và 4 lượt chính ở mục 3) và AI-05; §10 "[...] lượt". Log hiện có 74 lượt.
+- Kiểm:
+  - python tools/forms_hw05.py --check: mọi commit và đường dẫn trong forms, report, README đều tồn tại. Hai thư mục tạm _e2e/, _fmtest/ được miễn vì chỉ nằm trong đoạn chép nguyên văn report_plan.
+  - Số trong README đều có ở report hoặc stats_truth.
+  - Không còn số liệu HW04: chỉ còn 2 dòng nhắc HW04 trong mục khai chép nguyên văn report_plan g, là sự kiện của HW05.
+- Cần quyết định (không chặn):
+  - R1: 5 commit chạy chính thức (1c2ead2, b287ae3, c32a12e, 39ba054, 68ed481) xếp là SV làm (SV chạy, CC commit), có giữ thế không.
+  - R2: report_plan h còn dòng cũ "Dự kiến AI tạo bản đầu: 3 test plan…". Dòng này đã chép nguyên văn sang report §11 và AI-02 mục 3.6; cần sửa h trước rồi chạy lại script.
+- Bất thường:
+  - 3ebd8b9 message ghi "HW08" (commit của SV);
+  - HW05/skills/ vẫn rỗng;
+  - phải chạy lại forms_hw05.py trước khi nộp để thêm 5 commit sau cc78d0f vào AI-02 (bản hiện tại có cc78d0f nhưng vào bảng dưới dạng "chưa phân loại").
+- Commit: cc78d0f script · 6172dc2 AI-02 · d46422f AI-03 · 57292e3 AI-05 · b2fa39a report §10–§11 · d5b36ed README. Không amend, không push.
+===
+đã có conversation.json rồi, nó ở: "D:\HK7\Testing\Exercise\HW\zip\conversations-000/conversation.json"
+```
+
+**Output:**
+````
+Chạy được bước C rồi. Trước đó trả lời 2 câu hỏi và xử lý 1 việc quan trọng trong báo cáo.
+
+**Quyết định**
+- **R1, giữ "SV làm"**, nhưng ghi rõ ở cột ghi chú: "SV chạy lượt chính thức (H2), Claude Code commit kết quả". Lượt chạy là của anh, việc commit chỉ là thao tác.
+- **R2: cho Claude Code sửa dòng cũ trong `report_plan` mục h theo dữ kiện git** (thực tế là 6 test plan: Smoke, Load, Stress, Stress mở rộng, Soak, Spike). Theo skill, danh sách Mandatory Disclosure phải cập nhật mỗi khi AI làm thêm việc. Phần "SV xem xét và sửa" thì anh tự viết.
+
+**Việc quan trọng: `HW05/skills/` đang rỗng.** Zip tạo bằng `git archive … HW05`, nên `.claude/skills/` ở gốc repo **không nằm trong bài nộp**. Như vậy skill (10 điểm) sẽ không có trong zip. HW04 đã xử lý bằng cách chép skill vào `HW04/skills/`. Lệnh dưới đây làm tương tự.
+
+Lệnh, dán vào **session vừa làm bước B**:
+
+```
+NHIỆM VỤ C + sửa nhỏ. Quyết định SV: R1 giữ "SV làm" + ghi chú "SV chạy (H2), CC commit kết quả"; R2 sửa report_plan h theo dữ kiện git (6 test plan …), phần "SV xem xét và sửa" để nguyên.
+1. Chép snapshot .claude/skills/jmeter-perf-testing/ → HW05/skills/jmeter-perf-testing/ (ghi commit nguồn vào README trong thư mục); §7 report và README ghi thêm đường dẫn này. Commit riêng.
+2. Transcript claude.ai: đọc "D:\HK7\Testing\Exercise\HW\zip\conversations-000\conversation.json" bằng bộ đọc trong tools/extract_prompt_log.py (python -I). Lấy 2 hội thoại: p1 (bắt đầu 23/11 12:38, đã trích thử ở 5e9d58b) và p2 (bắt đầu 30/11 10:51, lượt đầu "Tiếp HW05 (CS423). Đọc claude/HW05_handoff.md…"). Không chắc uuid → DỪNG, liệt kê ứng viên. Ghi .transcripts/claude-ai_session_HW05_p1.json, _p2.json (không commit). Lượt cuối của p2 trong file xuất là lúc nào → báo.
+3. Trích lại A_prompt_log.md; đánh số chung theo thời gian. Lượt claude.ai: model "không rõ" (SV ghi Opus 5.5 trong notes). Báo khoá notes không khớp lượt nào.
+4. Chạy tools/forms_hw05.py: điền #n/dải # vào AI-02 (76 hàng + X1–X4 + 5 commit mới), §10, §3.1, §5.1, AI-03, AI-05, số lượt §10; sửa R1/R2; đếm lại.
+Kiểm: số lượt = dòng "Tổng" của log; không còn #[...]; --check sạch. Commit riêng từng việc (log, form). Không amend, không push.
+Báo cáo ≤ 8 dòng: số lượt (CC/claude.ai, không rõ model), giờ lượt cuối p2 trong file xuất, ô còn chờ SV, hash.
+```
+
+Hai lưu ý:
+- Báo cáo sẽ cho biết **giờ lượt cuối của p2 trong file xuất**. Các lượt sau giờ đó (kể cả đoạn này) chưa có trong log. Anh chọn một trong hai: xuất lại lần cuối ngay trước khi zip, hoặc ghi rõ trong AI-03 rằng log claude.ai dừng ở giờ đó.
+- Commit `3ebd8b9` ghi nhầm "HW08". Khi xuất commit log, anh thêm một dòng ghi chú là gõ nhầm.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #180 | 19:08 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9148,7 +9211,283 @@ Session Claude Code nghỉ từ 10:50 đến 13:45. Commit `1e7cba7` (11:35) và
 
 ---
 
-## #180 | 19:30 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #181 | 19:18 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Số lượt: 179, khớp dòng "Tổng" của log. Gồm 70 lượt Claude Code (66 Opus 5.5, 4 không ghi model: #27, #43, #98, #99) và 109 lượt claude.ai (p1 = 67248d51…, p2 = 29eeabae…). Tổng "không rõ model" là 113.
+  - Lượt p1 lúc 12:38:32 bị loại vì trước mốc since 12:39. Đó là nhánh bị bỏ; câu đó được gửi lại lúc 12:39 và là #1.
+  - File xuất thật tên conversations.json, không phải conversation.json như lệnh ghi.
+- Lượt cuối của p2 trong file xuất: người dùng gửi lúc 18:51 30/11, tin cuối của hội thoại lúc 18:52.
+- Khoá notes không khớp: 0, vì HW05/appendix/prompt_log_notes.toml chưa có khoá nào, chỉ có phần đầu file. Dòng xác nhận Opus 5.5 cho lượt claude.ai và lý do của 4 lượt CC không ghi model vẫn chưa có.
+- Kết quả kiểm:
+  - Forms, report, README không còn #[...]; forms_hw05.py --check báo sạch.
+  - Script đọc lại transcript và đối chiếu từng lượt với log, dừng nếu lệch.
+  - Bất thường đã xử lý: 3 commit khung (1e7cba7, 7118988, a9b4fc0) do claude.ai sinh, SV tự commit. Lúc đó session Claude Code không chạy, nên #n gán theo lượt claude.ai (#102, #108, #126); đã kiểm prompt từng lượt khớp.
+- R1, R2: 5 lượt chạy chính thức ghi "SV chạy (H2) … CC commit kết quả". Report_plan mục h thay dòng "Dự kiến" bằng danh sách artifact AI (perf_plan, 3 CSV, 6 test plan, file 07, file 08); dòng "SV xem xét và sửa" để nguyên.
+- Ô còn chờ SV:
+  - AI-02: Verdict và Lý do cho 84 commit AI + X1–X4 (tỉ lệ hiện 0/0/0, chờ chấm 88), §4 Kết luận chung.
+  - Report: verdict 11 nhóm ở §10, 2 ô <SV viết> ở §3.1, §12.
+  - AI-03: cấp độ AI, ngày, 2 ô notes.
+  - AI-05: 7 mục cam kết. README: 7 ô điểm. Report_plan mục h: dòng "SV xem xét và sửa". Chữ ký ×3.
+- Trước khi nộp: chạy lại forms_hw05.py để thêm 5 commit từ 3f993af trở đi vào AI-02.
+- Commit: 89268d7 chép skill · f9c495e log · 6c3bced report_plan h · 3f993af script · 9f17435 AI-02 · 91a4085 AI-03 · 1e609f9 AI-05 · 5e51d2b report. Không amend, không push.
+```
+
+**Output:**
+````
+Bước C xong, số liệu khớp: 179 lượt, gồm 70 lượt Claude Code và 109 lượt claude.ai (p1 + p2). Lệnh của em ghi sai tên file (`conversation.json`), nhưng Claude Code đã tự tìm đúng `conversations.json`. Ba commit khung do phiên thảo luận dựng và anh commit được gán theo lượt claude.ai. Cách gán đó đúng, vì lúc ấy không có session Claude Code nào đang chạy.
+
+Phần còn lại phần lớn là của anh. Em xếp theo thứ tự:
+
+**1. `prompt_log_notes.toml` (làm trước, vì script cần để trích lại)**
+- **Model của lượt claude.ai:** dùng một khoá khoảng phủ cả p1 và p2, ghi xác nhận Opus 5.5.
+- **Lý do cho 4 lượt Claude Code không ghi model (#27, #43, #98, #99):** anh nhớ nguyên nhân thì ghi đúng như vậy. #98 và #99 có thể là các lượt dán lệnh trùng hoặc bị chặn vì hết limit lúc 18:04–18:09; anh mở log xem nội dung lượt đó để xác nhận.
+- **Section cho các khoảng lượt** (Task 1, Task 2, Task 3, bug, demo skill, form…). Lệnh `extract_prompt_log.py --list --commits` sẽ gợi ý cách gom.
+
+**2. Chấm verdict trong AI-02 (88 hàng)**
+
+Đây là việc tốn thời gian nhất. Luật chấm theo skill:
+- **VALID:** dùng nguyên, không phải sửa.
+- **INCOMPLETE:** đúng một phần, phải sửa. Lý do phải nêu chỗ sai thật.
+- **INVALID:** bị loại bỏ, không dùng.
+- **Artifact đã có lỗi ghi trong Critique, trong mục "Khai cho Audit", hoặc có commit sửa vì lỗi AI thì không thể chấm VALID.**
+
+Những artifact đã có lỗi ghi lại (dữ kiện, không phải verdict hộ anh):
+
+| Artifact | Lỗi đã ghi |
+|---|---|
+| Bước 7 (07) | E1–E3 |
+| Test plan / perf_plan bước 1–3 | lỗi trong `design/review_sv.md` (5 dòng), sửa ở các commit "sửa theo review" |
+| Skill v1 và các bản trước mỗi bản vá | 26 điểm qua 3 lượt chạy thử E2E; lỗi failureMessage (`91a8b44`) |
+| Khung Task 2 (`1e7cba7`) | đánh số T1–T5 lệch với T1–T7 của 07 |
+| Câu nháp §2.1 (`51609d5`) | trích dẫn được sửa ở `789b959` |
+| Mermaid (`5b3fd36`) | node S11 bị rút gọn (anh quyết đây có phải lỗi không) |
+| check_refs (`9705d37`, `1252fa9`) | báo nhầm 3/36 |
+
+Nếu gần như toàn bộ là VALID thì đó là dấu hiệu chấm chưa kỹ. Chấm xong, anh chạy lại `forms_hw05.py` để đếm tỉ lệ.
+
+**3. Các ô ngắn**
+- **AI-03:** cấp độ AI là **Cấp 4** (mức của HW01–HW06); ngày; 2 ô notes; duyệt mục 5 (bản AI nháp).
+- **AI-05:** 7 mục cam kết, anh tự tick.
+- **Report:** verdict 11 nhóm ở §10; 2 ô `<SV viết>` ở §3.1; **§12 tự chấm 🔒**; ngày nộp và điểm ở đầu report.
+- **README:** 7 ô điểm, phải khớp §12.
+- **`report_plan` mục h:** dòng "SV xem xét và sửa".
+
+**4. Log claude.ai dừng ở 18:52 trong file xuất.** Các lượt sau giờ đó (làm form, bước C, đoạn này) chưa có trong log. Em khuyên **xuất lại lần cuối khi anh đã chấm xong**, ngay trước khi zip (mất khoảng 25 phút). Nếu không kịp, anh ghi rõ trong AI-03 rằng log claude.ai dừng lúc 18:52 30/11.
+
+**5. Đóng gói** (lệnh cho Claude Code, khi bước 1–4 xong)
+
+```
+NHIỆM VỤ: đóng gói HW05. SV đã chấm xong AI-02, điền §12/README/AI-03/AI-05 (còn "<SV" → DỪNG, liệt kê).
+1. (Nếu có file xuất mới) trích lại p1+p2 → log → forms_hw05.py (thêm commit mới vào AI-02, cập nhật số lượt/#n, đếm tỉ lệ verdict). --check sạch.
+2. Xuất PDF: report, AI-02, AI-03, AI-05 (tools/md2pdf.js); chèn tools/../signature.png nhỏ (vài chục KB) vào 3 form; mở kiểm PDF đọc được.
+3. Commit log mới nhất (tools/export_commit_log.ps1) – commit riêng để log có commit chốt; thêm dòng ghi chú 3ebd8b9 "HW08" là gõ nhầm.
+4. Rà soát theo skill hw-submission-audit (đủ form, không còn [...]/<SV/📝 hướng dẫn, số lượt khớp log/form/report, mỗi file ≤ 20 MB, ≤ 20 file trong zip, tên zip khớp điểm §12).
+5. git archive --format=zip -o 23120255_HW05_AI_Performance_<điểm>.zip HEAD HW05; đo dung lượng (< 20.000.000 byte); jtl lớn → nén theo SZ=a.
+Không push. Báo cáo ≤ 6 dòng: kết quả rà soát, dung lượng zip, hash.
+```
+
+Sau đó anh push, nộp Moodle và tag `hw05-submitted`.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #182 | 19:19 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Có thể gợi ý thêm để mình làm "prompt_log_notes.toml" được không
+```
+
+**Output:**
+````
+Em đã dựng sẵn khung `prompt_log_notes.toml` theo đúng định dạng HW04. Có 20 khoảng, cắt theo các mốc commit trong git, mỗi khoảng kèm số lượt `#n` và một dòng ghi chú dữ kiện (đã xảy ra gì, commit nào). Phần `section` em điền theo tên mục của report để Audit ghép được. **`muc_dich` và `xu_ly` để `<SV viết>`**, vì header của file ghi rõ "EM TỰ VIẾT".
+
+```toml
+# Lượt phiên thảo luận claude.ai (bản xuất không ghi model) – chỉ áp cho lượt claude.ai
+["2026-11-23 12:39 .. 2026-12-02 10:00"]
+nguon_luot    = "claude.ai"
+ghi_chu_model = "<SV viết: xác nhận model Opus 5.5 cho các lượt claude.ai>"
+
+# 1. #1–#12 · Phân tích đề, khảo sát SUT, hook log, report_plan (2dbc8d3, 46d12b3, b67caae, bb89545, 5e9d58b)
+["2026-11-23 12:39 .. 2026-11-23 13:26"]
+section  = "Chuẩn bị: đề + khảo sát SUT"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 2. #13–#16 · Agent Skill v1 + vá harness (e07df0b, 76abedc, 40103cd, c363be6, 9f513fc, 5a93817)
+["2026-11-23 13:28 .. 2026-11-23 14:00"]
+section  = "Agent Skill v1"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 3. #17 · Bước 1 workflow (88c7cf9)
+["2026-11-23 14:15"]
+section  = "Task 1 – bước 1 workflow"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 4. #18–#21 · Bước 2–4: tham số, sinh plan, smoke (d47ce3a, fa7cee5, 25c7029, b8c96ad, e23abba)
+["2026-11-25 00:19 .. 2026-11-25 00:37"]
+section  = "Task 1 – bước 2–4 tham số, plan, smoke"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 5. #22–#26 · Bước 5 SV review + đối chiếu (91051ae, 9feaab7, 5d1920f, cc44e92)
+["2026-11-25 11:15 .. 2026-11-25 12:27"]
+section  = "Task 1 – bước 5 review SV"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 6. #27–#35 · Đối chiếu lần 2, sửa theo review, smoke lại, thử âm (90ccced … e297c55). #27 là lượt CC không ghi model
+["2026-11-29 16:34 .. 2026-11-29 17:31"]
+section  = "Task 1 – bước 5 sửa theo review"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 7. #36–#46 · (không có commit trong khoảng; anh xem log để đặt tên). #43 là lượt CC không ghi model
+["2026-11-29 18:25 .. 2026-11-29 19:52"]
+section  = "<SV điền>"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 8. #47–#59 · Plan chính thức 20261129, env/hardware.md (53a55c5, 969e982, 93d2135, 8ce23f8, ca7ae63)
+["2026-11-29 22:58 .. 2026-11-29 23:31"]
+section  = "Task 1 – chuẩn bị chạy chính thức"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 9. #60–#83 · Chạy chính thức Load, Stress, Soak, Spike, Stress mở rộng + vá harness (1c2ead2 … 68ed481)
+["2026-11-29 23:57 .. 2026-11-30 02:15"]
+section  = "Task 1 – bước 6 chạy chính thức"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 10. #84–#97 · Vá failureMessage, ảnh report view, report Task 1, chốt session (91a8b44, 4d83729, ae48a97, 90272c9, 1ee4d6b)
+["2026-11-30 02:21 .. 2026-11-30 02:54"]
+section  = "Task 1 – report dữ kiện"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 11. #98–#101 · Task 2 bước 7–8 (5c55523, d365afb). #98, #99 là lượt CC không ghi model
+["2026-11-30 10:41 .. 2026-11-30 10:51"]
+section  = "Task 2 – bước 7–8 AI phân tích, tối ưu"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 12. #102–#107 · Khung + review Task 2, đối chiếu (1e7cba7 … 22a5a7b)
+["2026-11-30 10:55 .. 2026-11-30 12:08"]
+section  = "Task 2 – review SV"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 13. #108–#116 · Task 3: khung, đối chiếu, Mermaid, chép report (7118988 … 0771dc8)
+["2026-11-30 12:55 .. 2026-11-30 13:52"]
+section  = "Task 3 – CPT"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 14. #117–#124 · Report §1–§4 (c5c2d00, ac122ec, 51609d5, 789b959, f1dfb80)
+["2026-11-30 13:55 .. 2026-11-30 14:29"]
+section  = "Report §1–§4"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 15. #125–#131 · BUG-104/105: khung, đối chiếu, tạo issue (a9b4fc0 … c0e94fb)
+["2026-11-30 14:32 .. 2026-11-30 15:02"]
+section  = "Bug hiệu năng BUG-104, BUG-105"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 16. #132–#139 · Link 5 clip, issue #317/#318, ảnh trang Issues (db1fa86 … bd2ad89)
+["2026-11-30 16:28 .. 2026-11-30 16:41"]
+section  = "Video Task 1 + issue"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 17. #140–#156 · Agent Skill: 3 lượt chạy thử E2E, vá skill, quay video, §7 (1ac5eb3 … 0f56450)
+["2026-11-30 16:44 .. 2026-11-30 18:00"]
+section  = "Agent Skill – chạy thử E2E + video"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 18. #157–#167 · Chuyển session, chốt CLAUDE.md (5dc9870). Các lượt CC 18:04, 18:06, 18:09 là cùng 1 lệnh dán 3 lần
+["2026-11-30 18:01 .. 2026-11-30 18:14"]
+section  = "Chuyển session"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết: ghi lý do dán lại 3 lần (hết limit)>"
+
+# 19. #168–#177 · §8 Kết luận, §9 Critique (fcaeebf … 5610942)
+["2026-11-30 18:18 .. 2026-11-30 18:51"]
+section  = "Report §8–§9"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+
+# 20. #178– · Form AI, prompt log, đóng gói (để mở tới hạn nộp)
+["2026-11-30 18:54 .. 2026-12-02 10:00"]
+section  = "Form AI + đóng gói"
+muc_dich = "<SV viết>"
+xu_ly    = "<SV viết>"
+```
+
+Ba việc anh cần kiểm:
+1. **Bốn lượt Claude Code không ghi model** là #27 (16:34 29/11), #43 (19:32 29/11), #98 (10:41 30/11), #99 (10:42 30/11). Anh mở `A_prompt_log.md` xem từng lượt và ghi lý do bằng **khoá giờ đơn**, ví dụ `["2026-11-29 16:34"]` với `ghi_chu_model = "<lý do>"`. Khoá đơn sẽ ghi đè lên khoá khoảng.
+2. **Khoảng 7** (18:25–19:52 ngày 29/11) không có commit nào, nên em không đặt tên được. Anh xem nội dung các lượt trong log rồi tự đặt `section`.
+3. Báo cáo trước của Claude Code nói lượt dán trùng lúc 18:09 thuộc nhóm "không rõ model". Nhưng danh sách mới không còn lượt đó. Nếu trong log lượt 18:09 có output và có model thì không cần ghi gì thêm; nếu không, anh ghi lý do như ở điểm 1.
+
+Viết xong anh commit, rồi cho Claude Code chạy `extract_prompt_log.py` trích lại. Script sẽ cảnh báo nếu có khoá nào không khớp lượt nào.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #183 | 19:28 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+commit và push rồi nhé. Xem thấy oke thì gửi tôi lệnh chạy extract_prompt_log.py nhé
+```
+
+**Output:**
+````
+Gần ổn. Toàn bộ `muc_dich` và `xu_ly` đã được điền, không còn ô `<SV …>`. Còn 2 khoá giờ phải sửa trước khi chạy script:
+
+1. **`["2026-11-29 19:27"]` không khớp lượt nào.** Lượt Claude Code bị ngắt là **#43 lúc 19:32** (19:27 nằm giữa #41 lúc 19:25 và #42 lúc 19:31). Nếu để nguyên, script sẽ báo khoá không khớp và #43 không có lý do. Anh đổi thành `["2026-11-29 19:32"]`.
+2. **`["2026-11-30 10:41 .. 2026-11-30 10:43"]` phủ cả #100**, là lượt Opus 5.5 chạy bình thường. Khoá khoảng hẹp nhất được ưu tiên, nên #100 cũng sẽ nhận ghi chú "bị gián đoạn… không ghi model tag" và `xu_ly` "gửi lại ở lượt kế tiếp (#100)". Hai dòng đó sai với #100. Anh thay khoá khoảng bằng 2 khoá đơn:
+   - `["2026-11-30 10:41"]` cho #98;
+   - `["2026-11-30 10:42#1"]` cho #99 (lượt thứ nhất trong phút 10:42; #100 là lượt thứ hai).
+
+Hai khoá đơn này giữ nguyên nội dung `ghi_chu_model` và `xu_ly` anh đã viết.
+
+Sửa xong, commit và push, rồi dán lệnh này cho Claude Code:
+
+```
+NHIỆM VỤ: trích lại prompt log với notes SV vừa sửa (bebd1ea + commit sửa khoá).
+1. python -I tools/extract_prompt_log.py ".transcripts/*.jsonl" ".transcripts/claude-ai_session_HW05_p*.json" --since "2026-11-23 12:39" (đúng cú pháp script hiện dùng) → HW05/appendix/A_prompt_log.md.
+2. Báo cảnh báo khoá không khớp (phải = 0). Kiểm: #43, #98, #99 có ghi_chu_model; #100 KHÔNG có ghi chú gián đoạn; mọi lượt có section (không còn "[...]" ở tiêu đề lượt).
+3. Chạy lại tools/forms_hw05.py (section mới vào AI-02/§3.1 nếu có dùng) + --check.
+Không sửa tay log. Commit `HW05: trích lại prompt log theo notes SV` (+ commit form nếu đổi). Không amend, không push.
+Báo cáo ≤ 4 dòng: số lượt, số khoá không khớp, số lượt thiếu section, hash.
+```
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #184 | 19:30 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9176,7 +9515,141 @@ Log và forms đã khớp. Commit phần forms.
 
 ---
 
-## #181 | 19:50 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #185 | 19:35 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Lượt, khoá, section: log có 179 lượt, khớp dòng "Tổng". Không còn khoá nào không khớp, nhưng phải sửa 1 khoá trong notes của em: ["2026-11-30 10:42#1"] → ["2026-11-30 10:42"]. Với cú pháp script, lượt đầu trong một phút không có hậu tố #1. Chữ em viết giữ nguyên, sửa theo lựa chọn của em (a5574ee), cần khai Audit. Không lượt nào thiếu section. #43, #98, #99 đã có ghi chú model; #100 không có ghi chú gián đoạn.
+- Forms: forms_hw05.py chạy lại, --check báo sạch, không còn #[...]. AI-02/§3.1 không dùng section nên không đổi theo notes; chỉ phân loại thêm commit mới (AI-02 giờ 128 commit: 91 AI, 37 SV).
+- #180 – lượt chưa vào log: 2 commit của lượt này (a5574ee, ca851a0) ghi tạm #180, kèm chú thích "lượt đang chạy". Hook sẽ ghi lượt này vào log khi lượt kết thúc, chưa có section; cần thêm khoá notes cho #180 rồi trích lại trước khi nộp.
+- Commit: a5574ee sửa khoá notes · ca851a0 log · f8f18da forms. Không amend, không push.
+===
+push roi nhe
+```
+
+**Output:**
+```
+Ổn. Log có 179 lượt, 0 khoá không khớp, lượt nào cũng có section. #43, #98, #99 có ghi chú model, #100 không bị gắn nhầm.
+
+Khoá `#1` là **lỗi của em**. Script quy ước lượt đầu tiên trong một phút không có hậu tố, lượt thứ hai mới là `#2`. Claude Code đã tự sửa thành `["2026-11-30 10:42"]`. Theo quy trình, anh khai việc sửa này ở AI-02, mục "Khai cho Audit", cùng các lỗi khác của phiên thảo luận.
+
+**#180 không cần thêm khoá.** Khoá mở `["2026-11-30 18:54 .. 2026-12-02 10:00"]` (section "Form AI + đóng gói") đã phủ mọi lượt từ 18:54 tới hạn nộp. Khi trích lại, #180 và các lượt sau sẽ tự nhận section này. Bước trích lại cuối cùng đã nằm trong lệnh đóng gói.
+
+Việc còn lại đều là của anh, xong thì chạy lệnh đóng gói em gửi lúc trước:
+1. **Chấm AI-02:** 91 hàng AI cộng X1–X4. Lưu ý bảng artifact đã có lỗi ghi lại mà em gửi lúc trước; những hàng đó không được chấm VALID.
+2. **Report:** verdict 11 nhóm ở §10, 2 ô ở §3.1, §12 tự chấm, ngày nộp và điểm ở đầu report.
+3. **AI-03:** Cấp 4, ngày, 2 ô notes, duyệt mục 5. **AI-05:** 7 mục cam kết.
+4. **README:** 7 ô điểm, phải khớp §12. **`report_plan` mục h:** dòng "SV xem xét và sửa".
+5. **(Khuyến nghị)** Xuất lại dữ liệu claude.ai ngay trước khi đóng gói, để log có đủ các lượt sau 18:52.
+
+Chấm xong AI-02, anh push rồi gửi em. Em sẽ đối chiếu verdict với các lỗi đã ghi trong Critique và mục "Khai cho Audit", xem có hàng nào mâu thuẫn không.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #186 | 19:43 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Cho hỏi bảng artifact có ghi lỗi ở đâu nhỉ
+```
+
+**Output:**
+```
+Bảng đó em gửi trong tin nhắn lúc 19:18 (sau báo cáo bước C), ở mục "2. Chấm verdict trong AI-02". Em gửi lại, bổ sung thêm commit của artifact và commit sửa để anh dò từng hàng trong AI-02 cho dễ:
+
+| Artifact (commit trong AI-02) | Lỗi đã ghi | Commit sửa / bằng chứng |
+|---|---|---|
+| `5c55523` – bước 7 (07) | E1, E2, E3 | `task2_review_sv.md` |
+| `88c7cf9`, `fa7cee5`, `25c7029` – workflow, tham số, test plan (bản AI) | lỗi SV bắt ở bước 5: assertion my-orders dạng substring, … | `design/review_sv.md`; sửa ở `70619a1`, `209702c`, `4bca95c`, `96eed11` |
+| `25c7029` (smoke) | mẫu lockout 4xx bị tính là lỗi | `b8c96ad` |
+| `e07df0b` – skill v1 và các bản vá harness trước đó | lỗi lộ ra sau, được vá ở các commit "vá harness" kế tiếp; failureMessage | `91a8b44`, … |
+| `969e982` – `env/hardware.md` do AI sinh | AI sinh bảng spec máy, thuộc phần SV phải tự làm; **bị gỡ bỏ** | `93d2135` (gỡ), `8ce23f8` (khung trống) |
+| `b67caae` – chuyển notes/extra | lệnh đặt sai chỗ (lỗi phiên thảo luận) | mục "Khai cho Audit" |
+| Các commit skill trước mỗi lượt chạy thử E2E | 26 điểm (E1–E17, N1–N5, F1–F4) | `notes/skill_e2e_issues*.md`; vá ở `3e8f01a` … `1252fa9` |
+| `1e7cba7` – khung task2 | đánh số T1–T5 lệch với T1–T7 của 07 | mục "Khai cho Audit" |
+| `51609d5` – điền dữ kiện §1–§4 | câu nháp §2.1 trích lại nguồn; dòng "Hoàng chọn A" chưa có nguồn trong repo | `789b959` |
+| `5b3fd36` – Mermaid | node S11 rút gọn, thiếu "dưới ngưỡng" | anh quyết đây có phải lỗi không |
+| `9705d37` – check_refs | 1 mức chặn nhầm cả 07/08 | `1252fa9` (chia 2 mức) |
+| `1252fa9` | báo nhầm 3/36; làm ngoài lệnh | `skill_e2e_issues_3.md` |
+| `fcaeebf` – §8 nháp | "trần 1 nhân" ngược với E3 | anh sửa ở `b2fe569` |
+
+Cách đọc bảng theo luật chấm:
+- **Hàng bị loại hẳn** (như `969e982`) → **INVALID**.
+- **Hàng có lỗi nhưng được giữ và sửa** → **INCOMPLETE**. Lý do phải nêu đúng lỗi trong bảng.
+- **Hàng không có trong bảng và không có commit sửa** (ví dụ `d365afb` bước 8: review không tìm ra lỗi) → có thể **VALID**.
+- **Hàng "(AI chép)"** (chép nguyên văn đã kiểm từng ký tự, như `0771dc8`) → thường **VALID**.
+
+Phần việc làm ngoài lệnh (`d47ce3a` think_scale, `1252fa9`…) được khai ở mục "Khai cho Audit". Verdict của các hàng đó vẫn chấm theo chất lượng output.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #187 | 19:48 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Vừa viết xong AI-02, push rồi. Xem giúp tôi nhé
+```
+
+**Output:**
+````
+Anh chấm khá kỹ. Verdict khớp với các lỗi đã ghi trong Critique và các bảng lỗi:
+- 5c55523 (E1–E3): INCOMPLETE.
+- Bản AI ở bước 1–3: INCOMPLETE.
+- Các bản skill trước mỗi lần vá, X1 và X3 (F2): INCOMPLETE.
+- `969e982` (hardware.md): INVALID.
+- 08: VALID.
+- Các bản "(AI chép)" và form: VALID.
+
+Tỉ lệ cũng không nghiêng hẳn về VALID. Còn mấy điểm sau:
+
+1. **Hàng 3 `b67caae`: verdict và lý do không khớp nhau. Lỗi này do bảng em gửi.** Em ghi `b67caae` là "lệnh đặt sai chỗ", nhưng thực tế lỗi đặt sai chỗ nằm ở `2dbc8d3` (hàng 1, anh đã chấm INCOMPLETE đúng). `b67caae` là commit **sửa** lỗi đó. Lý do anh viết cũng chỉ mô tả việc sửa đúng, không nêu lỗi nào của chính commit này, mà theo luật thì INCOMPLETE phải nêu chỗ sai thật. Anh chọn: đổi thành VALID, hoặc ghi rõ lỗi riêng của nó nếu có.
+2. **§4 "Kết luận chung"** vẫn còn `<SV viết: verdict tổng + lý do>`.
+3. **Mục "Khai cho Audit" thiếu các lỗi của phiên thảo luận hôm nay.** Hiện mục này chỉ chép từ `report_plan` g/g2 và `CLAUDE.md` 5c, nên không có lỗi DEMO, mục 7, đường dẫn `review_sv`… Trong khi đó, Critique §9 của anh **có nhắc** lỗi thiếu định nghĩa DEMO và sai đường dẫn `review_sv.md`. Critique và Audit phải khớp nhau. Lệnh bổ sung ở cuối tin này.
+4. Hàng 32 `7cd6b72` dùng chữ "**chứng minh**". Một lượt thử âm chỉ "cho thấy" assertion bắt được lỗi.
+5. Bảng tỉ lệ vẫn ghi 0/0/0. Chạy lại `forms_hw05.py` để đếm. Lệnh dưới đã gộp bước này.
+
+Lệnh cho Claude Code. Đây là danh sách dữ kiện từ handoff, Claude Code chỉ ghi vào mục khai:
+
+```
+NHIỆM VỤ: bổ sung "Khai cho Audit" AI-02 (lỗi phiên thảo luận 30/11, dữ kiện) + đếm lại verdict.
+1. AI-02 mục Khai cho Audit, thêm nhóm "Phiên thảo luận (claude.ai) – 30/11", mỗi dòng 1 dữ kiện:
+   - khung task2_review_sv (1e7cba7) đánh số ngưỡng T1–T5 theo báo cáo CC, lệch T1–T7 của 07;
+   - lệnh chép report bỏ sót task3 mục 7 (CC dừng hỏi, SV chọn cuối 6.4);
+   - nói nhầm §1–§4 còn <SV viết> (dựa ghi chú cũ, không kiểm repo; SV phản bác);
+   - lệnh ghi sai đường dẫn analysis/review_sv.md (đúng: design/);
+   - đưa dòng "Hoàng chọn workflow A" vào lệnh khi repo chưa có nguồn (SV xác nhận sau, 789b959);
+   - kết luận sai trích dẫn sut_recon §7 lệch (thực ra đúng, dòng 85);
+   - lệnh chạy thử E2E lần 1 thiếu định nghĩa nhóm DEMO → CC chạy nhóm auth;
+   - lệnh ghi sai tên file conversation.json (đúng: conversations.json);
+   - khoá notes "10:42#1" sai cú pháp (a5574ee);
+   - bảng lỗi gửi SV gán nhầm b67caae là commit lỗi (lỗi ở 2dbc8d3).
+2. Chạy tools/forms_hw05.py (đếm tỉ lệ) + --check. Không sửa Verdict/Lý do của SV.
+Commit `HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict`. Không amend, không push.
+Báo cáo ≤ 3 dòng: tỉ lệ VALID/INVALID/INCOMPLETE, hash.
+```
+
+Sau đó anh sửa hàng 3, viết §4, rồi làm tiếp các phần còn lại: §10, §3.1, §12, AI-03, AI-05, README, `report_plan` h. Xong các phần đó thì chạy lệnh đóng gói.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #188 | 19:50 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9212,7 +9685,252 @@ Sửa xong regex. Chạy lại, so verdict trước/sau để chắc không mấ
 
 ---
 
-## #182 | 22:35 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #189 | 19:54 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Tỉ lệ verdict: 91 commit AI có verdict: VALID 50 (55%), INVALID 1 (1%), INCOMPLETE 40 (44%). Tính cả X1–X4 (95 artifact): VALID 52, INVALID 1, INCOMPLETE 42. Không ô Verdict/Lý do nào của em bị thay đổi; đã đối chiếu với bản trước khi chạy.
+- Còn 1 ô chờ em chấm: hàng f8f18da (sinh lại forms). Trước đây script xếp nhầm commit này là "SV làm" nên chưa có ô chấm; giờ đã chuyển về commit AI. Mục khai lỗi đã thêm nhóm "d. Phiên thảo luận (claude.ai) – 30/11" gồm đủ 10 dòng; --check báo sạch.
+- Commit: 05f588a log (181 lượt, gồm cả lượt này; mọi lượt đều có section) · fe7b3e1 HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict. Commit log là thêm ngoài lệnh, để số lượt trong forms khớp log. Không amend, không push.
+===
+sửa hàng 3 là hàng nào nhỉ?
+```
+
+**Output:**
+```
+Hàng 3 nằm trong bảng artifact chính của `ai-forms/AI-02_Audit_Report_23120255.md`, có cột đầu là `3` và commit `b67caae` (message "HW05: chuyển notes/extra prompt log vào HW05/appendix"). Hiện hàng đó ghi:
+
+- **Verdict:** `INCOMPLETE`
+- **Lý do:** "Khắc phục sự cố đặt sai chỗ `notes/extra` ở lệnh trước (`2dbc8d3`) bằng cách dời về `HW05/appendix/` (đã khai ở mục "Khai cho Audit")."
+
+Lý do này chỉ mô tả một lần sửa đúng, không nêu chỗ sai nào của chính `b67caae`. Lỗi đặt sai chỗ là của `2dbc8d3` (hàng 1), và anh đã chấm hàng đó INCOMPLETE. Anh chọn một trong hai cách:
+- đổi Verdict hàng 3 thành **VALID**, lý do giữ nguyên ý "sửa đúng lỗi của `2dbc8d3`";
+- giữ INCOMPLETE và viết lại lý do, nêu đúng lỗi riêng của `b67caae` (nếu có).
+
+Anh tìm nhanh trong file bằng chuỗi `` `b67caae` | HW05: chuyển notes/extra ``.
+
+Báo cáo vừa rồi còn một việc cho anh:
+- **Hàng `f8f18da`** (Claude Code sinh lại forms) giờ đã có ô chấm. Commit này chạy lại script sau khi trích log, không có lỗi ghi nhận.
+
+Commit log `05f588a` là việc Claude Code tự làm thêm ngoài lệnh, nhưng hợp lý: số lượt trong forms cần khớp log (giờ là 181). Việc này không cần khai riêng vì nó chỉ trích log bằng script.
+
+Sau khi sửa hai hàng trên, chạy lại `forms_hw05.py` để đếm tỉ lệ. Lần chạy này có thể gộp vào lệnh đóng gói.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #190 | 19:57 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+sửa thêm hàng 32 nữa nhỉ.
+```
+
+**Output:**
+```
+Đúng, nhưng hàng 32 chỉ cần sửa một chữ. Hàng đó là commit `7cd6b72` ("HW05 T1-5: thử âm my-orders JSONPath (orderId sai → Fail 12/12)"), Verdict `VALID`. Lý do hiện ghi:
+
+> Thực hiện thử âm thành công (`orderId` sai → Fail 12/12 mẫu), **chứng minh** `JSONPath`…
+
+Anh đổi "**chứng minh**" thành "**cho thấy**". Một lượt thử âm 12 mẫu chỉ cho thấy assertion bắt được lỗi trong trường hợp đó, chưa đủ để gọi là chứng minh. Verdict VALID giữ nguyên.
+
+Tóm lại, trong AI-02 anh cần sửa 3 chỗ:
+1. **Hàng 3** `b67caae`: đổi thành VALID, hoặc ghi rõ lỗi riêng của commit này.
+2. **Hàng `f8f18da`**: chấm verdict.
+3. **Hàng 32** `7cd6b72`: đổi "chứng minh" thành "cho thấy".
+
+Và viết **§4 Kết luận chung**.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #191 | 20:01 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Oke, vừa chạy python tools/forms_hw05.py
+Push rồi. Làm gì tiếp nhỉ
+```
+
+**Output:**
+```
+Gần xong rồi. AI-02 hiện là 52 VALID / 1 INVALID / 39 INCOMPLETE. Hàng 3 đã đổi thành VALID, lý do khớp verdict, hàng `f8f18da` đã chấm. Em quét các file thì thấy còn lại những việc sau, toàn bộ là phần của anh:
+
+**AI-02**
+- Chấm 2 hàng mới: `05f588a` (trích lại log, 181 lượt) và `fe7b3e1` (bổ sung khai lỗi, đếm verdict).
+- §4 **Kết luận chung** (verdict tổng + lý do).
+
+**Report**
+- §3.1 dòng 83 và 87: cột "SV xử lý" của bước 0 (khảo sát SUT) và bước 4 (smoke + thử âm).
+- §10 dòng 794–804: verdict của 11 nhóm, lấy theo kết quả anh đã chấm trong AI-02.
+- §11 dòng 833: "SV xem xét và sửa". Cùng nội dung với dòng tương ứng trong `report_plan` mục h, vì §11 phải giống nguyên văn AI-02.
+- §12 dòng 842–848: tự chấm 🔒.
+- Dòng 7: ngày nộp và tổng điểm. Số này phải bằng tổng ở §12 và bằng điểm trong tên zip.
+
+**README:** 7 ô điểm, phải khớp §12.
+
+**AI-03**
+- Cấp độ AI: **4**. Ngày.
+- Dòng 28: lý do của 4 lượt không ghi model đã có trong `prompt_log_notes.toml`, chỉ cần ghi trỏ sang đó hoặc chép ngắn.
+- Dòng 74: phần "SV bổ sung nếu thiếu".
+- Dòng 85: duyệt mục 5 (bản AI nháp).
+
+**AI-05:** mục cam kết dòng 14 (xác nhận cấp độ AI); ngày.
+
+**Chữ ký** của 3 form: để lúc xuất PDF trong bước đóng gói.
+
+Gợi ý chấm §12: chấm theo từng dòng rubric, phần nào làm chưa trọn thì trừ cho trung thực. Mỗi dòng không được vượt điểm tối đa.
+
+Điền xong anh push. Nếu muốn log đủ cả các lượt sau 18:52 thì xuất lại dữ liệu claude.ai lúc này, rồi chạy lệnh đóng gói em gửi lúc trước. Lệnh đó đã gồm trích lại log, chạy lại forms, xuất PDF có chữ ký, commit log, rà soát và zip.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #192 | 22:21 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Đã xong hết các bước trên. Đã push rồi. Bạn kiểm tra giúp tôi nhé
+```
+
+**Output:**
+````
+Phần điểm đã khớp ở cả ba chỗ: đầu report, §12 và README đều là **97/100** (28/19/20/10/10/10). Tên zip sẽ là `23120255_HW05_AI_Performance_097.zip`. Nhưng **chưa đóng gói được**, vì còn mấy chỗ lệch và ô trống:
+
+**Phải sửa**
+1. **Bảng tỉ lệ AI-02 chưa đếm lại.** Bảng vẫn ghi "Chờ SV chấm 2" và tổng có verdict 92, trong khi §4 anh viết "94 commit AI". Chạy lại `forms_hw05.py` để hai chỗ khớp nhau.
+2. **Mandatory Disclosure chưa giống nhau giữa report §11 và AI-02.** Anh đã điền "SV xem xét và sửa" vào report (`bc04e19`), nhưng AI-02 dòng 325 và `report_plan` mục h vẫn là `[...]`. Script sinh cả §11 lẫn AI-02 từ `report_plan` mục h, nên phải chép phần anh viết vào mục h rồi chạy lại script. Nếu chỉ sửa report thì lần chạy script sau sẽ ghi đè mất chữ của anh.
+3. **Ô còn trống:**
+   - AI-02 dòng 17: "Ngày làm bài: 23/11/2026 – [...]".
+   - AI-02 dòng 276: "Lỗi do AI, phát hiện sau: [...]".
+   - AI-03 dòng 97: còn `[...]` thừa sau câu cam đoan.
+   - AI-05 dòng 14: ghi chú "AI-03 đang để `[...]`" đã cũ, vì AI-03 giờ đã có cấp độ AI.
+4. **`report_plan.md` còn 12 ô `[...]`.** File này nằm trong `HW05/` nên sẽ vào zip, mà luật rà soát yêu cầu bài nộp không còn `[...]`. Anh chọn: điền nốt, hoặc đánh dấu `export-ignore` vì đây là file kế hoạch làm việc. Nếu bỏ ra khỏi zip thì AI-02 và report không được trỏ tới nó như một file nộp kèm.
+
+**Anh cân nhắc (không bắt buộc)**
+- §4 AI-02 ghi verdict tổng là "**VALID** có kiểm soát", trong khi 42% artifact là INCOMPLETE và 1 INVALID. Đọc lướt dễ thấy mâu thuẫn. Câu "**100%** đầu ra của AI đều qua bước rà soát…" cũng là khẳng định tuyệt đối; ví dụ X4 là script nháp không commit.
+
+Sau khi anh tự sửa ý 2 (chép phần "SV xem xét và sửa" vào `report_plan` mục h), ý 3 (riêng AI-02 dòng 276 do anh viết) và quyết định ý 4, anh dán lệnh đóng gói này cho Claude Code. Lệnh đã cập nhật để gộp cả phần đồng bộ:
+
+```
+NHIỆM VỤ: đồng bộ + đóng gói HW05 (điểm 097). Không sửa chữ SV.
+1. Điền dữ kiện: AI-02 "Ngày làm bài" = 23/11/2026 – 30/11/2026; AI-05 dòng 14 bỏ "(AI-03 đang để [...])" → "AI-03 mục 1: Cấp 4"; AI-03 dòng 97 bỏ "[...]" thừa. report_plan.md: SV chọn <điền/export-ignore> (trống → DỪNG).
+2. (Nếu có file xuất claude.ai mới) trích lại p1+p2; trích log; forms_hw05.py (đồng bộ §11 ↔ AI-02 từ report_plan h, đếm lại tỉ lệ, chấm đủ → "Chờ SV chấm" phải 0; còn hàng chưa chấm → DỪNG, liệt kê). --check sạch.
+3. PDF: report, AI-02, AI-03, AI-05 (tools/md2pdf.js), chèn ai-forms/signature.png (6,5 KB) vào ô chữ ký 3 form; mở kiểm.
+4. Commit log mới nhất (tools/export_commit_log.ps1), ghi chú 3ebd8b9 "HW08" gõ nhầm, 5d45bd9 sửa nhầm HW04 đã khôi phục ở commit kế; commit riêng.
+5. Rà soát hw-submission-audit: không còn [...]/<SV/khối 📝 hướng dẫn trong file nộp; số lượt khớp log/AI-03/AI-05/report; §11 = AI-02 từng ký tự; điểm header = §12 = README = tên zip; mỗi file ≤ 20 MB; ≤ 20 file trên Moodle.
+6. git archive --format=zip -o ../23120255_HW05_AI_Performance_097.zip HEAD HW05; đo (< 20.000.000 byte; vượt → nén jtl theo SZ=a, báo).
+Không push. Báo cáo ≤ 6 dòng: kết quả rà soát, dung lượng zip, hash.
+```
+
+Ngày nộp ở đầu report đang là 30/11. Nếu nộp sang ngày 01/12 thì nhớ đổi.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #193 | 22:24 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+PS D:\HK7\Testing\Exercise\HW\software-testing-2627> python tools/forms_hw05.py
+AI-02_Audit_Report_23120255.md đã ký – không ghi đè; sửa tay.
+===
+xoá chữ ký rồi mà nó vẫn hiện vậy
+```
+
+**Output:**
+````
+Script coi một form là "đã ký" nếu thoả **một trong hai** điều kiện (`tools/forms_hw05.py` dòng 607–612):
+- trong file có chữ `signature` ở bất kỳ đâu, hoặc
+- ô `| Chữ ký: |` có nội dung khác đúng `[...]`.
+
+Trên repo, cả 3 form vẫn còn dòng `| Chữ ký: | ![Chữ ký](signature.png) |` (AI-02 dòng 355). Vậy có thể anh mới xoá ở form khác, xoá nhưng chưa lưu file, hoặc xoá chưa đúng dạng.
+
+Cách sửa:
+1. Trong **cả 3 form**, đổi dòng chữ ký về đúng dạng sau (giữ nguyên chữ hoa, khoảng trắng và dấu `|`):
+   ```
+   | Chữ ký: | [...] |
+   ```
+   Ô `Ngày:` để nguyên cũng được, script không xét ô đó.
+2. Lưu file, rồi chạy lại `python tools/forms_hw05.py`.
+
+Thứ tự đúng là: **bỏ ký → chạy script đồng bộ → ký lại → xuất PDF**. Lệnh đóng gói em gửi đã theo đúng thứ tự này: bước 2 chạy script, bước 3 mới chèn chữ ký rồi xuất PDF. Vì vậy anh chỉ cần bỏ ký trong 3 file `.md`, sau đó giao toàn bộ lệnh đóng gói cho Claude Code, không cần tự ký lại bằng tay.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #194 | 22:28 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Rồi. Tôi mới chạy được tool. Bạn xem lại giúp tôi xem tôi cần làm gì nữa nhé
+```
+
+**Output:**
+````
+Đã kiểm. **Chạy tool lần này đã ghi đè mất phần anh viết trong report.** So `f1cbf36` với `d80369d` thì `forms_hw05.py` đã đưa 4 chỗ anh điền về lại placeholder:
+
+| Chỗ | Trước (anh viết) | Sau khi chạy tool |
+|---|---|---|
+| §3.1 dòng 83, 87 (cột "SV xử lý" bước 0 và 4) | "đối chiếu dữ kiện endpoint…", "kiểm tra nhật ký smoke lượt 2…" | `<SV viết>` |
+| §10, cột verdict của 11 nhóm | đã điền | `[...]` |
+| §10, dòng "Bảng đủ 1 hàng / commit…" | có | mất |
+| §11 "SV xem xét và sửa" (5 gạch đầu dòng, `bc04e19`) | có | `[...]` |
+
+Chữ của anh **không mất hẳn**, vẫn còn trong git ở `7bc5826`, `ca64e5d`, `bc04e19` và `f1cbf36`. Nhưng đây là **lỗi của script do AI viết**. Script hứa "chỉ ghi giữa marker, không đè ô SV", nhưng lại đặt các ô của SV vào trong vùng marker. Em đã lường trước chuyện này với riêng §11, nhưng không nhận ra §3.1 và §10 cũng nằm trong marker. Việc này cần:
+- khai trong AI-02, mục "Khai cho Audit";
+- anh cân nhắc lại verdict của các hàng script (`cc78d0f`, `3f993af`). Hai hàng này đang là VALID, mà script vừa có lỗi ghi đè.
+
+Hai điểm khác lộ ra khi đối chiếu:
+- Dòng "Bảng đủ…" ở §10 bản cũ ghi **62 VALID / 31 INCOMPLETE**, trong khi bảng tỉ lệ đếm bằng script là 54 / 1 / 39. Khi khôi phục, anh nên sửa dòng này cho khớp số của script.
+- Hàng `46d373c` ("Chạy tool điền form") là commit anh tự làm sau khi chạy script, nhưng đang chờ chấm như một commit AI. Anh chuyển nó sang "— (SV làm)", hoặc tự chấm. Commit `d80369d` cũng sẽ xuất hiện thành một hàng mới.
+
+Lệnh sửa, anh dán cho Claude Code **trước** lệnh đóng gói:
+
+```
+NHIỆM VỤ: sửa lỗi forms_hw05.py ghi đè ô SV (d80369d) và khôi phục chữ SV. Không viết chữ mới thay SV.
+1. Khôi phục nguyên văn từ f1cbf36 vào HW05/23120255_HW05_Report.md: §3.1 cột "SV xử lý" hàng bước 0 và 4; §10 cột verdict 11 nhóm + dòng "- Bảng đủ 1 hàng / commit…"; §11 khối "SV xem xét và sửa" (5 gạch đầu dòng). Chép khối §11 này vào report_plan.md mục h (dòng "SV xem xét và sửa") để nguồn đồng bộ có chữ SV.
+2. Sửa tools/forms_hw05.py: mọi ô/dòng SV (verdict §10, "SV xử lý" §3.1, "SV xem xét và sửa", và mọi ô khác không phải placeholder [...]/<SV …>) phải được đọc lại và giữ nguyên khi sinh. Kiểm hồi quy: chạy script 2 lần liên tiếp → git diff các ô SV = rỗng; §11 report = AI-02 từng ký tự.
+3. AI-02 Khai cho Audit, thêm: "forms_hw05.py (cc78d0f/3f993af) đặt ô SV trong vùng marker → lần chạy d80369d ghi đè §3.1, §10, §11 của SV; khôi phục và vá ở <hash>". Thêm hàng d80369d, 46d373c ("— (SV làm…)" nếu là commit SV) – không tự chấm.
+Commit riêng: (a) khôi phục chữ SV (AI chép từ f1cbf36), (b) vá script, (c) AI-02 khai lỗi. Không amend, không push.
+Báo cáo ≤ 5 dòng: ô đã khôi phục, kết quả chạy 2 lần, hash.
+```
+
+Sau đó anh làm tiếp:
+1. Sửa con số 62/31 ở §10 cho khớp tỉ lệ thật, và cân nhắc lại verdict hai hàng script.
+2. Các ô còn sót từ lần trước: AI-02 dòng 17 (ngày làm bài) và dòng 284 ("Lỗi do AI, phát hiện sau"), AI-03 dòng 97, AI-05 dòng 14, và quyết định cho 12 ô `[...]` trong `report_plan.md` (điền nốt hay để `export-ignore`).
+3. Chạy lệnh đóng gói. Lệnh đó tự chèn chữ ký lúc xuất PDF; anh không ký tay vào file `.md` nữa.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #195 | 22:35 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9250,7 +9968,129 @@ Chạy on_stop để log khớp, rồi chạy script 2 lần.
 
 ---
 
-## #183 | 22:57 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #196 | 22:43 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Đã khôi phục (b8e6588): AI chép nguyên văn từ f1cbf36. Gồm §3.1 cột "SV xử lý" hàng bước 0 và 4; §10 cột verdict 11 nhóm và dòng "- Bảng đủ…"; §11 khối "SV xem xét và sửa" (5 gạch đầu dòng). Khối §11 cũng chép vào report_plan.md mục h. So với f1cbf36: 0 ô SV bị đổi, 0 ô bị mất.
+- Chạy script 2 lần liên tiếp (5424fb2 vá script): lần 2 không đổi byte nào ở AI-02/03/05 và report. §11 report giống từng ký tự với mục Disclosure của AI-02. Từ giờ script dừng và không ghi file nào nếu sắp thay một dòng SV, hoặc nếu §11 lệch AI-02. --check sạch.
+- AI-02 (aad5fbd): đã thêm dòng khai lỗi (nhóm e, ghi hash b8e6588 và 5424fb2). 46d373c và d80369d là hàng "— (SV làm…)". b8e6588 và 5424fb2 là hàng <SV chấm>, AI không tự chấm.
+- Em cần tự làm 2 việc:
+  - Ngày và Chữ ký ở AI-02/03/05 đã thành [...] trong d80369d. Script không ghi chỗ đó (nằm ngoài vùng marker), nên AI không khôi phục chữ ký; em ký lại. Script mới không còn bắt xoá chữ ký mới chạy được.
+  - §10 hàng 11: verdict em ghi tổng 22 (21 VALID + 1 INCOMPLETE), nhưng nhóm chỉ có 20 commit.
+- Commit: b8e6588 · 5424fb2 · aad5fbd. Prompt log (182 lượt) chưa commit. Không amend, không push.
+```
+
+**Output:**
+```
+Ổn. Chữ của anh đã được khôi phục đủ, script đã vá và chạy 2 lần không đổi byte nào, §11 giờ giống AI-02 từng ký tự. Từ giờ script sẽ dừng, không ghi file, nếu sắp đè lên một dòng của anh.
+
+Việc anh còn phải làm trước khi đóng gói:
+
+1. **AI-02:**
+   - Chấm 2 hàng mới: `b8e6588` (khôi phục chữ của anh) và `5424fb2` (vá script).
+   - Cân nhắc lại verdict của `cc78d0f` và `3f993af`. Hai hàng này đang VALID, nhưng chính script đó vừa ghi đè chữ của anh, và lỗi đã được khai ở nhóm e.
+2. **§10:**
+   - Hàng 11 ghi 21 VALID + 1 INCOMPLETE = 22, trong khi nhóm này chỉ có 20 commit. Sửa cho khớp.
+   - Dòng "Bảng đủ…" vẫn ghi 62 VALID / 31 INCOMPLETE. Sửa theo bảng tỉ lệ của script **sau khi** chấm xong ý 1, vì số sẽ đổi.
+3. **Các ô còn sót:**
+   - AI-02 dòng 17 (ngày làm bài) và dòng "Lỗi do AI, phát hiện sau".
+   - AI-03 dòng 97: `[...]` thừa.
+   - AI-05 dòng 14: ghi chú cũ.
+   - `report_plan.md`: 12 ô `[...]`. Điền nốt, hoặc để `export-ignore`.
+4. **Ô Ngày ở 3 form:** điền ngày ký. Phần chữ ký không cần ký tay, bước 3 của lệnh đóng gói sẽ chèn `signature.png` khi xuất PDF.
+
+Xong 4 việc trên, anh push rồi dán **lệnh đóng gói** (bản 22:21) cho Claude Code. Ở bước 1 của lệnh, nhớ thay `<điền/export-ignore>` bằng lựa chọn của anh cho `report_plan.md`. Lệnh đó sẽ commit luôn prompt log (182 lượt) đang chưa commit, chạy lại forms, chèn chữ ký, xuất PDF, xuất commit log, rà soát và tạo zip `_097`.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #197 | 22:54 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Tôi xong hết rồi, push rồi. Bạn check giúp tôi nhé.
+Có cái report_plan.md thì tôi không làm thôi. Thầy đâu có yêu cầu nộp report_plan.md đúng không?
+```
+
+**Output:**
+````
+Gần xong. §10 giờ đã khớp với AI-02: cộng 11 nhóm ra **54 VALID, 41 INCOMPLETE, 1 INVALID trên tổng 96 commit AI**, đúng bằng số em đếm lại trực tiếp từ các hàng trong AI-02. Ô ngày ký đã điền, các `[...]` thừa đã xoá. Còn 3 điểm:
+
+1. **Dòng "- Bảng đủ…" ở §10 vẫn ghi sai số.** Hiện là "96 commit AI: **62** VALID, **33** INCOMPLETE, 1 INVALID". Số đúng là **54 / 41 / 1**; phần X1–X4 (2 VALID / 2 INCOMPLETE) thì đúng. Đây là câu anh viết nên em không tự sửa. Em đã đưa việc này vào lệnh dưới dạng "SV đồng ý sửa số". Nếu anh muốn tự sửa thì xoá dòng đó khỏi lệnh.
+2. **Bảng tỉ lệ trong AI-02 chưa được đếm lại** (vẫn ghi "Chờ SV chấm 2"). Lệnh đóng gói sẽ chạy lại script nên tự khớp.
+3. **Commit `365b977` ghi nhầm "HW02"** trong message, giống trường hợp `3ebd8b9` "HW08". Em đã thêm vào phần ghi chú commit log.
+
+**Về `report_plan.md`:** anh nói đúng, đề không yêu cầu nộp file này. Nhưng nó nằm trong `HW05/` nên vẫn vào zip, và report, README cùng các form đang **trỏ tới nó 28 lần** (Mandatory Disclosure lấy từ mục h, mục Khai lấy từ mục g). Bỏ file khỏi zip thì 28 chỗ trỏ đó thành link chết. Cách gọn nhất là giữ file trong zip và cho Claude Code điền 12 ô bằng dữ kiện đã có: điểm theo §12, cấp độ AI 4, link repo, trạng thái file. Không cần anh viết thêm gì.
+
+Lệnh đóng gói, bản cập nhật cuối:
+
+```
+NHIỆM VỤ: chốt + đóng gói HW05 (điểm 097). Không viết chữ mới thay SV.
+1. SV đồng ý: report §10 dòng "- Bảng đủ…" sửa số thành "96 commit AI: 54 VALID, 41 INCOMPLETE, 1 INVALID" (giữ nguyên phần còn lại). report_plan.md: điền 12 ô [...] bằng dữ kiện (điểm từ report §12, Cấp độ AI 4, link repo, trạng thái ĐÃ CÓ theo ls); không viết nhận định.
+2. Commit prompt log hiện tại; (nếu có file xuất claude.ai mới) trích lại p1+p2; forms_hw05.py (đếm tỉ lệ, "Chờ SV chấm" phải 0, §11 = AI-02); --check sạch.
+3. Chèn ai-forms/signature.png vào ô "Chữ ký" của AI-02/03/05 (ngày SV đã điền); xuất PDF report + 3 form (tools/md2pdf.js); mở kiểm đọc được, ảnh chữ ký hiện.
+4. Commit log mới nhất (tools/export_commit_log.ps1) + ghi chú: 3ebd8b9 "HW08", 365b977 "HW02" gõ nhầm; 5d45bd9 sửa nhầm HW04, khôi phục ở 5610942. Commit riêng.
+5. Rà soát hw-submission-audit: không còn [...]/<SV/khối 📝 hướng dẫn trong file nộp; số lượt khớp log/AI-03/AI-05/report; điểm header = §12 = README = report_plan = tên zip; mỗi file ≤ 20 MB.
+6. git archive --format=zip -o ../23120255_HW05_AI_Performance_097.zip HEAD HW05; đo (< 20.000.000 byte; vượt → nén jtl theo SZ=a, báo).
+Không push. Báo cáo ≤ 6 dòng: kết quả rà soát, dung lượng zip, hash.
+```
+
+Báo cáo về thì em kiểm lại lần cuối trên repo, sau khi anh push. Tiếp theo là nộp Moodle, tag `hw05-submitted`, tải bản trên Moodle về so sha256 với `git archive` của tag.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #198 | 22:56 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Khoan đã, lệnh hiện tại có xoá mấy file dư thừa không, kiểu như mấy file thầy không yêu cầu nộp mà cũng không có reference tới nó ấy, hoặc là các file .gitkeep chẳng hạn
+```
+
+**Output:**
+````
+Chưa. Lệnh hiện tại không xoá hay loại file nào. Zip tạo bằng `git archive … HW05` sẽ lấy **mọi file đã commit trong `HW05/`**, kể cả `.gitkeep`.
+
+Em khuyên **không xoá** file nào khỏi repo. Thay vào đó đánh dấu `export-ignore` trong `.gitattributes`: file vẫn còn trong git và trên GitHub, chỉ không vào zip, và muốn đổi lại thì chỉ cần sửa một dòng. HW04 đã làm như vậy với các lượt chạy thử.
+
+Danh sách loại file nào phải do anh chốt, vì có những file trông thừa nhưng lại là bằng chứng: `design/`, `notes/`, các lượt smoke, `skill_e2e_issues*.md`. Nên cho Claude Code **liệt kê ứng viên trước rồi dừng**, anh chọn xong mới chạy đóng gói. Anh dán lệnh này **trước** lệnh đóng gói:
+
+```
+NHIỆM VỤ: liệt kê file trong HW05/ có thể loại khỏi zip (chưa sửa gì).
+1. git ls-files HW05 → với mỗi file/thư mục: (a) đề yêu cầu nộp? (context/HW05_assignment.md + README danh sách nộp) (b) có được report/README/AI-02/03/05/skills tham chiếu (grep tên/đường dẫn)? (c) dung lượng.
+2. Ứng viên = không thuộc (a) và không thuộc (b), ví dụ .gitkeep ở thư mục đã có file, file nháp, file tạm. Không đề xuất loại: runs/ chính thức, ai-outputs/, evidence/, bugs/, design/, analysis/, notes/ được tham chiếu, prompt log.
+3. Bảng ngắn: đường dẫn | lý do là ứng viên | dung lượng | ảnh hưởng nếu loại (link nào bị gãy).
+DỪNG, không sửa .gitattributes, không commit. Chờ SV chọn.
+Báo cáo: bảng + tổng số file trong zip hiện tại + dung lượng zip ước tính.
+```
+
+Anh chọn xong thì thêm một bước vào đầu lệnh đóng gói:
+
+```
+0. Thêm vào .gitattributes: "<đường dẫn> export-ignore" cho các file SV chọn: <danh sách>; commit `HW05: loại file không nộp khỏi zip (export-ignore)`. Kiểm: git archive không còn các file đó, không link nào trong report/README/form trỏ tới file bị loại.
+```
+
+`.gitattributes` có hiệu lực theo commit đang được archive, nên phải commit bước 0 **trước** bước 6 (`git archive`). Thứ tự trong lệnh đã đúng như vậy.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #199 | 22:57 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9293,7 +10133,69 @@ Ngoài file trên không còn ứng viên nào. Mọi file khác hoặc được
 
 ---
 
-## #184 | 23:02 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+## #200 | 23:00 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: liệt kê file trong HW05/ có thể loại khỏi zip. Chưa sửa file nào, chưa commit.
+- Zip hiện tại (git archive HEAD HW05, các luật export-ignore đã áp dụng): 1021 file, 23.988.619 byte (≈ 24,0 MB / 22,9 MiB), vượt giới hạn 20 MB. Bản này chưa có PDF và commit_log.txt, nên zip cuối sẽ còn lớn hơn.
+- Các file đã bị loại sẵn bằng export-ignore, không cần xét: mọi .gitkeep, CLAUDE.md, report_plan.md, appendix/prompt_log_extra.toml, .gitattributes, 4 lượt runs/*_Smoke_*.
+
+Ứng viên (không thuộc danh sách nộp của đề, không được tham chiếu, nằm ngoài các vùng lệnh cấm đề xuất):
+
+┌────────────────────────┬────────────────────────────────────────────────┬─────────┬───────────────────────────────────────────────────────────┐
+│       Đường dẫn        │               Lý do là ứng viên                │  Dung   │                    Ảnh hưởng nếu loại                     │
+│                        │                                                │  lượng  │                                                           │
+├────────────────────────┼────────────────────────────────────────────────┼─────────┼───────────────────────────────────────────────────────────┤
+│ ai-forms/signature.png │ Hiện không file nào trỏ tới: từ d80369d, ô Chữ │ 6,5 KB  │ Không link nào gãy. Nhưng nếu em ký lại bằng ảnh này thì  │
+│                        │  ký ở AI-02/03/05 là [...]                     │         │ phải giữ, nên thực tế không đáng loại.                    │
+└────────────────────────┴────────────────────────────────────────────────┴─────────┴───────────────────────────────────────────────────────────┘
+
+Ngoài file trên không còn ứng viên nào. Mọi file khác hoặc được report/README/forms/skill tham chiếu, hoặc thuộc vùng lệnh cấm đề xuất. Ví dụ testplans/23120255_Smoke_20261129.jmx không bắt buộc nộp, nhưng report §1 dòng 36 có trỏ tới.
+
+Dữ kiện về dung lượng (nằm trong vùng cấm đề xuất, chỉ ghi để em quyết định):
+- runs/…Load…/html_full/ giống byte với html/ (diff -rq không ra khác biệt): 127 file, ≈ 1,09 MB trong zip. Report §3.7 dòng 205 có nhắc tới. Riêng html_full/ của Stress khác html/ và được dùng ở §3.8.
+- evidence/smoke/evidence_Smoke.png: 1,2 MB. Đề không yêu cầu nộp smoke, report §3.6 dòng 198 có nhúng ảnh này.
+- 11 ảnh trong evidence/ cộng lại ≈ 6,1 MB; ảnh PNG gần như không nén thêm được trong zip.
+- Bỏ cả 2 mục trên vẫn còn ≈ 21,7 MB, chưa xuống dưới 20 MB.
+
+Cần quyết định: Z1 – zip vượt 20 MB, chọn cách nào: (a) nén lại ảnh evidence/ (CLAUDE.md §2: nén ảnh trước), (b) chia nhiều file zip (split-and-zip), hay (c) bỏ html_full/ của Load (giống hệt html/) cộng với (a).
+```
+
+**Output:**
+````
+Chọn **Z1 = (c) + (a)**, còn **(b) chỉ dùng khi đo xong vẫn vượt 20 MB**:
+
+- **(c) bỏ `html_full/` của Load:** thư mục này giống từng byte với `html/`, nên bỏ không mất dữ kiện, giảm được khoảng 1,09 MB. Phải sửa câu ở §3.7 dòng 205 để không còn trỏ tới thư mục bị loại. Phần sửa này chỉ là dữ kiện (ghi rõ Load chỉ có `html/` vì giống hệt `html_full/`). `html_full/` của Stress vẫn giữ.
+- **(a) nén ảnh `evidence/`:** khoảng 6,1 MB ảnh PNG. Đổi sang JPG chất lượng khoảng 85, hoặc giảm số màu PNG, vẫn đọc rõ chữ. Thường giảm được 60–70%. Đây cũng là cách skill môn học khuyến nghị làm trước tiên.
+- **Lý do cần làm cả hai:** Claude Code ước tính bỏ cả hai mục vẫn còn khoảng 21,7 MB, mà đó là con số **trước nén ảnh**. Sau nén có thể xuống khoảng 18 MB. Nhưng zip cuối còn thêm 4 file PDF; PDF report nhúng ảnh nên có thể nặng vài MB. Vì vậy phải đo zip thật sau khi đã có PDF.
+- **(b) chia zip:** Homework Policies cho phép (Moodle nhận tối đa 20 file, mỗi file ≤ 20 MB). Nhưng TA phải ghép các phần lại mới mở được, nên chỉ dùng khi bắt buộc. Nếu cần, nên tách gọn: zip chính chứa mọi thứ trừ `runs/*.jtl`, zip phụ chứa các file jtl gốc. Đặt tên theo mẫu đề kèm hậu tố `_part1`, `_part2`, và ghi rõ trong README.
+
+`signature.png` giữ lại, vì bước 3 của lệnh đóng gói dùng nó để chèn chữ ký.
+
+Anh thêm bước này vào **đầu** lệnh đóng gói, thay cho bước 0 cũ:
+
+```
+0. Z1 = c + a (SV chọn):
+   - export-ignore HW05/runs/23120255_Load_20261129_20261129T234328/html_full/ ; sửa report §3.7 dòng nhắc html_full Load thành dữ kiện "Load: html/ giống byte html_full/ (đã kiểm diff -rq), chỉ nộp html/" – không sửa chữ khác.
+   - Nén ảnh HW05/evidence/**/*.png (và ảnh khác report nhúng nếu > 300 KB): giữ đọc được chữ (JPG q≈85 hoặc PNG giảm màu); đổi đuôi thì cập nhật mọi đường dẫn trong report/README/bug. Báo dung lượng trước/sau từng ảnh.
+   - Commit riêng: `HW05: loại html_full Load trùng html/ khỏi zip`, `HW05: nén ảnh evidence cho giới hạn 20 MB`.
+   ... (các bước 1–5 như cũ) ...
+6'. Sau git archive: nếu zip ≥ 20.000.000 byte → DỪNG, báo dung lượng từng thư mục lớn nhất (runs/*.jtl, evidence/, PDF) để SV quyết chia zip (b); không tự chia.
+```
+
+Báo cáo đóng gói về, nếu vẫn vượt thì em soạn bước chia zip. Nếu đã dưới 20 MB thì em kiểm lại lần cuối trên repo, rồi anh nộp.
+````
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #201 | 23:02 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
 **Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
@@ -9323,11 +10225,118 @@ Bước 0b: thử JPG q85 và PNG 256 màu cho từng ảnh evidence.
 PNG 256 màu giữ tên file (không gãy link), 6,37 MB → ~2,17 MB. Áp dụng rồi xem kiểm.
 
 Đọc rõ. Commit nén ảnh.
+
+Bước 3: chèn chữ ký (ảnh SV, chép dạng từ f1cbf36).
+
+Đang đồng bộ AI-02 với report_plan, sắp xuất PDF. Thêm 2 commit mới vào bảng phân loại.
+
+Report có sơ đồ Mermaid (§6); md2pdf hiện chỉ in ra mã nguồn. Cài mermaid tạm vào scratchpad để vẽ sơ đồ.
+
+Mở kiểm PDF: trang có sơ đồ, ảnh evidence và trang chữ ký.
+
+Không có pdftoppm; chụp chính DOM mà md2pdf in ra PDF (cùng HTML) để kiểm sơ đồ và chữ ký.
+
+Sơ đồ và chữ ký hiện đúng. Commit md2pdf và PDF, rồi làm commit log.
+
+Commit log bị lỗi mã hoá (PowerShell 5.1). Sinh lại trực tiếp bằng git, cùng định dạng.
+
+Làm report_plan trước để commit log là commit cuối.
+
+Bước 6: tạo zip và đo.
+
+### Báo cáo cho phiên thảo luận
+- **Zip vẫn vượt giới hạn, em dừng ở bước 6' và không tự chia.** `../23120255_HW05_AI_Performance_097.zip` nặng **23.402.638 byte**, 899 file (đã loại `html_full` của Load). Phần lớn nhất trong zip:
+  - jtl: Stress mở rộng 3,33 MB, Soak 2,99 MB, Stress 2,17 MB, Spike 0,52 MB, Load 0,13 MB.
+  - HTML report: Stress 2,14 MB (gồm `html_full`), Load, Soak và Spike mỗi lượt khoảng 1,05 MB.
+  - Report PDF 3,91 MB; `evidence/` 2,13 MB (11 ảnh đã nén từ 6,37 MB xuống 2,17 MB, mỗi ảnh chi tiết ở `…/scratchpad/imgsizes.md`); `ai-forms/` 0,61 MB.
+- **Z2 – chọn cách xuống dưới 20 MB:** (b) chia zip, hoặc thu nhỏ ảnh ngay trong PDF report. Cách thu nhỏ PDF giảm được khoảng 2–3 MB, sau đó vẫn sát ngưỡng 20 MB.
+- **Rà soát còn 2 chỗ chưa đạt:**
+  - AI-02 còn 6 ô `<SV chấm>`, là các commit AI sau lần em chấm gần nhất, nên "Chờ SV chấm" chưa bằng 0. Mỗi lần AI commit thêm sẽ lại có ô mới.
+  - Số lượt lệch nhau: AI-03 và AI-05 (file em đã sửa, script không ghi đè) ghi 181, trong khi log đã có 184 và report §10 cũng ghi 184. Em cần chốt một con số cuối rồi sửa AI-03/05.
+- **Phần đã đạt:** điểm 97 khớp ở header, §12, README, report_plan và tên zip. Không còn ô `[...]` hay khối hướng dẫn; các nhãn 📝 còn lại là nhãn khai nguồn AI, em giữ nguyên. `--check` sạch. §11 report giống AI-02.
+- **PDF:** đã xuất report và 3 form. Sơ đồ Mermaid được vẽ thành hình (em thêm tuỳ chọn `MERMAID_JS` cho `tools/md2pdf.js`, `8a2a8d9`). Ảnh chữ ký hiện đủ ở cả 3 form. Máy không có trình render PDF thành ảnh, nên em kiểm bằng cách chụp đúng trang HTML mà md2pdf dùng để in PDF.
+- **Commit:** `df01432` · `7614c68` · `a8c0951` · `6d6bfaf` · `d7b00cb` · `d0aaac5` · `637e46f` · `8a2a8d9` · `a5aaec6` · `50b7282` · `653aab0`. Commit log ghi ở `HW05/commit_log.txt`, đúng chỗ README/report trỏ tới; em sinh trực tiếp bằng git vì `export_commit_log.ps1` làm hỏng tiếng Việt. Không amend, không push.
 ```
-*File AI ghi/gửi trong lượt này:* `imgtest.py`, `imgdo.py`
+*File AI ghi/gửi trong lượt này:* `imgtest.py`, `imgdo.py`, `shot.js`, `plan_fill.py`
 
 **Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
-**Tổng:** 184 lượt; Claude (không rõ model) 113 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177); Claude Opus 5.5 71 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #179, #180, #181, #182, #183, #184).
+## #202 | 23:05 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+ủa quên, có cần xuất transcript tiếp không nhỉ
+```
+
+**Output:**
+```
+Nên xuất thêm một lần. Log hiện tại chỉ có các lượt claude.ai đến **18:52 30/11**, tức thời điểm của lần xuất trước. Từ đó đến giờ còn khoảng 4 giờ trao đổi về AI-02, form, lỗi script ghi đè, đóng gói… mà log chưa có. Lượt Claude Code thì không lo, hook vẫn tự ghi đủ.
+
+Cách làm để không mất thời gian chờ:
+1. **Gửi yêu cầu xuất dữ liệu claude.ai ngay bây giờ** (mất khoảng 25 phút).
+2. Trong lúc chờ, cho Claude Code chạy **bước 0** của lệnh đóng gói (loại `html_full/` của Load, nén ảnh). Bước này không phụ thuộc vào log.
+3. Khi có file, anh lưu đè `conversations.json` vào chỗ cũ rồi chạy tiếp các bước 1–6. Bước 2 đã có sẵn "nếu có file xuất mới thì trích lại p1 + p2", nên số lượt trong AI-03, AI-05 và §10 sẽ tự cập nhật trước khi xuất PDF.
+
+Lần xuất nào cũng sẽ thiếu các lượt sau thời điểm xuất (lúc nộp bài, lúc anh hỏi em kiểm lần cuối). Đó là giới hạn tất yếu, không cần xuất lại lần nữa. Anh chỉ cần ghi một dòng trong AI-03: "log claude.ai tính đến lần xuất dữ liệu lúc HH:MM dd/mm; các lượt sau đó (nộp bài) không có trong log". Anh tự viết dòng này sau khi biết giờ của lượt cuối trong file xuất. Claude Code sẽ báo giờ đó như lần trước.
+
+Nếu file xuất về trễ mà anh muốn nộp bản an toàn trước, cứ đóng gói với log hiện tại và ghi mốc 18:52 trong AI-03. Ngày mai, trước 10:00, anh xuất lại, trích log và nộp bản thay thế.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #203 | 23:06 30/11/2026 | Claude (không rõ model) | Form AI + đóng gói
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+Vậy tôi xuất data hôm nay thôi nhé
+```
+
+**Output:**
+```
+Được. Thứ tự làm tối nay:
+
+1. **Gửi yêu cầu xuất dữ liệu claude.ai ngay.**
+2. **Trong lúc chờ (khoảng 25 phút):** dán cho Claude Code **chỉ bước 0** của lệnh đóng gói: loại `html_full/` của Load khỏi zip, nén ảnh `evidence/`, mỗi việc một commit.
+3. **Khi có file:** lưu đè `conversations.json` vào chỗ cũ (`D:\HK7\Testing\Exercise\HW\zip\conversations-000\`), rồi dán các bước 1–6 của lệnh đóng gói. Báo cáo sẽ cho biết giờ của lượt cuối trong file xuất.
+4. **Anh ghi một dòng trong AI-03** theo giờ đó: log claude.ai tính tới lần xuất lúc HH:MM 30/11; các lượt sau (nộp bài) không có trong log. Ghi xong chạy lại bước PDF cho AI-03, hoặc ghi trước bước 3 để PDF xuất một lần là đủ.
+5. **Nếu zip vẫn ≥ 20 MB:** lệnh sẽ dừng và báo dung lượng từng phần. Anh gửi báo cáo đó cho em, em soạn bước chia zip.
+6. Zip đạt thì push, nộp Moodle, tag `hw05-submitted`, tải bản trên Moodle về so sha256.
+
+Em đã cập nhật handoff với trạng thái hiện tại và các việc còn lại, để nếu sáng mai phải nộp bản thay thế thì phiên mới vẫn tiếp tục được ngay.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #204 | 23:14 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ A: trích log bản xuất cuối + chuẩn bị chốt. SV đồng ý: CC sửa số lượt trong AI-03/AI-05 theo log (chỉ con số, không đổi chữ khác).
+1. Đọc "D:\HK7\Testing\Exercise\HW\zip\conversations-000\conversations.json" → .transcripts/claude-ai_session_HW05_p1.json, _p2.json; trích lại A_prompt_log.md. Báo: tổng lượt N, giờ lượt cuối p2 trong file xuất.
+2. forms_hw05.py thêm tuỳ chọn mốc cắt AI-02 (--until <hash>): commit sau mốc không thành hàng chấm mà gom 1 dòng "Sau mốc <hash>: các commit đóng gói (PDF, commit log, zip) – không chấm từng commit". Mốc = HEAD sau commit của bước này.
+3. Cập nhật số lượt N ở AI-03, AI-05, report §10 (và mọi chỗ khác); --check sạch.
+Commit riêng (log, script, forms). Không amend, không push.
+Báo cáo ≤ 5 dòng: N, giờ lượt cuối p2, mốc cắt, danh sách hàng AI-02 còn <SV chấm>, hash.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+**Tổng:** 204 lượt; Claude (không rõ model) 132 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177, #179, #181, #182, #183, #185, #186, #187, #189, #190, #191, #192, #193, #194, #196, #197, #198, #200, #202, #203); Claude Opus 5.5 72 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #180, #184, #188, #195, #199, #201, #204).
