@@ -191,4 +191,5 @@ Bản clone nằm ở `_refs/perf-skills` (đưa vào `.git/info/exclude`, khôn
   - thay đổi cấu hình prompt log.
 - AI tạo bản đầu: Agent Skill `jmeter-perf-testing` v1 (SKILL.md, schema, practices, 7 script, example) + bản vá `76abedc`.
 - Dự kiến AI tạo bản đầu: 3 test plan (+ smoke, soak), CSV dữ liệu, phân tích jtl (Task 2).
+- AI nháp (📝 AI nháp – SV duyệt, 30/11): report §1.1 cột "Lý do" (4 dòng) và §2.1 câu "Giới hạn"; chỉ dùng dữ kiện từ đề §5, `notes/sut_recon.md`, `analysis/07_ai_analysis.md` §6.
 - SV xem xét và sửa: `[...]`
