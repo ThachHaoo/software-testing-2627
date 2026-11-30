@@ -2049,3 +2049,39 @@ A	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
 50b7282 | 23:10 30/11/2026 | TonKnight | HW05: report_plan điền điểm (report §12), cấp độ AI 4, link repo, trạng thái theo ls 30/11
 M	HW05/report_plan.md
 
+653aab0 | 23:10 30/11/2026 | TonKnight | HW05: commit log (git log -- HW05, UTF-8) + ghi chú 3ebd8b9/365b977 gõ nhầm tiền tố, 5d45bd9 sửa nhầm HW04 (khôi phục 5610942)
+A	HW05/commit_log.txt
+
+38bb4f0 | 23:14 30/11/2026 | TonKnight | HW05: prompt log trích lại từ bản xuất claude.ai cuối (p1 112, p2 146 tin; 204 lượt)
+M	HW05/appendix/A_prompt_log.md
+
+a4eb70c | 23:17 30/11/2026 | TonKnight | HW05: forms – mốc cắt AI-02 6b0f171, số lượt 204 (AI-03, AI-05, report §10)
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+9decc62 | 23:22 30/11/2026 | TonKnight | HW05: SV chấm các điểm mới từ claude web
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+
+35ab710 | 23:24 30/11/2026 | TonKnight | HW05: SV thêm mốc log vào AI-03
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+
+8fbf422 | 23:28 30/11/2026 | TonKnight | HW05: prompt log trích lại (205 lượt)
+M	HW05/appendix/A_prompt_log.md
+
+086e3a9 | 23:28 30/11/2026 | TonKnight | HW05: AI-02 khai 6226c06 (ngoài lệnh), forms theo mốc 6b0f171 (Chờ chấm 0), số lượt 205 ở AI-03/AI-05/report
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+98ecb2d | 23:28 30/11/2026 | TonKnight | HW05: README mục Bài nộp (part1 trừ runs/, part2 = runs/)
+M	HW05/README.md
+
+e0fac1e | 23:28 30/11/2026 | TonKnight | HW05: xuất lại PDF report + AI-02/03/05
+M	HW05/23120255_HW05_Report.pdf
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.pdf
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.pdf
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
+
