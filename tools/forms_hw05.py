@@ -167,7 +167,14 @@ AI = {
     "ca851a0": ("L", "Trích lại prompt log theo notes SV (0 khoá không khớp)", "`HW05/appendix/A_prompt_log.md`"),
     "05f588a": ("L", "Trích lại prompt log (181 lượt, gồm lượt đang chạy) để forms khớp log", "`HW05/appendix/A_prompt_log.md`"),
     "fe7b3e1": ("L", "AI-02 Khai cho Audit thêm nhóm lỗi phiên thảo luận 30/11 (10 dữ kiện), đếm lại verdict", None),
-    "d7b00cb": ("L", "Sinh lại forms: phân loại 5 commit mới, đếm verdict", None),
+    "637e46f": ("L", "report_plan mục g điền dòng lỗi do AI (trỏ AI-02 nhóm d, e); sinh lại forms", None),
+    "8a2a8d9": ("L", "md2pdf vẽ khối mermaid khi đặt MERMAID_JS", "`tools/md2pdf.js`"),
+    "a5aaec6": ("P", "Xuất PDF report (có sơ đồ mermaid) + AI-02/03/05", None),
+    "50b7282": ("P", "report_plan điền điểm theo report §12, cấp độ AI 4, link repo, trạng thái theo ls", None),
+    "653aab0": ("L", "Commit log (git log -- HW05) + ghi chú tiền tố gõ nhầm, commit sửa nhầm HW04", "`HW05/commit_log.txt`"),
+    "38bb4f0": ("L", "Trích lại prompt log từ bản xuất claude.ai cuối (204 lượt)", "`HW05/appendix/A_prompt_log.md`"),
+    "6b0f171": ("L", "forms_hw05.py thêm --until (mốc cắt AI-02)", "`tools/forms_hw05.py`"),
+    "d7b00cb": ("L","Sinh lại forms: phân loại 5 commit mới, đếm verdict", None),
     "d0aaac5": ("L", "Chèn ảnh chữ ký SV (signature.png) vào ô Chữ ký AI-02/03/05 theo lệnh SV", None),
     "aad5fbd": ("L","AI-02 khai lỗi forms_hw05.py ghi đè ở d80369d, thêm hàng commit mới", None),
     "df01432": ("P", "Loại html_full Load (giống byte html/) khỏi zip bằng export-ignore; report §3.7 ghi dữ kiện", None),
@@ -561,7 +568,8 @@ def merge_sv(old, new):
             cs = _cells(l)
             oc = orow.get(_rowkey(cs))
             if oc and len(oc) == len(cs):
-                cs = [o if is_ph(c) and not is_ph(o) else c for c, o in zip(cs, oc)]
+                # ô cũ "— (SV làm…)" / "—" là ô script sinh cho hàng SV, không phải chữ SV → không giữ khi hàng đổi sang AI
+                cs = [o if is_ph(c) and not is_ph(o) and o.strip() not in (SVROW, "—") else c for c, o in zip(cs, oc)]
             out.append("|".join(cs))
             i += 1
             continue
