@@ -11,7 +11,7 @@
 
 ## 1. Trước khi dùng AI
 
-- [x] Đã xác nhận Cấp độ AI cho bài tập này. (em tự xác nhận – report_plan, AI-03 đang để `[...]`)
+- [x] Đã xác nhận Cấp độ AI cho bài tập này. (em tự xác nhận)
 - [x] Dùng tài khoản Claude tự chọn. (em tự xác nhận)
 - [x] Đã đọc Thoả thuận AI của môn học. (em tự xác nhận)
 - [x] Hiểu rõ artifact nào KHÔNG được sinh bằng AI. — *AI-03 mục 4 "Danh mục AI không được làm"; `CLAUDE.md` §3, `HW05/CLAUDE.md` §6*

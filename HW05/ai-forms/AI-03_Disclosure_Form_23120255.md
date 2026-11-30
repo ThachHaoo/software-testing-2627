@@ -94,7 +94,7 @@ Theo nhóm artifact của AI-02 (mục 3.1, report §10):
 
 ## 3. Cam đoan Trung thực
 
-*Bằng việc ký tên dưới đây, em cam đoan thông tin khai báo ở trên là chính xác và đầy đủ.* [...]
+*Bằng việc ký tên dưới đây, em cam đoan thông tin khai báo ở trên là chính xác và đầy đủ.* 
 
 ## Chữ ký
 
