@@ -9,6 +9,9 @@
 - Cột #n: lượt Claude Code đang chạy khi tạo commit (lượt CC cuối cùng bắt đầu trước giờ commit), đánh số như A_prompt_log.md;
   script đọc lại transcript bằng tools/extract_prompt_log.py và dừng nếu không khớp log (chạy on_stop.py --manual trước).
 - AI-02/03/05: tạo lại toàn bộ nếu chưa có commit SV nào chạm file; đã có → chỉ ghi giữa marker (AI-02).
+- Mọi vùng marker: ô script sinh là placeholder ([...], <SV …>) mà file đã có chữ → giữ chữ trong file (merge_sv);
+  dòng SV_LINES ("- Bảng đủ…", "- SV xem xét và sửa" + dòng con) giữ nguyên văn. Dòng SV sắp bị thay, hoặc §11 report
+  khác AI-02 → dừng, không ghi file nào.
 - "Bản sửa sau đó" = commit sau commit AI có chạm cùng file (bỏ prompt log), gắn [SV]/[AI], tối đa 3 + số còn lại.
 - Chỉ ghi giữa marker <!-- FORMS:<tên>:BEGIN/END -->. File chưa có → tạo từ khung. File đã ký (có ảnh chữ ký
   hoặc ô Chữ ký khác [...]) → dừng, không ghi.
@@ -161,6 +164,9 @@ AI = {
     "5e51d2b": ("P", "Điền report §3.1 (bảng bước + #n), §5.1 #n, §10 dải #, §11 theo report_plan h mới", None),
     "a5574ee": ("L", "Sửa cú pháp khoá notes #99 (10:42#1 → 10:42) theo quyết định SV, không đổi chữ SV", "`HW05/appendix/prompt_log_notes.toml`"),
     "ca851a0": ("L", "Trích lại prompt log theo notes SV (0 khoá không khớp)", "`HW05/appendix/A_prompt_log.md`"),
+    "05f588a": ("L", "Trích lại prompt log (181 lượt, gồm lượt đang chạy) để forms khớp log", "`HW05/appendix/A_prompt_log.md`"),
+    "fe7b3e1": ("L", "AI-02 Khai cho Audit thêm nhóm lỗi phiên thảo luận 30/11 (10 dữ kiện), đếm lại verdict", None),
+    "b8e6588": ("P", "Khôi phục chữ SV bị ghi đè ở d80369d: AI chép nguyên văn từ f1cbf36 (report §3.1, §10, §11; report_plan mục h)", None),
 }
 
 # hash → ghi chú (SV làm; không tính tỉ lệ verdict)
@@ -173,6 +179,8 @@ SV = {
     "ae48a97": "ảnh report view SV chụp (GUI Browse jtl)",
     "ac122ec": "ảnh JMeter + Task Manager SV lấy từ video",
     "5d5c988": "SV sửa §3.9",
+    "46d373c": "SV chạy `tools/forms_hw05.py`, SV commit",
+    "d80369d": "SV chạy `tools/forms_hw05.py`, SV commit (lần chạy ghi đè §3.1, §10, §11 của SV; khôi phục `b8e6588`)",
 }
 
 
@@ -470,10 +478,99 @@ def phase_lines(rows):
                   "- Harness do AI hỗ trợ tạo (CLAUDE.md, skill, script trích log, `tools/forms_hw05.py`) và việc AI làm ngoài lệnh: AI-02 mục 3.5."]
 
 
+def is_ph(c):
+    """Ô placeholder (script sinh, chờ SV): rỗng, [...] hoặc <SV …>."""
+    c = c.strip()
+    return c == "" or "[...]" in c or "<SV" in c
+
+
+def _cells(line):
+    return re.split(r"(?<![\\])\|", line)
+
+
+def _rowkey(cs):
+    """Khoá hàng: hash commit nếu có (bảng AI-02 3.1), không thì ô đầu."""
+    h = next((c.strip() for c in cs[1:4] if re.fullmatch(r"`[0-9a-f]{7}`", c.strip())), None)
+    return h or cs[1].strip()
+
+
+# Dòng ngoài bảng thuộc SV (SV đã sửa/viết) – giữ nguyên văn cùng các dòng con thụt lề đi kèm.
+SV_LINES = ("- Bảng đủ 1 hàng / commit", "- SV xem xét và sửa")
+
+
+def _with_children(lines, i):
+    j = i + 1
+    while j < len(lines) and lines[j].startswith("  "):
+        j += 1
+    return lines[i:j], j
+
+
+def merge_sv(old, new):
+    """Giữ mọi ô/dòng SV đã điền: ô script sinh là placeholder mà bản cũ đã có chữ → lấy bản cũ; dòng SV_LINES → lấy bản cũ
+    (trừ khi nguồn mới đã có chữ không phải placeholder và bản cũ là placeholder)."""
+    orow = {}
+    for l in old:
+        if l.startswith("| ") and not l.startswith("|---"):
+            cs = _cells(l)
+            orow.setdefault(_rowkey(cs), cs)
+    out, i = [], 0
+    while i < len(new):
+        l = new[i]
+        if l.startswith("| ") and not l.startswith("|---"):
+            cs = _cells(l)
+            oc = orow.get(_rowkey(cs))
+            if oc and len(oc) == len(cs):
+                cs = [o if is_ph(c) and not is_ph(o) else c for c, o in zip(cs, oc)]
+            out.append("|".join(cs))
+            i += 1
+            continue
+        p = next((p for p in SV_LINES if l.startswith(p)), None)
+        if p:
+            nb, i2 = _with_children(new, i)
+            oi = next((k for k, x in enumerate(old) if x.startswith(p)), None)
+            if oi is not None:
+                ob, _ = _with_children(old, oi)
+                old_sv = not (len(ob) == 1 and is_ph(ob[0]))
+                new_ph = len(nb) == 1 and is_ph(nb[0])
+                # "SV xem xét và sửa": nguồn là report_plan mục h; nguồn còn placeholder → giữ chữ SV trong file
+                # dòng khác (vd "- Bảng đủ…"): SV đã sửa → luôn giữ bản trong file
+                if old_sv and (new_ph or p != "- SV xem xét và sửa"):
+                    nb = ob
+            out += nb
+            i = i2
+            continue
+        out.append(l)
+        i += 1
+    return out
+
+
+def sv_items(lines):
+    """Ô/dòng SV (không placeholder) để kiểm hồi quy: (khoá hàng, cột, chữ) và dòng SV_LINES."""
+    s = set()
+    for l in lines:
+        if l.startswith("| ") and not l.startswith("|---"):
+            cs = _cells(l)
+            s |= {(_rowkey(cs), k, c) for k, c in enumerate(cs) if not is_ph(c)}
+    for k, l in enumerate(lines):
+        if l.startswith(SV_LINES) and not is_ph(l):
+            s.add(("line", "\n".join(_with_children(lines, k)[0])))
+    return s
+
+
+SV_LOST = []
+
+
 def mark(text, name, lines):
     b, e = f"<!-- FORMS:{name}:BEGIN -->", f"<!-- FORMS:{name}:END -->"
     if b not in text or e not in text:
         raise SystemExit(f"thiếu marker FORMS:{name}")
+    old = text.split(b, 1)[1].split(e, 1)[0].strip("\n").split("\n")
+    lines = merge_sv(old, lines)
+    # ô SV cũ (cột không phải placeholder ở cả bản mới) mất → báo; ô do script sinh (số liệu) được phép đổi
+    newset = sv_items(lines)
+    for it in sv_items(old):
+        if it[0] == "line" and it not in newset:
+            SV_LOST.append(f"{name}: {it[1][:60]}")
     return re.sub(re.escape(b) + r".*?" + re.escape(e), lambda _: "\n".join([b, *lines, e]), text, flags=re.S)
 
 
@@ -691,21 +788,23 @@ def main():
         bad = check_refs([p for p in (AI02, AI03, AI05, REPORT, HW / "README.md") if p.exists()])
         print("\n".join(bad) or "OK: mọi commit/đường dẫn tồn tại")
         sys.exit(1 if bad else 0)
+    # File SV đã sửa: chỉ ghi giữa marker (chữ ký nằm ngoài marker) → không cần chặn khi đã ký.
     for f in (AI02, AI03, AI05):
-        if signed(f):
+        if signed(f) and not sv_touched(f):
             raise SystemExit(f"{f.name} đã ký – không ghi đè; sửa tay.")
     FORMS.mkdir(exist_ok=True)
     rows = build_rows()
+    out = {}
     t = AI02.read_text(encoding="utf-8") if sv_touched(AI02) else ai02_skeleton()
     for name, lines in (("audit", audit_lines(rows)), ("ratio", ratio_lines(rows)), ("freeze", freeze_lines()),
                         ("nocommit", nocommit_lines()),
                         ("khai", khai_lines()), ("disclosure", disclosure_lines())):
         t = mark(t, name, lines)
-    AI02.write_text(t, encoding="utf-8")
+    out[AI02] = t
     made = []
     for f, txt in ((AI03, lambda: ai03_text(rows)), (AI05, ai05_text)):
         if not sv_touched(f):
-            f.write_text(txt(), encoding="utf-8")
+            out[f] = txt()
             made.append(f.name[:5])
     r = REPORT.read_text(encoding="utf-8")
     ok = "<!-- FORMS:report10:BEGIN -->" in r
@@ -714,7 +813,17 @@ def main():
         r = mark(r, "report31", step_lines())
         r = re.sub(r"(từ phiên thảo luận \(prompt log )[^)]*\)", lambda m: m.group(1) + task2_prompts() + ")", r)
         r = mark(r, "report11", disclosure_lines())
-        REPORT.write_text(r, encoding="utf-8")
+        out[REPORT] = r
+    if SV_LOST:
+        raise SystemExit("DỪNG, không ghi file nào – dòng SV sẽ bị thay:\n" + "\n".join(SV_LOST))
+    d02 = out[AI02].split("<!-- FORMS:disclosure:BEGIN -->")[1].split("<!-- FORMS:disclosure:END -->")[0]
+    if ok:
+        d11 = r.split("<!-- FORMS:report11:BEGIN -->")[1].split("<!-- FORMS:report11:END -->")[0]
+        if d02 != d11:
+            raise SystemExit("DỪNG, không ghi file nào – §11 report khác AI-02 mục Mandatory Disclosure")
+    for f, txt in out.items():
+        if not f.exists() or f.read_text(encoding="utf-8") != txt:
+            f.write_text(txt, encoding="utf-8")
     nai = sum(1 for x in rows if x["k"] == "AI")
     print(f"AI-02: {len(rows)} commit ({nai} AI, {len(rows) - nai} SV); log {log_total()[0]} lượt; "
           f"tạo lại: {made or 'không (SV đã sửa AI-03/05, giữ nguyên)'}; chưa phân loại: {UNCLASSIFIED or 'không'}; report §10–§11: {'đã ghi' if ok else 'CHƯA CÓ MARKER'}")
