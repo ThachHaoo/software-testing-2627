@@ -62,7 +62,7 @@ Theo nhóm artifact của AI-02 (mục 3.1, report §10):
 - Report: điền dữ kiện, chép nguyên văn phần SV (AI chép), AI nháp 📝 (§1.1, §2.1, §7, §8), điền link video (10 commit)
 - Bug: khung BUG-104/105 (dữ kiện, ô trống), tạo issue #317/#318 từ file SV viết, ảnh trang Issues (3 commit)
 - Agent Skill: chạy thử E2E 3 lượt, ghi điểm vướng, vá skill (E1–E17, N1–N5, F1–F4) (18 commit)
-- Prompt log, trạng thái phiên (CLAUDE.md), biểu mẫu AI-02/03/05, README (18 commit)
+- Prompt log, trạng thái phiên (CLAUDE.md), biểu mẫu AI-02/03/05, README (20 commit)
 
 **Phần AI KHÔNG đóng góp (em tự làm; liệt kê theo commit SV ở AI-02 mục 3.1):**
 - Review test plan AI sinh: `design/review_sv.md` (`91051ae` → `e297c55`).
