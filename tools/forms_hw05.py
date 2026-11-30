@@ -6,7 +6,9 @@
 - Artifact = mỗi commit HW05 (git log từ mốc prompt log 2026-11-23 12:39). Phân loại AI / SV theo bảng AI, SV dưới đây;
   commit mới chưa có trong bảng: message có "SV" → SV, còn lại → AI (prompt = message, cần bổ sung tay vào bảng).
 - Verdict / Lý do: ô `<SV chấm>` / `<SV viết>`. Khi chạy lại, ô SV đã điền trong AI-02 (theo hash) được giữ nguyên.
-- Cột #n: `#[...]` (chưa chốt prompt log; điền sau lần trích cuối).
+- Cột #n: lượt Claude Code đang chạy khi tạo commit (lượt CC cuối cùng bắt đầu trước giờ commit), đánh số như A_prompt_log.md;
+  script đọc lại transcript bằng tools/extract_prompt_log.py và dừng nếu không khớp log (chạy on_stop.py --manual trước).
+- AI-02/03/05: tạo lại toàn bộ nếu chưa có commit SV nào chạm file; đã có → chỉ ghi giữa marker (AI-02).
 - "Bản sửa sau đó" = commit sau commit AI có chạm cùng file (bỏ prompt log), gắn [SV]/[AI], tối đa 3 + số còn lại.
 - Chỉ ghi giữa marker <!-- FORMS:<tên>:BEGIN/END -->. File chưa có → tạo từ khung. File đã ký (có ảnh chữ ký
   hoặc ô Chữ ký khác [...]) → dừng, không ghi.
@@ -111,13 +113,13 @@ AI = {
     "1ee4d6b": ("L", "Kết thúc session chạy chính thức: cập nhật CLAUDE.md, report_plan, prompt log", None),
     "5c55523": ("T2", "Skill bước 7: AI phân tích jtl, đề xuất ngưỡng (đối chiếu stats_truth)", "`HW05/appendix/ai-outputs/step7/07_ai_analysis.md`"),
     "d365afb": ("T2", "Skill bước 8: AI đề xuất tối ưu, file:dòng", "`HW05/appendix/ai-outputs/step8/08_ai_optimizations.md`"),
-    "1e7cba7": ("T2", "Dựng khung bảng `task2_review_sv.md` (ô trống cho SV)", "`HW05/analysis/task2_review_sv.md`"),
-    "7118988": ("T3", "Dựng khung bảng `task3_cpt_sv.md` (ô trống cho SV)", "`HW05/analysis/task3_cpt_sv.md`"),
+    "1e7cba7": ("T2", "claude.ai (phiên thảo luận) dựng khung bảng `task2_review_sv.md` (ô trống cho SV); em commit", "`HW05/analysis/task2_review_sv.md`"),
+    "7118988": ("T3", "claude.ai (phiên thảo luận) dựng khung bảng `task3_cpt_sv.md` (ô trống cho SV); em commit", "`HW05/analysis/task3_cpt_sv.md`"),
     "5b3fd36": ("T3", "Vẽ lưu đồ Mermaid theo bảng 2.1 SV viết", "`HW05/analysis/task3_cpt_sv.md`"),
     "0771dc8": ("P", "Chép nguyên văn Task 2, Task 3 của SV vào report §5, §6 (AI chép)", None),
     "51609d5": ("P", "Điền dữ kiện / chép phần SV vào §1–§4 report (AI điền/chép)", None),
     "789b959": ("P", "Bổ sung cột nguồn phát hiện §3.11, sửa trích dẫn §2.1, ghi quyết định workflow (GR)", None),
-    "a9b4fc0": ("B", "Dựng khung BUG-104, BUG-105 (chỉ dữ kiện, ô mô tả trống)", "`HW05/bugs/`"),
+    "a9b4fc0": ("B", "claude.ai (phiên thảo luận) dựng khung BUG-104, BUG-105 (chỉ dữ kiện, ô mô tả trống); em commit", "`HW05/bugs/`"),
     "db1fa86": ("P", "Điền link 5 clip YouTube vào report", None),
     "686d466": ("P", "Điền thời lượng clip §3.12 (SV cung cấp)", None),
     "1e9181f": ("B", "Tạo issue #317, #318 bằng `gh issue create --body-file` từ file SV viết; điền §4 (AI chép)", "issue #317, #318 trên `tkob-team/eshop-sut`"),
@@ -142,15 +144,24 @@ AI = {
     "0f56450": ("P", "Điền §7 Agent Skill (📝 AI nháp quy trình, giới hạn) + link video skill", None),
     "5dc9870": ("L", "Chốt trạng thái cuối session (CLAUDE.md §5c)", None),
     "fcaeebf": ("P", "📝 AI nháp §8 Kết luận từ §3–§7 + stats_truth (SV duyệt)", None),
+    "cc78d0f": ("L", "Viết script sinh khung AI-02/03/05 và §10–§11 (chỉ ghi giữa marker, dừng nếu đã ký)", "`tools/forms_hw05.py`"),
+    "6172dc2": ("L", "Sinh khung AI-02: 1 hàng/commit, bản đóng băng, khai Audit (verdict/lý do để SV)", None),
+    "d46422f": ("L", "Sinh khung AI-03 (số lượt/#n chờ chốt log)", None),
+    "57292e3": ("L", "Sinh AI-05: tick mục có bằng chứng, mục cam kết để SV", None),
+    "b2fa39a": ("P", "Điền report §10 (tóm tắt Audit theo nhóm) và §11 (chép report_plan mục h)", None),
+    "d5b36ed": ("L", "Viết README: tự chấm (ô SV), test summary, cấu trúc thư mục, cách chạy lại", None),
+    "89268d7": ("K", "Chép snapshot skill @1252fa9 vào HW05/skills + VideoLinks; ghi đường dẫn ở §7, README", "`HW05/skills/`"),
+    "f9c495e": ("L", "Trích lại prompt log với transcript claude.ai p1 + p2 từ bản xuất dữ liệu", "`HW05/appendix/A_prompt_log.md`"),
+    "6c3bced": ("L", "Sửa report_plan mục h: thay dòng 'Dự kiến' bằng artifact AI theo git (R2)", None),
 }
 
 # hash → ghi chú (SV làm; không tính tỉ lệ verdict)
 SV = {
-    "1c2ead2": "SV chạy `run_scenario.ps1 -Official` (Load); jtl/HTML do JMeter sinh, CC commit",
-    "b287ae3": "SV chạy `run_scenario.ps1 -Official` (Stress); CC commit",
-    "c32a12e": "SV chạy `run_scenario.ps1 -Official` (Soak); CC commit",
-    "39ba054": "SV chạy `run_scenario.ps1 -Official` (Spike); CC commit",
-    "68ed481": "SV chạy `run_scenario.ps1 -Official` (Stress mở rộng); CC commit",
+    "1c2ead2": "SV chạy (H2) `run_scenario.ps1 -Official` (Load), CC commit kết quả",
+    "b287ae3": "SV chạy (H2) `run_scenario.ps1 -Official` (Stress), CC commit kết quả",
+    "c32a12e": "SV chạy (H2) `run_scenario.ps1 -Official` (Soak), CC commit kết quả",
+    "39ba054": "SV chạy (H2) `run_scenario.ps1 -Official` (Spike), CC commit kết quả",
+    "68ed481": "SV chạy (H2) `run_scenario.ps1 -Official` (Stress mở rộng), CC commit kết quả",
     "ae48a97": "ảnh report view SV chụp (GUI Browse jtl)",
     "ac122ec": "ảnh JMeter + Task Manager SV lấy từ video",
     "5d5c988": "SV sửa §3.9",
@@ -159,6 +170,94 @@ SV = {
 
 def git(*a):
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True, encoding="utf-8").stdout.strip()
+
+
+def load_turns():
+    """Danh sách lượt giống hệt A_prompt_log.md (cùng bộ đọc, since/until/exclude theo tools/hw.toml), kèm nguồn."""
+    import datetime as dt
+    import tomllib
+    sys.path.insert(0, str(REPO / "tools"))
+    import extract_prompt_log as E
+    cfg = tomllib.loads((REPO / "tools" / "hw.toml").read_text(encoding="utf-8"))
+    tdir = REPO / cfg.get("transcripts", ".transcripts")
+    paths = sorted([*tdir.glob("*.jsonl"), *tdir.glob("claude-ai_*.json")])
+    turns = [x for q in paths for x in E.load_session(q)]
+    for e in E.load_toml(str(REPO / cfg["extra"])).get("entry", []):
+        turns.append({"time": dt.datetime.fromisoformat(e["time"]).replace(tzinfo=E.LOCAL_TZ), "tool": e["tool"],
+                      "prompt": e["prompt"].strip(), "output": [e["output"].strip()], "origin": "extra"})
+    for x in turns:
+        x["tool"] = x.get("tool") or E.NO_MODEL
+    uniq = {}
+    for x in turns:
+        k = (x["time"], x["prompt"])
+        if k not in uniq or len("".join(x["output"])) > len("".join(uniq[k]["output"])):
+            uniq[k] = x
+    turns = sorted(uniq.values(), key=lambda x: x["time"])
+    if cfg.get("since"):
+        turns = [x for x in turns if x["time"] >= E.parse_bound(cfg["since"], end=False)]
+    if cfg.get("until"):
+        turns = [x for x in turns if x["time"] < E.parse_bound(cfg["until"], end=True)]
+    turns = E.apply_exclude(turns, cfg.get("exclude", []))
+    # đối chiếu với log đã ghi: số lượt, giờ, model từng lượt phải khớp
+    log = (HW / "appendix" / "A_prompt_log.md").read_text(encoding="utf-8")
+    heads = re.findall(r"^## #(\d+) \| (\d\d:\d\d \d\d/\d\d/\d{4}) \| ([^|]+?) \|", log, re.M)
+    if len(heads) != len(turns) or any(h[1] != x["time"].strftime("%H:%M %d/%m/%Y") or h[2] != x["tool"] for h, x in zip(heads, turns)):
+        raise SystemExit(f"Lượt đọc lại ({len(turns)}) không khớp A_prompt_log.md ({len(heads)}) – chạy on_stop.py --manual trước.")
+    return turns
+
+
+TURNS = None
+# Commit AI không thuộc lượt Claude Code nào (session CC không hoạt động quanh giờ commit): nội dung do claude.ai
+# sinh, em commit tay → #n = lượt claude.ai cuối cùng trước giờ commit.
+OFF_CC = {"1e7cba7", "7118988", "a9b4fc0"}
+
+
+def turn_of(h):
+    """#n của lượt Claude Code đang chạy khi commit h được tạo (lượt CC cuối cùng bắt đầu trước giờ commit);
+    commit trong OFF_CC → lượt claude.ai cuối cùng trước giờ commit."""
+    import datetime as dt
+    global TURNS
+    if TURNS is None:
+        TURNS = load_turns()
+    when = dt.datetime.fromisoformat(git("log", "-1", "--format=%aI", h))
+    best = None
+    for i, x in enumerate(TURNS, 1):
+        want = "claude.ai" if h[:7] in OFF_CC else "claude-code"
+        if x.get("origin") == want and x["time"] <= when:
+            best = i
+    return best
+
+
+def nref(*hs):
+    ns = sorted({n for n in (turn_of(h) for h in hs) if n})
+    if not ns:
+        return "#–"
+    if len(ns) == 1:
+        return f"#{ns[0]}"
+    runs, a, b = [], ns[0], ns[0]
+    for n in ns[1:]:
+        if n == b + 1:
+            b = n
+        else:
+            runs.append((a, b)); a = b = n
+    runs.append((a, b))
+    return ", ".join(f"#{a}" if a == b else f"#{a}–#{b}" for a, b in runs)
+
+
+def log_total():
+    m = re.search(r"^\*\*Tổng:\*\* (.+)$", (HW / "appendix" / "A_prompt_log.md").read_text(encoding="utf-8"), re.M)
+    line = m.group(1) if m else ""
+    n = int(re.match(r"(\d+) lượt", line).group(1))
+    parts = {name: (int(k), lst) for name, k, lst in re.findall(r"(Claude [^;]+?) (\d+) lượt \(([^)]*)\)", line)}
+    return n, parts
+
+
+def by_origin():
+    global TURNS
+    if TURNS is None:
+        TURNS = load_turns()
+    from collections import Counter
+    return Counter((x.get("origin"), x["tool"]) for x in TURNS)
 
 
 def commits():
@@ -226,7 +325,7 @@ def build_rows():
                 later.append(f"[{kinds.get(h2, ('AI',))[0]}] `{h2}` {s2}")
         fix = "; ".join(later[:3]) + (f"; … (+{len(later) - 3})" if len(later) > 3 else "") if later else "không có"
         v, why = keep.get(h, (V0, L0))
-        rows.append(dict(n=i, h=h, d=d, s=s, k="AI", phase=phase, prompt=f"{prompt} · {N0}", out=out, v=v, why=why, fix=fix))
+        rows.append(dict(n=i, h=h, d=d, s=s, k="AI", phase=phase, prompt=f"{prompt} · {nref(h)}", out=out, v=v, why=why, fix=fix))
     return rows
 
 
@@ -268,12 +367,15 @@ def freeze_lines():
     return out
 
 
-NOCOMMIT = [
-    "| X1 | Tự kiểm E2E skill v1 (23/11, `HW05/_e2e/`, đã xoá, không commit) | report_plan mục g | lỗi lộ ra → vá `76abedc` | `<SV chấm>` | `<SV viết>` |",
-    "| X2 | Lượt thử `failureMessage` (`HW05/_fmtest`, đã xoá) | report_plan mục g | nguyên nhân thật → vá `91a8b44` | `<SV chấm>` | `<SV viết>` |",
-    "| X3 | Demo skill khi quay video (E2E 0→9, nhóm Read-heavy, không commit) | `HW05/notes/skill_e2e_issues_3.md` | điểm F1–F4 → vá `0b5d094`, `9705d37`, `acdfd8a`, `1252fa9` | `<SV chấm>` | `<SV viết>` |",
-    "| X4 | Script so số §8 với §1–§7 + stats_truth (scratchpad, không commit) | khối báo cáo lệnh §8 | 126 số, không thiếu | `<SV chấm>` | `<SV viết>` |",
-]
+def nocommit_lines():
+    rows = [
+        ("X1", "Tự kiểm E2E skill v1 (23/11, `HW05/_e2e/`, đã xoá, không commit)", "report_plan mục g", "lỗi lộ ra → vá `76abedc`", ("76abedc",)),
+        ("X2", "Lượt thử `failureMessage` (`HW05/_fmtest`, đã xoá)", "report_plan mục g", "nguyên nhân thật → vá `91a8b44`", ("91a8b44",)),
+        ("X3", "Demo skill khi quay video (E2E 0→9, nhóm Read-heavy, không commit)", "`HW05/notes/skill_e2e_issues_3.md`", "điểm F1–F4 → vá `0b5d094`, `9705d37`, `acdfd8a`, `1252fa9`", ("d786e17",)),
+        ("X4", "Script so số §8 với §1–§7 + stats_truth (scratchpad, không commit)", "khối báo cáo lệnh §8", "126 số, không thiếu", ("fcaeebf",)),
+    ]
+    return ["| Mã | Việc | Nguồn | Kết quả | #n | Verdict | Lý do |", "|---|---|---|---|---|---|---|"] + [
+        f"| {c} | {w} | {src} | {res} | {nref(*hs)} | {V0} | {L0} |" for c, w, src, res, hs in rows]
 
 
 def section(text, letter):
@@ -309,10 +411,11 @@ def phase_lines(rows):
             continue
         hs = ", ".join(f"`{r['h']}`" for r in rs[:6]) + (f" … (+{len(rs) - 6})" if len(rs) > 6 else "")
         span = rs[0]["d"] if rs[0]["d"] == rs[-1]["d"] else f"{rs[0]['d']} → {rs[-1]['d']}"
-        out.append(f"| {i} | Claude Code | {span} | {desc} · {N0} | {len(rs)} commit: {hs} (AI-02 mục 3.1) | `<SV>` |")
+        tool = "Claude Code + claude.ai" if any(r["h"][:7] in OFF_CC for r in rs) else "Claude Code"
+        out.append(f"| {i} | {tool} | {span} | {desc} · {nref(*[r['h'] for r in rs])} | {len(rs)} commit: {hs} (AI-02 mục 3.1) | `<SV>` |")
     nsv = sum(1 for r in rows if r["k"] == "SV")
     return out + ["", f"- Bảng đủ 1 hàng / commit, cột Verdict + Lý do: `ai-forms/AI-02_Audit_Report_23120255.md` mục 3.1 ({sum(1 for r in rows if r['k'] == 'AI')} commit AI, {nsv} commit SV không tính tỉ lệ).",
-                  "- Prompt log nguyên văn: `appendix/A_prompt_log.md` ([...] lượt).",
+                  f"- Prompt log nguyên văn: `appendix/A_prompt_log.md` ({log_total()[0]} lượt).",
                   "- Harness do AI hỗ trợ tạo (CLAUDE.md, skill, script trích log, `tools/forms_hw05.py`) và việc AI làm ngoài lệnh: AI-02 mục 3.5."]
 
 
@@ -334,7 +437,7 @@ def ai02_skeleton():
         "## 1. Thông tin Sinh viên", "", "| Mục | Giá trị |", "|---|---|",
         "| Họ tên sinh viên (in hoa): | LÊ TẤN HIỆP |", "| MSSV: | 23120255 |", "| Lớp / Khoá: | Software Testing - 23_3 |",
         "| Mã bài tập: | HW05-AI – Performance Testing on EShop |", "| Ngày làm bài: | 23/11/2026 – [...] |",
-        "| Công cụ AI đã dùng: | Claude (Anthropic) qua Claude Code và claude.ai — số lượt theo model: [...] (chờ chốt `appendix/A_prompt_log.md`) – AI-03 mục 1 |",
+        f"| Công cụ AI đã dùng: | {tool_summary()} – AI-03 mục 1 |",
         "| Có sử dụng AI: | [x] Có [ ] Không |", "",
         "**Tuyên bố sử dụng AI (đề):** xem mục 3.6 và report chính §11 Mandatory Disclosure.", "",
         "## 2. Hướng dẫn", "",
@@ -352,13 +455,24 @@ def ai02_skeleton():
         "## 5. AI Critique", "", "Xem report chính `23120255_HW05_Report.md` §9.", ""] + SIGN + REFS)
 
 
-def totals_hint():
-    f = HW / "appendix" / "A_prompt_log.md"
-    m = re.search(r"^\*\*Tổng:\*\* (\d+) lượt", f.read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else "?"
+def tool_summary():
+    n, parts = log_total()
+    c = by_origin()
+    ai = sum(v for (o, _), v in c.items() if o == "claude.ai")
+    cc_nm = sum(v for (o, m), v in c.items() if o == "claude-code" and "không rõ" in m)
+    body = "; ".join(f"{name} {k} lượt" for name, (k, _) in parts.items())
+    return (f"Claude (Anthropic) qua Claude Code và claude.ai — {body} (tổng {n} lượt theo dòng Tổng của `appendix/A_prompt_log.md`; "
+            f"claude.ai {ai} lượt, Claude Code {n - ai} lượt, trong đó {cc_nm} lượt Claude Code không ghi model)")
 
 
 def ai03_text(rows):
+    n, parts = log_total()
+    c = by_origin()
+    ai = sum(v for (o, _), v in c.items() if o == "claude.ai")
+    opus = parts.get("Claude Opus 5.5", (0, ""))
+    nm = parts.get("Claude (không rõ model)", (0, ""))
+    cc_nm = [f"#{i}" for i, x in enumerate(TURNS, 1) if x.get("origin") == "claude-code" and "không rõ" in x["tool"]]
+    ai_rng = [i for i, x in enumerate(TURNS, 1) if x.get("origin") == "claude.ai"]
     groups = [f"- {desc} ({sum(1 for r in rows if r['k'] == 'AI' and r['phase'] == p)} commit)" for p, desc in PHASE.items()
               if any(r["k"] == "AI" and r["phase"] == p for r in rows)]
     return "\n".join(HEAD + [
@@ -367,11 +481,11 @@ def ai03_text(rows):
         "| Môn học: | CSC13003 – Kiểm chứng Phần mềm |", "| Mã bài tập: | HW05-AI |", "| Tên bài tập: | Performance Testing on EShop |",
         "| Cấp độ AI (1–5): | [...] |", "| Ngày: | [...] |", "| Họ tên sinh viên: | Lê Tấn Hiệp |", "| MSSV: | 23120255 |", "",
         "## 2. Câu hỏi Khai báo", "", "### 1. Công cụ AI đã dùng:", "",
-        "- **Claude Opus 5.5** (Claude Code) – [...] lượt (#[...])",
-        "- **Claude (không rõ model)** – [...] lượt (#[...]):",
-        "  - lượt phiên thảo luận claude.ai: bản xuất dữ liệu không ghi model; model em xác nhận: `<SV điền>` (ghi ở `appendix/prompt_log_notes.toml`). Log giữ nguyên nhãn \"không rõ model\".",
-        "  - lượt Claude Code không ghi model (vd lượt hết limit): lý do em ghi trong `appendix/prompt_log_notes.toml`.",
-        "- Tổng [...] lượt theo dòng \"Tổng\" của `appendix/A_prompt_log.md` (chờ trích lần cuối sau khi có transcript claude.ai p1 + p2).",
+        f"- **Claude Opus 5.5** (Claude Code) – {opus[0]} lượt (danh sách #n ở dòng Tổng của log)",
+        f"- **Claude (không rõ model)** – {nm[0]} lượt:",
+        f"  - {ai} lượt phiên thảo luận claude.ai (#{ai_rng[0]}–#{ai_rng[-1]}, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận Claude Opus 5.5 `<SV ghi vào appendix/prompt_log_notes.toml>`. Log giữ nguyên nhãn \"không rõ model\".",
+        f"  - {len(cc_nm)} lượt Claude Code không ghi model ({', '.join(cc_nm)}): lý do `<SV ghi vào appendix/prompt_log_notes.toml>`.",
+        f"- Tổng {n} lượt theo dòng \"Tổng\" của `appendix/A_prompt_log.md` (claude.ai {ai}, Claude Code {n - ai}).",
         "- Kênh: Claude Code (khảo sát SUT, chạy skill/script, sửa file, commit) và claude.ai (phiên thảo luận \"Homework Testing Software\": lập kế hoạch, soạn lệnh, review).",
         "- Cách tạo prompt log: hook Stop (`tools/hooks/on_stop.py`) chép transcript vào `.transcripts/` (không nộp) và chạy `tools/extract_prompt_log.py` (chép nguyên văn, lọc khối hệ thống, giờ Asia/Saigon, model từng lượt); phiên claude.ai đọc từ bản xuất dữ liệu.", "",
         "### 2. Giai đoạn nào của bài tập có dùng AI:", "",
@@ -385,10 +499,10 @@ def ai03_text(rows):
         "- [x] **Thiết kế đồ hoạ** (lưu đồ Mermaid Task 3 vẽ theo bảng 2.1 em viết, `5b3fd36`)",
         "- [x] **Khác:** chạy `gh issue create --body-file` cho #317, #318 từ file em viết.", "",
         "### 3. Prompt / nhiệm vụ chính cho AI:", "",
-        "- **Lượt #[...] (23/11/2026, Claude Code):** khảo sát SUT, lập report_plan, tạo Agent Skill `jmeter-perf-testing` v1 (`46d12b3`, `bb89545`, `e07df0b`).",
-        "- **Lượt #[...] (23–29/11/2026, Claude Code):** skill bước 1–5: workflow C + CSV, tham số kịch bản, sinh .jmx, smoke, sửa theo review em (`88c7cf9`, `fa7cee5`, `25c7029`, `4bca95c`).",
-        "- **Lượt #[...] (30/11/2026, Claude Code):** skill bước 7–8: phân tích jtl, đề xuất ngưỡng và tối ưu (`5c55523`, `d365afb`).",
-        "- **Lượt #[...] (30/11/2026, Claude Code):** chạy thử E2E skill 3 lượt và vá (`1ac5eb3` → `69aeecb`).", "",
+        f"- **Lượt {nref('46d12b3', 'bb89545', 'e07df0b')} (23/11/2026, Claude Code):** khảo sát SUT, lập report_plan, tạo Agent Skill `jmeter-perf-testing` v1 (`46d12b3`, `bb89545`, `e07df0b`).",
+        f"- **Lượt {nref('88c7cf9', 'fa7cee5', '25c7029', '4bca95c')} (23–29/11/2026, Claude Code):** skill bước 1–5: workflow C + CSV, tham số kịch bản, sinh .jmx, smoke, sửa theo review em (`88c7cf9`, `fa7cee5`, `25c7029`, `4bca95c`).",
+        f"- **Lượt {nref('5c55523', 'd365afb')} (30/11/2026, Claude Code):** skill bước 7–8: phân tích jtl, đề xuất ngưỡng và tối ưu (`5c55523`, `d365afb`).",
+        f"- **Lượt {nref('1ac5eb3', '0f36af1', 'a0c3134', '96fdf57', 'd786e17', '69aeecb')} (30/11/2026, Claude Code):** chạy thử E2E skill 3 lượt và vá (`1ac5eb3` → `69aeecb`).", "",
         "### 4. Phần cụ thể AI đóng góp:", "", "Theo nhóm artifact của AI-02 (mục 3.1, report §10):"] + groups + [
         "", "**Phần AI KHÔNG đóng góp (em tự làm; liệt kê theo commit SV ở AI-02 mục 3.1):**",
         "- Review test plan AI sinh: `design/review_sv.md` (`91051ae` → `e297c55`).",
@@ -416,7 +530,7 @@ def ai05_text():
     return "\n".join(HEAD + [
         "# Bảng Kiểm Quyền Riêng tư & Sử dụng AI Có Trách nhiệm", "",
         "**Bài tập:** HW05-AI – Performance Testing on EShop",
-        "**Công cụ AI:** Claude (Anthropic) qua Claude Code và claude.ai — số lượt theo model: [...] (khớp AI-03 mục 1 sau khi chốt log)", "",
+        f"**Công cụ AI:** {tool_summary()}; khớp AI-03 mục 1", "",
         "*Chỉ tick mục có bằng chứng trong repo (ghi ở cuối dòng). Mục cam kết cá nhân để trống \"(em tự xác nhận)\".*", "",
         "## 1. Trước khi dùng AI", "",
         "- [ ] Đã xác nhận Cấp độ AI cho bài tập này. (em tự xác nhận – report_plan, AI-03 đang để `[...]`)",
@@ -427,7 +541,7 @@ def ai05_text():
         "- [ ] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân. (em tự xác nhận)",
         "- [ ] Không paste nguyên si tài liệu có bản quyền lên AI. (em tự xác nhận)",
         "- [ ] Không paste code công ty / code open-source giới hạn license. (em tự xác nhận) — *ghi chú: nguồn MIT `QAInsights/perf-skills` chỉ diễn đạt lại ý, kèm thông báo MIT (report_plan mục g2)*",
-        "- [x] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md` (trích tự động, giờ Asia/Saigon; số lượt chốt sau: [...])*", "",
+        f"- [x] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md` ({log_total()[0]} lượt, trích tự động, giờ Asia/Saigon; claude.ai p1 + p2 từ bản xuất dữ liệu)*", "",
         "## 3. Trước khi nộp bài", "",
         "- [x] Mọi artifact AI sinh đã được gắn tag trong AI Audit Report. — *AI-02 mục 3.1 (1 hàng / commit), 3.3 (bản đóng băng), 3.4 (không commit); report §10*",
         "- [ ] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại). (em tự xác nhận)",
@@ -481,6 +595,44 @@ def check_refs(paths):
     return bad
 
 
+def sv_touched(f):
+    if not f.exists():
+        return False
+    for line in git("log", "--format=%h|%s", "--", str(f.relative_to(REPO)).replace("\\", "/")).splitlines():
+        h, s = line.split("|", 1)
+        if kind(h, s)[0] == "SV":
+            return True
+    return False
+
+
+def task2_prompts():
+    """Các lượt Claude Code có prompt là lệnh Task 2 bước 7–8 (cùng lệnh dán nhiều lần)."""
+    global TURNS
+    if TURNS is None:
+        TURNS = load_turns()
+    ns = [f"#{i}" for i, x in enumerate(TURNS, 1) if x.get("origin") == "claude-code" and x["prompt"].startswith("NHIỆM VỤ: HW05 Task 2")]
+    return ", ".join(ns) or "–"
+
+
+STEPS = [
+    ("0 – khảo sát SUT", ("46d12b3",), "`notes/sut_recon.md`", "`<SV viết>`"),
+    ("1 – workflow C + CSV", ("88c7cf9",), "`appendix/ai-outputs/step1/` (perf_plan.json, 01_workflow_design.md, 3 CSV)", "review trong `design/review_sv.md` (`91051ae` → `e297c55`)"),
+    ("2 – tham số kịch bản", ("fa7cee5",), "`appendix/ai-outputs/step2/` (perf_plan.json, 02_scenarios.md, users.csv)", "review trong `design/review_sv.md`"),
+    ("3 – sinh .jmx + check_plan", ("25c7029",), "`appendix/ai-outputs/step3/` (5 .jmx ngày tạm 20261125, CSV)", "review trong `design/review_sv.md`"),
+    ("4 – smoke + thử âm", ("b8c96ad", "e23abba", "18d92ef", "7cd6b72"), "`design/04_smoke_log.md`", "`<SV viết>`"),
+    ("5 – sửa theo review SV, sinh lại .jmx", ("70619a1", "209702c", "4bca95c", "96eed11"), "`testplans/`, `design/review_check.md` (đối chiếu dữ kiện)", "điểm sửa do em chốt: `design/review_sv.md` mục \"Sửa theo review\" (`e297c55`)"),
+    ("6 – chạy chính thức", ("53a55c5", "beb1e70", "ab0d377", "bfc43cf"), "plan chính thức `_20261129` / `_20261130`, `RUN.md` + `stats_truth.md` do script sinh", "em chạy (H2) 5 lượt `-Official`: `1c2ead2`, `b287ae3`, `c32a12e`, `39ba054`, `68ed481`"),
+    ("7 – AI phân tích jtl", ("5c55523",), "`appendix/ai-outputs/step7/07_ai_analysis.md`", "`analysis/task2_review_sv.md` (`8709b47` → `22a5a7b`)"),
+    ("8 – AI đề xuất tối ưu", ("d365afb",), "`appendix/ai-outputs/step8/08_ai_optimizations.md`", "`analysis/task2_review_sv.md` mục 4"),
+    ("9 – đưa bảng vào report", ("90272c9", "51609d5"), "report §1–§4 (dữ kiện)", "em viết nhận định: `c5c2d00`, `f1dfb80`"),
+]
+
+
+def step_lines():
+    return ["| Bước | Prompt (# trong prompt log) | Output AI | SV xử lý |", "|---|---|---|---|"] + [
+        f"| {b} | {nref(*hs)} | {o} | {s} |" for b, hs, o, s in STEPS]
+
+
 def main():
     if "--check" in sys.argv:
         bad = check_refs([p for p in (AI02, AI03, AI05, REPORT, HW / "README.md") if p.exists()])
@@ -491,26 +643,28 @@ def main():
             raise SystemExit(f"{f.name} đã ký – không ghi đè; sửa tay.")
     FORMS.mkdir(exist_ok=True)
     rows = build_rows()
-    t = AI02.read_text(encoding="utf-8") if AI02.exists() else ai02_skeleton()
+    t = AI02.read_text(encoding="utf-8") if sv_touched(AI02) else ai02_skeleton()
     for name, lines in (("audit", audit_lines(rows)), ("ratio", ratio_lines(rows)), ("freeze", freeze_lines()),
-                        ("nocommit", ["| Mã | Việc | Nguồn | Kết quả | Verdict | Lý do |", "|---|---|---|---|---|---|"] + NOCOMMIT),
+                        ("nocommit", nocommit_lines()),
                         ("khai", khai_lines()), ("disclosure", disclosure_lines())):
         t = mark(t, name, lines)
     AI02.write_text(t, encoding="utf-8")
     made = []
     for f, txt in ((AI03, lambda: ai03_text(rows)), (AI05, ai05_text)):
-        if not f.exists():
+        if not sv_touched(f):
             f.write_text(txt(), encoding="utf-8")
             made.append(f.name[:5])
     r = REPORT.read_text(encoding="utf-8")
     ok = "<!-- FORMS:report10:BEGIN -->" in r
     if ok:
         r = mark(r, "report10", phase_lines(rows))
+        r = mark(r, "report31", step_lines())
+        r = re.sub(r"(từ phiên thảo luận \(prompt log )[^)]*\)", lambda m: m.group(1) + task2_prompts() + ")", r)
         r = mark(r, "report11", disclosure_lines())
         REPORT.write_text(r, encoding="utf-8")
     nai = sum(1 for x in rows if x["k"] == "AI")
-    print(f"AI-02: {len(rows)} commit ({nai} AI, {len(rows) - nai} SV); log hiện {totals_hint()} lượt; "
-          f"tạo mới: {made or 'không (AI-03/05 đã có, giữ nguyên)'}; chưa phân loại: {UNCLASSIFIED or 'không'}; report §10–§11: {'đã ghi' if ok else 'CHƯA CÓ MARKER'}")
+    print(f"AI-02: {len(rows)} commit ({nai} AI, {len(rows) - nai} SV); log {log_total()[0]} lượt; "
+          f"tạo lại: {made or 'không (SV đã sửa AI-03/05, giữ nguyên)'}; chưa phân loại: {UNCLASSIFIED or 'không'}; report §10–§11: {'đã ghi' if ok else 'CHƯA CÓ MARKER'}")
 
 
 if __name__ == "__main__":
