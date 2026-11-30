@@ -22,11 +22,11 @@
 
 ### 1. Công cụ AI đã dùng:
 
-- **Claude Opus 5.5** (Claude Code) – 68 lượt (danh sách #n ở dòng Tổng của log)
-- **Claude (không rõ model)** – 113 lượt:
-  - 109 lượt phiên thảo luận claude.ai (#1–#177, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận sử dụng model Claude Opus 5.5 (ghi chi tiết tại `appendix/prompt_log_notes.toml`, hiển thị kèm ở `appendix/A_prompt_log.md`). Log giữ nguyên nhãn "không rõ model".
+- **Claude Opus 5.5** (Claude Code) – 72 lượt (danh sách #n ở dòng Tổng của log)
+- **Claude (không rõ model)** – 132 lượt:
+  - 128 lượt phiên thảo luận claude.ai (#1–#203, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận sử dụng model Claude Opus 5.5 (ghi chi tiết tại `appendix/prompt_log_notes.toml`, hiển thị kèm ở `appendix/A_prompt_log.md`). Log giữ nguyên nhãn "không rõ model".
   - 4 lượt Claude Code không ghi model (#27, #43, #98, #99): bản ghi transcript của hệ thống không gắn nhãn model cho các lượt này; lý do và xác nhận model thực tế đã được em ghi chú trực tiếp tại `appendix/prompt_log_notes.toml` (khớp với các mục `#27`, `#43`, `#98`, `#99` trong `appendix/A_prompt_log.md`).
-- Tổng 181 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 109, Claude Code 72).
+- Tổng 204 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 128, Claude Code 76).
 - Kênh: Claude Code (khảo sát SUT, chạy skill/script, sửa file, commit) và claude.ai (phiên thảo luận "Homework Testing Software": lập kế hoạch, soạn lệnh, review).
 - Cách tạo prompt log: hook Stop (`tools/hooks/on_stop.py`) chép transcript vào `.transcripts/` (không nộp) và chạy `tools/extract_prompt_log.py` (chép nguyên văn, lọc khối hệ thống, giờ Asia/Saigon, model từng lượt); phiên claude.ai đọc từ bản xuất dữ liệu.
 
