@@ -3,7 +3,11 @@
 chép file vào <out>/step<k><tag>/ (giữ tên), ghi dòng vào <out>/INDEX.md kèm sha256. Không bao giờ ghi đè.
 .jmx đóng băng đổi đuôi thành .jmx.txt để không bị mở/chạy nhầm như test plan chính thức.
 
+Bước 7, 8: trước khi chép, chạy check_refs.py trên mọi file .md (file:dòng tồn tại, dòng có nội dung được trích);
+có tham chiếu LỆCH thì dừng, KHÔNG đóng băng – sửa output AI rồi chạy lại (F2, E2E lần 3).
+
 Usage: python freeze.py --step 1 --out HW05/appendix/ai-outputs HW05/perf_plan.json [--tag b] [--note "#12"]
+       [--sut-dir ../eshop-sut]
 """
 import argparse
 import datetime as dt
@@ -19,6 +23,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 RENAME = {".jmx", ".ps1", ".py"}
+REF_STEPS = {"7", "8"}  # bước có output trỏ file:dòng của SUT
 
 
 def main():
@@ -28,6 +33,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--tag", default="")
     ap.add_argument("--note", default="")
+    ap.add_argument("--sut-dir", type=Path, default=Path("../eshop-sut"), help="mã SUT để kiểm file:dòng (bước 7, 8)")
     a = ap.parse_args()
     dst = a.out / f"step{a.step}{a.tag}"
     if dst.exists():
@@ -35,6 +41,16 @@ def main():
     for f in a.files:
         if not f.is_file():
             raise SystemExit(f"không thấy {f}")
+    if str(a.step) in REF_STEPS:
+        mds = [f for f in a.files if f.suffix.lower() == ".md"]
+        if mds:
+            if not a.sut_dir.is_dir():
+                raise SystemExit(f"không thấy thư mục SUT {a.sut_dir} (--sut-dir) – không kiểm được file:dòng, KHÔNG đóng băng")
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import check_refs
+            bad = check_refs.run(mds, a.sut_dir, quiet=True)
+            if bad:
+                raise SystemExit(f"{bad} tham chiếu file:dòng LỆCH – KHÔNG đóng băng. Sửa output AI rồi chạy lại.")
     dst.mkdir(parents=True)
     lines = []
     for f in a.files:

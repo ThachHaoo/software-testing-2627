@@ -154,11 +154,13 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - **Stress bậc thang:** phân tích theo cửa sổ thời gian của từng bậc (vd 6 cửa sổ 120 s: 0–120, 120–240, …, 600–720 s tính từ lúc Thread Group chính bắt đầu), không đọc số gộp cả lượt và không tách theo từng Thread Group. Lệnh: thêm `--window-s 120 --windows 6` vào `jtl_stats.py`.
 - **Bài học (HW05, Stress chính thức):** jtl > 20000 mẫu thì p50–p99 của HTML report lệch (JMeter chỉ tính percentile trên 20000 mẫu cuối, `jmeter.reportgenerator.statistic_window`). Số đúng lấy từ `stats_truth`; `jtl_stats.py` tự ghi chú khi gặp trường hợp này. Từ nay `run_scenario.ps1` truyền `-Jjmeter.reportgenerator.statistic_window=-1` (dùng mọi mẫu). Lượt cũ thì sinh thêm `html_full/` từ jtl gốc (`java -jar ApacheJMeter.jar -g <jtl> -o html_full -Jjmeter.reportgenerator.statistic_window=-1`), giữ report gốc, rồi `--compare html_full/statistics.json` phải lệch 0%.
 - **Lượt chạy qua nửa đêm:** ngày trong tên plan phải trùng ngày bắt đầu JMeter ghi trong `RUN.md`. Lượt chính thức nên bắt đầu trước 23:45.
+- **Kiểm file:dòng trước khi đóng băng (bài học E2E lần 3, F2):** `check_refs.py <file.md> --sut-dir ../eshop-sut` kiểm mọi tham chiếu `file:dòng` trong output: file tồn tại trong SUT, dòng nằm trong file và không trống, đoạn `code` cùng dòng mà có nguyên văn trong file thì phải nằm trong khoảng dòng được trỏ. `freeze.py --step 7|8` tự chạy kiểm này; có LỆCH thì dừng, **không đóng băng**, báo người dùng, sửa output rồi chạy lại.
 - `freeze.py --step 7 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_analysis_<scenario>.md` → commit → **dừng**. SV tự đối chiếu và viết chỗ AI đọc sai kèm giá trị đúng từ jtl. AI không chỉ ra chỗ sai của chính mình.
 
 ### 8 – AI đề xuất tối ưu (AI → đóng băng → SV phân loại)
 
 - AI đề xuất tối ưu (index, WAL, pool, cache…), mỗi đề xuất trỏ tới file:dòng trong SUT, vào `analysis/ai_optimizations.md`.
+- Trước khi đóng băng, kiểm file:dòng như bước 7 (`freeze.py --step 8` tự chạy `check_refs.py`; LỆCH → dừng, không đóng băng). Ghi đoạn mã được trích trong backtick cùng dòng với `file:dòng` để kiểm được nội dung.
 - `freeze.py --step 8 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_optimizations.md` → commit → **dừng**. SV phân loại khả thi hay bịa, kèm lý do.
 
 ### 9 – Render (AI)
@@ -214,6 +216,7 @@ python $S/check_plan.py HW05/perf_plan.json
 powershell -ExecutionPolicy Bypass -File $S/run_scenario.ps1 -Jmx HW05/testplans/23120255_Load_20261125.jmx -OutDir HW05/runs [-NoRestart] [-Heap "-Xms2g -Xmx2g"]
 python $S/jtl_stats.py HW05/runs/<run>/<plan>.jtl --json HW05/runs/<run>/stats_truth.json --md HW05/runs/<run>/stats_truth.md --compare HW05/runs/<run>/html/statistics.json
 python $S/freeze.py --step 1 --out HW05/appendix/ai-outputs HW05/perf_plan.json --note "#n"
+python $S/check_refs.py HW05/analysis/08_ai_optimizations.md --sut-dir ../eshop-sut
 python $S/render_md.py HW05/23120255_HW05_Report.md load_stats HW05/runs/<run>/stats_truth.md
 ```
 
@@ -234,7 +237,8 @@ python $S/render_md.py HW05/23120255_HW05_Report.md load_stats HW05/runs/<run>/s
 - `scripts/check_plan.py`: kiểm plan và `.jmx` (xem bước 3).
 - `scripts/run_scenario.ps1`: restart backend, JMeter non-GUI, `monitor.csv` theo PID, `RUN.md` (heap, RAM trống lúc bắt đầu, `-Official`).
 - `scripts/jtl_stats.py`: số liệu theo label (percentile tính như JMeter), timeline theo phút, lỗi hay gặp, đối chiếu `statistics.json`, tài nguyên theo role (`--monitor`).
-- `scripts/freeze.py`: đóng băng output AI theo `step<k>/`, không ghi đè; file `.jmx` đổi đuôi thành `.jmx.txt`.
+- `scripts/freeze.py`: đóng băng output AI theo `step<k>/`, không ghi đè; file `.jmx` đổi đuôi thành `.jmx.txt`; bước 7, 8 tự kiểm file:dòng (`--sut-dir`, mặc định `../eshop-sut`).
+- `scripts/check_refs.py`: kiểm tham chiếu `file:dòng` trong file .md với mã SUT (file tồn tại, dòng hợp lệ, nội dung trích nằm đúng khoảng dòng); thoát 1 nếu LỆCH.
 - `scripts/render_md.py`: chèn nội dung giữa marker (`--section` lấy một mục, `--table` lấy bảng đầu tiên).
 - `references/schema.md`: schema của `perf_plan.json`.
 - `references/jmeter-practices.md`: thực hành JMeter mượn từ QAInsights/perf-skills (MIT, có nguồn và commit).
