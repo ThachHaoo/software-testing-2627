@@ -51,6 +51,13 @@ Số liệu lấy từ `runs/<lượt>/stats_truth.md` (tính trên toàn bộ j
 | Spike | https://youtu.be/ERqVo_X8IXM |
 | Agent Skill `jmeter-perf-testing` | https://youtu.be/MAJnMcJ7zG0 |
 
+## Bài nộp
+
+Bài nộp gồm 2 file (mỗi file < 20 MB):
+
+- part1 = HW05 trừ `runs/`: `23120255_HW05_AI_Performance_097_part1.zip`;
+- part2 = `HW05/runs/` (jtl gốc + HTML report): `23120255_HW05_AI_Performance_097_part2.zip`.
+
 ## Cấu trúc thư mục
 
 ```
