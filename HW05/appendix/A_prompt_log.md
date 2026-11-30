@@ -9148,4 +9148,63 @@ Session Claude Code nghỉ từ 10:50 đến 13:45. Commit `1e7cba7` (11:35) và
 
 ---
 
-**Tổng:** 179 lượt; Claude (không rõ model) 113 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177); Claude Opus 5.5 66 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #179).
+## #180 | 19:30 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: trích lại prompt log với notes SV vừa sửa (bebd1ea + commit sửa khoá).
+1. python -I tools/extract_prompt_log.py ".transcripts/*.jsonl" ".transcripts/claude-ai_session_HW05_p*.json" --since "2026-11-23 12:39" (đúng cú pháp script hiện dùng) → HW05/appendix/A_prompt_log.md.
+2. Báo cảnh báo khoá không khớp (phải = 0). Kiểm: #43, #98, #99 có ghi_chu_model; #100 KHÔNG có ghi chú gián đoạn; mọi lượt có section (không còn "[...]" ở tiêu đề lượt).
+3. Chạy lại tools/forms_hw05.py (section mới vào AI-02/§3.1 nếu có dùng) + --check.
+Không sửa tay log. Commit `HW05: trích lại prompt log theo notes SV` (+ commit form nếu đổi). Không amend, không push.
+Báo cáo ≤ 4 dòng: số lượt, số khoá không khớp, số lượt thiếu section, hash.
+```
+
+**Output:**
+```
+Log và forms đã khớp. Commit phần forms.
+
+### Báo cáo cho phiên thảo luận
+- **Lượt, khoá, section:** log có 179 lượt, khớp dòng "Tổng". Không còn khoá nào không khớp, nhưng phải sửa 1 khoá trong notes của em: `["2026-11-30 10:42#1"]` → `["2026-11-30 10:42"]`. Với cú pháp script, lượt đầu trong một phút không có hậu tố `#1`. Chữ em viết giữ nguyên, sửa theo lựa chọn của em (`a5574ee`), cần khai Audit. Không lượt nào thiếu section. #43, #98, #99 đã có ghi chú model; #100 không có ghi chú gián đoạn.
+- **Forms:** `forms_hw05.py` chạy lại, `--check` báo sạch, không còn `#[...]`. AI-02/§3.1 không dùng section nên không đổi theo notes; chỉ phân loại thêm commit mới (AI-02 giờ 128 commit: 91 AI, 37 SV).
+- **#180 – lượt chưa vào log:** 2 commit của lượt này (`a5574ee`, `ca851a0`) ghi tạm #180, kèm chú thích "lượt đang chạy". Hook sẽ ghi lượt này vào log khi lượt kết thúc, chưa có section; cần thêm khoá notes cho #180 rồi trích lại trước khi nộp.
+- **Commit:** `a5574ee` sửa khoá notes · `ca851a0` log · `f8f18da` forms. Không amend, không push.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #181 | 19:50 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: bổ sung "Khai cho Audit" AI-02 (lỗi phiên thảo luận 30/11, dữ kiện) + đếm lại verdict.
+1. AI-02 mục Khai cho Audit, thêm nhóm "Phiên thảo luận (claude.ai) – 30/11", mỗi dòng 1 dữ kiện:
+   - khung task2_review_sv (1e7cba7) đánh số ngưỡng T1–T5 theo báo cáo CC, lệch T1–T7 của 07;
+   - lệnh chép report bỏ sót task3 mục 7 (CC dừng hỏi, SV chọn cuối 6.4);
+   - nói nhầm §1–§4 còn <SV viết> (dựa ghi chú cũ, không kiểm repo; SV phản bác);
+   - lệnh ghi sai đường dẫn analysis/review_sv.md (đúng: design/);
+   - đưa dòng "Hoàng chọn workflow A" vào lệnh khi repo chưa có nguồn (SV xác nhận sau, 789b959);
+   - kết luận sai trích dẫn sut_recon §7 lệch (thực ra đúng, dòng 85);
+   - lệnh chạy thử E2E lần 1 thiếu định nghĩa nhóm DEMO → CC chạy nhóm auth;
+   - lệnh ghi sai tên file conversation.json (đúng: conversations.json);
+   - khoá notes "10:42#1" sai cú pháp (a5574ee);
+   - bảng lỗi gửi SV gán nhầm b67caae là commit lỗi (lỗi ở 2dbc8d3).
+2. Chạy tools/forms_hw05.py (đếm tỉ lệ) + --check. Không sửa Verdict/Lý do của SV.
+Commit `HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict`. Không amend, không push.
+Báo cáo ≤ 3 dòng: tỉ lệ VALID/INVALID/INCOMPLETE, hash.
+```
+
+**Output:**
+```
+Sửa xong regex. Chạy lại, so verdict trước/sau để chắc không mất chữ SV.
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+**Tổng:** 181 lượt; Claude (không rõ model) 113 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177); Claude Opus 5.5 68 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #179, #180, #181).
