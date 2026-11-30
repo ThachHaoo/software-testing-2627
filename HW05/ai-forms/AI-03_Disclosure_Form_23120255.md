@@ -13,8 +13,8 @@
 | Môn học: | CSC13003 – Kiểm chứng Phần mềm |
 | Mã bài tập: | HW05-AI |
 | Tên bài tập: | Performance Testing on EShop |
-| Cấp độ AI (1–5): | [...] |
-| Ngày: | [...] |
+| Cấp độ AI (1–5): | 4 |
+| Ngày: | 30/11/2026 |
 | Họ tên sinh viên: | Lê Tấn Hiệp |
 | MSSV: | 23120255 |
 
@@ -24,8 +24,8 @@
 
 - **Claude Opus 5.5** (Claude Code) – 68 lượt (danh sách #n ở dòng Tổng của log)
 - **Claude (không rõ model)** – 113 lượt:
-  - 109 lượt phiên thảo luận claude.ai (#1–#177, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận Claude Opus 5.5 `<SV ghi vào appendix/prompt_log_notes.toml>`. Log giữ nguyên nhãn "không rõ model".
-  - 4 lượt Claude Code không ghi model (#27, #43, #98, #99): lý do `<SV ghi vào appendix/prompt_log_notes.toml>`.
+  - 109 lượt phiên thảo luận claude.ai (#1–#177, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận sử dụng model Claude Opus 5.5 (ghi chi tiết tại `appendix/prompt_log_notes.toml`, hiển thị kèm ở `appendix/A_prompt_log.md`). Log giữ nguyên nhãn "không rõ model".
+  - 4 lượt Claude Code không ghi model (#27, #43, #98, #99): bản ghi transcript của hệ thống không gắn nhãn model cho các lượt này; lý do và xác nhận model thực tế đã được em ghi chú trực tiếp tại `appendix/prompt_log_notes.toml` (khớp với các mục `#27`, `#43`, `#98`, `#99` trong `appendix/A_prompt_log.md`).
 - Tổng 181 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 109, Claude Code 72).
 - Kênh: Claude Code (khảo sát SUT, chạy skill/script, sửa file, commit) và claude.ai (phiên thảo luận "Homework Testing Software": lập kế hoạch, soạn lệnh, review).
 - Cách tạo prompt log: hook Stop (`tools/hooks/on_stop.py`) chép transcript vào `.transcripts/` (không nộp) và chạy `tools/extract_prompt_log.py` (chép nguyên văn, lọc khối hệ thống, giờ Asia/Saigon, model từng lượt); phiên claude.ai đọc từ bản xuất dữ liệu.
@@ -71,7 +71,8 @@ Theo nhóm artifact của AI-02 (mục 3.1, report §10):
 - Task 3: đề xuất CPT – `analysis/task3_cpt_sv.md` (`61bc777` → `04d42c3`).
 - Nội dung BUG-104, BUG-105 (`8d37707` → `60ea56a`); §3.11 "Vì sao AI sai" (`f1dfb80`); AI Critique §9 (`5d45bd9`, `5610942`); nhận định trong §8 (`3ebd8b9`, `b2fe569`).
 - Quay và thuyết minh 5 clip demo + video skill.
-- `<SV bổ sung nếu thiếu>`
+- Viết các phần nhận định ở §1–§3 và chỉnh sửa §3.9 trong báo cáo chính (`c5c2d00`, `5d5c988`).
+- Viết ghi chú đối chiếu model/lượt prompt tại `appendix/prompt_log_notes.toml` (`bebd1ea`, `37068ed`), trực tiếp chấm toàn bộ verdict, lý do và kết luận chung trong `AI-02`, hoàn thiện `AI-03`, `AI-05` và bảng tự đánh giá (`c1e72c7`, `d3cc92b`).
 
 **Danh mục AI không được làm (CLAUDE.md mục 3, HW05/CLAUDE.md mục 6):** không viết/nháp mô tả bug và nội dung issue; không viết AI Critique, "vì sao AI sai", phần SV của Task 2 (đọc sai ở đâu, khả thi hay bịa), verdict Audit; không chạy lượt chính thức thay em, không sinh/sửa jtl/HTML report, không đặt tên file theo ngày chưa chạy; không sửa `appendix/ai-outputs/` và prompt log.
 
@@ -82,7 +83,8 @@ Theo nhóm artifact của AI-02 (mục 3.1, report §10):
 - Số liệu đối chiếu `stats_truth` tính từ jtl gốc (`jtl_stats.py`), so với `html/statistics.json`; phát hiện lệch `statistic_window = 20000` → `html_full/`.
 - Review test plan (`design/review_sv.md`), smoke + thử âm assertion trước lượt chính thức; Task 2 đối chiếu với `stats_truth`, `monitor.csv` và code SUT `file:dòng`.
 - Chạy thử E2E skill 3 lượt, ghi điểm vướng (`notes/skill_e2e_issues*.md`).
-- `<SV viết thêm / sửa>`
+- Kiểm soát ranh giới tự thực hiện: phát hiện và gỡ bỏ tệp cấu hình phần cứng `env/hardware.md` do AI tự sinh (`969e982` → `93d2135`), tự đo đạc thực tế trên máy cục bộ và điền vào khung bảng trống (`ca7ae63`).
+- Duyệt và sửa trực tiếp các đoạn văn bản do AI nháp (`📝`) trong báo cáo chính: đối chiếu nguồn trích dẫn ở §2.1 (`789b959`), chỉnh sửa nhận định *"trần 1 nhân"* viết ngược với phát hiện `E3` trong bản nháp kết luận §8 (`fcaeebf` → `b2fe569`), và trực tiếp thẩm định, chấm verdict toàn bộ các biểu mẫu `AI-02`, `AI-03`, `AI-05`.
 
 ### 6. Trích dẫn tool AI sử dụng:
 
