@@ -18,7 +18,10 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 | CSV | `data/` |
 | Test plan | `testplans/<MSSV>_<Type>_<YYYYMMDD>.jmx` |
 | Lượt chạy | `runs/<plan>_<ts>/` (jtl, `html/`, `monitor.csv`, `RUN.md`) |
+| Khảo sát (bước 0) | `notes/sut_recon.md` |
+| Nhật ký smoke + thử âm (bước 4) | `notes/smoke_log.md` |
 | Phân tích | `analysis/` |
+| Report (bước 9) | `<MSSV>_<HW>_Report.md`, có cặp marker cho từng key |
 | Đóng băng | `appendix/ai-outputs/step<k>/` |
 
 ## Luật (vi phạm thì dừng, báo người dùng)
@@ -61,15 +64,16 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - CSV chính chỉ chứa credential đúng;
   - một luồng nhỏ riêng cố ý nhập sai, dùng tập user riêng (`scope: "lockout"`), assert thông báo khoá;
   - user đăng ký lại ở setUp vì restart backend làm mất dữ liệu.
-- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1` → commit → **dừng cho SV duyệt**.
+- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1 <hw-dir>/perf_plan.json <hw-dir>/data/*.csv` (đóng băng plan **và** mọi CSV vừa sinh) → commit → **dừng cho SV duyệt**.
 
 ### 2 – Tham số scenario (AI đề xuất → đóng băng)
 
 - Điền `scenarios.{smoke,load,stress,soak,spike}`, `listeners`, `thresholds`. Mỗi scenario có `rationale`: λ, W = RT + think, N theo Little's Law, dựa trên số đo smoke nếu đã có.
+  - Lần đầu (smoke chạy ở bước 4, sau bước 2): RT trong W là **giả định**, ghi rõ trong `rationale` và `assumptions`. Sau smoke, nếu RT thật lệch nhiều thì SV quyết định có cập nhật (ghi `review_log`); AI không tự sửa bản đóng băng.
 - Báo cụ thể think time, ramp-up và số thread của từng scenario.
 - Listener của 3 plan chính không trùng loại. Soak không gắn listener.
 - Stress dạng bậc thang và spike dựng bằng nhiều Thread Group lõi (`delay_s`, `duration_s`), không cần plugin. Xem `references/jmeter-practices.md`.
-- `freeze.py --step 2` → commit → dừng.
+- `freeze.py --step 2 <hw-dir>/perf_plan.json` (chỉ plan) → commit → dừng.
 
 ### 3 – Sinh + kiểm (AI)
 
@@ -93,7 +97,9 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - Kiểm **thời điểm** từng Thread Group trong jtl (vd luồng lockout bắt đầu sau `delay_s`). Thiếu hẳn mẫu của một TG thì đọc `jmeter.log`, tìm `ERROR`.
 - **Thử âm** cho assertion tìm trong mảng JSON (JSONPath lọc như `$[?(@.id == ${orderId})]`, hoặc chuỗi con):
   - chép `.jmx` smoke vào thư mục chưa track, đổi biến thành giá trị cố ý sai (vd `${orderId}999`), chạy smoke;
-  - assertion **phải Fail** ở mọi mẫu, ghi kết quả và trích jtl vào nhật ký smoke, rồi xoá thư mục tạm;
+    - giữ cấu trúc `<tmp>/testplans/<plan>.jmx` + `<tmp>/data/`: CSV Data Set trỏ đường dẫn tương đối `../data/…`, chép riêng `.jmx` sẽ thiếu CSV;
+    - chạy `run_scenario.ps1 … -OutDir <tmp>/runs -StopBackend`: backend ghi `backend.*.log` vào thư mục run và giữ handle, không dừng thì không xoá được `<tmp>`;
+  - assertion **phải Fail** ở mọi mẫu, ghi kết quả và trích jtl vào `notes/smoke_log.md`, rồi xoá thư mục tạm (kiểm `git ls-files <tmp>` rỗng trước);
   - nếu vẫn Pass thì dừng, báo lại; không tự đổi cách assert.
   - Ở JMeter 5.6.3, path lọc trả mảng rỗng tính là Fail.
 - **Bài học (HW05, Stress mở rộng): `failureMessage` trong jtl rỗng dù mẫu Fail.**
@@ -159,7 +165,15 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 - `render_md.py <report.md> <key> <file> [--section …] [--table]`: chèn bảng stats_truth, `RUN.md` và timeline vào report, chỉ thay phần giữa `<!-- BEGIN:key -->` và `<!-- END:key -->`.
   - Bảng số liệu theo label: `--table` (lấy bảng đầu tiên của `stats_truth.md`). Chèn cả file sẽ kéo theo các mục `## Timeline`/`## Đối chiếu` và lệch cấp tiêu đề của report.
-  - Timeline: `--section "## Timeline theo phút"`; tài nguyên: `--section "## Tài nguyên theo role (\`monitor.csv\`)"` (cần `--monitor` ở bước 7).
+  - Timeline: `--section "## Timeline theo phút"`; tài nguyên: ``--section "## Tài nguyên theo role (`monitor.csv`)"`` (cần `--monitor` ở bước 7).
+- render_md **không tự thêm marker**: trước khi render, thêm vào report một cặp marker cho mỗi key. Quy ước key `<scenario>_run` (RUN.md), `<scenario>_stats` (`--table`), `<scenario>_timeline`, `<scenario>_monitor`; stress bậc thang thêm `<scenario>_windows` (`--section "## Theo cửa sổ …"`). Ví dụ:
+
+  ```markdown
+  ### Load – số liệu
+  <!-- BEGIN:load_stats -->
+  <!-- END:load_stats -->
+  ```
+
 - Không viết phần nhận xét, Critique hay bug. Commit → dừng.
 
 ## Chế độ demo – quay video skill hoặc chạy thử
