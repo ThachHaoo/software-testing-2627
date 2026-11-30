@@ -153,6 +153,13 @@ AI = {
     "89268d7": ("K", "Chép snapshot skill @1252fa9 vào HW05/skills + VideoLinks; ghi đường dẫn ở §7, README", "`HW05/skills/`"),
     "f9c495e": ("L", "Trích lại prompt log với transcript claude.ai p1 + p2 từ bản xuất dữ liệu", "`HW05/appendix/A_prompt_log.md`"),
     "6c3bced": ("L", "Sửa report_plan mục h: thay dòng 'Dự kiến' bằng artifact AI theo git (R2)", None),
+    "3f993af": ("L", "Script forms: điền #n theo prompt log (đối chiếu log), bảng §3.1, #n §5.1, số lượt; R1", "`tools/forms_hw05.py`"),
+    "9f17435": ("L", "Sinh lại AI-02 có #n, số lượt, R1", None),
+    "91a4085": ("L", "Sinh lại AI-03 có số lượt theo model/nguồn, #n lượt chính", None),
+    "1e609f9": ("L", "Sinh lại AI-05 có số lượt", None),
+    "5e51d2b": ("P", "Điền report §3.1 (bảng bước + #n), §5.1 #n, §10 dải #, §11 theo report_plan h mới", None),
+    "a5574ee": ("L", "Sửa cú pháp khoá notes #99 (10:42#1 → 10:42) theo quyết định SV, không đổi chữ SV", "`HW05/appendix/prompt_log_notes.toml`"),
+    "ca851a0": ("L", "Trích lại prompt log theo notes SV (0 khoá không khớp)", "`HW05/appendix/A_prompt_log.md`"),
 }
 
 # hash → ghi chú (SV làm; không tính tỉ lệ verdict)
@@ -210,6 +217,8 @@ TURNS = None
 # Commit AI không thuộc lượt Claude Code nào (session CC không hoạt động quanh giờ commit): nội dung do claude.ai
 # sinh, em commit tay → #n = lượt claude.ai cuối cùng trước giờ commit.
 OFF_CC = {"1e7cba7", "7118988", "a9b4fc0"}
+# Commit tạo trong lượt chưa có trong log lúc trích (lượt đang chạy; hook ghi vào log sau lượt đó).
+PENDING_N = {"a5574ee": 180, "ca851a0": 180}
 
 
 def turn_of(h):
@@ -229,6 +238,15 @@ def turn_of(h):
 
 
 def nref(*hs):
+    pend = sorted({PENDING_N[h[:7]] for h in hs if h[:7] in PENDING_N})
+    hs = [h for h in hs if h[:7] not in PENDING_N]
+    tail = "".join(f", #{n} (lượt đang chạy lúc trích log, hook ghi vào log sau)" for n in pend)
+    if not hs:
+        return tail[2:] if tail else "#–"
+    return _nref(*hs) + tail
+
+
+def _nref(*hs):
     ns = sorted({n for n in (turn_of(h) for h in hs) if n})
     if not ns:
         return "#–"
