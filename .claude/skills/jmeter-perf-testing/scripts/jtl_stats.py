@@ -13,7 +13,10 @@ Throughput = count / (max(timeStamp+elapsed) − min(timeStamp)) như HTML dashb
 Lưu ý: HTML report tính percentile trên cửa sổ trượt jmeter.reportgenerator.statistic_window (mặc định 20000 mẫu
 CUỐI) → jtl > 20000 mẫu thì p50–p99 của statistics.json lệch; số đúng là của script này.
 
-Usage: python jtl_stats.py run.jtl [--json stats_truth.json] [--md stats_truth.md] [--compare html/statistics.json]
+--monitor monitor.csv : (tuỳ chọn) thêm mục "Tài nguyên theo role" – tóm tắt monitor.csv theo role (backend/jmeter):
+  số mẫu, CPU% cả máy TB/max, WorkingSet/PrivateBytes TB/max, RAM trống min. Không truyền thì output như cũ.
+
+Usage: python jtl_stats.py run.jtl [--json stats_truth.json] [--md stats_truth.md] [--compare html/statistics.json] [--monitor monitor.csv]
 """
 import argparse
 import csv
@@ -110,6 +113,23 @@ KEYS = [("sampleCount", "count", 0), ("errorCount", "errors", 0), ("errorPct", "
         ("pct2ResTime", "p95", 2), ("pct3ResTime", "p99", 2), ("throughput", "req/s", 3)]
 
 
+def monitor_summary(path):
+    """Tóm tắt monitor.csv (run_scenario.ps1) theo cột role: một dict mỗi role."""
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    out = []
+    for role in sorted({r["role"] for r in rows}):
+        rr = [r for r in rows if r["role"] == role]
+        d = {"role": role, "samples": len(rr), "pids": sorted({r["pid"] for r in rr})}
+        for k in ("cpu_pct_machine", "working_set_mb", "private_mb"):
+            v = [float(r[k]) for r in rr if r.get(k)]
+            d[k] = {"avg": round(sum(v) / len(v), 2) if v else None, "max": max(v) if v else None}
+        v = [float(r["avail_mb"]) for r in rr if r.get("avail_mb")]
+        d["avail_mb_min"] = min(v) if v else None
+        out.append(d)
+    return out
+
+
 def fmt(v, d):
     return "—" if v is None else (f"{v:.{d}f}" if d else f"{int(round(v))}")
 
@@ -125,6 +145,7 @@ def main():
     ap.add_argument("--windows", type=int)
     ap.add_argument("--origin-label", default=r"^01_")
     ap.add_argument("--window-skip", default=r"^(00_|L\d)")
+    ap.add_argument("--monitor", type=Path, help="monitor.csv của run_scenario.ps1 → mục tài nguyên theo role")
     a = ap.parse_args()
     with open(a.jtl, encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
@@ -188,6 +209,18 @@ def main():
                          f"\n> jtl có {len(rows)} mẫu > 20000: HTML report tính percentile trên 20000 mẫu cuối "
                          "(`jmeter.reportgenerator.statistic_window`), nên p50–p99 lệch là do report, không do jtl.")
         print(f"Đối chiếu statistics.json: lệch tương đối lớn nhất {worst:.2f}%")
+    if a.monitor:
+        mon = monitor_summary(a.monitor)
+        res["monitor_by_role"] = mon
+        g = lambda x: "—" if x is None else f"{x:g}"
+        lines += ["", f"## Tài nguyên theo role (`{a.monitor.name}`)", "",
+                  "| role | PID | mẫu | CPU% máy TB | CPU% máy max | WorkingSet TB (MB) | WorkingSet max | "
+                  "Private TB (MB) | Private max | RAM trống min (MB) |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+        for d in mon:
+            c, w, p = d["cpu_pct_machine"], d["working_set_mb"], d["private_mb"]
+            lines.append(f"| {d['role']} | {', '.join(d['pids'])} | {d['samples']} | {g(c['avg'])} | {g(c['max'])} | "
+                         f"{g(w['avg'])} | {g(w['max'])} | {g(p['avg'])} | {g(p['max'])} | {g(d['avail_mb_min'])} |")
     md = "\n".join(lines) + "\n"
     if a.json:
         a.json.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

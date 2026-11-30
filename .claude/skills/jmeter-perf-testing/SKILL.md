@@ -144,6 +144,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 - AI đọc jtl, `html/statistics.json` và `monitor.csv`, rồi viết phân tích và đề xuất ngưỡng vào `analysis/ai_analysis_<scenario>.md` (H3 = b: được xem cả jtl lẫn stats_truth).
 - `jtl_stats.py <jtl> --json stats_truth.json --md stats_truth.md --compare html/statistics.json` cho ra số liệu chuẩn, kèm phần trăm lệch với HTML report.
+- Tài nguyên: thêm `--monitor monitor.csv` để có mục "Tài nguyên theo role" (backend / jmeter tách riêng: CPU% máy TB/max, WorkingSet, PrivateBytes, RAM trống min). `monitor.csv` trộn hai role nên không đọc số gộp. Không truyền cờ này thì output như cũ.
 - **Stress bậc thang:** phân tích theo cửa sổ thời gian của từng bậc (vd 6 cửa sổ 120 s: 0–120, 120–240, …, 600–720 s tính từ lúc Thread Group chính bắt đầu), không đọc số gộp cả lượt và không tách theo từng Thread Group. Lệnh: thêm `--window-s 120 --windows 6` vào `jtl_stats.py`.
 - **Bài học (HW05, Stress chính thức):** jtl > 20000 mẫu thì p50–p99 của HTML report lệch (JMeter chỉ tính percentile trên 20000 mẫu cuối, `jmeter.reportgenerator.statistic_window`). Số đúng lấy từ `stats_truth`; `jtl_stats.py` tự ghi chú khi gặp trường hợp này. Từ nay `run_scenario.ps1` truyền `-Jjmeter.reportgenerator.statistic_window=-1` (dùng mọi mẫu). Lượt cũ thì sinh thêm `html_full/` từ jtl gốc (`java -jar ApacheJMeter.jar -g <jtl> -o html_full -Jjmeter.reportgenerator.statistic_window=-1`), giữ report gốc, rồi `--compare html_full/statistics.json` phải lệch 0%.
 - **Lượt chạy qua nửa đêm:** ngày trong tên plan phải trùng ngày bắt đầu JMeter ghi trong `RUN.md`. Lượt chính thức nên bắt đầu trước 23:45.
@@ -156,7 +157,9 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 ### 9 – Render (AI)
 
-- `render_md.py <report.md> <key> <file> [--section …]`: chèn bảng stats_truth, `RUN.md` và timeline vào report, chỉ thay phần giữa `<!-- BEGIN:key -->` và `<!-- END:key -->`.
+- `render_md.py <report.md> <key> <file> [--section …] [--table]`: chèn bảng stats_truth, `RUN.md` và timeline vào report, chỉ thay phần giữa `<!-- BEGIN:key -->` và `<!-- END:key -->`.
+  - Bảng số liệu theo label: `--table` (lấy bảng đầu tiên của `stats_truth.md`). Chèn cả file sẽ kéo theo các mục `## Timeline`/`## Đối chiếu` và lệch cấp tiêu đề của report.
+  - Timeline: `--section "## Timeline theo phút"`; tài nguyên: `--section "## Tài nguyên theo role (\`monitor.csv\`)"` (cần `--monitor` ở bước 7).
 - Không viết phần nhận xét, Critique hay bug. Commit → dừng.
 
 ## Chế độ demo – quay video skill hoặc chạy thử
@@ -202,9 +205,9 @@ python $S/render_md.py HW05/23120255_HW05_Report.md load_stats HW05/runs/<run>/s
   - listener (không ghi file; xem bằng chứng report view ở bước 6).
 - `scripts/check_plan.py`: kiểm plan và `.jmx` (xem bước 3).
 - `scripts/run_scenario.ps1`: restart backend, JMeter non-GUI, `monitor.csv` theo PID, `RUN.md` (heap, RAM trống lúc bắt đầu, `-Official`).
-- `scripts/jtl_stats.py`: số liệu theo label (percentile tính như JMeter), timeline theo phút, lỗi hay gặp, đối chiếu `statistics.json`.
+- `scripts/jtl_stats.py`: số liệu theo label (percentile tính như JMeter), timeline theo phút, lỗi hay gặp, đối chiếu `statistics.json`, tài nguyên theo role (`--monitor`).
 - `scripts/freeze.py`: đóng băng output AI theo `step<k>/`, không ghi đè; file `.jmx` đổi đuôi thành `.jmx.txt`.
-- `scripts/render_md.py`: chèn nội dung giữa marker.
+- `scripts/render_md.py`: chèn nội dung giữa marker (`--section` lấy một mục, `--table` lấy bảng đầu tiên).
 - `references/schema.md`: schema của `perf_plan.json`.
 - `references/jmeter-practices.md`: thực hành JMeter mượn từ QAInsights/perf-skills (MIT, có nguồn và commit).
 - `assets/example_plan.json`: ví dụ nhỏ chỉ có `GET /api/products?search=`.
