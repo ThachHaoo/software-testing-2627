@@ -5,8 +5,9 @@
 
 ---
 
-## #1 | 12:39 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #1 | 12:39 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -83,12 +84,13 @@ Tên zip nộp: `23120255_HW05_AI_Performance_XXX.zip`. Issue báo trên tkob-te
 Có mấy thông tin này, mình sẽ dựng `HW05/report_plan.md` cùng dàn ý, rồi viết lệnh đầu tiên cho Claude Code: clone SUT và tìm endpoint, port, cơ chế lockout, cách reset.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #2 | 12:46 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #2 | 12:46 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -153,12 +155,13 @@ Báo cáo ≤ 15 dòng: C khả thi không (checkout+items), lockout/reset, stoc
 Em dán báo cáo của Claude Code vào đây. Nếu checkout không chạy được theo kiểu C thì mình chuyển sang B, và chọn tham số cho từng kịch bản dựa trên cấu hình máy em.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #3 | 12:50 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #3 | 12:50 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -199,12 +202,13 @@ Ghi chú:
 - Các lượt của phiên thảo luận này (từ 12:39) không có trong transcript Claude Code. Đến cuối bài em nhắc mình **xuất transcript** phiên này để bỏ vào `.transcripts/`. Trước đó, mỗi khi xong một mốc lớn mình cũng sẽ nhắc em.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #4 | 12:51 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #4 | 12:51 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -243,12 +247,12 @@ Báo cáo ≤ 18 dòng: diff HW04 có gì, số lượt log HW05 + giờ đầu/
 Xong em dán báo cáo của Claude Code vào đây.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #5 | 12:51 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #5 | 12:51 23/11/2026 | Claude Opus 5.5 | Chuẩn bị: đề + khảo sát SUT
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -314,12 +318,13 @@ Cả hai phần đã xong, hai commit chưa push. Workflow C chạy được mà
 ```
 *File AI ghi/gửi trong lượt này:* `sut_recon.md`
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #6 | 12:53 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #6 | 12:53 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -353,12 +358,13 @@ Báo cáo ≤ 6 dòng: số lượt claude.ai, giờ lượt đầu/cuối, tổ
 Ở lần xuất cuối, chỉ cần chạy lại lệnh trên. Tên file vẫn là `_p1` vì vẫn là cùng một phiên, chỉ dài thêm.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #7 | 13:12 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #7 | 13:12 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -439,12 +445,13 @@ Báo cáo ≤ 10 dòng: seed khi khởi động?, issue trùng (số + tiêu đ�
 Em trả lời D1–D4 cùng lúc dán báo cáo. Sau đó mình bắt đầu chuỗi prompt để AI thiết kế từng bước: đầu tiên là ánh xạ workflow vào 3 nhóm endpoint, rồi đến dữ liệu CSV, tham số từng kịch bản, sinh file `.jmx`, đóng băng bản AI, và cuối cùng em review.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #8 | 13:17 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #8 | 13:17 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -483,12 +490,12 @@ Em dán lệnh "report_plan và dàn ý" ở trên như bình thường. Mình b
 ```
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #9 | 13:19 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #9 | 13:19 23/11/2026 | Claude Opus 5.5 | Chuẩn bị: đề + khảo sát SUT
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -545,12 +552,12 @@ Cả 7 bước đã làm, thêm 2 commit (`b67caae`, `bb89545`), chưa push. Câ
 ```
 *File AI ghi/gửi trong lượt này:* `report_plan.md`, `23120255_HW05_Report.md`, `CLAUDE.md`
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #10 | 13:23 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #10 | 13:23 23/11/2026 | Claude Opus 5.5 | Chuẩn bị: đề + khảo sát SUT
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -572,12 +579,12 @@ Cần một trong hai cách:
 - **(b)** Cho phép em tự tìm trong `conversations.json` các hội thoại có tên chứa "Homework Testing Software" và có tin nhắn từ 12:39 23/11. Em chỉ in uuid, tên và giờ của các ứng viên, không in nội dung, để bạn chọn.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #11 | 13:25 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #11 | 13:25 23/11/2026 | Claude Opus 5.5 | Chuẩn bị: đề + khảo sát SUT
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -597,12 +604,13 @@ Transcript phiên thảo luận đã vào prompt log HW05, commit `5e9d58b`. Scr
 - **Cần quyết định:** Q1 – có giữ tin 12:38 trong log không: (a) giữ mốc 12:39, bỏ tin đó; (b) lùi `since` về 12:38 để có cả tin đó.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #12 | 13:26 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #12 | 13:26 23/11/2026 | Claude (không rõ model) | Chuẩn bị: đề + khảo sát SUT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tóm tắt yêu cầu đề bài HW05, chuyển hook tự động ghi prompt log sang HW05, khảo sát mã nguồn SUT (backend/frontend/DB), kiểm tra issue trùng của nhóm từ HW04 và lập kế hoạch nộp bài (report_plan.md).
 
 **Prompt:**
 ```
@@ -690,12 +698,13 @@ Báo cáo ≤ 10 dòng: tóm tắt thiết kế (request, CSV, assertion, lockou
 Sau khi Claude Code xong, em **tự đọc `01_workflow_design.md` trước** và ghi lại chỗ nào em thấy sai hoặc thiếu (vài dòng nháp là đủ). Rồi dán báo cáo vào đây. Mình sẽ so với nhận xét của em và chỉ nói thêm những gì em chưa thấy, để phần review đúng là của em.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt chọn Workflow C (đăng nhập → danh sách sản phẩm → thanh toán → đơn hàng của tôi), xác nhận cơ chế lockout thực tế (sai 2 lần khóa 3 phút) và cơ chế reset SQLite khi khởi động lại server; quyết định không tạo lại issue chức năng đã có ở HW04.
 
 ---
 
-## #13 | 13:28 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #13 | 13:28 23/11/2026 | Claude (không rõ model) | Agent Skill v1
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Xây dựng Agent Skill jmeter-perf-testing (10 bước dựa trên perf_plan.json) cùng bộ harness chạy JMeter tự động, tham khảo có ghi nguồn MIT kiến thức JMeter từ repo QAInsights/perf-skills và chạy kiểm thử E2E trên kế hoạch mẫu.
 
 **Prompt:**
 ```
@@ -752,12 +761,13 @@ Báo cáo ≤ 12 dòng: cây thư mục skill, kết quả E2E từng bước (P
 Sau khi skill v1 chạy sạch trên ví dụ, bước tiếp theo là gọi `/jmeter-perf-testing HW05 1` cho workflow C. Nội dung bước đó giống lệnh T1-1 trước, nhưng giờ chạy qua skill.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra độ lệch thống kê E2E (0,00% so với statistics.json); yêu cầu AI vá lỗi treo handle pipe/UTF-16 trong PowerShell, bỏ ghi CSV trùng ở listener và chuyển sang giám sát CPU/RAM theo đúng PID tiến trình.
 
 ---
 
-## #14 | 13:33 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #14 | 13:33 23/11/2026 | Claude (không rõ model) | Agent Skill v1
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Xây dựng Agent Skill jmeter-perf-testing (10 bước dựa trên perf_plan.json) cùng bộ harness chạy JMeter tự động, tham khảo có ghi nguồn MIT kiến thức JMeter từ repo QAInsights/perf-skills và chạy kiểm thử E2E trên kế hoạch mẫu.
 
 **Prompt:**
 ```
@@ -803,12 +813,12 @@ Báo cáo ≤ 12 dòng: phần mượn từ perf-skills (file nào → đâu), c
 Em dán báo cáo của Claude Code vào đây. Mình sẽ soát skill trước khi chạy bước 1 cho workflow C.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra độ lệch thống kê E2E (0,00% so với statistics.json); yêu cầu AI vá lỗi treo handle pipe/UTF-16 trong PowerShell, bỏ ghi CSV trùng ở listener và chuyển sang giám sát CPU/RAM theo đúng PID tiến trình.
 
 ---
 
-## #15 | 13:35 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #15 | 13:35 23/11/2026 | Claude Opus 5.5 | Agent Skill v1
+**Mục đích:** Xây dựng Agent Skill jmeter-perf-testing (10 bước dựa trên perf_plan.json) cùng bộ harness chạy JMeter tự động, tham khảo có ghi nguồn MIT kiến thức JMeter từ repo QAInsights/perf-skills và chạy kiểm thử E2E trên kế hoạch mẫu.
 
 **Prompt:**
 ```
@@ -885,12 +895,13 @@ Skill `jmeter-perf-testing` v1 đã dựng xong. Chạy thử trên ví dụ nh�
 ```
 *File AI ghi/gửi trong lượt này:* `gen_csv.py`, `gen_jmx.py`, `check_plan.py`, `jtl_stats.py`, `freeze.py`, `render_md.py`, `run_scenario.ps1`, `example_plan.json`, `jmeter-practices.md`, `schema.md`, `SKILL.md`
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra độ lệch thống kê E2E (0,00% so với statistics.json); yêu cầu AI vá lỗi treo handle pipe/UTF-16 trong PowerShell, bỏ ghi CSV trùng ở listener và chuyển sang giám sát CPU/RAM theo đúng PID tiến trình.
 
 ---
 
-## #16 | 14:00 23/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #16 | 14:00 23/11/2026 | Claude (không rõ model) | Agent Skill v1
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Xây dựng Agent Skill jmeter-perf-testing (10 bước dựa trên perf_plan.json) cùng bộ harness chạy JMeter tự động, tham khảo có ghi nguồn MIT kiến thức JMeter từ repo QAInsights/perf-skills và chạy kiểm thử E2E trên kế hoạch mẫu.
 
 **Prompt:**
 ```
@@ -953,12 +964,12 @@ Báo cáo ≤ 12 dòng: các commit vá + E2E, tóm tắt thiết kế (request,
 Khi bước 1 xong, em **tự đọc `01_workflow_design.md` trước** và ghi nháp những chỗ thấy sai hoặc thiếu. Rồi gửi cả báo cáo lẫn nhận xét của em vào đây.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra độ lệch thống kê E2E (0,00% so với statistics.json); yêu cầu AI vá lỗi treo handle pipe/UTF-16 trong PowerShell, bỏ ghi CSV trùng ở listener và chuyển sang giám sát CPU/RAM theo đúng PID tiến trình.
 
 ---
 
-## #17 | 14:15 23/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #17 | 14:15 23/11/2026 | Claude Opus 5.5 | Task 1 – bước 1 workflow
+**Mục đích:** Chạy bước 1 của Agent Skill để AI phân tích chi tiết luồng nghiệp vụ, dữ liệu đầu vào, biến tương quan (correlation) và các điểm kiểm tra (assertion) cho Workflow C.
 
 **Prompt:**
 ```
@@ -1016,12 +1027,13 @@ Phần B: chạy skill bước 1.
 ```
 *File AI ghi/gửi trong lượt này:* `perf_plan.json`, `01_workflow_design.md`
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát bản thiết kế 01_workflow_design.md đã đóng băng; quyết định cho AI chạy tiếp bước 2–4 để có số liệu Smoke thực tế trước khi thực hiện review tổng thể.
 
 ---
 
-## #18 | 00:19 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #18 | 00:19 25/11/2026 | Claude (không rõ model) | Task 1 – bước 2–4 tham số, plan, smoke
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Cho AI chọn bộ tham số cho các kịch bản tải (Load, Stress, Soak, Spike), sinh các file test plan .jmx và chạy thử Smoke test để kiểm chứng kịch bản.
 
 **Prompt:**
 ```
@@ -1077,12 +1089,12 @@ Sau khi lệnh chạy xong, em review một lần trên cả thiết kế, tham 
 Còn khoảng 7 ngày tới hạn 10:00 ngày 02/12. Bây giờ đã quá nửa đêm, em có thể để lệnh chạy rồi review vào sáng mai.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận phát hiện lỗi S1 từ lượt chạy Smoke (80 mẫu lockout trả mã 401/403 bị JMeter mặc định đánh fail) và việc AI bổ sung cờ ignore_status; đóng phiên để chuyển sang bước sinh viên tự review.
 
 ---
 
-## #19 | 00:22 25/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #19 | 00:22 25/11/2026 | Claude Opus 5.5 | Task 1 – bước 2–4 tham số, plan, smoke
+**Mục đích:** Cho AI chọn bộ tham số cho các kịch bản tải (Load, Stress, Soak, Spike), sinh các file test plan .jmx và chạy thử Smoke test để kiểm chứng kịch bản.
 
 **Prompt:**
 ```
@@ -1142,12 +1154,13 @@ No response requested.
 ```
 *File AI ghi/gửi trong lượt này:* `02_scenarios.md`, `04_smoke_log.md`
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận phát hiện lỗi S1 từ lượt chạy Smoke (80 mẫu lockout trả mã 401/403 bị JMeter mặc định đánh fail) và việc AI bổ sung cờ ignore_status; đóng phiên để chuyển sang bước sinh viên tự review.
 
 ---
 
-## #20 | 00:32 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #20 | 00:32 25/11/2026 | Claude (không rõ model) | Task 1 – bước 2–4 tham số, plan, smoke
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Cho AI chọn bộ tham số cho các kịch bản tải (Load, Stress, Soak, Spike), sinh các file test plan .jmx và chạy thử Smoke test để kiểm chứng kịch bản.
 
 **Prompt:**
 ```
@@ -1195,12 +1208,13 @@ Ngoài khung trên, em cần làm hai việc:
 Em gửi review lên, mình sẽ đối chiếu với dữ kiện trong repo. Mình chỉ ra những chỗ khẳng định chưa đủ căn cứ hoặc ghi sai dữ kiện, chứ không bổ sung ý thay em. Sau đó mới chuyển sang chạy chính thức.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận phát hiện lỗi S1 từ lượt chạy Smoke (80 mẫu lockout trả mã 401/403 bị JMeter mặc định đánh fail) và việc AI bổ sung cờ ignore_status; đóng phiên để chuyển sang bước sinh viên tự review.
 
 ---
 
-## #21 | 00:37 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #21 | 00:37 25/11/2026 | Claude (không rõ model) | Task 1 – bước 2–4 tham số, plan, smoke
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Cho AI chọn bộ tham số cho các kịch bản tải (Load, Stress, Soak, Spike), sinh các file test plan .jmx và chạy thử Smoke test để kiểm chứng kịch bản.
 
 **Prompt:**
 ```
@@ -1216,12 +1230,13 @@ Trước khi tắt máy, em nên `git push` để có bản sao lưu trên GitHu
 Sáng mai em viết `HW05/design/review_sv.md`, commit, rồi gửi lên đây.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận phát hiện lỗi S1 từ lượt chạy Smoke (80 mẫu lockout trả mã 401/403 bị JMeter mặc định đánh fail) và việc AI bổ sung cờ ignore_status; đóng phiên để chuyển sang bước sinh viên tự review.
 
 ---
 
-## #22 | 11:15 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #22 | 11:15 25/11/2026 | Claude (không rõ model) | Task 1 – bước 5 review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML.
 
 **Prompt:**
 ```
@@ -1233,12 +1248,13 @@ ly khoai môn có béo không
 (không có output dạng văn bản)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao).
 
 ---
 
-## #23 | 12:05 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #23 | 12:05 25/11/2026 | Claude (không rõ model) | Task 1 – bước 5 review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML.
 
 **Prompt:**
 ```
@@ -1330,12 +1346,12 @@ Sau khi có `review_check.md`, em sửa `review_sv.md`:
 Em commit rồi gửi lại cho mình.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao).
 
 ---
 
-## #24 | 12:06 25/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #24 | 12:06 25/11/2026 | Claude Opus 5.5 | Task 1 – bước 5 review SV
+**Mục đích:** Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML.
 
 **Prompt:**
 ```
@@ -1370,12 +1386,13 @@ Bash classifier lỗi; dùng Grep/Glob.
 ```
 *File AI ghi/gửi trong lượt này:* `review_check.md`
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao).
 
 ---
 
-## #25 | 12:17 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #25 | 12:17 25/11/2026 | Claude (không rõ model) | Task 1 – bước 5 review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML.
 
 **Prompt:**
 ````
@@ -1566,12 +1583,13 @@ Soi thiết kế, tham số, `.jmx` và log smoke:
 Khi em bổ sung xong 5 mục trên và commit, gửi lại cho mình. Mình sẽ ra lệnh để Claude Code sửa plan theo đúng các quyết định của em, sinh lại `.jmx`, chạy smoke lại, rồi chuyển sang chạy chính thức.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao).
 
 ---
 
-## #26 | 12:27 25/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #26 | 12:27 25/11/2026 | Claude (không rõ model) | Task 1 – bước 5 review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Sinh viên tự rà soát thiết kế của AI, viết báo cáo phản biện review_sv.md (6 phát hiện lỗi/thiếu sót và bảng chốt giả định A1–A13), sau đó yêu cầu AI đối chiếu tính chính xác của các dữ kiện với mã nguồn và XML.
 
 **Prompt:**
 ```
@@ -1708,12 +1726,13 @@ Báo cáo ≤ 10 dòng: liệt kê các điểm Sai kèm giá trị đúng, hash
 Em sửa lại `review_sv.md` theo các điểm sai mà Claude Code liệt kê, commit, rồi báo mình. Các phương án sửa em đã chốt (ý 1–6, A6/A12/A13) nhìn chung đủ cụ thể để ra lệnh sửa plan. Sau khi sửa dữ kiện xong, mình ra lệnh đó luôn, có kèm thử âm cho JSONPath.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận cả 6 phát hiện đều đúng thực tế (tìm ra nguyên nhân gốc lỗi delay_s nằm ở gen_jmx.py), đồng thời phát hiện một vài sai số học/tham chiếu dòng khi chép báo cáo để chỉnh sửa ở lượt sau. (Ghi chú: lượt #22 là câu hỏi ngoài lề trong lúc giải lao).
 
 ---
 
-## #27 | 16:34 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #27 | 16:34 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Lượt khôi phục phiên làm việc (resume) trên Claude Code nên CLI không ghi kèm model tag; xác nhận sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1725,12 +1744,12 @@ resume
 (không có output dạng văn bản)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #28 | 16:44 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #28 | 16:44 29/11/2026 | Claude Opus 5.5 | Task 1 – bước 5 sửa theo review
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1767,12 +1786,13 @@ Các điểm còn lại:
 Commit `f8dc7fa HW05: đối chiếu lần 2 review_sv`, chưa push.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #29 | 16:51 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #29 | 16:51 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1817,12 +1837,12 @@ Báo cáo ≤ 10 dòng: kết quả smoke (mẫu, %lỗi, thời điểm L1), th
 k6 chỉ làm nếu còn dư thời gian sau khi đã nộp bản an toàn.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #30 | 16:54 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #30 | 16:54 29/11/2026 | Claude Opus 5.5 | Task 1 – bước 5 sửa theo review
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1879,12 +1899,13 @@ Việc 7: thêm bài học vào skill.
 - **Cần quyết định:** SV xác nhận cách sửa S2 (duration trần 3600 s thay cho duration rỗng).
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #31 | 17:08 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #31 | 17:08 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1949,12 +1970,13 @@ Báo cáo sau mỗi lượt ≤ 6 dòng: mẫu, %lỗi, p95 từng label, RPS, R
 Em dán lệnh này vào ngày mai, khi đã sẵn sàng quay. Nếu Stress làm backend crash hoặc tỉ lệ lỗi tăng vọt thì không sao: đó chính là **điểm gãy** cần tìm. Em chỉ cần đừng dừng lượt chạy giữa chừng.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #32 | 17:12 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #32 | 17:12 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -1984,12 +2006,13 @@ Em tự viết lại các dòng này theo cách của mình. Dòng S2 chỉ cầ
 Phần "tư liệu cho AI Critique" là ghi chú để em nhớ khi viết Critique sau này, **không cần** đưa vào `review_sv.md`. Sửa bảng xong thì commit `HW05: SV cập nhật bảng sửa theo review` rồi push.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #33 | 17:17 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #33 | 17:17 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -2035,12 +2058,13 @@ Mẹo:
 Tổng thời gian chạy khoảng 50 phút, chưa kể nghỉ giữa các lượt. Nếu tối nay em chỉ kịp Load và Stress thì vẫn ổn. Soak và Spike để sáng mai.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #34 | 17:23 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #34 | 17:23 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -2086,12 +2110,13 @@ Task 3 là phần được chấm G9.6, nên ý tưởng và phần trade-off ph
 Em viết nháp các ý trên vào `HW05/analysis/task3_cpt_sv.md`, commit, rồi nhờ Claude Code vẽ flow chart Mermaid **đúng theo nội dung em viết**, không thêm bước nào. Gửi nháp lên đây, mình góp ý những chỗ còn chung chung hoặc khẳng định quá mức.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #35 | 17:31 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #35 | 17:31 29/11/2026 | Claude (không rõ model) | Task 1 – bước 5 sửa theo review
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Đối chiếu lần 2 toàn bộ con số trong review_sv.md, yêu cầu AI cập nhật harness và perf_plan.json theo phản biện của sinh viên, sinh lại 5 file .jmx, chạy lại Smoke và thực hiện kiểm thử âm (negative test) cho JSONPathAssertion.
 
 **Prompt:**
 ```
@@ -2112,12 +2137,13 @@ Ok, vậy em làm theo thứ tự này:
 Nếu em muốn chia làm hai đợt thì **Load + Stress** làm trước là đủ để bắt đầu Task 2. Soak và Spike có thể làm sau, nhưng vẫn nên trong hôm nay hoặc sáng mai.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự sửa 4 điểm sai số học trong review_sv.md; chấp nhận giải pháp đặt trần duration 3600s của AI sau khi đề xuất để trống duration gây lỗi Invalid duration 0 trên JMeter 5.6.3 (lỗi S2); xác nhận thử âm Fail 12/12 đúng kỳ vọng.
 
 ---
 
-## #36 | 18:25 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #36 | 18:25 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2143,12 +2169,13 @@ Tổng thời lượng các clip phải ≥ 6 phút. Mỗi clip khoảng 1,5–2
 Kịch bản thì đúng, cứ theo bảng ý chính mình đã đưa, và **nói bằng lời của em**. Nhìn số liệu trên màn hình rồi nhận xét là được, không cần học thuộc. Nếu nói sai một con số thì cứ nói lại, hoặc cắt đoạn đó khi biên tập.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #37 | 18:41 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #37 | 18:41 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2172,12 +2199,13 @@ D:\apache-jmeter-5.6.3\apache-jmeter-5.6.3
 Lượt chạy chính thức thì em không cần tự mở JMeter: `run_scenario.ps1` đã gọi đúng đường dẫn này ở chế độ non-GUI. GUI chỉ dùng **sau khi chạy xong**: mở `.jmx` của kịch bản, vào listener (ví dụ Aggregate Report), bấm **Browse…** chọn file jtl trong `runs/<plan>_<ts>/`, rồi chụp màn hình.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #38 | 19:08 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #38 | 19:08 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2209,12 +2237,13 @@ Báo cáo sau mỗi lượt ≤ 6 dòng: mẫu, %lỗi, p95 từng label, RPS, R
 Lượt smoke tập quay cũng làm theo cách này: em tự chạy trong PowerShell, và bản quay thử không nộp.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #39 | 19:09 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #39 | 19:09 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2241,12 +2270,13 @@ Lúc tập quay, em kiểm ba thứ:
 Ổn hết thì xoá bản quay thử, rồi dán lệnh chạy chính thức.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #40 | 19:10 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #40 | 19:10 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2260,12 +2290,12 @@ Lúc tập quay, em kiểm ba thứ:
 Em **tắt Docker Desktop** đi, nhớ tắt hẳn bằng Quit trên khay hệ thống. Nếu em thấy tiến trình `vmmem` / `VmmemWSL` vẫn còn chiếm RAM thì chạy thêm `wsl --shutdown` trong PowerShell. Việc này giải phóng khá nhiều RAM, giúp đạt điều kiện ≥ 4000 MB trống trước Stress/Spike.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #41 | 19:25 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #41 | 19:25 29/11/2026 | Claude Opus 5.5 | Task 1 – tập dượt quay màn hình & dọn nháp
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2293,12 +2323,12 @@ Lượt mất khoảng 1,5–2 phút (lượt trước: JMeter chạy 97 s, tín
 Script tự restart backend, nên CSDL seed lại và giỏ hàng bị xoá. Chạy xong anh/chị nhắn **"xong smoke"** để em kiểm tra.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #42 | 19:31 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #42 | 19:31 29/11/2026 | Claude Opus 5.5 | Task 1 – tập dượt quay màn hình & dọn nháp
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2322,12 +2352,13 @@ D:\HK7\Testing\Exercise\HW\software-testing-2627\HW05\runs\23120255_Smoke_202611
 Mở xong nhắn **"xoá đi"**, em sẽ xoá đúng thư mục này (kiểm `git ls-files` rỗng trước khi xoá).
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #43 | 19:32 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #43 | 19:32 29/11/2026 | Claude (không rõ model) | Task 1 – tập dượt quay màn hình & dọn nháp
+*Ghi chú model:* Lượt chạy trên Claude Code bị người dùng ngắt ngang (interrupted) trước khi hoàn tất phản hồi nên không ghi model tag.
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2339,12 +2370,12 @@ Mở xong nhắn **"xoá đi"**, em sẽ xoá đúng thư mục này (kiểm `gi
 (không có output dạng văn bản)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ngắt thao tác xóa file nháp đang dở để kiểm tra lại trạng thái khóa tiến trình ở lượt kế tiếp.
 
 ---
 
-## #44 | 19:36 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #44 | 19:36 29/11/2026 | Claude Opus 5.5 | Task 1 – tập dượt quay màn hình & dọn nháp
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2360,12 +2391,12 @@ chưa xoá gì cả phải không
 Anh/chị nhắn **"xoá đi"** thì em xoá đúng thư mục tập quay.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #45 | 19:49 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #45 | 19:49 29/11/2026 | Claude Opus 5.5 | Task 1 – tập dượt quay màn hình & dọn nháp
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2386,12 +2417,12 @@ Muốn xoá nốt thì phải dừng backend. Dừng thì mất dữ liệu đan
 - Thư mục của lượt này mới xoá một phần, còn 2 file log backend bị khoá. Đang chờ SV chọn dừng backend hay để đó. Không commit gì.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #46 | 19:52 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #46 | 19:52 29/11/2026 | Claude Opus 5.5 | Task 1 – tập dượt quay màn hình & dọn nháp
+**Mục đích:** Chuẩn bị kịch bản thuyết minh video, kiểm tra cấu hình máy cục bộ (tắt Docker Desktop giải phóng RAM), chạy thử 2 lượt Smoke tập dượt quay màn hình và mở thử HTML report.
 
 **Prompt:**
 ```
@@ -2422,12 +2453,12 @@ Hai điểm em thấy trước khi chạy:
 Chạy xong anh báo "xong smoke" để em kiểm RUN.md và jtl.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận kịch bản chạy ổn định với 0% lỗi và khung hình quay rõ nét; yêu cầu AI dừng tiến trình Node đang khóa cổng 3000 và xóa sạch các thư mục kết quả nháp trước khi chạy chính thức.
 
 ---
 
-## #47 | 22:58 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #47 | 22:58 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2450,12 +2481,12 @@ HTML report, anh mở thử:
 Anh xem HTML xong thì báo "xoá" để em xoá 195235, và cho em biết có xoá cả 192648 không.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #48 | 22:59 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #48 | 22:59 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2485,12 +2516,12 @@ Thư mục `20261129T192648` em để nguyên. Hai log trong đó có lẽ cũng
 - Xoá: chưa xong. Còn 2 file log backend bị khoá trong 195235, SV tự dừng backend rồi xoá. Thư mục 192648 vẫn giữ. Không commit gì.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #49 | 23:06 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #49 | 23:06 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2510,12 +2541,12 @@ Thư mục cũ `HW05/runs/23120255_Smoke_20261125_20261129T192648/` (lượt d�
 - Xoá: đã xoá 195235 sau khi dừng backend. Còn 192648, chờ SV quyết. Không commit.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #50 | 23:07 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #50 | 23:07 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2533,12 +2564,12 @@ Em đã xoá thư mục `HW05/runs/23120255_Smoke_20261125_20261129T192648/`. Tr
 - Xoá: đã xoá cả 195235 (lượt tập quay) và 192648 (lượt dừng giữa chừng). Backend đã dừng. Không commit.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #51 | 23:08 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #51 | 23:08 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2594,12 +2625,13 @@ Lưu ý:
 ````
 *File AI ghi/gửi trong lượt này:* `hardware.md`
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #52 | 23:11 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #52 | 23:11 29/11/2026 | Claude (không rõ model) | Task 1 – chuẩn bị chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2660,12 +2692,12 @@ Việc này làm lúc nào cũng được, ví dụ trong lúc chờ Load chạy
 **Về thời gian:** bây giờ là 23:11. Load + Stress mất khoảng 25 phút. Soak + Spike mất thêm khoảng 30 phút và cần bước chốt số VU Soak ở giữa. Nếu mệt, tối nay em chỉ cần làm **Load + Stress**, Soak + Spike để sáng mai. Chạy xong lượt nào thì em dán báo cáo lượt đó vào đây.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #53 | 23:12 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #53 | 23:12 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2693,12 +2725,12 @@ Muốn biết phiên bản JMeter thì xem tên thư mục cài, hoặc chạy `
 Lệnh chạy smoke và Load ở trên vẫn dùng nguyên. Chạy xong lượt nào thì báo "xong Smoke" / "xong Load".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #54 | 23:13 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #54 | 23:13 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2713,12 +2745,12 @@ Lệnh lấy số liệu ở trên vẫn dùng được. Lệnh chạy smoke và
 ```
 *File AI ghi/gửi trong lượt này:* `hardware.md`
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #55 | 23:18 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #55 | 23:18 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2744,12 +2776,12 @@ Em thấy 2 chỗ trong bảng nên sửa:
 - **OS:** dòng này đang thiếu build. Lấy bằng `winver`, hoặc `Get-CimInstance Win32_OperatingSystem | fl Version,BuildNumber`.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #56 | 23:21 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #56 | 23:21 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2778,12 +2810,13 @@ Em đã mở xem `HW05/env/dxdiag.png`. Ảnh không có email, username hay SĐ
 Em chưa commit `hardware.md` và `dxdiag.png`. Điền xong 2 ô Ổ đĩa và JMeter thì bạn báo để em commit, hoặc bạn tự commit. Lệnh smoke và Load vẫn như ở trên.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #57 | 23:23 29/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #57 | 23:23 29/11/2026 | Claude (không rõ model) | Task 1 – chuẩn bị chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2805,12 +2838,12 @@ Trình tự sẽ là:
 Nếu muốn có sẵn lệnh để chạy liền mạch thì cũng được. Lệnh Stress và Spike có cùng mẫu với Load, chỉ khác tên file `.jmx`. Chỉ riêng Soak là phải chờ sinh lại plan sau khi chốt VU.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #58 | 23:23 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #58 | 23:23 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2832,12 +2865,12 @@ Trước khi chạy:
 - Lượt Stress kế tiếp cần RAM trống ≥ 4000 MB, nên ngay từ bây giờ hãy tập đóng trình duyệt và app nền.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #59 | 23:31 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #59 | 23:31 29/11/2026 | Claude Opus 5.5 | Task 1 – chuẩn bị chạy chính thức
+**Mục đích:** Dọn nốt thư mục nháp, sinh lại bộ 5 test plan mang ngày chạy chính thức 20261129, tạo khung bảng trống cho env/hardware.md và chạy lượt Smoke kiểm tra cuối cùng trước khi đo tải.
 
 **Prompt:**
 ```
@@ -2871,12 +2904,12 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scri
 Lượt này mất khoảng 12 phút. Chạy xong thì báo "xong Load".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Yêu cầu AI xóa các số liệu phần cứng tự điền để tuân thủ quy tắc chống gian lận; sinh viên tự chạy lệnh PowerShell/dxdiag thu thập thông số máy thật, điền vào hardware.md và xác nhận Smoke đạt 554 mẫu sạch 0% lỗi.
 
 ---
 
-## #60 | 23:57 29/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #60 | 23:57 29/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -2910,12 +2943,12 @@ Chạy xong thì báo "xong Stress".
 No response requested.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #61 | 00:17 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #61 | 00:17 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -2985,12 +3018,13 @@ Bạn chốt cả 3 điểm. Sau đó em sẽ commit `HW05 T1-6: chạy chính t
 - Bất thường: percentile trong HTML report sai khi jtl > 20000 mẫu (`statistic_window` = 20000). Stress, Soak, Spike đều bị ảnh hưởng → report lấy số từ stats_truth.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #62 | 00:21 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #62 | 00:21 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3085,12 +3119,13 @@ Thêm: (1) run_scenario.ps1 truyền -Jjmeter.reportgenerator.statistic_window=-
 Bây giờ là 00:21. Soak (15 phút) và Spike (10 phút) cộng lại khoảng 30 phút. Chạy tiếp hay để sáng đều được. Riêng Spike thì đừng chạy sau trưa thứ Hai, để còn thời gian cho Task 2.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #63 | 00:23 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #63 | 00:23 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3111,12 +3146,12 @@ Nhưng em nói đúng một điểm: chưa có **điểm gãy theo ngưỡng** (
 **Thứ tự nên làm:** chạy **Soak và Spike trước** vì đó là phần bắt buộc. Soak đã có căn cứ là bậc 5. Sau đó, nếu còn thời gian trong ngày thứ Hai, chạy Stress mở rộng. Khi đó video Stress có thể dùng lượt mở rộng (thấy được cả điểm gãy), còn lượt hiện tại vẫn giữ làm bằng chứng.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #64 | 00:23 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #64 | 00:23 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3175,12 +3210,13 @@ Chạy xong thì báo "xong Soak".
   - HW05/CLAUDE.md §6 ghi "AI không sinh HTML report", mâu thuẫn với lệnh này. Đề nghị phiên thảo luận ghi ngoại lệ vào mục Quyết định.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #65 | 00:38 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #65 | 00:38 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3198,12 +3234,13 @@ Biểu đồ Response Times Over Time thì vẫn lấy được từ **HTML repo
 Vì đó là report sinh ra từ đúng jtl của lượt chính thức, nên không có gì phải khai thêm. Các lượt Soak và Spike thì em mở sẵn report sau khi chạy xong để quay luôn cho tiện.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #66 | 00:41 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #66 | 00:41 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3223,12 +3260,12 @@ vá harness – run_scenario.ps1 hiện output JMeter trực tiếp (dòng summa
 Nếu sau này em chạy Stress mở rộng, lượt đó sẽ có tóm tắt hiện trực tiếp, nên dùng làm clip Stress chính càng tốt.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #67 | 00:41 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #67 | 00:41 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3271,12 +3308,13 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scri
 Chạy xong thì báo "xong Soak".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #68 | 00:45 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #68 | 00:45 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3318,12 +3356,13 @@ Vá xong rồi, cách làm ổn: không dùng pipe nên không tái hiện lỗi
 Thời gian còn lại nên ưu tiên theo thứ tự: Soak → Spike → Task 2 → Task 3 → (Stress mở rộng nếu còn thời gian) → form và Critique → thuyết minh video và video skill.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #69 | 00:48 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #69 | 00:48 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3344,12 +3383,12 @@ khoan đã, mà stress mở rộng là chạy gì nhỉ. Mở response time kia 
 Việc 2 **không bắt buộc**. Nó chỉ giúp phần Stress (20 điểm) chắc hơn. Nếu sau Soak, Spike và Task 2 mà còn thời gian thì làm. Đến lúc đó mình sẽ đưa lệnh để Claude Code sinh plan.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #70 | 01:13 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #70 | 01:13 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3486,12 +3525,13 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scri
 Nếu script dừng vì thiếu RAM thì đóng thêm ứng dụng rồi chạy lại, không thêm `-IgnoreRam`. Chạy xong thì báo "xong Spike".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #71 | 01:16 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #71 | 01:16 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3641,12 +3681,13 @@ Những gì làm tiếp với phát hiện này:
 **Trước khi chạy Spike:** RAM trống đang 4.544 MB, sát ngưỡng. Em đóng thêm vài app, chờ khoảng 1 phút rồi kiểm lại RAM, sau đó chạy. Bây giờ đã 01:16. Spike mất khoảng 11 phút. Chạy xong thì em nên đi ngủ, Task 2 để sáng mai.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #72 | 01:17 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #72 | 01:17 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3663,12 +3704,12 @@ Vậy là ổn nhỉ tôi qua chạy Spike đây
 Chạy xong, em mở HTML report rồi quay thêm đoạn Response Times Over Time. Sau đó báo "xong Spike" cho Claude Code, và đi ngủ.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #73 | 01:38 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #73 | 01:38 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3707,12 +3748,13 @@ Spike sạch, đã commit `39ba054`. Xong cả 4 lượt chính thức.
 - Còn lại: thư mục smoke tập quay `runs/23120255_Smoke_20261129_20261129T232757/` chưa track, chờ SV quyết giữ hay xoá. Bằng chứng report view (GUI → Browse jtl → chụp) do SV làm.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #74 | 01:39 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #74 | 01:39 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3779,12 +3821,13 @@ Báo cáo ≤ 8 dòng: ý chính của phân tích, ngưỡng đề xuất, danh
 Mục tiêu là **nộp bản an toàn vào tối thứ Ba (01/12)**.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #75 | 01:41 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #75 | 01:41 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3814,12 +3857,13 @@ Lưu ý khi chạy:
 - Khi thuyết minh clip này, nói rõ đây là **lượt bổ sung** để tìm điểm gãy theo ngưỡng, vì lượt Stress đầu tới 300 VU vẫn chưa vượt ngưỡng.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #76 | 01:42 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #76 | 01:42 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3836,12 +3880,13 @@ Có thể nối vào cuối, nhưng nên tách thành **một đoạn riêng có
 Thứ tự gợi ý trong video: Load → Stress → **Stress bổ sung** → Soak → Spike.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #77 | 01:42 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #77 | 01:42 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3862,12 +3907,12 @@ Cách đơn giản nhất cho em là **mỗi kịch bản một clip**, đăng r
 **Tổng thời lượng các clip phải ≥ 6 phút.** Ghi đủ các link vào README, report và file `VideoLinks.md`. Câu mình nói về "ghép thành một video" ở trên chỉ là phương án thay thế nếu em muốn gọn, không bắt buộc.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #78 | 01:43 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #78 | 01:43 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3922,12 +3967,12 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scri
 Trong lúc chạy, xem cột `Active:` ở các dòng summary. Nếu không lên đủ 500 thì JMeter có thể đang nghẽn. Chạy xong thì báo "xong Stress mở rộng".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #79 | 01:48 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #79 | 01:48 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3962,12 +4007,12 @@ Dù kết quả ra sao, lượt này cũng phải kiểm JMeter có nghẽn trư
 Quyết định chọn hướng nào là của bạn và phiên thảo luận. Cứ chạy lượt này trước, có số thật rồi hãy chọn.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #80 | 01:49 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #80 | 01:49 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -3985,12 +4030,12 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\jmeter-perf-testing\scri
 Lượt này mất khoảng 12–13 phút. Trong lúc quay, để ý cột `Active:`: nó nên tăng dần 250 → 300 → … → 500, mỗi bậc cách nhau khoảng 2 phút. Chạy xong thì báo "xong Stress mở rộng".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #81 | 02:11 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #81 | 02:11 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -4028,12 +4073,13 @@ Stress mở rộng đã tìm ra điểm gãy theo ngưỡng. Đã commit `68ed48
 - **Dung lượng / hash:** jtl 39,9 MB (thư mục 42 MB; > 20 MB, khi nộp phải zip theo SZ = a). Số liệu khớp `statistics.json` (lệch 0,00%). sha256 jmx `791fdbaa…33d5`. Commit `68ed481`.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #82 | 02:13 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #82 | 02:13 30/11/2026 | Claude (không rõ model) | Task 1 – bước 6 chạy chính thức
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -4099,12 +4145,12 @@ Hai lưu ý cho lúc viết report:
 Mình đã cập nhật handoff. Giờ là 02:13, em ngủ đi. Sáng mai làm: chụp report view, điền hardware → Task 2 (lệnh ở tin trước, thêm dòng 0) → Task 3.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #83 | 02:15 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #83 | 02:15 30/11/2026 | Claude Opus 5.5 | Task 1 – bước 6 chạy chính thức
+**Mục đích:** Thực thi tuần tự 4 kịch bản chính thức (Load, Stress, Soak, Spike) kèm quay video bằng chứng; vá statistic_window=-1 và in tiến độ trực tiếp ra console; chạy bổ sung kịch bản Stress mở rộng (250 → 500 VU) để xác định rõ điểm gãy theo ngưỡng.
 
 **Prompt:**
 ```
@@ -4149,12 +4195,13 @@ Vì nguyên nhân khác với dự đoán trong lệnh, em sửa thứ tự asse
 - Từ giờ gen_jmx sinh ra `.jmx` khác bản đã commit (thứ tự assertion khác). Nếu sau này cần sinh lại plan, chỉ sinh cho lượt mới, với ngày mới.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Chốt Soak ở mức 200 VU (80% bậc ổn định 250 VU của Stress); phát hiện hiện tượng suy giảm hiệu năng theo thời gian ở Soak (p95 tăng từ 23 lên 370 ms) và xác định chính xác ngưỡng gãy ở Stress mở rộng (p95 > 500 ms tại 350 VU, tỷ lệ lỗi > 1% tại 450 VU).
 
 ---
 
-## #84 | 02:21 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #84 | 02:21 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4204,12 +4251,13 @@ Một việc nhỏ trước khi tắt máy: backend còn chạy ở **PID 8120**
 Thứ Ba: thuyết minh 5 clip, quay video skill, xuất transcript, đóng zip, **nộp bản an toàn**.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #85 | 02:24 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #85 | 02:24 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4251,12 +4299,12 @@ Mục đích: đề yêu cầu 3 plan dùng 3 loại listener khác nhau. Lúc c
 Chụp xong thì commit `HW05: ảnh report view (GUI Browse jtl)`. Mấy việc này để sáng mai làm cũng được, giờ em đi ngủ.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #86 | 02:25 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #86 | 02:25 30/11/2026 | Claude Opus 5.5 | Task 1 – report dữ kiện
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4273,12 +4321,13 @@ Chạy on_stop.py --manual để chép transcript session này và trích prompt
 - **#1–#7 (23/11) và #15, #20 (29/11):** "không rõ model" giữ nguyên theo quy tắc; lý do do bạn ghi trong `prompt_log_notes.toml`.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #87 | 02:26 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #87 | 02:26 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4307,12 +4356,13 @@ Sáng mai, gộp dòng sau vào đầu lệnh Task 2:
 Giờ em ngủ đi.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #88 | 02:26 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #88 | 02:26 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4356,12 +4406,13 @@ Chỉ cần ghi một dòng vào Khai cho Audit: *"env/hardware.md: khung do Cla
 Xong phần này rồi. Em ngủ đi, sáng mai làm tiếp report view và Task 2.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #89 | 02:33 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #89 | 02:33 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4388,12 +4439,13 @@ Hai lưu ý:
 Xong thì commit `HW05: ảnh report view (GUI Browse jtl)` rồi đi ngủ.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #90 | 02:36 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #90 | 02:36 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4428,12 +4480,12 @@ Mục 1 là việc của em. Mục 2 và 3 thì gộp vào đầu lệnh Task 2 
 Giờ là 02:36, em đi ngủ thôi.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #91 | 02:38 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #91 | 02:38 30/11/2026 | Claude Opus 5.5 | Task 1 – report dữ kiện
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4495,12 +4547,13 @@ Em đã điền phần dữ kiện của mục Task 1 vào report (commit `90272
 ```
 *File AI ghi/gửi trong lượt này:* `sec12.md`, `sec3.md`, `apply.py`
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #92 | 02:45 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #92 | 02:45 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4562,12 +4615,13 @@ Riêng ảnh **smoke** thì không bắt buộc: smoke không thuộc các kịc
 Vậy sáng mai em vào thẳng **Task 2**. Lệnh bước 7 → 8 mình đã đưa, chỉ cần thêm *"gồm cả Stress mở rộng 20261130"* và bỏ các dòng 0, 0b vì đã làm xong. Rồi chuyển sang **Task 3**. Giờ em đi ngủ đi.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #93 | 02:48 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #93 | 02:48 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4587,12 +4641,13 @@ Có, nên mở mới cả hai bên. Mình đã cập nhật `claude/HW05_handoff
 Handoff đã ghi chú việc này. Giờ em đi ngủ, sáng mai mở hai phiên mới rồi làm Task 2.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #94 | 02:50 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #94 | 02:50 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4641,12 +4696,12 @@ Báo cáo ≤ 10 dòng: ý chính phân tích, ngưỡng + endurance threshold A
 Sau khi bước 7 và 8 xong, em đọc hai file đó, tự viết `analysis/task2_review_sv.md` gồm: chỗ AI đọc sai hoặc diễn giải sai (kèm giá trị đúng trích từ jtl hoặc `stats_truth`), và phân loại feasible/hallucinated cho từng đề xuất (đối chiếu với code SUT). Rồi mang lên **phiên thảo luận mới** để đối chiếu.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #95 | 02:51 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #95 | 02:51 30/11/2026 | Claude Opus 5.5 | Task 1 – report dữ kiện
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4682,12 +4737,13 @@ File vẫn có, chỉ do lệnh `head -40` cắt mất dòng. Giờ cập nhật
 ```
 *File AI ghi/gửi trong lượt này:* `rp.py`
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #96 | 02:52 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #96 | 02:52 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4705,12 +4761,13 @@ Tiếp HW05 (CS423). Đọc claude/HW05_handoff.md trước, dùng skill cs423-a
 Khi bắt đầu, em dán luôn báo cáo bước 7 và 8 của Claude Code (nếu đã có) vào cùng tin đó. Phiên mới sẽ kiểm repo rồi tiếp tục.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #97 | 02:54 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #97 | 02:54 30/11/2026 | Claude (không rõ model) | Task 1 – report dữ kiện
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Điều tra và vá lỗi cột failureMessage bị rỗng trong file .jtl (do thứ tự JSONPathAssertion đứng trước Duration Assertion), xuất 5 ảnh chụp report view từ JMeter GUI, điền số liệu thực nghiệm Task 1 vào báo cáo chính và chốt phiên làm việc.
 
 **Prompt:**
 ```
@@ -4740,12 +4797,13 @@ Sáng mai em làm theo thứ tự:
 Ngủ ngon nhé.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Đối chiếu từng ảnh chụp report view (Aggregate, Summary, Response Time Graph, View Results Tree) đúng nội dung; kiểm tra bảng số liệu Task 1 do AI điền tự động và giữ nguyên 22 vị trí nhận định để sinh viên tự viết.
 
 ---
 
-## #98 | 10:41 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #98 | 10:41 30/11/2026 | Claude (không rõ model) | Task 2 – bước 7–8 AI phân tích, tối ưu
+*Ghi chú model:* Lượt khởi chạy bị gián đoạn trước khi tạo phản hồi trên Claude Code nên CLI không ghi model tag.
+**Mục đích:** Mở phiên làm việc mới cho Task 2, yêu cầu AI phân tích kết quả thực nghiệm của 5 lượt chạy (07_ai_analysis.md) và đề xuất các phương án tối ưu hóa hệ thống (08_ai_optimizations.md).
 
 **Prompt:**
 ```
@@ -4766,12 +4824,13 @@ Báo cáo ≤ 10 dòng: ý chính phân tích, ngưỡng + endurance threshold A
 No response requested.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Gửi lại đầy đủ prompt khởi chạy Task 2 ở lượt kế tiếp (#100) để AI thực thi trọn vẹn.
 
 ---
 
-## #99 | 10:42 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #99 | 10:42 30/11/2026 | Claude (không rõ model) | Task 2 – bước 7–8 AI phân tích, tối ưu
+*Ghi chú model:* Lượt khởi chạy bị gián đoạn trước khi tạo phản hồi trên Claude Code nên CLI không ghi model tag.
+**Mục đích:** Mở phiên làm việc mới cho Task 2, yêu cầu AI phân tích kết quả thực nghiệm của 5 lượt chạy (07_ai_analysis.md) và đề xuất các phương án tối ưu hóa hệ thống (08_ai_optimizations.md).
 
 **Prompt:**
 ```
@@ -4783,12 +4842,12 @@ s
 (không có output dạng văn bản)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Gửi lại đầy đủ prompt khởi chạy Task 2 ở lượt kế tiếp (#100) để AI thực thi trọn vẹn.
 
 ---
 
-## #100 | 10:42 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #100 | 10:42 30/11/2026 | Claude Opus 5.5 | Task 2 – bước 7–8 AI phân tích, tối ưu
+**Mục đích:** Mở phiên làm việc mới cho Task 2, yêu cầu AI phân tích kết quả thực nghiệm của 5 lượt chạy (07_ai_analysis.md) và đề xuất các phương án tối ưu hóa hệ thống (08_ai_optimizations.md).
 
 **Prompt:**
 ```
@@ -4846,12 +4905,13 @@ Freeze + commit bước 7.
 ```
 *File AI ghi/gửi trong lượt này:* `07_ai_analysis.md`, `08_ai_optimizations.md`
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra tính toàn vẹn dữ liệu gốc trong runs/ bằng git diff trước khi đọc bản phân tích và 9 đề xuất tối ưu của AI.
 
 ---
 
-## #101 | 10:51 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #101 | 10:51 30/11/2026 | Claude (không rõ model) | Task 2 – bước 7–8 AI phân tích, tối ưu
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Mở phiên làm việc mới cho Task 2, yêu cầu AI phân tích kết quả thực nghiệm của 5 lượt chạy (07_ai_analysis.md) và đề xuất các phương án tối ưu hóa hệ thống (08_ai_optimizations.md).
 
 **Prompt:**
 ```
@@ -4913,12 +4973,13 @@ Em đã đọc handoff và cập nhật mục 5 trong đó: bước 7 và 8 xong
 Anh gửi bản review khi xong.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra tính toàn vẹn dữ liệu gốc trong runs/ bằng git diff trước khi đọc bản phân tích và 9 đề xuất tối ưu của AI.
 
 ---
 
-## #102 | 10:55 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #102 | 10:55 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -4936,12 +4997,13 @@ Em gửi khung `task2_review_sv.md` để anh đặt vào `HW05/analysis/`. Tron
 - **Commit:** khung này do AI dựng. Anh nên commit khung riêng trước rồi mới điền nội dung, để lịch sử git tách được phần khung với phần anh viết, khi khai Audit cũng rõ hơn.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #103 | 11:36 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #103 | 11:36 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -5068,12 +5130,13 @@ Anh không cần làm thao tác đưa file ra rồi đưa vào lại nữa. Trê
 **Câu hỏi thẳng, em chỉ hỏi một lần:** bản này có dùng công cụ AI khác (ChatGPT, Gemini…) để viết không? Có những con số không tồn tại trong dữ liệu mà tổng vẫn khớp đúng 7302, và nhiều chỗ nói 07 thiếu những điều 07 đã viết. Đó là dấu hiệu em đã nêu trong skill. Nếu có, theo AI-01 anh phải khai lượt đó vào `prompt_log_extra.toml` và tự viết lại phần review, vì phần này bị cấm dùng AI. Nếu không có, anh chỉ cần sửa theo danh sách trên. Sửa xong anh commit mới (không amend) rồi gửi lại, em đối chiếu lần hai.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #104 | 11:50 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #104 | 11:50 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -5203,12 +5266,13 @@ Bản mới đã sửa phần lớn các điểm lần trước: bỏ E5 cũ, đ
 **Commit:** trên origin vẫn chỉ có 8709b47, tức bản này chưa được commit hoặc chưa push. Sửa xong anh tạo commit mới (không amend) rồi push để em đối chiếu bản cuối trên repo.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #105 | 11:57 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #105 | 11:57 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -5308,12 +5372,13 @@ Gần ổn rồi. Bản `4d8c2d0` đã push, và lần này số liệu đều k
 Sửa xong 4 điểm này thì phần đối chiếu dữ kiện của em không còn gì. Việc giữ hay đổi phân loại và nội dung lý do là quyết định của anh.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #106 | 12:02 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #106 | 12:02 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -5414,12 +5479,13 @@ Gần chốt được rồi. Em đã đối chiếu bản `5ef2c0f` trên repo: 
 Sửa 2 lỗi nhỏ trên, commit mới rồi push là xong Task 2. Bước tiếp theo theo handoff là Task 3 (`task3_cpt_sv.md`, anh viết).
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #107 | 12:08 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #107 | 12:08 30/11/2026 | Claude (không rõ model) | Task 2 – review SV
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tạo khung trống cho file task2_review_sv.md, sinh viên tự đối chiếu số liệu trong bản phân tích của AI với file .jtl/statistics.json để săn lỗi (E1–E5), phân loại mức độ khả thi của các đề xuất tối ưu (O1–O9) và yêu cầu AI kiểm chứng lại dữ kiện.
 
 **Prompt:**
 ```
@@ -5521,12 +5587,13 @@ Phần đối chiếu dữ kiện cho Task 2 của em đến đây là xong. Vi�
 2. Khi làm AI-02, anh chấm ba artifact của Task 2: bước 7, bước 8 và khung review `1e7cba7`. Anh cũng khai việc bài review đã sửa nhiều lần sau các lượt đối chiếu của phiên thảo luận (đã ghi trong handoff).
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự hoàn thiện toàn bộ nội dung phản biện Task 2 sau khi đối chiếu chéo số liệu thực nghiệm và mã nguồn backend/database, sau đó cập nhật kết quả vào báo cáo chính.
 
 ---
 
-## #108 | 12:55 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #108 | 12:55 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ```
@@ -5545,12 +5612,13 @@ Em gửi khung trống `task3_cpt_sv.md`. Anh đặt vào `HW05/analysis/`. Khun
 Report §6 có 5 tiểu mục, từ 6.1 Mô hình đến 6.5 Đánh đổi. Khi chép từ file này sang report, mục 3, 5 và 7 không có tiểu mục riêng tương ứng. Anh tự chọn gộp chúng vào 6.1 hay 6.3, hoặc thêm tiểu mục mới vào report.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #109 | 13:19 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #109 | 13:19 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ````
@@ -5749,12 +5817,13 @@ Về tổng thể, mô hình này dựng được trên SUT hiện tại: repo c
 Sau khi sửa và commit bảng 2.1, anh gửi lại để em đối chiếu lần nữa, rồi mới giao Claude Code vẽ Mermaid. Nếu vẽ bây giờ, lưu đồ sẽ mang theo các mâu thuẫn ở mục 2.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #110 | 13:31 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #110 | 13:31 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ````
@@ -5942,12 +6011,13 @@ Báo cáo ≤ 5 dòng: số node/cạnh, bất thường, hash.
 ```
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #111 | 13:44 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #111 | 13:44 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ````
@@ -6130,12 +6200,12 @@ Báo cáo ≤ 5 dòng: số node/cạnh, bất thường, hash.
 Sau khi Claude Code vẽ xong và anh push, em kiểm lại khối Mermaid với bảng 2.1. Bước tiếp theo theo handoff là chép Task 2 và Task 3 vào report §5 và §6.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #112 | 13:45 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #112 | 13:45 30/11/2026 | Claude Opus 5.5 | Task 3 – CPT
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ````
@@ -6158,12 +6228,13 @@ Báo cáo ≤ 5 dòng: số node/cạnh, bất thường, hash.
 - Commit: `5b3fd36` HW05 T3: CC vẽ Mermaid theo bảng 2.1 của SV. Report và prompt log đang sửa dở không đưa vào commit.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #113 | 13:48 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #113 | 13:48 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ````
@@ -6395,12 +6466,13 @@ flowchart TD
 3. Bước tiếp theo theo handoff là chép Task 2 và Task 3 vào report §5 và §6.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #114 | 13:50 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #114 | 13:50 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ```
@@ -6428,12 +6500,12 @@ Báo cáo ≤ 6 dòng: kết quả so ký tự từng phần, chỗ nào phải 
 Chạy xong anh push, em sẽ so lại trên repo xem phần chép có khớp nguyên văn hai file nguồn không.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #115 | 13:51 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #115 | 13:51 30/11/2026 | Claude Opus 5.5 | Task 3 – CPT
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ```
@@ -6465,12 +6537,13 @@ Kiểm xong: 17/17 phần giống hệt nguồn, hunk staged nằm trọn §5–
 - **Commit:** `0771dc8` HW05: chép nguyên văn Task 2, Task 3 của SV vào report (AI chép)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #116 | 13:52 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #116 | 13:52 30/11/2026 | Claude (không rõ model) | Task 3 – CPT
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Dựng khung cho phần Continuous Performance Testing (Task 3), thiết kế kiến trúc tích hợp kiểm thử hiệu năng vào CI/CD, vẽ sơ đồ luồng pipeline bằng Mermaid, đối chiếu tham số ngưỡng chất lượng và đưa vào báo cáo chính.
 
 **Prompt:**
 ```
@@ -6501,12 +6574,13 @@ Anh chọn **1. Cuối 6.4**:
 Em sẽ ghi lỗi sót mục 7 này vào mục "Khai cho Audit" trong handoff ở lần cập nhật tới.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát sự nhất quán giữa các ngưỡng pass/fail trong pipeline CI/CD với các tiêu chí đã định nghĩa ở Task 1, kiểm tra hiển thị sơ đồ Mermaid và chỉnh sửa diễn đạt theo văn phong cá nhân.
 
 ---
 
-## #117 | 13:55 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #117 | 13:55 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6540,12 +6614,13 @@ xem đã oke chưa nhỉ
 Em đã cập nhật handoff: Task 2 và Task 3 xong. Mục "Khai cho Audit" thêm lỗi lệnh của em bỏ sót mục 7. Danh sách artifact AI cần chấm trong AI-02 giờ gồm bước 7, bước 8, hai khung review, lưu đồ Mermaid và bản chép vào report. Phần còn lại theo handoff là các mục anh tự viết trong report (§7–§9, §12), README, các form AI, video, rồi chốt log và nộp bản an toàn tối 01/12.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #118 | 13:58 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #118 | 13:58 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6580,12 +6655,13 @@ Thứ tự em gợi ý, tính ngược từ mốc nộp bản an toàn tối 01/
 AI-02 và AI-03 phải đợi chốt log (bước 5) mới điền được số #n, nên phần form để gần cuối.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #119 | 14:14 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #119 | 14:14 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6633,12 +6709,12 @@ Báo cáo ≤ 6 dòng: ô đã điền, ô để nguyên + lý do, hash.
 Phần của anh trong §1–§4 còn lại: "Vì sao AI sai / sót" ở §3.11 (lấy từ `review_sv.md`), quyết định có lập bug hay không ở §4, và các mục điền sau khi upload video.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #120 | 14:16 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #120 | 14:16 30/11/2026 | Claude Opus 5.5 | Report §1–§4
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6670,12 +6746,13 @@ Báo cáo ≤ 6 dòng: ô đã điền, ô để nguyên + lý do, hash.
 ```
 *File AI ghi/gửi trong lượt này:* `fill.py`
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #121 | 14:21 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #121 | 14:21 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6723,12 +6800,12 @@ Báo cáo ≤ 4 dòng + hash.
 Sau lệnh này, phần §1–§4 chỉ còn những việc của anh: "Vì sao AI sai / sót" ở §3.11, quyết định có lập bug không ở §4, và các mục điền sau khi upload video.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #122 | 14:23 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #122 | 14:23 30/11/2026 | Claude Opus 5.5 | Report §1–§4
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6751,12 +6828,13 @@ Báo cáo ≤ 4 dòng + hash.
 ```
 *File AI ghi/gửi trong lượt này:* `fix.py`
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #123 | 14:25 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #123 | 14:25 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6786,12 +6864,13 @@ Phần §1–§4 giờ chỉ còn ba việc của anh:
 - Điền các mục chờ video: link, mốc thời gian, ảnh.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #124 | 14:29 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #124 | 14:29 30/11/2026 | Claude (không rõ model) | Report §1–§4
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện các mục §1 đến §4 trong báo cáo chính (tổng quan hệ thống, chiến lược kiểm thử, thiết kế kịch bản, môi trường đo và tự điền toàn bộ các vị trí nhận định thực nghiệm của sinh viên).
 
 **Prompt:**
 ```
@@ -6824,12 +6903,13 @@ Phần mô tả bug (tiêu đề, các bước, actual/expected, severity, prior
 Khi viết xong file bug trong `HW05/bugs/`, anh gửi em để em đối chiếu số liệu với jtl/stats_truth trước khi tạo issue.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự viết các phân tích nguyên nhân kỹ thuật (single-thread event loop Node.js, đồng bộ ghi SQLite, cơ chế khóa tài khoản) và kiểm tra chéo toàn bộ liên kết hình ảnh, bảng biểu.
 
 ---
 
-## #125 | 14:32 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #125 | 14:32 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -6862,12 +6942,13 @@ Lưu ý: lượt này cố ý chạy vượt trần 300 thread của A12 (quyế
 Viết xong, anh commit rồi gửi em. Em đối chiếu từng con số với `stats_truth.md` / `monitor.csv` trước khi anh tạo issue.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #126 | 14:35 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #126 | 14:35 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -6893,12 +6974,13 @@ Hai bước nên làm theo thứ tự:
 Viết xong anh push, em sẽ đối chiếu từng con số với `stats_truth.md` và `monitor.csv` trước khi tạo issue.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #127 | 14:51 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #127 | 14:51 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -6934,12 +7016,13 @@ Em đã đối chiếu hai file trong `8d37707` với `stats_truth.md`, `monitor
 Sửa xong anh push. Nếu không còn lệch, bước tiếp theo là cho Claude Code tạo 2 issue trên `tkob-team/eshop-sut` **bằng tài khoản của anh**, nội dung lấy nguyên văn từ hai file, kèm ảnh. Sau đó anh chụp trang Issues cho §4.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #128 | 14:57 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #128 | 14:57 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -6976,12 +7059,12 @@ Báo cáo ≤ 5 dòng: số issue + link, tài khoản đã dùng, hash.
 Sau khi tạo issue, anh tự chụp trang GitHub Issues cho dòng "Ảnh trang GitHub Issues" ở §4. Ảnh phải chụp từ tài khoản của anh, Claude Code không làm phần này.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #129 | 15:00 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #129 | 15:00 30/11/2026 | Claude Opus 5.5 | Bug hiệu năng BUG-104, BUG-105
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -7011,12 +7094,13 @@ Theo lựa chọn của em: dừng, chưa tạo issue nào, chưa sửa file nà
 - **Cần quyết định:** sau khi điền xong và commit 2 file bug, em gửi lại lệnh này. Lần đó AI sẽ chèn cả 3 ảnh như đã chốt.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #130 | 15:02 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #130 | 15:02 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -7053,12 +7137,13 @@ Chọn 2 cũng được, nhưng khi đó issue sẽ khác file. Còn chọn 1 th
 Khi upload xong clip Soak và Stress mở rộng, anh sửa dòng Video trong 2 file, rồi cho Claude Code cập nhật issue bằng `gh issue edit` (body lấy lại từ file). Em sẽ ghi việc này vào danh sách còn lại trong handoff.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #131 | 15:02 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #131 | 15:02 30/11/2026 | Claude (không rõ model) | Bug hiệu năng BUG-104, BUG-105
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Lập báo cáo chi tiết cho 2 lỗi hiệu năng nghiêm trọng phát hiện qua thực nghiệm (BUG-104: suy giảm độ trễ theo thời gian ở mức tải duy trì 200 VU; BUG-105: vượt ngưỡng trễ và tỷ lệ lỗi khi tải tăng đột biến/vượt ngưỡng), đối chiếu số liệu và tạo GitHub Issues.
 
 **Prompt:**
 ```
@@ -7167,12 +7252,13 @@ Mấy việc anh tự làm:
 Upload xong, anh gửi 5 link. Khi đó cho Claude Code điền vào report (đầu report, §3.12), dòng Video ở BUG-104/105 và README, rồi cập nhật lại 2 issue bằng `gh issue edit`.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận không trùng lặp với danh sách issue chức năng của nhóm từ HW04; tự viết mô tả tái hiện, đối chiếu log thực nghiệm và tạo mới 2 issue trên repository nhóm.
 
 ---
 
-## #132 | 16:28 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #132 | 16:28 30/11/2026 | Claude (không rõ model) | Video Task 1 + issue
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7213,12 +7299,12 @@ Báo cáo ≤ 6 dòng: link issue, tài khoản gh, 2 hash.
 Link video cũng sẽ cần ghi vào README, nhưng README chưa có nên phần đó làm sau.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #133 | 16:30 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #133 | 16:30 30/11/2026 | Claude Opus 5.5 | Video Task 1 + issue
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7251,12 +7337,13 @@ Hai file bug vẫn còn placeholder (working tree sạch → có thể SV chưa 
 - **Cần quyết định:** em lưu 2 file bug (nếu muốn thì commit luôn) rồi gửi lại riêng phần tạo issue.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #134 | 16:33 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #134 | 16:33 30/11/2026 | Claude (không rõ model) | Video Task 1 + issue
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7298,12 +7385,12 @@ Không amend, không push. Báo cáo ≤ 4 dòng: link issue, 2 hash.
 Sau khi có issue, anh còn chụp ảnh trang GitHub Issues cho §4. Phần §1–§4 khi đó chỉ còn mục "Video Agent Skill", làm khi quay video skill.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #135 | 16:35 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #135 | 16:35 30/11/2026 | Claude Opus 5.5 | Video Task 1 + issue
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7329,12 +7416,13 @@ Bug files sạch. Đọc lại phần đã sửa rồi tạo issue.
 - Local đang đi trước `origin/main` 4 commit, em tự push.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #136 | 16:37 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #136 | 16:37 30/11/2026 | Claude (không rõ model) | Video Task 1 + issue
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7365,12 +7453,13 @@ Việc tiếp theo:
 3. Sau đó là §8 Kết luận và §9 Critique (anh viết), rồi chốt log và làm form.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #137 | 16:39 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #137 | 16:39 30/11/2026 | Claude (không rõ model) | Video Task 1 + issue
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7397,12 +7486,12 @@ Báo cáo ≤ 3 dòng + hash.
 Xong bước này, §4 không còn ô trống. Việc tiếp theo là Agent Skill: cho Claude Code chạy thử E2E ở session mới, rồi quay video. Anh muốn làm luôn thì báo em soạn lệnh chạy thử.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #138 | 16:41 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #138 | 16:41 30/11/2026 | Claude Opus 5.5 | Video Task 1 + issue
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7421,12 +7510,13 @@ Báo cáo ≤ 3 dòng + hash.
 - **Commit:** `bd2ad89` HW05: thêm ảnh trang GitHub Issues §4 (gồm cả đổi đường dẫn của em và chú thích của AI).
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #139 | 16:41 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #139 | 16:41 30/11/2026 | Claude (không rõ model) | Video Task 1 + issue
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Gắn liên kết 5 video minh chứng chạy thực tế trên YouTube (Load, Stress, Soak, Spike, Stress mở rộng), cập nhật mã issue #317 và #318 cùng ảnh chụp minh chứng trang GitHub Issues vào báo cáo.
 
 **Prompt:**
 ```
@@ -7473,12 +7563,12 @@ Báo cáo ≤ 8 dòng: bước nào chạy sạch, bước nào vướng (trỏ 
 Chạy xong anh gửi báo cáo. Em sẽ xem danh sách vá skill, rồi soạn lệnh vá trên `main`, sau đó là lệnh dọn dẹp và lệnh cho Pha B.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra trực tiếp toàn bộ 5 đường dẫn video ở chế độ công khai/không công khai (Unlisted), xác nhận tổng thời lượng đạt yêu cầu ≥ 6 phút và khớp đúng kịch bản.
 
 ---
 
-## #140 | 16:44 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #140 | 16:44 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7516,12 +7606,13 @@ Bước 0→9 chạy hết trên nhánh `demo-e2e` (chưa commit, chưa push, th
 ```
 *File AI ghi/gửi trong lượt này:* `sut_recon.md`, `E2E_ISSUES.md`
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #141 | 16:54 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #141 | 16:54 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7575,12 +7666,12 @@ Báo cáo ≤ 6 dòng: bước sạch/vướng, thời gian. Không xoá nhánh/
 Nếu lần 2 sạch, Pha B dùng lại đúng lệnh này ở một session mới nữa, và anh quay màn hình. Em sẽ ghi lỗi lệnh thiếu định nghĩa DEMO vào mục "Khai cho Audit".
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #142 | 16:55 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #142 | 16:55 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7615,12 +7706,13 @@ Tôi dừng ở bước 3: hồi quy ra khác biệt, đúng điều kiện DỪ
 - **Cần quyết định – R1:** hồi quy lệch do `91a8b44`, không do lượt vá này. Phương án: (a) chấp nhận và so với `gen_jmx` bản `91a8b44^` (đã khớp 6/6), rồi tiếp bước 4–5; (b) giữ DỪNG để điều tra thêm.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #143 | 17:00 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #143 | 17:00 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7651,12 +7743,12 @@ Khi session đó báo dọn xong, anh mở **session Claude Code mới** và dá
 Dòng ghi chú về `.jmx` sinh bằng bản trước `91a8b44` cũng nên đưa vào §7 "Giới hạn" của report khi viết, và khai trong AI-02 cạnh artifact skill.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #144 | 17:01 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #144 | 17:01 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7674,12 +7766,12 @@ Bước 4 đã commit. Đang dọn thư mục demo, nhánh và dòng exclude.
 Còn `HW05/appendix/A_prompt_log.md` ở trạng thái sửa (do hook Stop sinh lại), tôi không commit file này.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #145 | 17:02 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #145 | 17:02 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7728,12 +7820,13 @@ E2E lần 2 chạy xong cả 10 bước (0→9) trên nhánh `demo-e2e`, trong `
 Nếu chưa vá E16, khi quay video cần gọi `run_scenario.ps1` từ Windows PowerShell 5.1 hoặc thêm `env -u PSModulePath` trước lệnh. Không thì ô sha256 trong RUN.md sẽ rỗng.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #146 | 17:10 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #146 | 17:10 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7778,12 +7871,12 @@ Vá xong là quay **Pha B**: mở session Claude Code mới, bật quay màn hì
 - Quay xong thì dọn nhánh và thư mục demo (lệnh dọn giống bước 1 ở trên, bỏ phần chép file).
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #147 | 17:11 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #147 | 17:11 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7818,12 +7911,13 @@ Hồi quy jtl_stats trên lượt Load chính thức + check_plan HW05.
 Trong lúc vá E17, `render_md.py` từng bị lỗi cú pháp ở bước sửa giữa chừng, em đã sửa trước khi commit. Bản đã commit phân tích cú pháp (parse) bình thường và chạy được trong mọi bước hồi quy ở trên.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #148 | 17:14 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #148 | 17:14 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7860,12 +7954,13 @@ Anh không cần chạy thử lần 3. Hai lỗi vá rất nhỏ và hồi quy �
 Khi có link video skill, em soạn tiêu đề và mô tả như 5 clip trước nếu anh cần. Sau đó Claude Code điền link vào header, §7 của report và README.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #149 | 17:16 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #149 | 17:16 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7899,12 +7994,13 @@ Mấy lưu ý kỹ thuật:
 - **Thuyết minh** bằng giọng anh, có thể ghi âm sau trên đúng bản quay như 5 clip trước.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #150 | 17:18 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #150 | 17:18 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7943,12 +8039,12 @@ Dừng backend demo; xoá HW05_demo/, nhánh demo-e2e, dòng exclude; git switch
 ```
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #151 | 17:35 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #151 | 17:35 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -7991,12 +8087,13 @@ Bước 9: tạo khung report có marker rồi render.
 - Cần quyết định: F1 – có vá skill trước khi quay không – (a) SKILL.md ghi rõ để `{}` ở bước 1 / (b) cho `--no-jmx` bỏ qua 3 khoá đó / (c) giữ nguyên, khi quay thì tự thêm `{}`.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #152 | 17:50 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #152 | 17:50 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -8040,12 +8137,13 @@ Không amend, không push. Báo cáo ≤ 6 dòng: vá gì, hồi quy (kể cả 
 Bước 5 sẽ chạy công cụ kiểm file:dòng mới trên 07/08 của bài thật. Nếu nó tìm ra tham chiếu sai trong 07/08, đó là lỗi của AI mà Task 2 chưa ghi. Em sẽ chỉ báo dữ kiện để anh tự quyết có bổ sung vào review hay không.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #153 | 17:51 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #153 | 17:51 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -8079,12 +8177,12 @@ Dòng "đã vá sau đó" chỉ đúng khi lệnh vá F1/F2 đang chạy báo xo
 Upload xong anh gửi link video, kèm báo cáo của lệnh vá.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #154 | 17:51 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #154 | 17:51 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -8138,12 +8236,13 @@ Bước 6: cột Trạng thái + kết quả hồi quy vào `skill_e2e_issues_3.
 ```
 *File AI ghi/gửi trong lượt này:* `check_refs.py`, `patch_f2b.py`
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #155 | 17:58 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #155 | 17:58 30/11/2026 | Claude (không rõ model) | Agent Skill – chạy thử E2E + video
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -8191,12 +8290,12 @@ Sau bước này, phần Agent Skill của report xong. Theo handoff còn lại:
 - §12 tự chấm, README, zip, nộp bản an toàn tối 01/12.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #156 | 18:00 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #156 | 18:00 30/11/2026 | Claude Opus 5.5 | Agent Skill – chạy thử E2E + video
+**Mục đích:** Thực hiện 3 lượt kiểm thử E2E độc lập trên Agent Skill jmeter-perf-testing để đánh giá tính tái sử dụng và độ ổn định, vá các điểm yếu phát sinh trong SKILL.md/harness, quay video minh chứng chạy skill và viết mục §7 trong báo cáo.
 
 **Prompt:**
 ```
@@ -8217,12 +8316,13 @@ Báo cáo ≤ 4 dòng + hash.
 - Commit: `0f56450` HW05: điền §7 Agent Skill + link video skill. Không amend, không push.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Ghi nhận trung thực kết quả của cả 3 lượt chạy thử E2E (bao gồm các lỗi phát sinh và cách khắc phục), bổ sung link video demo skill và hoàn thiện mục §7.
 
 ---
 
-## #157 | 18:01 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #157 | 18:01 30/11/2026 | Claude (không rõ model) | Chuyển session
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8252,12 +8352,13 @@ Anh nhớ **push**, các commit từ `d786e17` đến `0f56450` vẫn đang nằ
 2. **Song song:** anh có thể gửi yêu cầu xuất dữ liệu tài khoản claude.ai ngay bây giờ (mất khoảng 25 phút) để thử trích p2. Lần xuất cuối vẫn làm tối 01/12 như kế hoạch.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #158 | 18:04 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #158 | 18:04 30/11/2026 | Claude (không rõ model) | Chuyển session
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8279,12 +8380,12 @@ Theo skill, các lượt demo vẫn được tính vào prompt log. Khi ghi note
 Session ban đầu đã chạy khá lâu. Nếu `/context` đã trên khoảng 70%, anh nên cho nó chạy trích log như trên trước khi `/compact`, để lượt cuối không bị mất.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #159 | 18:04 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #159 | 18:04 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8302,12 +8403,12 @@ on_stop.py không có `--list`; dùng `extract_prompt_log.py --list --commits` (
 - Không commit `A_prompt_log.md` (vẫn ở trạng thái M).
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #160 | 18:06 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #160 | 18:06 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8327,12 +8428,12 @@ on_stop.py không có `--list`; dùng `extract_prompt_log.py` (cách CLAUDE.md �
 ```
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #161 | 18:09 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #161 | 18:09 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8344,12 +8445,12 @@ Chạy on_stop.py --manual, rồi on_stop.py --list --commits cho khoảng 30/11
 You've hit your weekly limit · resets Dec 3, 6pm (Asia/Ho_Chi_Minh)
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #162 | 18:10 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #162 | 18:10 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8370,12 +8471,13 @@ thực hiện tiếp, tôi vừa reset limit
 - Không commit `A_prompt_log.md`.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #163 | 18:12 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #163 | 18:12 30/11/2026 | Claude (không rõ model) | Chuyển session
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8415,12 +8517,13 @@ Chưa làm gì. Đọc xong báo cáo ≤ 4 dòng: số lượt log hiện có, 
 Khối này chỉ cho Claude Code đọc và báo lại, không làm gì. Lệnh việc cụ thể em sẽ soạn khi anh tới bước đó.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #164 | 18:12 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #164 | 18:12 30/11/2026 | Claude (không rõ model) | Chuyển session
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8446,12 +8549,12 @@ Commit `HW05: chốt trạng thái cuối session (CLAUDE.md)` – chỉ CLAUDE.
 Xong anh **push**, rồi đóng session cũ. Ở session mới, dán khối BỐI CẢNH em gửi lúc trước. Khối đó đã bảo Claude Code đọc `HW05/CLAUDE.md` trước tiên, nên nó sẽ thấy ngay mục trạng thái vừa ghi.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #165 | 18:13 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #165 | 18:13 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8475,12 +8578,12 @@ Thêm mục 5c ngay trước mục 6 (giữ 5b làm lịch sử).
 - Đã chạy `on_stop.py --manual` lần cuối: log nay **72 lượt**, chứ không phải 70 như ghi trong mục 5c (thêm lượt `/context` và lượt chốt session này). `A_prompt_log.md` chưa commit.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #166 | 18:14 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #166 | 18:14 30/11/2026 | Claude Opus 5.5 | Chuyển session
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8504,12 +8607,13 @@ Lệnh này em gửi lần thứ hai nên không làm lại, tránh tạo mục 
 - `on_stop.py --manual` đã chạy cuối lượt trước, log khi đó có 72 lượt. Lượt dán lại này sẽ thành lượt 73, vì hook Stop tự trích lại log sau mỗi lượt. Mục 5c vẫn ghi 70 lượt, em cập nhật lại khi chốt log. `A_prompt_log.md` chưa commit.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #167 | 18:14 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #167 | 18:14 30/11/2026 | Claude (không rõ model) | Chuyển session
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Tổng kết trạng thái toàn bộ bài làm vào CLAUDE.md và report_plan.md để chuyển sang phiên làm việc cuối cùng hoàn thiện báo cáo và biểu mẫu AI.
 
 **Prompt:**
 ```
@@ -8547,12 +8651,13 @@ Việc còn lại, theo thứ tự:
 Bước 7 và 8 có nhiều phần Claude Code điền dữ kiện, còn verdict, chữ ký và điểm tự chấm là của anh. Nên dành phần lớn thời gian ngày 01/12 cho hai bước này.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Dán lại lệnh 3 lần tại các mốc 18:04, 18:06, 18:09 do tài khoản chạm giới hạn mức sử dụng (rate/usage limit) của Claude Code khiến các lượt trước bị ngắt giữa chừng; xác nhận commit 5dc9870 thành công ở lần thứ 3.
 
 ---
 
-## #168 | 18:18 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #168 | 18:18 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8621,12 +8726,13 @@ Khi viết, anh lưu ý:
 Viết xong anh gửi em đối chiếu dữ kiện và đếm số từ.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #169 | 18:20 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #169 | 18:20 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8652,12 +8758,12 @@ Báo cáo ≤ 4 dòng: số gạch đầu dòng, kết quả kiểm số, hash.
 Chạy xong anh push, em sẽ đối chiếu từng con số trong §8 với dữ liệu. Sau đó anh đọc duyệt, sửa theo ý mình, và tự viết dòng 🔒 cuối nếu muốn. Trong lúc chờ, anh có thể bắt đầu viết §9 Critique từ danh sách dữ kiện em vừa gửi.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #170 | 18:20 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #170 | 18:20 30/11/2026 | Claude Opus 5.5 | Report §8–§9
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8682,12 +8788,13 @@ Báo cáo ≤ 4 dòng: số gạch đầu dòng, kết quả kiểm số, hash.
 - Commit: `fcaeebf HW05: AI nháp §8 Kết luận (SV duyệt)`. Không amend, không push.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #171 | 18:22 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #171 | 18:22 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8719,12 +8826,13 @@ Câu Task 2 trong bản nháp viết theo giọng "em tìm 3 chỗ…". Câu đ�
 Sau khi anh duyệt §8 (sửa nếu muốn và tự viết dòng 🔒 cuối), việc còn lại trong ngày là **§9 Critique**. Viết xong anh gửi em đối chiếu.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #172 | 18:27 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #172 | 18:27 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8743,12 +8851,13 @@ Mấy điểm nhỏ:
 Xong §8. Tiếp theo là **§9 AI Critique**, dài 200–300 từ, trả lời đủ 3 câu của đề. Anh dùng danh sách dữ kiện A–D em gửi lúc trước làm tư liệu. Viết xong gửi em đối chiếu và đếm từ.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #173 | 18:29 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #173 | 18:29 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8771,12 +8880,13 @@ Mới sửa được một nửa. Em kiểm commit `b2fe569`:
 Nếu "2 điểm" anh định sửa chính là hai câu đã đổi thì ba chỗ trên vẫn còn. Anh muốn để nguyên thì không sao: đây là chuyện nhất quán trong cách viết, không phải số liệu sai. Muốn sửa thì chỉ cần đổi 1 cụm ở §3.9 và thêm số cả lượt vào ý Soak của §8.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #174 | 18:31 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #174 | 18:31 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8798,12 +8908,13 @@ Câu ghép như vậy bị lặp chữ "CPU" và hơi cứng, anh chỉnh lại 
 Anh tự sửa trong editor rồi commit, việc này không cần Claude Code.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #175 | 18:43 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #175 | 18:43 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8840,12 +8951,13 @@ Báo cáo ≤ 3 dòng + 2 hash.
 Sau khi Claude Code chép xong và anh đã sửa điểm 1 và 2 (cắt bớt từ, gán đúng người đoán sai), anh push. Em sẽ đếm lại số từ trên report HW05.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #176 | 18:50 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #176 | 18:50 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8872,12 +8984,13 @@ Phần viết trong report hôm nay đến đây là xong. Còn lại theo kế 
 - **Ngày 01/12:** chốt log và điền #n vào §3.1 và §5.1. Sau đó làm AI-02, AI-03, Mandatory Disclosure, AI-05; rồi §12 tự chấm, README, zip, rà soát, nộp bản an toàn vào buổi tối.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #177 | 18:51 30/11/2026 | Claude (không rõ model) | [...]
-**Mục đích:** [...]
+## #177 | 18:51 30/11/2026 | Claude (không rõ model) | Report §8–§9
+*Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận p1 & p2) được trích từ bản xuất dữ liệu tài khoản nên không đính kèm model tag; sinh viên xác nhận các lượt này sử dụng Claude Opus 5.5.
+**Mục đích:** Hoàn thiện mục §8 (Kết luận & bài học kinh nghiệm) và mục §9 (AI Critique – đánh giá trung thực điểm mạnh, hạn chế, các sai sót của AI và vai trò kiểm soát của sinh viên).
 
 **Prompt:**
 ```
@@ -8919,12 +9032,12 @@ Báo cáo ≤ 8 dòng: số artifact AI-02, các ô còn chờ SV, ô chờ #n, 
 Báo cáo bước B về thì em kiểm danh mục artifact AI-02 với lịch sử git, xem có sót hoặc gán sai không. Khi có file xuất claude.ai, em soạn lệnh cho bước C.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự biên tập nội dung §8 và §9 dựa trên các bằng chứng thực tế trong quá trình làm bài (lỗi S1, S2, lỗi failureMessage, lỗi số liệu E1–E5 ở Task 2) để đảm bảo tính khách quan.
 
 ---
 
-## #178 | 18:54 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #178 | 18:54 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
 ```
@@ -8974,12 +9087,12 @@ Kiểm tham chiếu và số đều sạch. Commit từng file.
 ```
 *File AI ghi/gửi trong lượt này:* `forms_hw05.py`, `README.md`
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
-## #179 | 19:08 30/11/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #179 | 19:08 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
 
 **Prompt:**
 ```
@@ -8997,9 +9110,41 @@ Báo cáo ≤ 8 dòng: số lượt (CC/claude.ai, không rõ model), giờ lư�
 Snapshot skill khớp byte. Giờ viết README trong thư mục skill và VideoLinks, sửa §7 và README chính.
 
 Ứng viên rõ: p1 = `67248d51…` (23/11 12:38), p2 = `29eeabae…` (30/11 10:51, lượt đầu khớp). Ghi transcript.
-```
 
-**Xử lý:** [...]
+Log đã trích lại: 179 lượt. File notes chỉ có phần header, không có khoá nào. Đang đếm lượt theo nguồn.
+
+Log đã commit. Giờ sửa report_plan mục h (R2), rồi cập nhật script để điền #n.
+
+Đã thêm phần nạp lượt và đối chiếu với log. Tiếp: điền #n vào X1–X4, §10, AI-03/05, §3.1, §5.1.
+
+Đang kiểm mapping #n: có commit 11:35 và 13:02 bị gán về #100 (10:42), nghi thiếu lượt Claude Code ở khoảng đó.
+
+Session Claude Code nghỉ từ 10:50 đến 13:45. Commit `1e7cba7` (11:35) và `7118988` (13:02) không nằm trong lượt CC nào. Đang rà toàn bộ commit AI theo tiêu chí này.
+
+#n đã khớp prompt. Xem lại §3.1, §5.1, AI-03 rồi commit.
+
+### Báo cáo cho phiên thảo luận
+- **Số lượt:** 179, khớp dòng "Tổng" của log. Gồm 70 lượt Claude Code (66 Opus 5.5, 4 không ghi model: #27, #43, #98, #99) và 109 lượt claude.ai (p1 = `67248d51…`, p2 = `29eeabae…`). Tổng "không rõ model" là 113.
+  - Lượt p1 lúc 12:38:32 bị loại vì trước mốc `since` 12:39. Đó là nhánh bị bỏ; câu đó được gửi lại lúc 12:39 và là #1.
+  - File xuất thật tên `conversations.json`, không phải `conversation.json` như lệnh ghi.
+- **Lượt cuối của p2 trong file xuất:** người dùng gửi lúc 18:51 30/11, tin cuối của hội thoại lúc 18:52.
+- **Khoá notes không khớp:** 0, vì `HW05/appendix/prompt_log_notes.toml` chưa có khoá nào, chỉ có phần đầu file. Dòng xác nhận Opus 5.5 cho lượt claude.ai và lý do của 4 lượt CC không ghi model vẫn chưa có.
+- **Kết quả kiểm:**
+  - Forms, report, README không còn `#[...]`; `forms_hw05.py --check` báo sạch.
+  - Script đọc lại transcript và đối chiếu từng lượt với log, dừng nếu lệch.
+  - Bất thường đã xử lý: 3 commit khung (`1e7cba7`, `7118988`, `a9b4fc0`) do claude.ai sinh, SV tự commit. Lúc đó session Claude Code không chạy, nên #n gán theo lượt claude.ai (#102, #108, #126); đã kiểm prompt từng lượt khớp.
+- **R1, R2:** 5 lượt chạy chính thức ghi "SV chạy (H2) … CC commit kết quả". Report_plan mục h thay dòng "Dự kiến" bằng danh sách artifact AI (perf_plan, 3 CSV, 6 test plan, file 07, file 08); dòng "SV xem xét và sửa" để nguyên.
+- **Ô còn chờ SV:**
+  - AI-02: Verdict và Lý do cho 84 commit AI + X1–X4 (tỉ lệ hiện 0/0/0, chờ chấm 88), §4 Kết luận chung.
+  - Report: verdict 11 nhóm ở §10, 2 ô `<SV viết>` ở §3.1, §12.
+  - AI-03: cấp độ AI, ngày, 2 ô notes.
+  - AI-05: 7 mục cam kết. README: 7 ô điểm. Report_plan mục h: dòng "SV xem xét và sửa". Chữ ký ×3.
+- **Trước khi nộp:** chạy lại `forms_hw05.py` để thêm 5 commit từ `3f993af` trở đi vào AI-02.
+- **Commit:** `89268d7` chép skill · `f9c495e` log · `6c3bced` report_plan h · `3f993af` script · `9f17435` AI-02 · `91a4085` AI-03 · `1e609f9` AI-05 · `5e51d2b` report. Không amend, không push.
+```
+*File AI ghi/gửi trong lượt này:* `patch2.py`
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
