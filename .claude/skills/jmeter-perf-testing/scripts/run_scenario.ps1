@@ -159,7 +159,11 @@ $ErrorActionPreference = 'Continue'   # java -version/git ghi ra stderr – PS 5
 if ($StopBackend) { Stop-Process -Id $nodePid -Force -ErrorAction SilentlyContinue }
 $rows = if (Test-Path $jtl) { (Get-Content $jtl | Measure-Object -Line).Lines - 1 } else { 0 }
 $jtlBytes = if (Test-Path $jtl) { (Get-Item $jtl).Length } else { 0 }
-$sha = (Get-FileHash $Jmx -Algorithm SHA256).Hash.ToLower()
+# sha256 bằng .NET, không dùng Get-FileHash: cmdlet này nằm trong module script Microsoft.PowerShell.Utility,
+# gọi từ Git Bash/pwsh 7 thì PSModulePath kế thừa trỏ module của PS 7 trước → "Get-FileHash is not recognized" (E16)
+$shaAlg = [Security.Cryptography.SHA256]::Create()
+try { $sha = (($shaAlg.ComputeHash([IO.File]::ReadAllBytes($Jmx)) | ForEach-Object { $_.ToString('x2') }) -join '') }
+finally { $shaAlg.Dispose() }
 $gitRepo = (git -C $repo rev-parse --short HEAD) 2>$null
 $gitSut = (git -C $BackendDir rev-parse --short HEAD) 2>$null
 $java = ((& java -version 2>&1) | Select-Object -First 1 | ForEach-Object { "$_" })
