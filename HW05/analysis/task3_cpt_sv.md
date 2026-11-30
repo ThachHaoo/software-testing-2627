@@ -57,7 +57,53 @@ Cụ thể, hệ thống gồm 4 khối nối tiếp nhau:
 <!-- Claude Code vẽ từ bảng 2.1 sau khi em commit bảng. -->
 
 ```mermaid
-%% <CC vẽ theo bảng 2.1>
+flowchart TD
+    S1(["S1: Nhận sự kiện kích hoạt<br/>push/PR vào main, tag release,<br/>nhãn run-full-perf hoặc lịch nightly"])
+    S2{"S2: Kích hoạt từ lịch nightly?"}
+    S3{"S3: 24 giờ qua main có commit chạm<br/>backend/** hoặc file ngoài danh sách bỏ qua?"}
+    S4{"S4: Có nhãn run-full-perf<br/>hoặc tag release v*?"}
+    S5["S5: Lấy danh sách file thay đổi<br/>của commit/PR bằng git diff"]
+    S6{"S6: Tất cả file thay đổi đều<br/>nằm trong danh sách bỏ qua?"}
+    S7["S7: Chọn bộ chạy đầy đủ<br/>Load 660 s + Stress 720 s + Spike 600 s"]
+    S8["S8: Chọn bộ chạy rút gọn<br/>Load 50 VU, 660 s"]
+    S9["S9: Khởi động lại node backend/server.js<br/>trên self-hosted runner, reset SQLite về seed"]
+    S10["S10: Chạy JMeter CLI sinh .jtl,<br/>ghi monitor.csv, tính stats_truth.json"]
+    S11{"S11: Vi phạm ngưỡng cứng?<br/>lỗi, p95 trần SLA, thông lượng Stress, CPU/RAM"}
+    S12{"S12: p95 tăng #gt; 20% khi p95 #gt; 15 ms<br/>hoặc req/s giảm #gt; 10% so với baseline?"}
+    S13["S13: Chạy lại 1 lần<br/>trên môi trường sạch"]
+    S14{"S14: Lần chạy lại vẫn vi phạm<br/>ngưỡng cứng hoặc ngưỡng hồi quy?"}
+    S15["S15: Gắn cờ PERF_REGRESSION, cảnh báo kèm<br/>bảng so sánh lên PR/commit, mở Issue,<br/>giữ baseline cũ"]
+    S16["S16: Đánh dấu PASS,<br/>lưu artifact lên GitHub Actions"]
+    S17{"S17: Sự kiện thuộc nhánh main<br/>không phải PR chưa merge?"}
+    S18(["S18: Kết thúc pipeline"])
+    S19["S19: Cập nhật baseline/latest.json<br/>bằng stats_truth.json mới"]
+
+    S1 --> S2
+    S2 -- Có --> S3
+    S2 -- Không --> S4
+    S3 -- Có --> S7
+    S3 -- Không --> S18
+    S4 -- Có --> S7
+    S4 -- Không --> S5
+    S5 --> S6
+    S6 -- Có --> S18
+    S6 -- Không --> S8
+    S7 --> S9
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 -- Có --> S13
+    S11 -- Không --> S12
+    S12 -- Có --> S13
+    S12 -- Không --> S16
+    S13 --> S14
+    S14 -- Có --> S15
+    S14 -- Không --> S16
+    S15 --> S18
+    S16 --> S17
+    S17 -- Có --> S19
+    S17 -- Không --> S18
+    S19 --> S18
 ```
 
 ## 3. Kích hoạt (watch commit)
