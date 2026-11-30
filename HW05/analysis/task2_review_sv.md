@@ -9,9 +9,11 @@
 
 | Mã | Nguồn | Đường dẫn / lệnh | Dùng để kiểm |
 |---|---|---|---|
-| N1 | `<SV điền>` | `<SV điền>` | `<SV điền>` |
-| N2 | | | |
-| N3 | | | |
+| N1 | Bảng `stats_truth` và file `.jtl` gốc của 5 lượt chạy | `HW05/runs/23120255_<Scenario>_*/stats_truth.md` và `*.jtl` | Kiểm chứng tổng mẫu, lỗi, `mean`, `min`, `max`, `p50/p90/p95/p99`, `req/s` toàn phiên và theo cửa sổ thời gian. |
+| N2 | Log tài nguyên tiến trình (`monitor.csv`) của 5 lượt chạy | `HW05/runs/23120255_<Scenario>_*/monitor.csv` (lấy mẫu 1 s theo PID `backend` và `jmeter`) | Kiểm chứng mức CPU (`cpu_pct_machine`) và RAM (`working_set_mb`, `private_mb`) theo từng giai đoạn tải. |
+| N3 | Báo cáo HTML JMeter (`html/` và `html_full/`) | `HW05/runs/*/html/statistics.json` và `html_full/statistics.json` | Kiểm chứng nguyên nhân lệch percentile khi số mẫu vượt `statistic_window = 20000`. |
+| N4 | Mã nguồn Backend SUT tại commit `de0f48f` | `../eshop-sut/backend/server.js`, `../eshop-sut/backend/database.js` | Kiểm chứng tham chiếu `file:dòng`, schema bảng, câu truy vấn SQL và cơ chế lưu trạng thái. |
+| N5 | Ghi chú khảo sát SUT và cấu hình bài làm đã chốt | `HW05/notes/sut_recon.md`, `HW05/CLAUDE.md` | Đối chiếu các giả định (`A11`, `A12`, `A15`), cấu hình kịch bản và nguồn gốc phát hiện. |
 
 <!-- Ví dụ loại nguồn: jtl gốc, stats_truth, monitor.csv, html_full, server.js @ de0f48f -->
 
@@ -19,26 +21,31 @@
 
 | # | Khẳng định của AI (trích ngắn) | Vị trí trong 07_ai_analysis.md | Giá trị thật | Nguồn (mã N + lệnh/ô) | Loại sai | Mức ảnh hưởng | Nguồn phát hiện |
 |---|---|---|---|---|---|---|---|
-| E1 | `<SV điền>` | `<mục/dòng>` | `<SV điền>` | `<SV điền>` | `<SV điền>` | `<SV điền>` | SV |
-| E2 | | | | | | | |
-| E3 | | | | | | | |
+| E1 | "Thông lượng trung bình cả Soak: 311,5 req/s workflow (280432 mẫu tổng / 900 s)" trong khi bảng §4.1 ghi `Total req/s = 310,52`. | §8 (Endurance threshold) & §4.1 | `280432 / 900 = 311,59 req/s` (nếu chia tròn 900 s); thông lượng thực đo toàn phiên của JTL là **`310,524 req/s`** (tổng thời gian thực tế ~903,09 s). | N1 (`stats_truth_Soak.md` bảng tổng hợp dòng `Total`, cột `req/s`) | Sai số học & mâu thuẫn nội bộ | Nhẹ (chênh ~1 req/s, không đổi kết luận xu hướng) | SV |
+| E2 | Bảng ghi `VU = 50 → 300`, nhưng dòng giải thích ngay dưới viết *"Số thread đạt đúng từng bậc (51 → 300)"* mà không giải thích độ lệch 1 thread. | §2.2 (Stress chính) | Bậc 0–120 s có `max threads = 51` vì cộng thêm **1 thread của Thread Group kiểm thử khóa tài khoản (`L1–L4`)** chạy song song 38 s đầu; các bậc kế tiếp là `101, 151, 201, 251, 300`. | N1 (`stats_truth_Stress.md` bảng Timeline & bảng Cửa sổ 120 s, cột `max threads`) | Diễn giải thiếu chính xác | Nhẹ (dễ gây hiểu nhầm cấu hình VU bậc đầu là 51 thay vì 50) | SV |
+| E3 | Mô tả RAM backend trong Soak tăng tuyến tính từ `54,0 MB` lên `187,3 MB` theo kích thước bảng `orders`. | §4.2 (Diễn biến Soak theo thời gian) | `working_set_mb` tăng vọt lên **`179,2 MB`** ở `60–120 s`, sau đó **sụt mạnh xuống `69,3 MB`** ở cuối cửa sổ `120–180 s` (do V8 Garbage Collection giải phóng heap) trước khi tăng dần lên `187,3 MB` ở `840–900 s`. | N2 (`monitor_Soak.csv`, lọc `role == backend`, cột `working_set_mb` giai đoạn `elapsed_s` 75–195 s) | Bỏ sót biến động thực tế | Trung bình (làm phẳng đồ thị RAM, bỏ qua cơ chế thu hồi heap của V8) | SV |
+| E4 | Khẳng định CPU tiến trình backend Node.js đơn luồng có trần cứng là `1/16 = 6,25%` CPU toàn máy. | §3.3 & §6.1 (Giải thích trần CPU ~6,25%) | Riêng main event loop V8 chiếm tối đa `6,25%` (1/16 luồng), nhưng tiến trình Node.js còn dùng **libuv threadpool (4 luồng mặc định cho I/O SQLite)** và **V8 GC threads** nên đỉnh CPU backend thực tế đạt **`8,55%`** (trung bình cửa sổ `240–360 s` là `6,29%`). | N2 (`monitor_StressMoRong.csv`, lọc `role == backend`, cột `cpu_pct_machine` max = `8.55`) | Đồng nhất trần 1 luồng V8 với cả tiến trình Node | Trung bình (giải thích thiếu lý do CPU vượt 6,25% ở tải cao) | SV |
+| E5 | Ghi *"toàn bộ 7302 lỗi đều là mẫu có thời gian phản hồi > 2000 ms (2001–2633 ms) do TimeoutAssertion"* nhưng chưa làm rõ bản chất lỗi. | §3.2 (Stress mở rộng) | Toàn bộ 7302 mẫu lỗi đều có **`responseCode = 200`** (server xử lý thành công, 0 lỗi HTTP 5xx), chỉ vi phạm SLA client `elapsed ≥ 2001 ms`; khi bước `01_POST_login` vượt 2000 ms, các bước sau trong cùng vòng lặp cũng chậm dây chuyền khiến lỗi nhân lên ở cả 4 label (`1838 + 1785 + 1839 + 1840 = 7302`). | N1 (`stats_truth` Stress mở rộng, cột `errors` từng label) & N5 (`CLAUDE.md` §5b) | Phân tích chưa tới nguyên nhân | Trung bình (chưa tách bạch lỗi timeout SLA client với lỗi sập server) | SV |
 
 **Ghi chú từng lỗi** (vì sao sai, tính lại thế nào):
 
-- **E1:** `<SV viết>`
-- **E2:** `<SV viết>`
+- **E1:** AI tự lấy `280432 / 900` và làm tròn xuống `311,5 req/s` ở mục §8, trong khi phép chia đúng là `311,59 req/s`, còn công cụ JMeter trong `stats_truth_Soak.md` tính thông lượng dựa trên khoảng thời gian thực tế từ timestamp mẫu đầu đến mẫu cuối (~903,09 s) nên ra `310,524 req/s` như AI đã chép ở §4.1.
+- **E2:** Kịch bản Stress chạy đồng thời 2 Thread Group ở đầu phiên: Thread Group chính (50 VU đầu tiên) và Thread Group kiểm thử khóa tài khoản `L1–L4` (1 VU, chạy ~38 s). Vì vậy tổng thread đồng thời ở phút 0–1 là `50 + 1 = 51`, nhưng AI lại nhận định là các bậc VU đạt đúng `51 → 300`.
+- **E3:** Kiểm tra từng cửa sổ 60 s trên `monitor_Soak.csv` (đã trừ độ lệch khởi động 15 s) cho thấy `working_set_mb` tăng từ `54,0 MB` lên đỉnh cục bộ `179,2 MB` (phút 2), sau đó V8 kích hoạt GC kéo bộ nhớ về `69,3 MB` (cuối phút 3), rồi mới tăng đều từ `75,7 MB` lên `187,3 MB` ở phút 15. AI chỉ lấy giá trị đầu và cuối nên bỏ qua pha GC này.
+- **E4:** Máy chạy bài test dùng CPU 12 nhân / 16 luồng logic (`i5-13500H`). Một luồng JS chính tối đa chiếm `1/16 = 6,25%` CPU toàn máy, nhưng tiến trình `node.exe` không chỉ có 1 luồng mà còn có các luồng phụ của libuv và V8 GC, nên tổng `cpu_pct_machine` của PID backend trong `monitor_StressMoRong.csv` chạm đỉnh `8,55%`.
+- **E5:** Bổ sung rõ việc cả 7302 mẫu lỗi đều trả mã HTTP 200 cho thấy backend không crash hay từ chối kết nối ở 450–500 VU, mà chỉ bị nghẽn hàng đợi khiến thời gian phản hồi vượt ngưỡng `TimeoutAssertion` 2000 ms đặt trong JMeter.
 
 ## 3. Review ngưỡng AI đề xuất
 
 | # | Ngưỡng AI đề xuất | Có khớp dữ kiện đo được không | Căn cứ (mã N) | Em giữ / sửa / bỏ | Ngưỡng em chốt |
 |---|---|---|---|---|---|
-| T1 | Tải bình thường: p95 ≤ 50 ms, p99 ≤ 100 ms, lỗi 0% | `<SV điền>` | | | |
-| T2 | Tải đỉnh: p95 ≤ 500 ms, lỗi ≤ 1%, ≥ 400 req/s | | | | |
-| T3 | Cờ hồi quy: p95 tăng > 20% hoặc req/s giảm > 10% | | | | |
-| T4 | Endurance: ≈ 264 req/s bền 15 phút (orders ≈ 70k dòng) | | | | |
-| T5 | Trần bộ nhớ: 222,6 MB private / 187,3 MB working set | | | | |
+| T1 | Tải bình thường: p95 ≤ 50 ms, p99 ≤ 100 ms, lỗi 0% (kèm CPU backend ≤ 3%) | Khớp về độ trễ và lỗi (`p95 = 10 ms`, `p99 = 13 ms`, `error = 0%` ở Load 50 VU); riêng CPU backend ở Load có đỉnh tức thời `3,53%` (trung bình `0,46%`). | N1 (`stats_truth_Load.md`), N2 (`monitor_Load.csv`) | **Sửa** | Tải bình thường (50 VU, ~22 req/s): **`p95 ≤ 50 ms`, `p99 ≤ 100 ms`, `lỗi = 0%`, `CPU backend trung bình ≤ 2%` (đỉnh `≤ 4%`)**. |
+| T2 | Tải đỉnh: p95 ≤ 500 ms, lỗi ≤ 1%, ≥ 400 req/s | Khớp hoàn toàn: tại 250–300 VU, hệ thống đạt `412,12–465,61 req/s`, `p95 = 84–391 ms`, `lỗi = 0%`; vượt lên 350 VU thì `p95` từng endpoint vượt `500 ms`. | N1 (`stats_truth_Stress.md`, `stats_truth` Stress mở rộng), N5 (`A11`) | **Giữ** | Giữ nguyên: **`p95 ≤ 500 ms`, `lỗi ≤ 1%`, thông lượng `≥ 400 req/s`** (vùng vận hành an toàn tối đa `250–300 VU`). |
+| T3 | Cờ hồi quy: p95 tăng > 20% hoặc req/s giảm > 10% | Chưa phù hợp nếu áp dụng ở tải thấp/trung bình: trong Soak 200 VU, ngay ở các phút đầu (`60–300 s`), `p95` dao động tự nhiên từ `23 ms` lên `45 ms` (+95%) do GC và OS scheduling. | N1 (`stats_truth_Soak.md` bảng cửa sổ 60 s) | **Sửa** | Cờ hồi quy trên bài test chuẩn 200 VU / 300 s: **`p95` tăng `> 20%` VÀ mức tăng tuyệt đối `> 15 ms`**, hoặc **`req/s` giảm `> 10%`**. |
+| T4 | Endurance: ≈ 264 req/s bền 15 phút (orders ≈ 70k dòng) | Khớp số đo cuối phiên Soak (`840–900 s`: `req/s = 263,67`, `p95 = 370 ms`, `lỗi = 0%`, `orders = 69.961` dòng), nhưng chưa nêu rõ đây là ngưỡng phụ thuộc kích thước bảng `orders`. | N1 (`stats_truth_Soak.md`) | **Giữ (kèm điều kiện)** | Giữ mốc **`≈ 264 req/s` trong 15 phút (`p95 ≤ 400 ms`, `lỗi = 0%`)** với điều kiện kèm theo: chỉ đúng khi bảng `orders ≤ 70.000` dòng (do thiếu index `orders(user_id)`). |
+| T5 | Trần bộ nhớ: 222,6 MB private / 187,3 MB working set | Chỉ đúng cho riêng lượt Soak; thực tế lượt Stress chính đã chạm `225,4 MB` private / `191,0 MB` WS và Stress mở rộng đạt `241,2 MB` private / `223,8 MB` WS. | N2 (`monitor_Soak.csv`, `monitor_Stress.csv`, `monitor_StressMoRong.csv`) | **Sửa** | Nâng trần cảnh báo bộ nhớ backend lên: **`Working Set ≤ 230 MB`, `Private Bytes ≤ 250 MB`** (để tránh báo lỗi giả khi tải tăng vọt). |
 
-`<SV viết: nhận xét chung về ngưỡng>`
+Nhận xét chung về ngưỡng: AI chọn các mốc độ trễ và thông lượng (`T2`, `T4`) bám sát số liệu đo được và giả định `A11` (`p95 ≤ 500 ms`, `lỗi ≤ 1%`). Tuy nhiên, AI có xu hướng lấy đúng đỉnh cục bộ của một lượt chạy đơn lẻ làm trần cứng toàn cục (`T1` lấy 3% CPU, `T5` lấy đúng đỉnh RAM của riêng Soak) và dùng tỷ lệ phần trăm thuần túy (`> 20%` ở `T3`) dễ gây báo động giả khi nền độ trễ chỉ ở mức vài chục mili-giây.
 
 ## 4. Phân loại đề xuất tối ưu (bước 8)
 
@@ -46,28 +53,29 @@ Quy ước: **Feasible** = áp dụng được trên SUT, có căn cứ trong co
 
 | Mã | Đề xuất của AI | Nút thắt AI gán | Căn cứ trong code SUT (file:dòng @ de0f48f) | Có dữ kiện đo được ủng hộ không (mã N) | Phân loại | Lý do | Nguồn phát hiện |
 |---|---|---|---|---|---|---|---|
-| O1 | Index orders(user_id, id) | `<SV điền>` | `<SV điền>` | `<SV điền>` | `<Feasible/Hallucinated>` | `<SV viết>` | SV |
-| O2 | Phân trang keyset + chọn cột cho my-orders | | | | | | |
-| O3 | WAL + synchronous=NORMAL + busy_timeout | | | | | | |
-| O4 | Login chỉ UPDATE khi bộ đếm/khoá khác mặc định | | | | | | |
-| O5 | Index UNIQUE users.email | | | | | | |
-| O6 | Cluster nhiều tiến trình Node | | | | | | |
-| O7 | Cache GET /api/products | | | | | | |
-| O8 | Pool kết nối đọc khi đã bật WAL | | | | | | |
-| O9 | Bỏ trường thừa trong response login | | | | | | |
+| O1 | Index orders(user_id, id) | Quét toàn bảng `orders` khi tải lịch sử đơn hàng | `database.js:76-83` (tạo bảng `orders` không có index), `server.js:312-316` (`SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC`) | Có – N1 (`stats_truth_Soak.md`: `p95` `04_GET_my_orders` tăng từ `12 ms` lên `374 ms` khi `orders` đạt ~70k dòng) | **Feasible** | Tham chiếu code chính xác. Tạo composite index `(user_id, id)` chuyển truy vấn từ Full Table Scan + filesort sang Index Scan, giải quyết trực tiếp sự suy giảm hiệu năng trong Soak. | SV (đối chiếu code; ý thiếu index đã nêu ở `sut_recon.md`) |
+| O2 | Phân trang keyset + chọn cột cho my-orders | Trả về toàn bộ lịch sử đơn của user trong 1 response lớn | `server.js:311-319` (`SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC`, không có `LIMIT`) | Có – N1 (kích thước response của `04_GET_my_orders` phình to theo số vòng lặp của mỗi user) | **Feasible** | Tham chiếu code chính xác. Giới hạn số bản ghi trả về và chỉ chọn các cột cần thiết giúp giảm tải tuần tự hóa JSON (`JSON.stringify`) trên luồng chính V8. | SV |
+| O3 | WAL + synchronous=NORMAL + busy_timeout | Khóa ghi SQLite rollback journal chặn các truy vấn đọc đồng thời | `database.js:5-11` (mở kết nối mặc định, không có lệnh `PRAGMA` nào) | Có – N1, N5 (`sut_recon.md` §3 xác nhận header file DB đang dùng rollback journal mặc định) | **Feasible** | Tham chiếu code chính xác. Bật WAL cho phép đọc (`login`, `products`, `my-orders`) không bị chặn bởi ghi (`checkout`) và giảm chi phí `fsync` đĩa. | SV (ý rollback journal đã nêu ở `sut_recon.md`) |
+| O4 | Login chỉ UPDATE khi bộ đếm/khoá khác mặc định | Ghi DB thừa ở mỗi lượt đăng nhập thành công | `server.js:47-50` (luôn chạy `UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?` dù tài khoản không bị khóa) | Có – N1 (`01_POST_login` chiếm 25% tổng lưu lượng ở mọi lượt chạy) | **Feasible** | Tham chiếu code chính xác. Thêm điều kiện kiểm tra `if (user.login_attempts > 0 || user.locked_until)` loại bỏ hoàn toàn thao tác ghi DB không cần thiết khi đăng nhập hợp lệ. | SV |
+| O5 | Index UNIQUE users.email | Quét toàn bảng `users` khi đăng nhập | `database.js:52-63` (`email TEXT` không có `UNIQUE` hay index), `server.js:35` (`SELECT * FROM users WHERE email = ?`) | Có – N1 (`01_POST_login` chạy ở 100% vòng lặp workflow) | **Feasible** | Tham chiếu code chính xác. Tạo index `UNIQUE` trên `users(email)` vừa tăng tốc tra cứu đăng nhập từ $O(N)$ lên $O(\log N)$, vừa ngăn lỗi đăng ký trùng email ở `server.js:20-30`. | SV (ý thiếu index đã nêu ở `sut_recon.md`) |
+| O6 | Cluster nhiều tiến trình Node | Bão hòa 1 luồng CPU V8 trên máy 16 luồng logic | `server.js:14` (`userCarts = {}` trên RAM), `database.js:14-21` và `117` (`initDatabase()` xóa và tạo lại bảng khi khởi động) | Có – N2 (CPU backend bão hòa quanh 1 luồng trong khi máy còn dư tài nguyên) | **Hallucinated** | Tuy AI có nhắc tới `userCarts` và `initDatabase()`, giải pháp này **sai về kiến trúc thực tế của SUT**: nhân bản nhiều tiến trình Node cùng ghi vào **một tệp SQLite duy nhất** sẽ gây tranh chấp khóa ghi (`SQLITE_BUSY`) nghiêm trọng tại `POST /api/checkout` (25% tải), làm giảm hiệu năng thay vì mở rộng tuyến tính. | SV |
+| O7 | Cache GET /api/products | Truy vấn lặp lại danh sách sản phẩm ít thay đổi | `server.js:141-157` (`SELECT * FROM products`), các route ghi tại `server.js:167-195` và `server.js:198` (`import-products`) | Có – N1 (`02_GET_products` chiếm 25% lưu lượng nhưng dữ liệu chỉ có 5 dòng cố định) | **Feasible** | Tham chiếu code đầy đủ (kể cả route `import-products` ít được chú ý). Cache kết quả `GET /api/products` kèm xóa cache khi thêm/sửa/xóa/import giúp loại bỏ 100% truy vấn DB cho bước này. | SV |
+| O8 | Pool kết nối đọc khi đã bật WAL | Một kết nối SQLite duy nhất phục vụ mọi truy vấn đọc | `database.js:5` (`const db = new sqlite3.Database(dbPath, ...)`) | Không – không có số liệu nào chứng minh 1 kết nối đọc là nút thắt sau khi tối ưu index | **Hallucinated** | **Ảo giác về lợi ích hiệu năng:** Trong `node-sqlite3`, việc mở nhiều instance `sqlite3.Database` trong cùng **1 tiến trình Node.js** không tạo ra xử lý song song ở tầng JS vì mọi callback vẫn phải xếp hàng qua **1 V8 event loop duy nhất**, còn tầng C++ đã dùng chung libuv threadpool (4 luồng). Khi đã có index `O1` và `O5`, thời gian đọc SQLite dưới `1 ms` nên pool kết nối đọc là thừa thãi và phức tạp hóa mã nguồn. | SV |
+| O9 | Bỏ trường thừa trong response login | Kích thước payload JSON trả về từ `/api/login` | `server.js:35` (`SELECT * FROM users`) và `server.js:52` (`res.json({ message: "Login successful", token, user })`) | Có (gián tiếp) – N5 (`sut_recon.md` §4 ghi nhận response login trả cả cột `password`) | **Feasible** | Tham chiếu code chính xác. Chỉ trả các trường công khai (`id, name, email, role`) giúp giảm kích thước tuần tự hóa JSON và khắc phục luôn lỗ hổng bảo mật lộ mật khẩu qua API. | SV (lỗi lộ password đã nêu ở `sut_recon.md`) |
 
 ## 5. Tổng hợp
 
 | Hạng mục | Số lượng |
 |---|---|
-| Lỗi đọc/diễn giải số liệu (mục 2) | `<n>` |
-| Ngưỡng giữ / sửa / bỏ (mục 3) | `<n> / <n> / <n>` |
-| Đề xuất Feasible / Hallucinated (mục 4) | `<n> / <n>` |
+| Lỗi đọc/diễn giải số liệu (mục 2) | **5** (`E1`–`E5`) |
+| Ngưỡng giữ / sửa / bỏ (mục 3) | **2 / 3 / 0** (`Giữ`: T2, T4 kèm điều kiện; `Sửa`: T1, T3, T5; `Bỏ`: 0) |
+| Đề xuất Feasible / Hallucinated (mục 4) | **7 / 2** (`Feasible`: O1, O2, O3, O4, O5, O7, O9; `Hallucinated`: O6, O8) |
 
-`<SV viết: kết luận ngắn – AI phân tích đúng/sai ở đâu, vì sao>`
+Kết luận ngắn: AI tổng hợp chính xác các chỉ số từ `stats_truth`, phát hiện đúng nguyên nhân lệch percentile của HTML Report (`statistic_window = 20000`) và xác định đúng điểm gãy tải (`350–400 VU`). Tuy nhiên, AI mắc lỗi khi làm tròn số học, bỏ qua pha thu hồi bộ nhớ của V8 GC trong Soak, đồng nhất trần 1 luồng V8 với cả tiến trình Node.js, và đưa ra 2 đề xuất tối ưu (`O6`, `O8`) mang tính rập khuôn theo hệ quản trị CSDL client-server mà bỏ qua đặc thù khóa ghi một tệp của SQLite và kiến trúc đơn event loop của Node.js.
 
 ## 6. Ghi chú nguồn phát hiện
 
 <!-- Mỗi ý ghi rõ: SV tự tìm / phiên thảo luận / Claude Code. Không nhận ý của AI là của mình. -->
 
-- `<SV điền nếu có ý nào không do em tự tìm>`
+- **Claude Code (giai đoạn khảo sát SUT & chạy thử nghiệm trước Task 2):** Đã phát hiện trước việc bảng `orders` thiếu index `user_id`, bảng `users` thiếu index `email`, SQLite chạy rollback journal mặc định, `userCarts` nằm trên RAM, `initDatabase()` reset DB khi khởi động, API `/api/login` trả về cả cột `password` (`HW05/notes/sut_recon.md` §3–§4) và hiện tượng lệch percentile của HTML Report do `statistic_window = 20000` (`HW05/CLAUDE.md` §5b).
+- **SV tự tìm (khi thực hiện đối chiếu độc lập cho `task2_review_sv.md`):** Phát hiện 5 điểm đọc/diễn giải lệch số liệu (`E1`–`E5`) khi đối chiếu chéo `07_ai_analysis.md` với `stats_truth` và `monitor.csv` (mâu thuẫn thông lượng Soak `311,5` vs `310,52 req/s`, độ lệch `51` thread do luồng lockout, cú sụt RAM do V8 GC ở phút 3 Soak, đỉnh CPU `8,55%` vượt ngưỡng `6,25%` 1 luồng, và bản chất 7302 lỗi timeout SLA mã 200); tự hiệu chỉnh 3 nhóm ngưỡng (`T1`, `T3`, `T5`) cùng điều kiện ràng buộc dữ liệu cho `T4`; và tự phân loại bác bỏ 2 đề xuất không khả thi về kiến trúc (`O6`, `O8`).
