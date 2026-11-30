@@ -10372,10 +10372,86 @@ Không push. Báo cáo ≤ 5 dòng: dung lượng 2 zip, kết quả rà soát, 
 **Output:**
 ```
 Không còn `<SV chấm>`. Bước 0: thêm dòng khai.
+
+Log giờ có 205 lượt (thêm lượt này), còn AI-03/05 ghi 204. Theo quyền SV đã cho ở Nhiệm vụ A, em sửa số theo log.
+
+Bước 3: tạo 2 zip, đối chiếu với `git archive HW05`.
+
+Hai zip đều dưới 20 MB, không file nào trùng hay bị sót. Rà soát nội dung trong zip.
+
+### Báo cáo cho phiên thảo luận
+- **2 zip ở `D:\HK7\Testing\Exercise\HW\`:**
+  - `23120255_HW05_AI_Performance_097_part1.zip`: **7.464.644 byte**, 85 file.
+  - `23120255_HW05_AI_Performance_097_part2.zip`: **15.969.096 byte**, 814 file (`runs/`).
+  - Đối chiếu với `git archive HW05` (899 file): khớp đủ, 0 file nằm ở cả 2 zip, 0 file bị sót, CRC giống nhau. Em đã xoá zip 1 file cũ.
+- **Rà soát cuối (chạy trên 2 zip):** tất cả đạt.
+  - Đủ file theo đề §14: 3 jtl + 3 thư mục HTML, 11 ảnh evidence, PDF report + AI-02/03/05, commit log có ghi chú.
+  - Không còn ô `[...]` / `<SV…>` hay khối hướng dẫn; không lẫn CLAUDE.md, report_plan, transcript.
+  - Số lượt khớp: log = AI-03 = AI-05 = report = **205**. Điểm 97 khớp ở header, §12, README và tên zip. AI-02 "Chờ SV chấm" = 0. Chữ ký hiện ở cả 3 form. Link tương đối trong report/README không gãy.
+  - Script báo 2 lỗi, cả 2 đều là báo nhầm: một là `Smoke_20261129.jmx` được nộp có chủ đích vì report §1 trỏ tới; hai là mục thư mục `testplans/` trong zip bị đem kiểm tên như một file.
+- **Số lượt lên 205:** log có thêm lượt đang chạy này, nên em sửa con số ở AI-03/AI-05 (204 → 205; Claude Code 77, Opus 73), theo quyền em đã cho ở Nhiệm vụ A. Nếu chạy thêm lượt Claude Code, log tăng tiếp và lệch với AI-03/AI-05 cùng bản trong zip; khi đó phải trích lại và đóng gói lại.
+- **AI-02:** đã thêm dòng khai `6226c06` (ngoài lệnh). Mốc cắt `6b0f171`; tỉ lệ 110 commit AI: VALID 65, INVALID 1, INCOMPLETE 44.
+- **HEAD `ab316f5`.** Các commit: `8fbf422` log · `086e3a9` forms + khai · `98ecb2d` README mục Bài nộp · `e0fac1e` PDF · `ab316f5` commit log. Không amend, không push.
+```
+*File AI ghi/gửi trong lượt này:* `counts2.py`, `audit.py`
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #206 | 23:32 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: sửa số verdict §10 cho khớp AI-02 rồi đóng gói lại (1 lượt, không chạy thêm lượt nào sau).
+SV đồng ý: CC sửa CON SỐ verdict trong cột verdict 11 nhóm §10 và dòng "- Bảng đủ…" theo AI-02 (110 commit AI: 65 VALID, 44 INCOMPLETE, 1 INVALID; X1–X4 giữ 2/2). Giữ nguyên phần giải thích trong ngoặc của SV; nhóm có hàng INCOMPLETE mới mà ngoặc chưa nêu → liệt kê hash các hàng đó và DỪNG trước khi đóng gói (SV viết lý do).
+1. Đếm verdict theo nhóm từ AI-02 (mỗi nhóm = danh sách commit cột đó); sửa số; kiểm tổng = 65/44/1 và số verdict mỗi nhóm = số commit nhóm.
+2. Trích log (gồm lượt này) → forms_hw05.py → số lượt AI-03/AI-05/report theo log (quyền như Nhiệm vụ A) → --check.
+3. Xuất lại PDF report + AI-02/03/05; commit log (UTF-8, ghi chú gõ nhầm); tạo lại 2 zip part1/part2 như lệnh B; đối chiếu 899±n file, 0 trùng/sót; mỗi file < 20.000.000 byte.
+4. Rà soát cuối, thêm kiểm: tổng verdict §10 = AI-02; số lượt log = AI-03 = AI-05 = report.
+Commit riêng từng việc. Không amend, không push.
+Báo cáo ≤ 5 dòng: số đã sửa theo nhóm, dừng ở đâu (nếu có), dung lượng 2 zip, số lượt, HEAD.
+```
+
+**Output:**
+```
+Tổng khớp (65/44/1). Nhóm 11 có 3 hàng INCOMPLETE mới mà phần ngoặc chưa nêu, nên em sửa số rồi dừng trước khi đóng gói.
+
+### Báo cáo cho phiên thảo luận
+- **Đã sửa số trong §10 (`d17ab68`):** nhóm 8: 9 → **14 VALID** (2 INCOMPLETE giữ nguyên); nhóm 11: 18/3 → **24 VALID / 6 INCOMPLETE**; dòng "Bảng đủ": 96 commit AI 54/41/1 → **110 commit AI 65/44/1** (X1–X4 giữ 2/2). 9 nhóm còn lại đã khớp AI-02 nên không đổi. Tổng §10 = 65/44/1, khớp AI-02; số verdict mỗi nhóm bằng số commit của nhóm (11/11 nhóm). `--check` sạch.
+- **Em dừng trước khi đóng gói:** nhóm 11 có 3 hàng INCOMPLETE mới mà phần ngoặc chưa nêu: **`d7b00cb`, `637e46f`, `6b0f171`**. Em cần viết lý do vào ngoặc hàng 11 của §10.
+- **Chưa làm** (chờ em viết xong lý do): trích log, chạy forms, sửa số lượt, xuất PDF, commit log, tạo 2 zip, rà soát cuối. Hai zip `part1` / `part2` đang có là bản cũ ở `ab316f5`, chưa có bản sửa này.
+- **Số lượt:** log hiện có 206 lượt (gồm lượt này), chưa commit; AI-03/AI-05/report vẫn ghi 205. Lượt Claude Code đóng gói tiếp theo sẽ thành lượt 207, nên số lượt sẽ chốt theo log ở lượt đó.
+- **HEAD `d17ab68`.** Không amend, không push.
 ```
 
 **Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
-**Tổng:** 205 lượt; Claude (không rõ model) 132 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177, #179, #181, #182, #183, #185, #186, #187, #189, #190, #191, #192, #193, #194, #196, #197, #198, #200, #202, #203); Claude Opus 5.5 73 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #180, #184, #188, #195, #199, #201, #204, #205).
+## #207 | 23:38 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: sửa số verdict §10 cho khớp AI-02 rồi đóng gói lại (1 lượt, không chạy thêm lượt nào sau).
+SV đồng ý: CC sửa CON SỐ verdict trong cột verdict 11 nhóm §10 và dòng "- Bảng đủ…" theo AI-02 (110 commit AI: 65 VALID, 44 INCOMPLETE, 1 INVALID; X1–X4 giữ 2/2). Giữ nguyên phần giải thích trong ngoặc của SV; nhóm có hàng INCOMPLETE mới mà ngoặc chưa nêu → liệt kê hash các hàng đó và DỪNG trước khi đóng gói (SV viết lý do).
+1. Đếm verdict theo nhóm từ AI-02 (mỗi nhóm = danh sách commit cột đó); sửa số; kiểm tổng = 65/44/1 và số verdict mỗi nhóm = số commit nhóm.
+2. Trích log (gồm lượt này) → forms_hw05.py → số lượt AI-03/AI-05/report theo log (quyền như Nhiệm vụ A) → --check.
+3. Xuất lại PDF report + AI-02/03/05; commit log (UTF-8, ghi chú gõ nhầm); tạo lại 2 zip part1/part2 như lệnh B; đối chiếu 899±n file, 0 trùng/sót; mỗi file < 20.000.000 byte.
+4. Rà soát cuối, thêm kiểm: tổng verdict §10 = AI-02; số lượt log = AI-03 = AI-05 = report.
+Commit riêng từng việc. Không amend, không push.
+Báo cáo ≤ 5 dòng: số đã sửa theo nhóm, dừng ở đâu (nếu có), dung lượng 2 zip, số lượt, HEAD.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+**Tổng:** 207 lượt; Claude (không rõ model) 132 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177, #179, #181, #182, #183, #185, #186, #187, #189, #190, #191, #192, #193, #194, #196, #197, #198, #200, #202, #203); Claude Opus 5.5 75 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #180, #184, #188, #195, #199, #201, #204, #205, #206, #207).
