@@ -156,13 +156,16 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - **Stress bậc thang:** phân tích theo cửa sổ thời gian của từng bậc (vd 6 cửa sổ 120 s: 0–120, 120–240, …, 600–720 s tính từ lúc Thread Group chính bắt đầu), không đọc số gộp cả lượt và không tách theo từng Thread Group. Lệnh: thêm `--window-s 120 --windows 6` vào `jtl_stats.py`.
 - **Bài học (HW05, Stress chính thức):** jtl > 20000 mẫu thì p50–p99 của HTML report lệch (JMeter chỉ tính percentile trên 20000 mẫu cuối, `jmeter.reportgenerator.statistic_window`). Số đúng lấy từ `stats_truth`; `jtl_stats.py` tự ghi chú khi gặp trường hợp này. Từ nay `run_scenario.ps1` truyền `-Jjmeter.reportgenerator.statistic_window=-1` (dùng mọi mẫu). Lượt cũ thì sinh thêm `html_full/` từ jtl gốc (`java -jar ApacheJMeter.jar -g <jtl> -o html_full -Jjmeter.reportgenerator.statistic_window=-1`), giữ report gốc, rồi `--compare html_full/statistics.json` phải lệch 0%.
 - **Lượt chạy qua nửa đêm:** ngày trong tên plan phải trùng ngày bắt đầu JMeter ghi trong `RUN.md`. Lượt chính thức nên bắt đầu trước 23:45.
-- **Kiểm file:dòng trước khi đóng băng (bài học E2E lần 3, F2):** `check_refs.py <file.md> --sut-dir ../eshop-sut` kiểm mọi tham chiếu `file:dòng` trong output: file tồn tại trong SUT, dòng nằm trong file và không trống, đoạn `code` cùng dòng mà có nguyên văn trong file thì phải nằm trong khoảng dòng được trỏ. `freeze.py --step 7|8` tự chạy kiểm này; có LỆCH thì dừng, **không đóng băng**, báo người dùng, sửa output rồi chạy lại.
+- **Kiểm file:dòng trước khi đóng băng (bài học E2E lần 3, F2):** `check_refs.py <file.md> --sut-dir ../eshop-sut` kiểm mọi tham chiếu `file:dòng` trong output, hai mức:
+  - **LỆCH**: file không có trong SUT, dòng ngoài file hoặc trống, hoặc đoạn `code` đứng ngay sau tham chiếu (`server.js:313`: `SELECT …`) có trong file nhưng không nằm trong khoảng dòng được trỏ;
+  - **CẦN XEM**: đoạn `code` khác cùng dòng có trong file nhưng không đoạn nào nằm trong khoảng dòng (có thể báo nhầm khi đoạn đó nói về thứ khác; hồi quy HW05 07/08: 3/36 mục, đều báo nhầm).
+  - `freeze.py --step 7|8` tự chạy kiểm này. LỆCH → dừng, **không đóng băng**, báo người dùng, sửa output rồi chạy lại. CẦN XEM → cũng dừng, báo từng mục; người dùng xác nhận đúng hết thì chạy lại kèm `--refs-reviewed` (ghi vào `INDEX.md`), không thì sửa output.
 - `freeze.py --step 7 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_analysis_<scenario>.md` → commit → **dừng**. SV tự đối chiếu và viết chỗ AI đọc sai kèm giá trị đúng từ jtl. AI không chỉ ra chỗ sai của chính mình.
 
 ### 8 – AI đề xuất tối ưu (AI → đóng băng → SV phân loại)
 
 - AI đề xuất tối ưu (index, WAL, pool, cache…), mỗi đề xuất trỏ tới file:dòng trong SUT, vào `analysis/ai_optimizations.md`.
-- Trước khi đóng băng, kiểm file:dòng như bước 7 (`freeze.py --step 8` tự chạy `check_refs.py`; LỆCH → dừng, không đóng băng). Ghi đoạn mã được trích trong backtick cùng dòng với `file:dòng` để kiểm được nội dung.
+- Trước khi đóng băng, kiểm file:dòng như bước 7 (`freeze.py --step 8` tự chạy `check_refs.py`; LỆCH → dừng, không đóng băng). Ghi đoạn mã được trích trong backtick **ngay sau** `file:dòng` (vd `server.js:144`: `SELECT * FROM products WHERE name LIKE …`) để kiểm được nội dung.
 - `freeze.py --step 8 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_optimizations.md` → commit → **dừng**. SV phân loại khả thi hay bịa, kèm lý do.
 
 ### 9 – Render (AI)
@@ -240,7 +243,7 @@ python $S/render_md.py HW05/23120255_HW05_Report.md load_stats HW05/runs/<run>/s
 - `scripts/run_scenario.ps1`: restart backend, JMeter non-GUI, `monitor.csv` theo PID, `RUN.md` (heap, RAM trống lúc bắt đầu, `-Official`).
 - `scripts/jtl_stats.py`: số liệu theo label (percentile tính như JMeter), timeline theo phút, lỗi hay gặp, đối chiếu `statistics.json`, tài nguyên theo role (`--monitor`).
 - `scripts/freeze.py`: đóng băng output AI theo `step<k>/`, không ghi đè; file `.jmx` đổi đuôi thành `.jmx.txt`; bước 7, 8 tự kiểm file:dòng (`--sut-dir`, mặc định `../eshop-sut`).
-- `scripts/check_refs.py`: kiểm tham chiếu `file:dòng` trong file .md với mã SUT (file tồn tại, dòng hợp lệ, nội dung trích nằm đúng khoảng dòng); thoát 1 nếu LỆCH.
+- `scripts/check_refs.py`: kiểm tham chiếu `file:dòng` trong file .md với mã SUT (file tồn tại, dòng hợp lệ, nội dung trích nằm đúng khoảng dòng); thoát 1 nếu LỆCH, 2 nếu chỉ CẦN XEM.
 - `scripts/render_md.py`: chèn nội dung giữa marker (`--section` lấy một mục, `--table` lấy bảng đầu tiên).
 - `references/schema.md`: schema của `perf_plan.json`.
 - `references/jmeter-practices.md`: thực hành JMeter mượn từ QAInsights/perf-skills (MIT, có nguồn và commit).
