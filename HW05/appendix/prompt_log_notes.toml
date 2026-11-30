@@ -92,7 +92,7 @@ ghi_chu_model = "Lượt khởi chạy bị gián đoạn trước khi tạo ph�
 xu_ly         = "Gửi lại đầy đủ prompt khởi chạy Task 2 ở lượt kế tiếp (#100) để AI thực thi trọn vẹn."
 
 # Khoá đơn ghi đè lượt #99 bị gián đoạn
-["2026-11-30 10:42#1"]
+["2026-11-30 10:42"]
 ghi_chu_model = "Lượt khởi chạy bị gián đoạn trước khi tạo phản hồi trên Claude Code nên CLI không ghi model tag."
 xu_ly         = "Gửi lại đầy đủ prompt khởi chạy Task 2 ở lượt kế tiếp (#100) để AI thực thi trọn vẹn."
 
