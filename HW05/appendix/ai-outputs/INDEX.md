@@ -15,3 +15,4 @@
 - 00:25 25/11/2026 · bước 3 · `data/orders.csv` → `step3/orders.csv` · sha256 d8a45a21364e · T1-3 bản AI (ngày tạm 20261125)
 - 00:25 25/11/2026 · bước 3 · `data/users.csv` → `step3/users.csv` · sha256 2ecdf42bec02 · T1-3 bản AI (ngày tạm 20261125)
 - 10:49 30/11/2026 · bước 7 · `HW05/analysis/07_ai_analysis.md` → `step7/07_ai_analysis.md` · sha256 4adfe6d5bd26 · T2-7 bản AI
+- 10:50 30/11/2026 · bước 8 · `HW05/analysis/08_ai_optimizations.md` → `step8/08_ai_optimizations.md` · sha256 39eccdec7685 · T2-8 bản AI
