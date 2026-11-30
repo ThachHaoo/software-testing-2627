@@ -101,6 +101,31 @@ Chi tiết LK (lockout và reset):
   - §3.1, §3.11, §3.12.
 - **Việc tiếp:** Task 2 (skill bước 7 → 8: AI phân tích, đóng băng, SV tìm chỗ đọc sai; AI đề xuất tối ưu, SV phân loại), rồi Task 3.
 
+## 5c. Trạng thái (30/11 18:15)
+
+- **Xong:**
+  - Task 1: 5 lượt chính thức + 5 clip, link trong report §3.12.
+  - Task 2: report §5.
+  - Task 3: report §6 (Mermaid `5b3fd36`).
+  - Bug BUG-104/105 → issue #317/#318.
+  - Report §1–§4; §7 + video skill `MAJnMcJ7zG0`.
+- **Skill:** 3 lượt E2E (`notes/skill_e2e_issues*.md`), 26 điểm: 21 vá, 2 ghi chú, 3 không vá.
+  - Quyết định R1 = a: `.jmx` chính thức sinh trước `91a8b44`, không sinh lại.
+  - Quyết định F1 = b.
+  - Quyết định F2 = a: 2 mức, `--refs-reviewed`.
+- **Ngoài lệnh, cần khai Audit:**
+  - `1252fa9` (chia 2 mức `check_refs`);
+  - dòng "CẦN XEM" thêm vào §7 Giới hạn.
+- **Prompt log:** 70 lượt tại thời điểm này.
+  - Demo skill: #60–#67.
+  - #68–#70 cùng 1 lệnh dán 3 lần; #70 "không rõ model" (hết limit). SV ghi lý do vào notes.
+  - Toàn log có 11 lượt "không rõ model".
+- **Còn:**
+  - Phần SV: §8, §9 🔒, §12 🔒.
+  - §3.1/§5.1: số #n chờ chốt log.
+  - AI-02/03/05; Mandatory Disclosure §10–§11; README; commit log; zip.
+  - Xuất transcript claude.ai p1 + p2 (tối 01/12).
+
 ## 6. Giới hạn riêng HW05 (bổ sung mục 3 của `CLAUDE.md` gốc)
 
 - AI không chạy lượt chính thức thay SV, không sinh hay sửa jtl/HTML report, không tự đặt tên file theo ngày chưa chạy.
