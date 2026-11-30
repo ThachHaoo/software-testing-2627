@@ -14,7 +14,7 @@
 | MSSV: | 23120255 |
 | Lớp / Khoá: | Software Testing - 23_3 |
 | Mã bài tập: | HW05-AI – Performance Testing on EShop |
-| Ngày làm bài: | 23/11/2026 – [...] |
+| Ngày làm bài: | 23/11/2026 – 30/11/2026 |
 | Công cụ AI đã dùng: | Claude (Anthropic) qua Claude Code và claude.ai — Claude (không rõ model) 113 lượt; Claude Opus 5.5 66 lượt (tổng 179 lượt theo dòng Tổng của `appendix/A_prompt_log.md`; claude.ai 109 lượt, Claude Code 70 lượt, trong đó 4 lượt Claude Code không ghi model) – AI-03 mục 1 |
 | Có sử dụng AI: | [x] Có [ ] Không |
 
@@ -284,7 +284,10 @@ Tổng commit AI: 96. Không tính: 48 commit SV làm ("— (SV làm…)"). Tỉ
     - `run_scenario.ps1`: `statistic_window=-1` (`048b596`), console trực tiếp (`c660723`);
     - gen_jmx/check_plan: scenario bổ sung (`7493c15`), thứ tự assertion (`91a8b44`).
   - **CC tự dừng backend** do lượt thử console khởi động (lúc dọn thư mục thử), trước lượt Soak. Lượt Soak tự restart backend.
-- Lỗi do AI, phát hiện sau: `[...]`
+- Lỗi do AI, phát hiện sau:
+  - **Thiết kế & test plan (bước 1–3, `88c7cf9`, `fa7cee5`, `25c7029`):** assertion `/api/orders/my-orders` dùng substring yếu (sửa sang `JSONPathAssertion` ở `70619a1`), mẫu lockout 4xx bị tính fail (`b8c96ad`), thiếu `duration` đi kèm `delay_s` gây lỗi `Invalid duration 0` ở Lockout Thread Group (`968200b`, `96eed11`).
+  - **Phân tích Task 2 & nháp báo cáo (`5c55523`, `51609d5`, `fcaeebf`):** `07_ai_analysis.md` mắc 3 sai lệch số liệu/diễn giải (`E1–E3`, sửa ở `task2_review_sv.md`); bản nháp §2.1 thiếu nguồn trích dẫn (`789b959`); bản nháp §8 nhận định *"trần 1 nhân"* trái ngược với `E3` (SV sửa ở `b2fe569`); `Mermaid` Task 3 (`5b3fd36`) rút gọn node `S11` làm thiếu cụm *"dưới ngưỡng"*.
+  - **Agent Skill & script hỗ trợ (`e07df0b` → `1252fa9`, `cc78d0f`, `3f993af`):** lộ 26 điểm vướng qua 3 lượt chạy thử E2E (`E1–E17`, `N1–N5`, `F1–F4`, đã vá ở `3e8f01a`–`1252fa9`), `check_refs.py` báo nhầm 3/36 tham chiếu trong hồi quy E2E 3 (`1252fa9`), và `tools/forms_hw05.py` ghi đè ô/dòng SV trong vùng marker ở `d80369d` (khôi phục ở `b8e6588`, vá bằng `merge_sv` ở `5424fb2`).
 
 **b. Chép nguyên văn `report_plan.md` mục g2 (Nguồn tham khảo bên ngoài):**
 
