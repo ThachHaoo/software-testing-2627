@@ -19,6 +19,15 @@
 - Khai cho Audit: chép nguyên văn report_plan.md mục g, g2 và HW05/CLAUDE.md §5c "Ngoài lệnh".
   Mandatory Disclosure: chép nguyên văn report_plan.md mục h (giống nhau ở AI-02 và report §11).
 - Mẫu định dạng: tools/forms_hw04.py, HW04/ai-forms (không chép số liệu HW04).
+
+Mẫu cho HW sau (bài học HW05):
+- Mọi ô/dòng SV nằm trong vùng marker phải đi qua merge_sv (mark() gọi sẵn): ô script sinh là placeholder mà file đã có
+  chữ → giữ chữ; dòng SV_LINES giữ nguyên văn. Thêm loại dòng SV mới → bổ sung SV_LINES, không ghi đè trực tiếp.
+- Sắp đè dòng SV (SV_LOST) hoặc §11 report khác AI-02 → dừng, không ghi file nào (lần chạy d80369d của HW05 đã đè §3.1, §10, §11).
+- --until <hash>: mốc cắt AI-02; commit đóng gói sau mốc gom 1 dòng "Sau mốc …", không thành hàng chấm (mốc lưu lại trong AI-02).
+- Kiểm hồi quy sau mỗi lần sửa script: chạy 2 lần liên tiếp → AI-02/03/05 + report không đổi byte; ô SV so với HEAD không đổi.
+- Không coi 'signature' (ảnh chữ ký) là "đã ký → chặn chạy": file SV đã sửa chỉ được ghi giữa marker, chữ ký nằm ngoài marker
+  (chặn chạy làm SV phải xoá chữ ký để cho tool cập nhật – HW05 d80369d).
 """
 import re
 import subprocess
