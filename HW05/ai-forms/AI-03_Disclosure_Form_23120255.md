@@ -22,11 +22,11 @@
 
 ### 1. Công cụ AI đã dùng:
 
-- **Claude Opus 5.5** (Claude Code) – 66 lượt (danh sách #n ở dòng Tổng của log)
+- **Claude Opus 5.5** (Claude Code) – 68 lượt (danh sách #n ở dòng Tổng của log)
 - **Claude (không rõ model)** – 113 lượt:
   - 109 lượt phiên thảo luận claude.ai (#1–#177, xen theo giờ với lượt Claude Code; 2 hội thoại p1, p2 lấy từ bản xuất dữ liệu): bản xuất không ghi model; em xác nhận Claude Opus 5.5 `<SV ghi vào appendix/prompt_log_notes.toml>`. Log giữ nguyên nhãn "không rõ model".
   - 4 lượt Claude Code không ghi model (#27, #43, #98, #99): lý do `<SV ghi vào appendix/prompt_log_notes.toml>`.
-- Tổng 179 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 109, Claude Code 70).
+- Tổng 181 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 109, Claude Code 72).
 - Kênh: Claude Code (khảo sát SUT, chạy skill/script, sửa file, commit) và claude.ai (phiên thảo luận "Homework Testing Software": lập kế hoạch, soạn lệnh, review).
 - Cách tạo prompt log: hook Stop (`tools/hooks/on_stop.py`) chép transcript vào `.transcripts/` (không nộp) và chạy `tools/extract_prompt_log.py` (chép nguyên văn, lọc khối hệ thống, giờ Asia/Saigon, model từng lượt); phiên claude.ai đọc từ bản xuất dữ liệu.
 
@@ -62,7 +62,7 @@ Theo nhóm artifact của AI-02 (mục 3.1, report §10):
 - Report: điền dữ kiện, chép nguyên văn phần SV (AI chép), AI nháp 📝 (§1.1, §2.1, §7, §8), điền link video (10 commit)
 - Bug: khung BUG-104/105 (dữ kiện, ô trống), tạo issue #317/#318 từ file SV viết, ảnh trang Issues (3 commit)
 - Agent Skill: chạy thử E2E 3 lượt, ghi điểm vướng, vá skill (E1–E17, N1–N5, F1–F4) (18 commit)
-- Prompt log, trạng thái phiên (CLAUDE.md), biểu mẫu AI-02/03/05, README (17 commit)
+- Prompt log, trạng thái phiên (CLAUDE.md), biểu mẫu AI-02/03/05, README (18 commit)
 
 **Phần AI KHÔNG đóng góp (em tự làm; liệt kê theo commit SV ở AI-02 mục 3.1):**
 - Review test plan AI sinh: `design/review_sv.md` (`91051ae` → `e297c55`).

@@ -152,6 +152,7 @@ AI = {
     "d5b36ed": ("L", "Viết README: tự chấm (ô SV), test summary, cấu trúc thư mục, cách chạy lại", None),
     "89268d7": ("K", "Chép snapshot skill @1252fa9 vào HW05/skills + VideoLinks; ghi đường dẫn ở §7, README", "`HW05/skills/`"),
     "f9c495e": ("L", "Trích lại prompt log với transcript claude.ai p1 + p2 từ bản xuất dữ liệu", "`HW05/appendix/A_prompt_log.md`"),
+    "f8f18da": ("L", "Sinh lại forms sau trích log theo notes SV (phân loại commit mới, #n lượt đang chạy)", None),
     "6c3bced": ("L", "Sửa report_plan mục h: thay dòng 'Dự kiến' bằng artifact AI theo git (R2)", None),
     "3f993af": ("L", "Script forms: điền #n theo prompt log (đối chiếu log), bảng §3.1, #n §5.1, số lượt; R1", "`tools/forms_hw05.py`"),
     "9f17435": ("L", "Sinh lại AI-02 có #n, số lượt, R1", None),
@@ -218,7 +219,7 @@ TURNS = None
 # sinh, em commit tay → #n = lượt claude.ai cuối cùng trước giờ commit.
 OFF_CC = {"1e7cba7", "7118988", "a9b4fc0"}
 # Commit tạo trong lượt chưa có trong log lúc trích (lượt đang chạy; hook ghi vào log sau lượt đó).
-PENDING_N = {"a5574ee": 180, "ca851a0": 180}
+PENDING_N = {}  # trống: transcript đã chép trước khi chạy (on_stop.py --manual) nên lượt đang chạy đã có trong log
 
 
 def turn_of(h):
@@ -357,12 +358,16 @@ def audit_lines(rows):
 
 def ratio_lines(rows):
     ai = [r for r in rows if r["k"] == "AI"]
+    xs = list(old_x().values())
     c = {v: sum(1 for r in ai if r["v"].strip("`* ") == v) for v in VERDICTS}
+    cx = {v: sum(1 for x in xs if x[0].strip("`* ") == v) for v in VERDICTS}
     done = sum(c.values())
     pend = len(ai) - done
     pct = lambda x: f"{x * 100 / done:.0f}%" if done else "–"
     return ["| Verdict | Số artifact (commit AI) |", "|---|---|"] + [f"| {v} | {c[v]} ({pct(c[v])}) |" for v in VERDICTS] + [
         f"| Tổng có verdict | {done} |", f"| Chờ SV chấm | {pend} |", "",
+        f"Artifact không commit (mục 3.4, X1–X4): VALID {cx['VALID']}, INVALID {cx['INVALID']}, INCOMPLETE {cx['INCOMPLETE']}; "
+        f"gộp với commit: VALID {c['VALID'] + cx['VALID']}, INVALID {c['INVALID'] + cx['INVALID']}, INCOMPLETE {c['INCOMPLETE'] + cx['INCOMPLETE']} / {done + sum(cx.values())}.", "",
         f"Tổng commit AI: {len(ai)}. Không tính: {len(rows) - len(ai)} commit SV làm (\"— (SV làm…)\"). "
         "Tỉ lệ đếm lại bằng `python tools/forms_hw05.py` sau khi em điền cột Verdict."]
 
@@ -392,8 +397,21 @@ def nocommit_lines():
         ("X3", "Demo skill khi quay video (E2E 0→9, nhóm Read-heavy, không commit)", "`HW05/notes/skill_e2e_issues_3.md`", "điểm F1–F4 → vá `0b5d094`, `9705d37`, `acdfd8a`, `1252fa9`", ("d786e17",)),
         ("X4", "Script so số §8 với §1–§7 + stats_truth (scratchpad, không commit)", "khối báo cáo lệnh §8", "126 số, không thiếu", ("fcaeebf",)),
     ]
+    keep = old_x()
     return ["| Mã | Việc | Nguồn | Kết quả | #n | Verdict | Lý do |", "|---|---|---|---|---|---|---|"] + [
-        f"| {c} | {w} | {src} | {res} | {nref(*hs)} | {V0} | {L0} |" for c, w, src, res, hs in rows]
+        f"| {c} | {w} | {src} | {res} | {nref(*hs)} | {keep.get(c, (V0, L0))[0]} | {keep.get(c, (V0, L0))[1]} |" for c, w, src, res, hs in rows]
+
+
+def old_x():
+    """Giữ Verdict/Lý do SV đã điền cho X1–X4."""
+    keep = {}
+    if AI02.exists():
+        for line in AI02.read_text(encoding="utf-8").splitlines():
+            if re.match(r"^\| X\d \|", line):
+                cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+                if len(cells) >= 7 and not cells[5].startswith("`<SV"):
+                    keep[cells[0]] = (cells[5], cells[6])
+    return keep
 
 
 def section(text, letter):
@@ -414,7 +432,22 @@ def claude_5c_outside():
 def khai_lines():
     return (["**a. Chép nguyên văn `report_plan.md` mục g (Khai cho Audit):**", ""] + plan("g") +
             ["", "**b. Chép nguyên văn `report_plan.md` mục g2 (Nguồn tham khảo bên ngoài):**", ""] + plan("g2") +
-            ["", "**c. Chép nguyên văn `HW05/CLAUDE.md` §5c – Ngoài lệnh, cần khai Audit (sau session 30/11 chiều):**", ""] + claude_5c_outside())
+            ["", "**c. Chép nguyên văn `HW05/CLAUDE.md` §5c – Ngoài lệnh, cần khai Audit (sau session 30/11 chiều):**", ""] + claude_5c_outside() +
+            ["", "**d. Phiên thảo luận (claude.ai) – 30/11 (lỗi của phiên thảo luận, dữ kiện):**", ""] + [f"- {x}" for x in DISCUSS_30_11])
+
+
+DISCUSS_30_11 = [
+    "Khung `task2_review_sv.md` (`1e7cba7`) đánh số ngưỡng T1–T5 theo báo cáo của CC, lệch với T1–T7 trong `07_ai_analysis.md`.",
+    "Lệnh chép report bỏ sót mục 7 của `task3_cpt_sv.md`; CC dừng hỏi, SV chọn đặt cuối §6.4.",
+    "Phiên thảo luận nói nhầm report §1–§4 còn ô `<SV viết>` (dựa ghi chú cũ, không kiểm repo); SV phản bác.",
+    "Lệnh ghi sai đường dẫn `analysis/review_sv.md` (đúng: `design/review_sv.md`).",
+    "Đưa dòng \"bạn Hoàng chọn workflow A\" vào lệnh khi repo chưa có nguồn; SV xác nhận sau (`789b959`).",
+    "Kết luận sai rằng trích dẫn `sut_recon.md` §7 bị lệch (thực ra đúng, dòng 85).",
+    "Lệnh chạy thử E2E skill lần 1 thiếu định nghĩa nhóm DEMO → CC chạy nhóm auth.",
+    "Lệnh ghi sai tên file xuất dữ liệu `conversation.json` (đúng: `conversations.json`).",
+    "Khoá notes `\"2026-11-30 10:42#1\"` sai cú pháp (sửa ở `a5574ee`).",
+    "Bảng lỗi gửi SV gán nhầm `b67caae` là commit lỗi (lỗi đặt sai chỗ notes/extra ở `2dbc8d3`; `b67caae` là commit sửa).",
+]
 
 
 def disclosure_lines():
@@ -579,7 +612,9 @@ def signed(p):
     return "signature" in t or (m is not None and m.group(1).strip() != "[...]")
 
 
-DELETED_OK = {"HW05/_e2e", "HW05/_fmtest"}  # thư mục tạm đã xoá, nêu trong report_plan mục g (chép nguyên văn)
+DELETED_OK = {"HW05/_e2e", "HW05/_fmtest",  # thư mục tạm đã xoá, nêu trong report_plan mục g (chép nguyên văn)
+              "HW05/analysis/review_sv.md",  # đường dẫn sai được trích có chủ đích trong mục khai lỗi phiên thảo luận
+              "HW05/notes/extra"}  # cụm "notes/extra" (tên khoá cấu hình), không phải đường dẫn
 SUT = REPO.parent / "eshop-sut"
 
 
