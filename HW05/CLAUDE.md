@@ -126,6 +126,18 @@ Chi tiết LK (lockout và reset):
   - AI-02/03/05; Mandatory Disclosure §10–§11; README; commit log; zip.
   - Xuất transcript claude.ai p1 + p2 (tối 01/12).
 
+## 5d. Đã nộp 30/11/2026
+
+- Bài nộp Moodle gồm 2 zip (Z2 = b), tạo bằng `git archive` từ `64aa000`; bản lưu trong repo ở `submission/` (`71bb6dc`):
+
+  | File | Byte | sha256 |
+  |---|---|---|
+  | `23120255_HW05_AI_Performance_097_part1.zip` (HW05 trừ `runs/`) | 7.468.279 | `B7F031E2A42B27576FDE9EA9C055539C741D7BD5D15E8D506AAF26F20A0F3BE9` |
+  | `23120255_HW05_AI_Performance_097_part2.zip` (`HW05/runs/`) | 15.969.096 | `7E9E9AF0092D05BF86E96235DF73821CD293A8DB09532A6B5D2C5BB39F1FCD6B` |
+
+- Tag `hw05-submitted` = `64aa000`. SV xác nhận sha256 trên Moodle khớp 2 file trên.
+- Sau nộp: không sửa file trong `HW05/` (trừ file này); không đụng tag. Prompt log có thể còn đổi do hook (lượt sau nộp), không commit vào bài.
+
 ## 6. Giới hạn riêng HW05 (bổ sung mục 3 của `CLAUDE.md` gốc)
 
 - AI không chạy lượt chính thức thay SV, không sinh hay sửa jtl/HTML report, không tự đặt tên file theo ngày chưa chạy.
