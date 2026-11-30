@@ -10332,11 +10332,50 @@ Báo cáo ≤ 5 dòng: N, giờ lượt cuối p2, mốc cắt, danh sách hàng
 
 **Output:**
 ```
-(không có output dạng văn bản)
+N = 204, mọi lượt có section. Commit log.
+
+Mốc = `6b0f171`. Bổ sung phân loại commit mới rồi chạy forms.
+
+Đối chiếu ô SV với HEAD (thay vì f1cbf36) để chắc lần chạy này không đổi chữ SV.
+
+Lần chạy này chỉ đổi đúng hàng `a8c0951`. Tiếp: cập nhật số lượt trong AI-03/AI-05.
+
+### Báo cáo cho phiên thảo luận
+- **Prompt log:** N = **204 lượt** (claude.ai 128, Claude Code 76). Theo file xuất, tin cuối của p2 lúc **23:06:45 30/11/2026** (16:06:45Z); p1 có 112 tin, p2 có 146 tin. Mọi lượt đều có section. N gồm cả lượt đang chạy này (#204), nên mỗi lượt Claude Code sau đó sẽ làm log tăng thêm 1.
+- **Mốc cắt AI-02:** `6b0f171`. Sau mốc, AI-02 gom các commit đóng gói vào 1 dòng "Sau mốc…", không có hàng chấm. Mốc được lưu ngay trong AI-02, nên lần chạy sau không cần `--until`.
+- **Số lượt đã cập nhật** (chỉ thay con số): AI-03, AI-05 (gồm cả dải claude.ai `#1–#177` → `#1–#203`) và report §10. `--check` sạch. Ô SV không bị đổi, trừ đúng hàng `a8c0951` vừa sửa lỗi (mục cuối).
+- **14 hàng AI-02 còn `<SV chấm>`, em cần chấm:** 145 `aad5fbd` · 151 `df01432` · 152 `7614c68` · 153 `a8c0951` · 154 `6d6bfaf` · 155 `d7b00cb` · 156 `d0aaac5` · 157 `637e46f` · 158 `8a2a8d9` · 159 `a5aaec6` · 160 `50b7282` · 161 `653aab0` · 162 `38bb4f0` · 163 `6b0f171`.
+- **Commit:** `38bb4f0` (log) · `6b0f171` (script `--until`) · `6226c06` (vá script, ngoài lệnh) · `a4eb70c` (forms). Không amend, không push.
+  - `6226c06` sửa lỗi: hàng `a8c0951` là commit AI nhưng còn giữ ô "— (SV làm…)" cũ.
+  - PDF AI-02/03/05 và commit log giờ đã cũ; cần xuất lại khi đóng gói.
+```
+*File AI ghi/gửi trong lượt này:* `counts.py`
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #205 | 23:26 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ B: đóng gói cuối, Z2 = b (SV chọn). Còn <SV chấm> trước mốc cắt → DỪNG.
+0. AI-02 Khai cho Audit thêm: "6226c06 (ngoài lệnh): vá forms_hw05.py xếp nhầm a8c0951 là commit SV".
+1. forms_hw05.py --until <mốc A> (đếm tỉ lệ, "Chờ SV chấm" = 0) + --check; xuất lại PDF report + AI-02/03/05 (chữ ký hiện); commit log HW05/commit_log.txt (git, UTF-8) + ghi chú gõ nhầm 3ebd8b9/365b977, 5d45bd9→5610942.
+2. README: thêm mục "Bài nộp gồm 2 file: part1 = HW05 trừ runs/; part2 = HW05/runs/ (jtl gốc + HTML report)".
+3. git archive HEAD HW05 ':(exclude)HW05/runs' → ../23120255_HW05_AI_Performance_097_part1.zip; git archive HEAD HW05/runs → …_part2.zip. Mỗi file < 20.000.000 byte; liệt kê để chắc không file nào nằm ở cả 2 hoặc bị sót (tổng = git archive HW05).
+4. Rà soát cuối (hw-submission-audit) trên 2 zip.
+Không push. Báo cáo ≤ 5 dòng: dung lượng 2 zip, kết quả rà soát, hash HEAD.
+```
+
+**Output:**
+```
+Không còn `<SV chấm>`. Bước 0: thêm dòng khai.
 ```
 
 **Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
-**Tổng:** 204 lượt; Claude (không rõ model) 132 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177, #179, #181, #182, #183, #185, #186, #187, #189, #190, #191, #192, #193, #194, #196, #197, #198, #200, #202, #203); Claude Opus 5.5 72 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #180, #184, #188, #195, #199, #201, #204).
+**Tổng:** 205 lượt; Claude (không rõ model) 132 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177, #179, #181, #182, #183, #185, #186, #187, #189, #190, #191, #192, #193, #194, #196, #197, #198, #200, #202, #203); Claude Opus 5.5 73 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #180, #184, #188, #195, #199, #201, #204, #205).
