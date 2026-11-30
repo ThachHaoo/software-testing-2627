@@ -12,6 +12,7 @@ Kiểm:
           có thread group lockout khi lockout_required (trừ smoke/soak nếu scenario tắt lockout).
 Usage: python check_plan.py HW05/perf_plan.json [--jmx-dir HW05/testplans] [--hw-dir HW05] [--no-jmx] [--scenarios smoke,load]
   --no-jmx    : bỏ kiểm .jmx (bước 1–2, khi chưa sinh .jmx) – không báo LỖI "không có .jmx"
+                và không bắt buộc khoá scenarios/listeners/thresholds (bước 1 chưa có)
   --scenarios : phạm vi rút gọn (vd demo chỉ smoke,load): chỉ kiểm listener/scenario chính có trong danh sách,
                 không cảnh báo thiếu scenario ngoài danh sách. Mặc định: đủ load/stress/spike (hành vi cũ)
 """
@@ -65,7 +66,11 @@ def all_requests(plan):
 
 
 def check_plan(plan, hw):
+    # --no-jmx (bước 1): scenarios/listeners/thresholds chỉ điền ở bước 2 → không bắt buộc (F1, E2E lần 3)
+    step2_keys = ("scenarios", "listeners", "thresholds")
     for k in ("meta", "workflow", "data", "assertions", "scenarios", "listeners", "thresholds", "review_log", "assumptions"):
+        if NO_SCEN_WARN and k in step2_keys:
+            continue
         if k not in plan:
             err(f"plan thiếu khoá '{k}'")
     meta = plan.get("meta", {})

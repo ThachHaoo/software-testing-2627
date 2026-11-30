@@ -64,7 +64,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - CSV chính chỉ chứa credential đúng;
   - một luồng nhỏ riêng cố ý nhập sai, dùng tập user riêng (`scope: "lockout"`), assert thông báo khoá;
   - user đăng ký lại ở setUp vì restart backend làm mất dữ liệu.
-- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1 --out <hw-dir>/appendix/ai-outputs <hw-dir>/perf_plan.json <hw-dir>/data/*.csv` (đóng băng plan **và** mọi CSV vừa sinh) → commit → **dừng cho SV duyệt**.
+- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng, kể cả thiếu khoá `scenarios`/`listeners`/`thresholds`) → `freeze.py --step 1 --out <hw-dir>/appendix/ai-outputs <hw-dir>/perf_plan.json <hw-dir>/data/*.csv` (đóng băng plan **và** mọi CSV vừa sinh) → commit → **dừng cho SV duyệt**.
 
 ### 2 – Tham số scenario (AI đề xuất → đóng băng)
 
