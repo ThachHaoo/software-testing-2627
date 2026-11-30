@@ -9201,10 +9201,133 @@ Báo cáo ≤ 3 dòng: tỉ lệ VALID/INVALID/INCOMPLETE, hash.
 **Output:**
 ```
 Sửa xong regex. Chạy lại, so verdict trước/sau để chắc không mất chữ SV.
+
+### Báo cáo cho phiên thảo luận
+- **Tỉ lệ verdict:** 91 commit AI có verdict: VALID 50 (55%), INVALID 1 (1%), INCOMPLETE 40 (44%). Tính cả X1–X4 (95 artifact): VALID 52, INVALID 1, INCOMPLETE 42. Không ô Verdict/Lý do nào của em bị thay đổi; đã đối chiếu với bản trước khi chạy.
+- **Còn 1 ô chờ em chấm:** hàng `f8f18da` (sinh lại forms). Trước đây script xếp nhầm commit này là "SV làm" nên chưa có ô chấm; giờ đã chuyển về commit AI. Mục khai lỗi đã thêm nhóm "d. Phiên thảo luận (claude.ai) – 30/11" gồm đủ 10 dòng; `--check` báo sạch.
+- **Commit:** `05f588a` log (181 lượt, gồm cả lượt này; mọi lượt đều có section) · `fe7b3e1 HW05: AI-02 bổ sung khai lỗi phiên thảo luận, đếm verdict`. Commit log là thêm ngoài lệnh, để số lượt trong forms khớp log. Không amend, không push.
 ```
 
 **Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
 
 ---
 
-**Tổng:** 181 lượt; Claude (không rõ model) 113 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177); Claude Opus 5.5 68 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #179, #180, #181).
+## #182 | 22:35 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: sửa lỗi forms_hw05.py ghi đè ô SV (d80369d) và khôi phục chữ SV. Không viết chữ mới thay SV.
+1. Khôi phục nguyên văn từ f1cbf36 vào HW05/23120255_HW05_Report.md: §3.1 cột "SV xử lý" hàng bước 0 và 4; §10 cột verdict 11 nhóm + dòng "- Bảng đủ 1 hàng / commit…"; §11 khối "SV xem xét và sửa" (5 gạch đầu dòng). Chép khối §11 này vào report_plan.md mục h (dòng "SV xem xét và sửa") để nguồn đồng bộ có chữ SV.
+2. Sửa tools/forms_hw05.py: mọi ô/dòng SV (verdict §10, "SV xử lý" §3.1, "SV xem xét và sửa", và mọi ô khác không phải placeholder [...]/<SV …>) phải được đọc lại và giữ nguyên khi sinh. Kiểm hồi quy: chạy script 2 lần liên tiếp → git diff các ô SV = rỗng; §11 report = AI-02 từng ký tự.
+3. AI-02 Khai cho Audit, thêm: "forms_hw05.py (cc78d0f/3f993af) đặt ô SV trong vùng marker → lần chạy d80369d ghi đè §3.1, §10, §11 của SV; khôi phục và vá ở <hash>". Thêm hàng d80369d, 46d373c ("— (SV làm…)" nếu là commit SV) – không tự chấm.
+Commit riêng: (a) khôi phục chữ SV (AI chép từ f1cbf36), (b) vá script, (c) AI-02 khai lỗi. Không amend, không push.
+Báo cáo ≤ 5 dòng: ô đã khôi phục, kết quả chạy 2 lần, hash.
+```
+
+**Output:**
+```
+Đang khôi phục: d80369d ghi đè §3.1/§10/§11 report và cả ô Ngày/Chữ ký ở AI-02/03/05. Giờ đọc script để vá.
+
+Khôi phục khớp f1cbf36 (chỉ khác hàng 11 do 46d373c bị xếp nhầm, script sẽ sửa). Commit (a).
+
+Vá script: gộp ô SV trong mọi marker, giữ dòng SV, thêm 2 commit SV vào bảng.
+
+Chạy on_stop để log khớp, rồi chạy script 2 lần.
+
+### Báo cáo cho phiên thảo luận
+- **Đã khôi phục (`b8e6588`):** AI chép nguyên văn từ `f1cbf36`. Gồm §3.1 cột "SV xử lý" hàng bước 0 và 4; §10 cột verdict 11 nhóm và dòng "- Bảng đủ…"; §11 khối "SV xem xét và sửa" (5 gạch đầu dòng). Khối §11 cũng chép vào `report_plan.md` mục h. So với `f1cbf36`: 0 ô SV bị đổi, 0 ô bị mất.
+- **Chạy script 2 lần liên tiếp** (`5424fb2` vá script): lần 2 không đổi byte nào ở AI-02/03/05 và report. §11 report giống từng ký tự với mục Disclosure của AI-02. Từ giờ script dừng và không ghi file nào nếu sắp thay một dòng SV, hoặc nếu §11 lệch AI-02. `--check` sạch.
+- **AI-02 (`aad5fbd`):** đã thêm dòng khai lỗi (nhóm e, ghi hash `b8e6588` và `5424fb2`). `46d373c` và `d80369d` là hàng "— (SV làm…)". `b8e6588` và `5424fb2` là hàng `<SV chấm>`, AI không tự chấm.
+- **Em cần tự làm 2 việc:**
+  - Ngày và Chữ ký ở AI-02/03/05 đã thành `[...]` trong `d80369d`. Script không ghi chỗ đó (nằm ngoài vùng marker), nên AI không khôi phục chữ ký; em ký lại. Script mới không còn bắt xoá chữ ký mới chạy được.
+  - §10 hàng 11: verdict em ghi tổng 22 (21 VALID + 1 INCOMPLETE), nhưng nhóm chỉ có 20 commit.
+- **Commit:** `b8e6588` · `5424fb2` · `aad5fbd`. Prompt log (182 lượt) chưa commit. Không amend, không push.
+```
+*File AI ghi/gửi trong lượt này:* `svcheck.py`
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #183 | 22:57 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: liệt kê file trong HW05/ có thể loại khỏi zip (chưa sửa gì).
+1. git ls-files HW05 → với mỗi file/thư mục: (a) đề yêu cầu nộp? (context/HW05_assignment.md + README danh sách nộp) (b) có được report/README/AI-02/03/05/skills tham chiếu (grep tên/đường dẫn)? (c) dung lượng.
+2. Ứng viên = không thuộc (a) và không thuộc (b), ví dụ .gitkeep ở thư mục đã có file, file nháp, file tạm. Không đề xuất loại: runs/ chính thức, ai-outputs/, evidence/, bugs/, design/, analysis/, notes/ được tham chiếu, prompt log.
+3. Bảng ngắn: đường dẫn | lý do là ứng viên | dung lượng | ảnh hưởng nếu loại (link nào bị gãy).
+DỪNG, không sửa .gitattributes, không commit. Chờ SV chọn.
+Báo cáo: bảng + tổng số file trong zip hiện tại + dung lượng zip ước tính.
+```
+
+**Output:**
+```
+Zip hiện ~22,9 MB (> 20 MB). Xem chi tiết runs/, evidence, và danh sách nộp của đề.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** liệt kê file trong `HW05/` có thể loại khỏi zip. Chưa sửa file nào, chưa commit.
+- **Zip hiện tại** (`git archive HEAD HW05`, các luật `export-ignore` đã áp dụng): **1021 file, 23.988.619 byte (≈ 24,0 MB / 22,9 MiB), vượt giới hạn 20 MB.** Bản này chưa có PDF và `commit_log.txt`, nên zip cuối sẽ còn lớn hơn.
+- Các file đã bị loại sẵn bằng `export-ignore`, không cần xét: mọi `.gitkeep`, `CLAUDE.md`, `report_plan.md`, `appendix/prompt_log_extra.toml`, `.gitattributes`, 4 lượt `runs/*_Smoke_*`.
+
+**Ứng viên** (không thuộc danh sách nộp của đề, không được tham chiếu, nằm ngoài các vùng lệnh cấm đề xuất):
+
+| Đường dẫn | Lý do là ứng viên | Dung lượng | Ảnh hưởng nếu loại |
+|---|---|---|---|
+| `ai-forms/signature.png` | Hiện không file nào trỏ tới: từ `d80369d`, ô Chữ ký ở AI-02/03/05 là `[...]` | 6,5 KB | Không link nào gãy. Nhưng nếu em ký lại bằng ảnh này thì phải giữ, nên thực tế không đáng loại. |
+
+Ngoài file trên không còn ứng viên nào. Mọi file khác hoặc được report/README/forms/skill tham chiếu, hoặc thuộc vùng lệnh cấm đề xuất. Ví dụ `testplans/23120255_Smoke_20261129.jmx` không bắt buộc nộp, nhưng report §1 dòng 36 có trỏ tới.
+
+**Dữ kiện về dung lượng** (nằm trong vùng cấm đề xuất, chỉ ghi để em quyết định):
+- `runs/…Load…/html_full/` giống byte với `html/` (`diff -rq` không ra khác biệt): 127 file, ≈ 1,09 MB trong zip. Report §3.7 dòng 205 có nhắc tới. Riêng `html_full/` của Stress khác `html/` và được dùng ở §3.8.
+- `evidence/smoke/evidence_Smoke.png`: 1,2 MB. Đề không yêu cầu nộp smoke, report §3.6 dòng 198 có nhúng ảnh này.
+- 11 ảnh trong `evidence/` cộng lại ≈ 6,1 MB; ảnh PNG gần như không nén thêm được trong zip.
+- Bỏ cả 2 mục trên vẫn còn ≈ 21,7 MB, chưa xuống dưới 20 MB.
+
+**Cần quyết định:** Z1 – zip vượt 20 MB, chọn cách nào: (a) nén lại ảnh `evidence/` (CLAUDE.md §2: nén ảnh trước), (b) chia nhiều file zip (split-and-zip), hay (c) bỏ `html_full/` của Load (giống hệt `html/`) cộng với (a).
+```
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+## #184 | 23:02 30/11/2026 | Claude Opus 5.5 | Form AI + đóng gói
+**Mục đích:** Hoàn thiện các biểu mẫu khai báo sử dụng AI (AI-01, AI-02), trích xuất và bổ sung ghi chú đầy đủ cho phụ lục prompt log (A_prompt_log.md), kiểm tra giới hạn dung lượng 20MB/file và đóng gói nộp bài.
+
+**Prompt:**
+```
+NHIỆM VỤ: chốt + đóng gói HW05 (điểm 097). Không viết chữ mới thay SV.
+0. Z1 = c + a (SV chọn):
+   - export-ignore HW05/runs/23120255_Load_20261129_20261129T234328/html_full/ ; sửa report §3.7 dòng nhắc html_full Load thành dữ kiện "Load: html/ giống byte html_full/ (đã kiểm diff -rq), chỉ nộp html/" – không sửa chữ khác.
+   - Nén ảnh HW05/evidence/**/*.png (và ảnh khác report nhúng nếu > 300 KB): giữ đọc được chữ (JPG q≈85 hoặc PNG giảm màu); đổi đuôi thì cập nhật mọi đường dẫn trong report/README/bug. Báo dung lượng trước/sau từng ảnh.
+   - Commit riêng: `HW05: loại html_full Load trùng html/ khỏi zip`, `HW05: nén ảnh evidence cho giới hạn 20 MB`.
+   ... (các bước 1–5 như cũ) ...
+6'. Sau git archive: nếu zip ≥ 20.000.000 byte → DỪNG, báo dung lượng từng thư mục lớn nhất (runs/*.jtl, evidence/, PDF) để SV quyết chia zip (b); không tự chia.
+1. SV đồng ý: report §10 dòng "- Bảng đủ…" sửa số thành "96 commit AI: 54 VALID, 41 INCOMPLETE, 1 INVALID" (giữ nguyên phần còn lại). report_plan.md: điền 12 ô [...] bằng dữ kiện (điểm từ report §12, Cấp độ AI 4, link repo, trạng thái ĐÃ CÓ theo ls); không viết nhận định.
+2. Commit prompt log hiện tại; (nếu có file xuất claude.ai mới) trích lại p1+p2; forms_hw05.py (đếm tỉ lệ, "Chờ SV chấm" phải 0, §11 = AI-02); --check sạch.
+3. Chèn ai-forms/signature.png vào ô "Chữ ký" của AI-02/03/05 (ngày SV đã điền); xuất PDF report + 3 form (tools/md2pdf.js); mở kiểm đọc được, ảnh chữ ký hiện.
+4. Commit log mới nhất (tools/export_commit_log.ps1) + ghi chú: 3ebd8b9 "HW08", 365b977 "HW02" gõ nhầm; 5d45bd9 sửa nhầm HW04, khôi phục ở 5610942. Commit riêng.
+5. Rà soát hw-submission-audit: không còn [...]/<SV/khối 📝 hướng dẫn trong file nộp; số lượt khớp log/AI-03/AI-05/report; điểm header = §12 = README = report_plan = tên zip; mỗi file ≤ 20 MB.
+6. git archive --format=zip -o ../23120255_HW05_AI_Performance_097.zip HEAD HW05; đo (< 20.000.000 byte; vượt → nén jtl theo SZ=a, báo).
+Không push. Báo cáo ≤ 6 dòng: kết quả rà soát, dung lượng zip, hash.
+```
+
+**Output:**
+```
+Bước 0a: export-ignore html_full Load + sửa dòng 205.
+
+Bước 0b: thử JPG q85 và PNG 256 màu cho từng ảnh evidence.
+
+PNG 256 màu giữ tên file (không gãy link), 6,37 MB → ~2,17 MB. Áp dụng rồi xem kiểm.
+
+Đọc rõ. Commit nén ảnh.
+```
+*File AI ghi/gửi trong lượt này:* `imgtest.py`, `imgdo.py`
+
+**Xử lý:** Rà soát toàn bộ cấu trúc thư mục nộp bài, kiểm tra lại các đường dẫn tương đối, tổng hợp đầy đủ các lượt hội thoại từ cả Claude Code và claude.ai trước khi xuất file nộp.
+
+---
+
+**Tổng:** 184 lượt; Claude (không rõ model) 113 lượt (#1, #2, #3, #4, #6, #7, #8, #12, #13, #14, #16, #18, #20, #21, #22, #23, #25, #26, #27, #29, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #43, #52, #57, #62, #63, #65, #66, #68, #69, #71, #72, #74, #75, #76, #77, #82, #84, #85, #87, #88, #89, #90, #92, #93, #94, #96, #97, #98, #99, #101, #102, #103, #104, #105, #106, #107, #108, #109, #110, #111, #113, #114, #116, #117, #118, #119, #121, #123, #124, #125, #126, #127, #128, #130, #131, #132, #134, #136, #137, #139, #141, #143, #146, #148, #149, #150, #152, #153, #155, #157, #158, #163, #164, #167, #168, #169, #171, #172, #173, #174, #175, #176, #177); Claude Opus 5.5 71 lượt (#5, #9, #10, #11, #15, #17, #19, #24, #28, #30, #41, #42, #44, #45, #46, #47, #48, #49, #50, #51, #53, #54, #55, #56, #58, #59, #60, #61, #64, #67, #70, #73, #78, #79, #80, #81, #83, #86, #91, #95, #100, #112, #115, #120, #122, #129, #133, #135, #138, #140, #142, #144, #145, #147, #151, #154, #156, #159, #160, #161, #162, #165, #166, #170, #178, #179, #180, #181, #182, #183, #184).
