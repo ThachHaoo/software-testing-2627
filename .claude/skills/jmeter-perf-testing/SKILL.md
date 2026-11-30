@@ -165,6 +165,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 - `render_md.py <report.md> <key> <file> [--section …] [--table]`: chèn bảng stats_truth, `RUN.md` và timeline vào report, chỉ thay phần giữa `<!-- BEGIN:key -->` và `<!-- END:key -->`.
   - Bảng số liệu theo label: `--table` (lấy bảng đầu tiên của `stats_truth.md`). Chèn cả file sẽ kéo theo các mục `## Timeline`/`## Đối chiếu` và lệch cấp tiêu đề của report.
+  - Chèn cả `RUN.md`: render_md bỏ BOM và hạ cấp tiêu đề của phần chèn xuống dưới tiêu đề đứng trước marker (`# RUN – …` dưới `## …` → `### RUN – …`). Giữ nguyên cấp: `--keep-headings`.
   - Timeline: `--section "## Timeline theo phút"`; tài nguyên: ``--section "## Tài nguyên theo role (`monitor.csv`)"`` (cần `--monitor` ở bước 7).
 - render_md **không tự thêm marker**: trước khi render, thêm vào report một cặp marker cho mỗi key. Quy ước key `<scenario>_run` (RUN.md), `<scenario>_stats` (`--table`), `<scenario>_timeline`, `<scenario>_monitor`; stress bậc thang thêm `<scenario>_windows` (`--section "## Theo cửa sổ …"`). Ví dụ:
 
