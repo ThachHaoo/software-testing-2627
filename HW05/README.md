@@ -8,13 +8,13 @@ Báo cáo chính: `23120255_HW05_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-for
 
 | No. | Tiêu chí (đề §15) | Điểm | Tự đánh giá |
 |---|---|---|---|
-| 1 | Task 1 – Load testing | 30 | `<SV>` |
-| 2 | Task 1 – Stress testing | 20 | `<SV>` |
-| 3 | Task 1 – Spike testing | 20 | `<SV>` |
-| 4 | Task 2 – AI analysis + misinterpretation hunt | 10 | `<SV>` |
-| 5 | Task 3 – Continuous Performance Testing proposal | 10 | `<SV>` |
-| 6 | Agent Skills | 10 | `<SV>` |
-| | Tổng | 100 | `<SV>` |
+| 1 | Task 1 – Load testing | 30 | 28 |
+| 2 | Task 1 – Stress testing | 20 | 19 |
+| 3 | Task 1 – Spike testing | 20 | 20 |
+| 4 | Task 2 – AI analysis + misinterpretation hunt | 10 | 10 |
+| 5 | Task 3 – Continuous Performance Testing proposal | 10 | 10 |
+| 6 | Agent Skills | 10 | 10 |
+| | Tổng | 100 | **97** |
 
 Lý do từng dòng: report §12.
 
