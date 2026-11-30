@@ -64,7 +64,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - CSV chính chỉ chứa credential đúng;
   - một luồng nhỏ riêng cố ý nhập sai, dùng tập user riêng (`scope: "lockout"`), assert thông báo khoá;
   - user đăng ký lại ở setUp vì restart backend làm mất dữ liệu.
-- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1 <hw-dir>/perf_plan.json <hw-dir>/data/*.csv` (đóng băng plan **và** mọi CSV vừa sinh) → commit → **dừng cho SV duyệt**.
+- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1 --out <hw-dir>/appendix/ai-outputs <hw-dir>/perf_plan.json <hw-dir>/data/*.csv` (đóng băng plan **và** mọi CSV vừa sinh) → commit → **dừng cho SV duyệt**.
 
 ### 2 – Tham số scenario (AI đề xuất → đóng băng)
 
@@ -73,7 +73,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - Báo cụ thể think time, ramp-up và số thread của từng scenario.
 - Listener của 3 plan chính không trùng loại. Soak không gắn listener.
 - Stress dạng bậc thang và spike dựng bằng nhiều Thread Group lõi (`delay_s`, `duration_s`), không cần plugin. Xem `references/jmeter-practices.md`.
-- `freeze.py --step 2 <hw-dir>/perf_plan.json` (chỉ plan) → commit → dừng.
+- `freeze.py --step 2 --out <hw-dir>/appendix/ai-outputs <hw-dir>/perf_plan.json` (chỉ plan) → commit → dừng.
 
 ### 3 – Sinh + kiểm (AI)
 
@@ -154,12 +154,12 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - **Stress bậc thang:** phân tích theo cửa sổ thời gian của từng bậc (vd 6 cửa sổ 120 s: 0–120, 120–240, …, 600–720 s tính từ lúc Thread Group chính bắt đầu), không đọc số gộp cả lượt và không tách theo từng Thread Group. Lệnh: thêm `--window-s 120 --windows 6` vào `jtl_stats.py`.
 - **Bài học (HW05, Stress chính thức):** jtl > 20000 mẫu thì p50–p99 của HTML report lệch (JMeter chỉ tính percentile trên 20000 mẫu cuối, `jmeter.reportgenerator.statistic_window`). Số đúng lấy từ `stats_truth`; `jtl_stats.py` tự ghi chú khi gặp trường hợp này. Từ nay `run_scenario.ps1` truyền `-Jjmeter.reportgenerator.statistic_window=-1` (dùng mọi mẫu). Lượt cũ thì sinh thêm `html_full/` từ jtl gốc (`java -jar ApacheJMeter.jar -g <jtl> -o html_full -Jjmeter.reportgenerator.statistic_window=-1`), giữ report gốc, rồi `--compare html_full/statistics.json` phải lệch 0%.
 - **Lượt chạy qua nửa đêm:** ngày trong tên plan phải trùng ngày bắt đầu JMeter ghi trong `RUN.md`. Lượt chính thức nên bắt đầu trước 23:45.
-- `freeze.py --step 7` → commit → **dừng**. SV tự đối chiếu và viết chỗ AI đọc sai kèm giá trị đúng từ jtl. AI không chỉ ra chỗ sai của chính mình.
+- `freeze.py --step 7 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_analysis_<scenario>.md` → commit → **dừng**. SV tự đối chiếu và viết chỗ AI đọc sai kèm giá trị đúng từ jtl. AI không chỉ ra chỗ sai của chính mình.
 
 ### 8 – AI đề xuất tối ưu (AI → đóng băng → SV phân loại)
 
 - AI đề xuất tối ưu (index, WAL, pool, cache…), mỗi đề xuất trỏ tới file:dòng trong SUT, vào `analysis/ai_optimizations.md`.
-- `freeze.py --step 8` → commit → **dừng**. SV phân loại khả thi hay bịa, kèm lý do.
+- `freeze.py --step 8 --out <hw-dir>/appendix/ai-outputs <hw-dir>/analysis/ai_optimizations.md` → commit → **dừng**. SV phân loại khả thi hay bịa, kèm lý do.
 
 ### 9 – Render (AI)
 
@@ -179,7 +179,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 
 ## Chế độ demo – quay video skill hoặc chạy thử
 
-Hai kiểu. Cả hai làm trong thư mục chưa track (`D=<hw-dir>_demo` hoặc `<hw-dir>/_demo`, thêm vào `.git/info/exclude`, không sửa `.gitignore`), **không commit** (luật "mỗi bước một commit" không áp dụng), không chạm `perf_plan.json`, `testplans/`, `runs/` chính thức. Xong thì xoá thư mục đó và gỡ dòng exclude.
+Hai kiểu. Cả hai làm trong thư mục chưa track (`D=<hw-dir>_demo` hoặc `<hw-dir>/_demo`, thêm vào `.git/info/exclude`, không sửa `.gitignore`), **không commit** (luật "mỗi bước một commit" không áp dụng), không chạm `perf_plan.json`, `testplans/`, `runs/` chính thức. Xong thì xoá thư mục đó và gỡ dòng exclude, trừ khi lệnh giao yêu cầu giữ lại (vd để đối chiếu).
 
 **Lệnh giao demo phải ghi rõ nhóm endpoint bằng tên** (vd "auth: register/login/users-me", "read: products/categories", "transactional: cart/checkout/orders"), kèm scenario và tham số tải. Lệnh chỉ ghi mã (vd `DEMO=a`) mà skill/bài không định nghĩa thì **dừng, hỏi lại**, không tự đoán.
 
@@ -198,6 +198,7 @@ python $S/jtl_stats.py $D/runs/<run>/23120255_Smoke_20261123.jtl --md $D/runs/<r
 ### Kiểu B – E2E đủ bước 0 → 9 (plan tự viết theo nhóm endpoint của lệnh)
 
 - `<hw-dir>` = `$D`; mọi đường dẫn trong bảng đầu skill tính từ `$D` (vd `$D/notes/sut_recon.md`, `$D/appendix/ai-outputs/step1/`).
+- `meta.hw` = tên thư mục demo (vd `HW05_demo`); report bước 9 là `$D/<MSSV>_<meta.hw>_Report.md` (vd `23120255_HW05_demo_Report.md`), AI tạo khung có marker.
 - Bước của SV (5, phân loại ở 7–8): in "bỏ qua (demo)", không điền thay.
 - Phạm vi rút gọn (vd chỉ smoke + load): `check_plan.py --scenarios smoke,load`; bước 6 AI chạy lượt nhỏ **không** `-Official`.
 - Ghi mọi chỗ thiếu chỉ dẫn / lỗi script / phải đoán vào `$D/E2E_ISSUES.md` (bước, triệu chứng, file:dòng skill, cách vượt qua).
