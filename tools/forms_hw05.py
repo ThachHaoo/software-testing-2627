@@ -489,6 +489,7 @@ def khai_lines():
 SCRIPT_30_11 = [
     "`tools/forms_hw05.py` (`cc78d0f`/`3f993af`) đặt ô SV trong vùng marker → lần chạy `d80369d` ghi đè §3.1, §10, §11 của SV; "
     "khôi phục ở `b8e6588` và vá ở `5424fb2`.",
+    "`6226c06` (ngoài lệnh): vá forms_hw05.py xếp nhầm `a8c0951` là commit SV.",
 ]
 
 
