@@ -10,7 +10,10 @@ Kiểm:
           HTTP sampler nào cũng có assertion con; CSV Data Set trỏ file tồn tại (đường dẫn tương đối theo thư mục .jmx);
           listener trong jmx khớp listeners.<scenario>; 3 plan chính listener (guiclass) không trùng nhau;
           có thread group lockout khi lockout_required (trừ smoke/soak nếu scenario tắt lockout).
-Usage: python check_plan.py HW05/perf_plan.json [--jmx-dir HW05/testplans] [--hw-dir HW05]
+Usage: python check_plan.py HW05/perf_plan.json [--jmx-dir HW05/testplans] [--hw-dir HW05] [--no-jmx] [--scenarios smoke,load]
+  --no-jmx    : bỏ kiểm .jmx (bước 1–2, khi chưa sinh .jmx) – không báo LỖI "không có .jmx"
+  --scenarios : phạm vi rút gọn (vd demo chỉ smoke,load): chỉ kiểm listener/scenario chính có trong danh sách,
+                không cảnh báo thiếu scenario ngoài danh sách. Mặc định: đủ load/stress/spike (hành vi cũ)
 """
 import argparse
 import csv
@@ -28,6 +31,8 @@ for _s in (sys.stdout, sys.stderr):
 
 TYPES = {"smoke": "Smoke", "load": "Load", "stress": "Stress", "soak": "Soak", "spike": "Spike"}
 MAIN = ("load", "stress", "spike")
+SCOPE = None          # --scenarios: tập scenario trong phạm vi (None = mặc định)
+NO_SCEN_WARN = False  # --no-jmx: bước 1 chưa có scenario → không cảnh báo thiếu
 GUI = {"summary": "SummaryReport", "aggregate": "StatVisualizer", "view_results_tree": "ViewResultsFullVisualizer",
        "response_time_graph": "RespTimeGraphVisualizer", "table": "TableVisualizer"}
 ASSERT_TAGS = {"ResponseAssertion", "JSONPathAssertion", "DurationAssertion", "SizeAssertion", "JSR223Assertion"}
@@ -90,8 +95,11 @@ def check_plan(plan, hw):
     lst = plan.get("listeners", {})
     seen = {}
     for sc in MAIN:
+        if SCOPE is not None and sc not in SCOPE:
+            continue
         if sc not in plan.get("scenarios", {}):
-            warn(f"chưa có scenario {sc}")
+            if not NO_SCEN_WARN:
+                warn(f"chưa có scenario {sc}")
             continue
         types = [x["type"] for x in lst.get(sc, [])]
         if not types:
@@ -205,11 +213,17 @@ def main():
     ap.add_argument("plan", type=Path)
     ap.add_argument("--jmx-dir", type=Path)
     ap.add_argument("--hw-dir", type=Path)
+    ap.add_argument("--no-jmx", action="store_true", help="bỏ kiểm .jmx (bước 1–2)")
+    ap.add_argument("--scenarios", help="phạm vi rút gọn, vd smoke,load")
     a = ap.parse_args()
+    global SCOPE, NO_SCEN_WARN
+    if a.scenarios:
+        SCOPE = {x.strip() for x in a.scenarios.split(",") if x.strip()}
+    NO_SCEN_WARN = a.no_jmx
     plan = json.loads(a.plan.read_text(encoding="utf-8"))
     hw = a.hw_dir or a.plan.parent
     check_plan(plan, hw)
-    if not errors or a.jmx_dir:
+    if not a.no_jmx and (not errors or a.jmx_dir):
         check_jmx(plan, a.jmx_dir or hw / plan["meta"].get("plan_dir", "testplans"))
     for w in warns:
         print(f"CẢNH BÁO: {w}")

@@ -61,7 +61,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - CSV chính chỉ chứa credential đúng;
   - một luồng nhỏ riêng cố ý nhập sai, dùng tập user riêng (`scope: "lockout"`), assert thông báo khoá;
   - user đăng ký lại ở setUp vì restart backend làm mất dữ liệu.
-- `gen_csv.py` → `check_plan.py` (bỏ qua lỗi "không có .jmx") → `freeze.py --step 1` → commit → **dừng cho SV duyệt**.
+- `gen_csv.py` → `check_plan.py --no-jmx` (chưa có .jmx/scenario nên không báo lỗi/cảnh báo về chúng) → `freeze.py --step 1` → commit → **dừng cho SV duyệt**.
 
 ### 2 – Tham số scenario (AI đề xuất → đóng băng)
 
@@ -74,7 +74,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 ### 3 – Sinh + kiểm (AI)
 
 - `gen_jmx.py --date <YYYYMMDD>` sinh `.jmx`.
-- `check_plan.py` phải 0 lỗi. Các mục được kiểm:
+- `check_plan.py` phải 0 lỗi (phạm vi rút gọn, vd chỉ smoke + load: thêm `--scenarios smoke,load` để không cảnh báo thiếu stress/spike). Các mục được kiểm:
   - sampler nào cũng có assertion;
   - CSV tồn tại;
   - tên đúng mẫu;
