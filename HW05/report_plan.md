@@ -190,7 +190,10 @@ Bản clone nằm ở `_refs/perf-skills` (đưa vào `.git/info/exclude`, khôn
   - `context/HW05_assignment.md`;
   - thay đổi cấu hình prompt log.
 - AI tạo bản đầu: Agent Skill `jmeter-perf-testing` v1 (SKILL.md, schema, practices, 7 script, example) + bản vá `76abedc`.
-- Dự kiến AI tạo bản đầu: 3 test plan (+ smoke, soak), CSV dữ liệu, phân tích jtl (Task 2).
+- AI tạo bản đầu (skill bước 1–3, 7–8; bản đóng băng ở `HW05/appendix/ai-outputs/`, commit `88c7cf9`, `fa7cee5`, `25c7029`, `5c55523`, `d365afb`):
+  - `HW05/perf_plan.json` và 3 CSV `HW05/data/{users,lockout_users,orders}.csv`;
+  - 6 test plan sinh từ `perf_plan.json` (`gen_jmx.py`): `23120255_{Smoke,Load,Stress}_20261129.jmx`, `23120255_{Soak,Spike}_20261130.jmx`, `23120255_Stress_20261130.jmx` (Stress mở rộng);
+  - phân tích jtl `HW05/analysis/07_ai_analysis.md`, đề xuất tối ưu `HW05/analysis/08_ai_optimizations.md` (Task 2).
 - AI nháp (📝 AI nháp – SV duyệt, 30/11): report §1.1 cột "Lý do" (4 dòng) và §2.1 câu "Giới hạn"; chỉ dùng dữ kiện từ đề §5, `notes/sut_recon.md`, `analysis/07_ai_analysis.md` §6.
 - AI nháp (📝 AI nháp – SV duyệt, 30/11): report §7 "Quy trình skill thực hiện" và "Giới hạn"; chỉ dùng dữ kiện từ `.claude/skills/jmeter-perf-testing/SKILL.md` và `notes/skill_e2e_issues*.md`.
 - AI nháp (📝 AI nháp – SV duyệt, 30/11): report §8 Kết luận (7 gạch đầu dòng, trừ dòng 🔒 nhận định dùng AI); chỉ dùng dữ kiện từ report §1–§7 và `runs/*/stats_truth.md`, không thêm số mới.
