@@ -170,7 +170,7 @@ Thứ tự: **smoke → load → stress → soak → spike**.
     - `run_scenario.ps1`: `statistic_window=-1` (`048b596`), console trực tiếp (`c660723`);
     - gen_jmx/check_plan: scenario bổ sung (`7493c15`), thứ tự assertion (`91a8b44`).
   - **CC tự dừng backend** do lượt thử console khởi động (lúc dọn thư mục thử), trước lượt Soak. Lượt Soak tự restart backend.
-- Lỗi do AI, phát hiện sau: `[...]`
+- Lỗi do AI, phát hiện sau: AI-02 mục Khai cho Audit nhóm d (phiên thảo luận claude.ai 30/11, 10 dữ kiện) và nhóm e (script biểu mẫu `tools/forms_hw05.py`, `d80369d`); lỗi từng commit: AI-02 mục 3.1 cột Lý do và Bản sửa sau đó.
 
 ## g2. Nguồn tham khảo bên ngoài
 
