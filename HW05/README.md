@@ -2,7 +2,7 @@
 
 Lê Tấn Hiệp – 23120255 – Software Testing 23_3. Repo: https://github.com/ThachHaoo/software-testing-2627 (thư mục `HW05/`).
 
-Báo cáo chính: `23120255_HW05_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-forms/`.
+Báo cáo chính: `23120255_HW05_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-forms/`. Agent Skill nộp bài: `skills/jmeter-perf-testing/` (bản chép `.claude/skills/jmeter-perf-testing/` tại commit `1252fa9`).
 
 ## Bảng tự chấm
 
@@ -68,7 +68,7 @@ HW05/
 ├── analysis/                        Task 2 (07, 08, task2_review_sv.md), Task 3 (task3_cpt_sv.md)
 ├── bugs/                            BUG-104.md, BUG-105.md, ảnh trang Issues
 ├── notes/                           sut_recon.md, skill_e2e_issues*.md
-├── skills/                          bản chép Agent Skill + VideoLinks.md
+├── skills/                          jmeter-perf-testing/ (snapshot skill @ 1252fa9), README.md, VideoLinks.md
 ├── ai-forms/                        AI-02, AI-03, AI-05 (.md + .pdf)
 └── appendix/                        A_prompt_log.md, prompt_log_notes.toml, ai-outputs/ (bản AI đóng băng)
 ```
