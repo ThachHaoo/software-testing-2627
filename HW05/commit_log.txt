@@ -2085,3 +2085,27 @@ M	HW05/ai-forms/AI-02_Audit_Report_23120255.pdf
 M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.pdf
 M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
 
+ab316f5 | 23:28 30/11/2026 | TonKnight | HW05: commit log cuối (git log -- HW05, UTF-8, ghi chú tiền tố gõ nhầm)
+M	HW05/commit_log.txt
+
+d17ab68 | 23:33 30/11/2026 | TonKnight | HW05: report §10 số verdict 11 nhóm + dòng 'Bảng đủ' theo AI-02 (110 commit AI: 65/44/1), SV đồng ý
+M	HW05/23120255_HW05_Report.md
+
+3573fd9 | 23:37 30/11/2026 | TonKnight | HW05: SV cập nhật AI Audit Report của report
+M	HW05/23120255_HW05_Report.md
+
+2e8970d | 23:38 30/11/2026 | TonKnight | HW05: prompt log trích lại (gồm lượt đóng gói)
+M	HW05/appendix/A_prompt_log.md
+
+c6be166 | 23:39 30/11/2026 | TonKnight | HW05: forms sinh lại, số lượt 207 ở AI-03/AI-05/report
+M	HW05/23120255_HW05_Report.md
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md
+
+65362a4 | 23:39 30/11/2026 | TonKnight | HW05: xuất lại PDF report + AI-02/03/05
+M	HW05/23120255_HW05_Report.pdf
+M	HW05/ai-forms/AI-02_Audit_Report_23120255.pdf
+M	HW05/ai-forms/AI-03_Disclosure_Form_23120255.pdf
+M	HW05/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
+
