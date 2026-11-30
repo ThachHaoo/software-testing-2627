@@ -5,7 +5,7 @@
 # Bảng Kiểm Quyền Riêng tư & Sử dụng AI Có Trách nhiệm
 
 **Bài tập:** HW05-AI – Performance Testing on EShop
-**Công cụ AI:** Claude (Anthropic) qua Claude Code và claude.ai — số lượt theo model: [...] (khớp AI-03 mục 1 sau khi chốt log)
+**Công cụ AI:** Claude (Anthropic) qua Claude Code và claude.ai — Claude (không rõ model) 113 lượt; Claude Opus 5.5 66 lượt (tổng 179 lượt theo dòng Tổng của `appendix/A_prompt_log.md`; claude.ai 109 lượt, Claude Code 70 lượt, trong đó 4 lượt Claude Code không ghi model); khớp AI-03 mục 1
 
 *Chỉ tick mục có bằng chứng trong repo (ghi ở cuối dòng). Mục cam kết cá nhân để trống "(em tự xác nhận)".*
 
@@ -21,7 +21,7 @@
 - [ ] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân. (em tự xác nhận)
 - [ ] Không paste nguyên si tài liệu có bản quyền lên AI. (em tự xác nhận)
 - [ ] Không paste code công ty / code open-source giới hạn license. (em tự xác nhận) — *ghi chú: nguồn MIT `QAInsights/perf-skills` chỉ diễn đạt lại ý, kèm thông báo MIT (report_plan mục g2)*
-- [x] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md` (trích tự động, giờ Asia/Saigon; số lượt chốt sau: [...])*
+- [x] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md` (179 lượt, trích tự động, giờ Asia/Saigon; claude.ai p1 + p2 từ bản xuất dữ liệu)*
 
 ## 3. Trước khi nộp bài
 
