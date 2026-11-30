@@ -4,3 +4,4 @@ appendix/prompt_log_extra.toml export-ignore
 **/.gitkeep export-ignore
 .gitattributes export-ignore
 runs/*_Smoke_* export-ignore
+runs/23120255_Load_20261129_20261129T234328/html_full/** export-ignore
