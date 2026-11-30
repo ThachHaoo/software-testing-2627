@@ -29,6 +29,7 @@
 - Tổng 204 lượt theo dòng "Tổng" của `appendix/A_prompt_log.md` (claude.ai 128, Claude Code 76).
 - Kênh: Claude Code (khảo sát SUT, chạy skill/script, sửa file, commit) và claude.ai (phiên thảo luận "Homework Testing Software": lập kế hoạch, soạn lệnh, review).
 - Cách tạo prompt log: hook Stop (`tools/hooks/on_stop.py`) chép transcript vào `.transcripts/` (không nộp) và chạy `tools/extract_prompt_log.py` (chép nguyên văn, lọc khối hệ thống, giờ Asia/Saigon, model từng lượt); phiên claude.ai đọc từ bản xuất dữ liệu.
+- **Mốc chốt log claude.ai:** Dữ liệu hội thoại `claude.ai` trong `appendix/A_prompt_log.md` được tính đến lần xuất dữ liệu cuối cùng với lượt cuối của `p2` tại mốc **23:06:45 ngày 30/11/2026**; các lượt trao đổi phát sinh sau thời điểm này (phục vụ bước đóng gói và nộp bài) không nằm trong tệp log trích xuất.
 
 ### 2. Giai đoạn nào của bài tập có dùng AI:
 
