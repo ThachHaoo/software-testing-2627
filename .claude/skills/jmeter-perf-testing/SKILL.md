@@ -126,6 +126,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
 - Mỗi lượt nằm trong `runs/<plan>_<yyyyMMddTHHmmss>/`; script tự làm:
   - restart backend;
   - lấy mẫu mỗi 1 s theo PID backend + PID JMeter (CPU% cả máy, WorkingSet, PrivateBytes, RAM trống) → `monitor.csv`;
+    - chu kỳ thực tế ≈ 1,26 s/mẫu vì thời gian đọc counter cộng thêm vào 1 s chờ (E2E lần 3, F3: Load 136 s → 108 mẫu). Khi đọc hay ghi report, tính theo cột thời gian của từng mẫu, không lấy số mẫu × 1 s;
   - `java -jar ApacheJMeter.jar -n -t -l -e -o`;
   - ghi `RUN.md`.
 - **Điều kiện RAM trước Stress/Spike:** RAM trống ≥ 4000 MB (đóng trình duyệt và ứng dụng nền). `run_scenario.ps1` tự dừng nếu thiếu (`-MinFreeMB`, bỏ qua bằng `-IgnoreRam`), ghi kết quả vào dòng "Điều kiện RAM" của `RUN.md`. Sau lượt: xem cột `avail_mb` trong `monitor.csv`.
@@ -135,6 +136,7 @@ Mỗi lần gọi skill **chỉ làm một bước rồi dừng** để người
   - **Không** dùng pipe/Tee-Object: gây treo handle và ghi UTF-16 (`76abedc`).
   - Các dòng `WARN StatusConsoleListener` và `sun.misc.Unsafe` là cảnh báo bình thường của JMeter 5.6.3 trên Java 25.
   - Soak không được script kiểm RAM; kiểm tay trước khi chạy.
+  - Gọi `run_scenario.ps1` từ Git Bash: dòng tiếng Việt của script (vd `Xong: … dòng jtl`) có thể in lỗi mã hoá (E2E lần 3, F4); RUN.md, jtl không bị ảnh hưởng. Muốn console đúng thì chạy trong PowerShell hoặc đặt UTF-8 trước khi gọi (`chcp.com 65001`, hoặc `[Console]::OutputEncoding = [Text.Encoding]::UTF8`). Quay video dùng PowerShell.
 - **Scenario bổ sung (bài học HW05, Stress mở rộng):**
   - Lượt mở rộng không thay lượt chính thì thêm khoá riêng (vd `stress_ext`) có `"type": "Stress"` và `listeners.stress_ext`, rồi ghi `review_log` và assumption.
   - Sinh riêng bằng `gen_jmx.py --scenario stress_ext --date <ngày chạy>`.
