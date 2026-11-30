@@ -193,4 +193,5 @@ Bản clone nằm ở `_refs/perf-skills` (đưa vào `.git/info/exclude`, khôn
 - Dự kiến AI tạo bản đầu: 3 test plan (+ smoke, soak), CSV dữ liệu, phân tích jtl (Task 2).
 - AI nháp (📝 AI nháp – SV duyệt, 30/11): report §1.1 cột "Lý do" (4 dòng) và §2.1 câu "Giới hạn"; chỉ dùng dữ kiện từ đề §5, `notes/sut_recon.md`, `analysis/07_ai_analysis.md` §6.
 - AI nháp (📝 AI nháp – SV duyệt, 30/11): report §7 "Quy trình skill thực hiện" và "Giới hạn"; chỉ dùng dữ kiện từ `.claude/skills/jmeter-perf-testing/SKILL.md` và `notes/skill_e2e_issues*.md`.
+- AI nháp (📝 AI nháp – SV duyệt, 30/11): report §8 Kết luận (7 gạch đầu dòng, trừ dòng 🔒 nhận định dùng AI); chỉ dùng dữ kiện từ report §1–§7 và `runs/*/stats_truth.md`, không thêm số mới.
 - SV xem xét và sửa: `[...]`
