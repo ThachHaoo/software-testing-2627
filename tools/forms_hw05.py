@@ -166,7 +166,8 @@ AI = {
     "ca851a0": ("L", "Trích lại prompt log theo notes SV (0 khoá không khớp)", "`HW05/appendix/A_prompt_log.md`"),
     "05f588a": ("L", "Trích lại prompt log (181 lượt, gồm lượt đang chạy) để forms khớp log", "`HW05/appendix/A_prompt_log.md`"),
     "fe7b3e1": ("L", "AI-02 Khai cho Audit thêm nhóm lỗi phiên thảo luận 30/11 (10 dữ kiện), đếm lại verdict", None),
-    "b8e6588": ("P", "Khôi phục chữ SV bị ghi đè ở d80369d: AI chép nguyên văn từ f1cbf36 (report §3.1, §10, §11; report_plan mục h)", None),
+    "5424fb2": ("L", "Vá forms_hw05.py: giữ ô/dòng SV trong vùng marker, kiểm §11 report = AI-02", None),
+    "b8e6588": ("P","Khôi phục chữ SV bị ghi đè ở d80369d: AI chép nguyên văn từ f1cbf36 (report §3.1, §10, §11; report_plan mục h)", None),
 }
 
 # hash → ghi chú (SV làm; không tính tỉ lệ verdict)
@@ -441,7 +442,14 @@ def khai_lines():
     return (["**a. Chép nguyên văn `report_plan.md` mục g (Khai cho Audit):**", ""] + plan("g") +
             ["", "**b. Chép nguyên văn `report_plan.md` mục g2 (Nguồn tham khảo bên ngoài):**", ""] + plan("g2") +
             ["", "**c. Chép nguyên văn `HW05/CLAUDE.md` §5c – Ngoài lệnh, cần khai Audit (sau session 30/11 chiều):**", ""] + claude_5c_outside() +
-            ["", "**d. Phiên thảo luận (claude.ai) – 30/11 (lỗi của phiên thảo luận, dữ kiện):**", ""] + [f"- {x}" for x in DISCUSS_30_11])
+            ["", "**d. Phiên thảo luận (claude.ai) – 30/11 (lỗi của phiên thảo luận, dữ kiện):**", ""] + [f"- {x}" for x in DISCUSS_30_11] +
+            ["", "**e. Script biểu mẫu (Claude Code) – 30/11 (dữ kiện):**", ""] + [f"- {x}" for x in SCRIPT_30_11])
+
+
+SCRIPT_30_11 = [
+    "`tools/forms_hw05.py` (`cc78d0f`/`3f993af`) đặt ô SV trong vùng marker → lần chạy `d80369d` ghi đè §3.1, §10, §11 của SV; "
+    "khôi phục ở `b8e6588` và vá ở `5424fb2`.",
+]
 
 
 DISCUSS_30_11 = [
