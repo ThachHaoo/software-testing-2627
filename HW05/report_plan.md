@@ -1,9 +1,9 @@
 # HW05 – Performance Testing · Kế hoạch nộp bài (report_plan)
 
-Lê Tấn Hiệp – 23120255 · Deadline **10:00 02/12/2026** (Moodle) · Cấp độ AI: `[...]` · Bloom-AI: **G9.2 + G9.3 + G9.4 + G9.6** (đề §3, §8)
+Lê Tấn Hiệp – 23120255 · Deadline **10:00 02/12/2026** (Moodle) · Cấp độ AI: **4** · Bloom-AI: **G9.2 + G9.3 + G9.4 + G9.6** (đề §3, §8)
 
 - File này không nộp: `HW05/.gitattributes` có dòng `report_plan.md export-ignore`.
-- Trạng thái kiểm bằng `ls` lúc 23/11/2026.
+- Trạng thái kiểm bằng `ls` lúc 30/11/2026 (bảng a, c).
 - Đề: `context/HW05_assignment.md`, trích bằng pdftotext từ `context/HW05_assignment.pdf`.
 - Khảo sát SUT: `HW05/notes/sut_recon.md`.
 
@@ -11,10 +11,10 @@ Lê Tấn Hiệp – 23120255 · Deadline **10:00 02/12/2026** (Moodle) · Cấp
 
 | Form | Bắt buộc | File dự kiến | Ai làm | Trạng thái |
 |---|---|---|---|---|
-| AI-02 Audit Report | Có (đề §9, Mandatory Appendix) | `HW05/ai-forms/AI-02_Audit_Report_23120255.md` + `.pdf`; bảng tóm tắt ở report §10 | AI điền dữ kiện (công cụ, ngày giờ, prompt, output, artifact lấy từ git); SV viết verdict + lý do, ký | THIẾU |
-| AI-03 Disclosure | Có | `HW05/ai-forms/AI-03_Disclosure_23120255.md` + `.pdf` | AI điền công cụ, số lượt, dải #; SV xác nhận, ký | THIẾU |
+| AI-02 Audit Report | Có (đề §9, Mandatory Appendix) | `HW05/ai-forms/AI-02_Audit_Report_23120255.md` + `.pdf`; bảng tóm tắt ở report §10 | AI điền dữ kiện (công cụ, ngày giờ, prompt, output, artifact lấy từ git); SV viết verdict + lý do, ký | ĐÃ CÓ: `.md` + `.pdf` (`ai-forms/AI-02_Audit_Report_23120255.*`) |
+| AI-03 Disclosure | Có | `HW05/ai-forms/AI-03_Disclosure_23120255.md` + `.pdf` | AI điền công cụ, số lượt, dải #; SV xác nhận, ký | ĐÃ CÓ: `.md` + `.pdf` (`ai-forms/AI-03_Disclosure_Form_23120255.*`) |
 | AI-04 Reflective | Không | — | HW thường, đề không yêu cầu | — |
-| AI-05 Privacy | Có (làm cuối) | `HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md` + `.pdf` | AI tick mục có bằng chứng; SV tick các cam kết, ký | THIẾU |
+| AI-05 Privacy | Có (làm cuối) | `HW05/ai-forms/AI-05_Privacy_Checklist_23120255.md` + `.pdf` | AI tick mục có bằng chứng; SV tick các cam kết, ký | ĐÃ CÓ: `.md` + `.pdf` |
 | AI-06 | Đã nộp tuần 1 | — | — | — |
 
 - Câu tuyên bố nguyên văn (đề §9): *"I use AI tools for the following tasks,"*.
@@ -24,13 +24,13 @@ Lê Tấn Hiệp – 23120255 · Deadline **10:00 02/12/2026** (Moodle) · Cấp
 
 | # | Mục | Max | Tự chấm |
 |---|---|---|---|
-| 1 | Task 1 – Load testing | 30 | `[...]` |
-| 2 | Task 1 – Stress testing | 20 | `[...]` |
-| 3 | Task 1 – Spike testing | 20 | `[...]` |
-| 4 | Task 2 – AI analysis + misinterpretation hunt (giá trị đúng lấy từ raw log) | 10 | `[...]` |
-| 5 | Task 3 – Continuous Performance Testing proposal (G9.6) | 10 | `[...]` |
-| 6 | Agent Skills | 10 | `[...]` |
-| | Tổng = 3 chữ số trong tên zip | 100 | `[...]` |
+| 1 | Task 1 – Load testing | 30 | 28 |
+| 2 | Task 1 – Stress testing | 20 | 19 |
+| 3 | Task 1 – Spike testing | 20 | 20 |
+| 4 | Task 2 – AI analysis + misinterpretation hunt (giá trị đúng lấy từ raw log) | 10 | 10 |
+| 5 | Task 3 – Continuous Performance Testing proposal (G9.6) | 10 | 10 |
+| 6 | Agent Skills | 10 | 10 |
+| | Tổng = 3 chữ số trong tên zip | 100 | **97** (report §12, README; zip `…_097.zip`) |
 
 Video, soak, hardware report và bug không có dòng điểm riêng. Theo §6 Task 1, các mục này đi kèm Task 1, nên phân bổ vào 3 dòng Load/Stress/Spike (xem mục d).
 
@@ -38,21 +38,21 @@ Video, soak, hardware report và bug không có dòng điểm riêng. Theo §6 T
 
 | # | Mục (đề §14) | Đường dẫn dự kiến | Trạng thái (`ls` 30/11) | Ghi chú |
 |---|---|---|---|---|
-| 1 | Main report (.md + PDF): performance-testing report + AI-analysis critique | `HW05/23120255_HW05_Report.md` / `.pdf` | .md: ĐÃ CÓ (Task 1 đã có dữ kiện, `90272c9`; còn `<SV viết>`) · PDF: THIẾU | 🔒 Critique, "vì sao AI sai", tự đánh giá |
-| 2 | Link repo GitHub public (test plan + data) | README + report §1 | THIẾU (ô `[...]`) | repo `ThachHaoo/software-testing-2627`, SV điền link |
+| 1 | Main report (.md + PDF): performance-testing report + AI-analysis critique | `HW05/23120255_HW05_Report.md` / `.pdf` | ĐÃ CÓ: `.md` + `.pdf` | 🔒 Critique, "vì sao AI sai", tự đánh giá |
+| 2 | Link repo GitHub public (test plan + data) | README + report §1 | ĐÃ CÓ: https://github.com/ThachHaoo/software-testing-2627 (README dòng 3, report dòng 4) | repo `ThachHaoo/software-testing-2627`, SV điền link |
 | 3 | 3 test plan Load / Stress / Spike, tên `23120255_<Scenario>_<YYYYMMDD>.jmx` | `HW05/testplans/` | ĐÃ CÓ: `Load_20261129`, `Stress_20261129`, `Spike_20261130` (+ `Smoke_20261129`, `Soak_20261130`, `Stress_20261130` mở rộng) | YYYYMMDD = ngày chạy chính thức (D4); lệch ngày Stress (DT = a) |
 | 4 | 3 file `.jtl` thô + 3 thư mục HTML report | `HW05/runs/<plan>_<ts>/<plan>.jtl`, `HW05/runs/<plan>_<ts>/html/` (lượt có `RUN.md` ghi "Lượt chính thức: CÓ") | ĐÃ CÓ: 5 lượt chính thức (Load, Stress, Soak, Spike, Stress mở rộng), mỗi lượt có jtl + `html/`; Load/Stress có thêm `html_full/` | Nộp đủ file, không chỉ summary (§11). jtl Stress 28,5 MB, Soak 40,4 MB, Stress mở rộng 39,9 MB > 20 MB → zip (SZ = a) |
-| 5 | Ảnh resource monitor + hardware spec | `HW05/evidence/<scenario>/`, `HW05/env/` | MỘT PHẦN: `env/dxdiag.png` + `env/hardware.md` (SV điền); 5 ảnh report view trong `evidence/report_view/`; `monitor.csv` mỗi lượt. THIẾU ảnh JMeter + Task Manager (lấy từ video) | Mỗi lượt chạy: ảnh công cụ + mức dùng tài nguyên của tiến trình backend; dxdiag/screenfetch + bảng spec |
-| 6 | Link video YouTube unlisted (≥ 6 phút, công cụ + resource monitor cùng khung hình, giọng SV) | README, report §3.11 | THIẾU | 🔒 thuyết minh do SV |
-| 7 | AI Critique + AI Audit Report (.md + PDF) | report §9, §10; `HW05/ai-forms/AI-02…` | THIẾU | Critique 🔒 200–300 từ |
-| 8 | Git commit log (text) | `HW05/commit_log.txt` (`tools/export_commit_log.ps1`) | THIẾU | Chạy sau commit cuối |
-| 9 | Bug report + ảnh trang GitHub Issues (nếu có) | `HW05/bugs/` | THIẾU (thư mục rỗng) | Bug do SV viết; trùng issue cũ (#275, #279–#281, #283) xem mục e |
-| 10 | README.md: bảng tự chấm + test summary (scenario đã chạy, nhóm endpoint, endurance threshold có số, số bug/perf issue, link video) | `HW05/README.md` | THIẾU | |
-| 11a | Supporting – Agent Skill + video dùng skill | `HW05/skills/<tên-skill>/`, `HW05/skills/VideoLinks.md` | THIẾU | Video riêng chạy skill trên trọn một nhóm endpoint (§7) |
+| 5 | Ảnh resource monitor + hardware spec | `HW05/evidence/<scenario>/`, `HW05/env/` | ĐÃ CÓ: `env/dxdiag.png`, `env/hardware.md`; ảnh JMeter + Task Manager `evidence/{load,stress,soak,spike}/`; 5 ảnh `evidence/report_view/`; `monitor.csv` mỗi lượt | Mỗi lượt chạy: ảnh công cụ + mức dùng tài nguyên của tiến trình backend; dxdiag/screenfetch + bảng spec |
+| 6 | Link video YouTube unlisted (≥ 6 phút, công cụ + resource monitor cùng khung hình, giọng SV) | README, report §3.11 | ĐÃ CÓ: 5 link README mục Video, report §3.12 | 🔒 thuyết minh do SV |
+| 7 | AI Critique + AI Audit Report (.md + PDF) | report §9, §10; `HW05/ai-forms/AI-02…` | ĐÃ CÓ: report §9, §10; AI-02 `.md` + `.pdf` | Critique 🔒 200–300 từ |
+| 8 | Git commit log (text) | `HW05/commit_log.txt` (`tools/export_commit_log.ps1`) | ĐÃ CÓ: `HW05/commit_log.txt` | Chạy sau commit cuối |
+| 9 | Bug report + ảnh trang GitHub Issues (nếu có) | `HW05/bugs/` | ĐÃ CÓ: `BUG-104.md`, `BUG-105.md` (issue #317, #318), `github_issues_page.png` | Bug do SV viết; trùng issue cũ (#275, #279–#281, #283) xem mục e |
+| 10 | README.md: bảng tự chấm + test summary (scenario đã chạy, nhóm endpoint, endurance threshold có số, số bug/perf issue, link video) | `HW05/README.md` | ĐÃ CÓ | |
+| 11a | Supporting – Agent Skill + video dùng skill | `HW05/skills/<tên-skill>/`, `HW05/skills/VideoLinks.md` | ĐÃ CÓ: `skills/jmeter-perf-testing/` (snapshot `1252fa9`), `skills/VideoLinks.md` | Video riêng chạy skill trên trọn một nhóm endpoint (§7) |
 | 11b | Supporting – dữ liệu CSV | `HW05/data/` | ĐÃ CÓ: `users.csv` (400), `lockout_users.csv` (20), `orders.csv` (8) | |
-| 11c | Supporting – soak (jtl, monitor.csv, ảnh) | `HW05/runs/23120255_Soak_<YYYYMMDD>_<ts>/`, `HW05/evidence/soak/` | ĐÃ CÓ: `runs/23120255_Soak_20261130_20261130T005330/`; ảnh: THIẾU | Không nằm trong danh sách 3 jtl, xem mục d |
-| 11d | Supporting – smoke | `HW05/runs/23120255_Smoke_*` (export-ignore, không nộp), `HW05/evidence/smoke/` | ĐÃ CÓ: 4 lượt `_20261125` (lượt 4 dùng trích số liệu); ảnh: THIẾU | Chỉ trích số liệu vào report |
-| 11e | Supporting – Task 2 (prompt, output AI, bảng đối chiếu) | `HW05/analysis/` | THIẾU (thư mục rỗng) | |
+| 11c | Supporting – soak (jtl, monitor.csv, ảnh) | `HW05/runs/23120255_Soak_<YYYYMMDD>_<ts>/`, `HW05/evidence/soak/` | ĐÃ CÓ: `runs/23120255_Soak_20261130_20261130T005330/`; ảnh `evidence/soak/evidence_Soak.png` | Không nằm trong danh sách 3 jtl, xem mục d |
+| 11d | Supporting – smoke | `HW05/runs/23120255_Smoke_*` (export-ignore, không nộp), `HW05/evidence/smoke/` | ĐÃ CÓ: 4 lượt `_20261125` (lượt 4 dùng trích số liệu); ảnh `evidence/smoke/evidence_Smoke.png` | Chỉ trích số liệu vào report |
+| 11e | Supporting – Task 2 (prompt, output AI, bảng đối chiếu) | `HW05/analysis/` | ĐÃ CÓ: `07_ai_analysis.md`, `08_ai_optimizations.md`, `task2_review_sv.md` (+ `task3_cpt_sv.md`) | |
 | 11f | Supporting – prompt log | `HW05/appendix/A_prompt_log.md` | ĐÃ CÓ (tự trích; trích lại cuối session 30/11) | Còn thiếu transcript claude.ai của phiên thảo luận |
 | 11g | Supporting – khảo sát SUT | `HW05/notes/sut_recon.md` | ĐÃ CÓ | |
 | — | Kế hoạch nộp bài (file này) | `HW05/report_plan.md` | — | Không nộp (export-ignore) |
