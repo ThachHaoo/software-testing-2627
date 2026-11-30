@@ -37,6 +37,18 @@ const CSS = `
     const tmp = path.join(os.tmpdir(), `md2pdf_${process.pid}_${path.basename(abs)}.html`);
     fs.writeFileSync(tmp, html, 'utf8');
     await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
+    // Khối ```mermaid → sơ đồ, nếu đặt MERMAID_JS = đường dẫn mermaid.min.js (npm i mermaid ở thư mục tạm); không đặt → giữ mã.
+    if (process.env.MERMAID_JS && md.includes('```mermaid')) {
+      await page.addScriptTag({ path: process.env.MERMAID_JS });
+      const n = await page.evaluate(async () => {
+        const codes = [...document.querySelectorAll('pre > code.language-mermaid')];
+        for (const c of codes) { const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = c.textContent; c.parentElement.replaceWith(d); }
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { useMaxWidth: true } });
+        await mermaid.run({ querySelector: '.mermaid' });
+        return document.querySelectorAll('.mermaid svg').length;
+      });
+      console.log(`  mermaid: ${n} sơ đồ`);
+    }
     const out = abs.replace(/\.md$/i, '.pdf');
     await page.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' },
                      displayHeaderFooter: true, headerTemplate: '<span></span>',
