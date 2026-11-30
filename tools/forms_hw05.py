@@ -166,7 +166,12 @@ AI = {
     "ca851a0": ("L", "Trích lại prompt log theo notes SV (0 khoá không khớp)", "`HW05/appendix/A_prompt_log.md`"),
     "05f588a": ("L", "Trích lại prompt log (181 lượt, gồm lượt đang chạy) để forms khớp log", "`HW05/appendix/A_prompt_log.md`"),
     "fe7b3e1": ("L", "AI-02 Khai cho Audit thêm nhóm lỗi phiên thảo luận 30/11 (10 dữ kiện), đếm lại verdict", None),
-    "5424fb2": ("L", "Vá forms_hw05.py: giữ ô/dòng SV trong vùng marker, kiểm §11 report = AI-02", None),
+    "aad5fbd": ("L", "AI-02 khai lỗi forms_hw05.py ghi đè ở d80369d, thêm hàng commit mới", None),
+    "df01432": ("P", "Loại html_full Load (giống byte html/) khỏi zip bằng export-ignore; report §3.7 ghi dữ kiện", None),
+    "7614c68": ("P", "Nén 11 ảnh evidence (PNG 256 màu, giữ tên) cho giới hạn 20 MB", None),
+    "a8c0951": ("P", "Report §10 dòng 'Bảng đủ': sửa số verdict theo SV đồng ý", None),
+    "6d6bfaf": ("L", "Trích lại prompt log (lượt đang chạy)", "`HW05/appendix/A_prompt_log.md`"),
+    "5424fb2": ("L","Vá forms_hw05.py: giữ ô/dòng SV trong vùng marker, kiểm §11 report = AI-02", None),
     "b8e6588": ("P","Khôi phục chữ SV bị ghi đè ở d80369d: AI chép nguyên văn từ f1cbf36 (report §3.1, §10, §11; report_plan mục h)", None),
 }
 
