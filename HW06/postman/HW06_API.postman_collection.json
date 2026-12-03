@@ -1,0 +1,117 @@
+{
+  "info": {
+    "_postman_id": "6c0f4f7e-6a2b-4b8e-9e0b-23120255a006",
+    "name": "HW06_API – EShop (23120255)",
+    "description": "HW06 API Testing trên EShop. Pre-request cấp collection gắn header X-Student-Id cho mọi request. Folder 00-setup: đăng nhập user/admin, lưu token, kiểm GET /api/products. TC nghiệp vụ (Login, Apply coupon, Admin order status) thêm ở các folder sau.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Gắn header X-Student-Id cho mọi request (yêu cầu đề HW06).",
+          "const sid = pm.variables.get('studentId');",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id:', pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00-setup",
+      "description": "Chuẩn bị: lấy token user và admin cho các folder sau; kiểm SUT đang chạy.",
+      "item": [
+        {
+          "name": "Login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('token tồn tại', () => pm.expect(body.token).to.be.a('string').and.not.empty);",
+                  "if (body.token) pm.collectionVariables.set('userToken', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('token tồn tại', () => pm.expect(body.token).to.be.a('string').and.not.empty);",
+                  "if (body.token) pm.collectionVariables.set('adminToken', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "userToken", "value": "" },
+    { "key": "adminToken", "value": "" }
+  ]
+}

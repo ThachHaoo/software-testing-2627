@@ -1,0 +1,82 @@
+# HW06 – API Testing: chạy collection Postman bằng Newman trên EShop backend.
+# Không dùng secret: tài khoản trong env.ci.json là tài khoản seed công khai của SUT.
+name: HW06 Newman
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "HW06/postman/**"
+      - "HW06/package.json"
+      - "HW06/package-lock.json"
+      - ".github/workflows/hw06-newman.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUT_REF: de0f48f   # tkob-team/eshop-sut, xem CLAUDE.md §1
+    steps:
+      - name: Checkout repo bài nộp
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (tkob-team/eshop-sut @ de0f48f)
+        uses: actions/checkout@v4
+        with:
+          repository: tkob-team/eshop-sut
+          ref: ${{ env.SUT_REF }}
+          path: eshop-sut
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            eshop-sut/backend/package-lock.json
+            HW06/package-lock.json
+
+      - name: Cài backend
+        working-directory: eshop-sut/backend
+        run: npm ci
+
+      - name: Chạy backend nền (mỗi lần khởi động seed lại CSDL)
+        working-directory: eshop-sut/backend
+        run: nohup node server.js > "$RUNNER_TEMP/server.log" 2>&1 &
+
+      - name: Chờ backend :3000 (tối đa 60 s)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://localhost:3000/api/products; then
+              echo "Backend sẵn sàng sau ${i} s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend không lên sau 60 s"; cat "$RUNNER_TEMP/server.log"; exit 1
+
+      - name: Cài Newman
+        working-directory: HW06
+        run: npm ci
+
+      - name: Chạy Newman
+        working-directory: HW06
+        run: >
+          npx newman run postman/HW06_API.postman_collection.json
+          -e postman/env.ci.json
+          -r cli,htmlextra
+          --reporter-htmlextra-export newman/ci/hw06-newman-report.html
+          --reporter-htmlextra-title "HW06 API – EShop (23120255)"
+
+      - name: Upload report HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-report
+          path: |
+            HW06/newman/ci/
+            ${{ runner.temp }}/server.log
+          if-no-files-found: warn
