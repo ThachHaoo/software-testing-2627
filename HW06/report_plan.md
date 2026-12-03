@@ -16,7 +16,7 @@
 ## 2. Rubric
 | # | Tiêu chí | Tối đa | Tự chấm |
 |---|---|---|---|
-| 1 | API 1 – Login: generate + audit + extend + execute + bugs | 30 | [...] |
+| 1 | API 1 – Update profile (`PUT /api/users/me`): generate + audit + extend + execute + bugs | 30 | [...] |
 | 2 | API 2 – Apply coupon: như trên | 30 | [...] |
 | 3 | API 3 – Admin order status: như trên | 30 | [...] |
 | 4 | Agent Skill – bộ sinh test API dùng AI | 10 | [...] |
@@ -81,19 +81,19 @@ Mỗi bước của mỗi API = 1 commit.
 ## 7. Quyết định đã chốt
 | Mã | Quyết định | Ngày |
 |---|---|---|
-| D1 | 3 API: A `POST /api/login` (FR-02) · B `POST /api/apply-coupon` (FR-09) · C `PUT /api/admin/orders/:id/status` (FR-18 + FR-10). Đã báo nhóm | 03/12 |
+| D1 | 3 API: A `PUT /api/users/me` (FR-04, SEC-06) – đổi A từ login sang users/me ngày 03/12 để giảm trùng với bạn cùng nhóm (trùng 1/3, hợp lệ) · B `POST /api/apply-coupon` (FR-09) · C `PUT /api/admin/orders/:id/status` (FR-18 + FR-10). Đã báo nhóm | 03/12 |
 | D2 | CI hướng (a): commit A chạy bộ ổn định (TC đã biết lỗi gắn cờ `SKIP_KNOWN_BUGS`, kèm link issue) → pass hết; commit B bật lại 1 TC có bug → 1 fail. Report ghi rõ "pass hết trừ N TC đã biết lỗi" | 03/12 |
 | D3 | Công cụ: Postman + Newman + `newman-reporter-htmlextra`; schema bằng `pm.response.to.have.jsonSchema`. Schemathesis chỉ làm thêm nếu còn thời gian | 03/12 |
 | D4 | Agent Skill tự xây (không cài nguyên skill công khai); ý/đoạn mượn từ nguồn ngoài thì ghi nguồn + giấy phép. SV tự phác thiết kế + sơ đồ trước, Claude Code viết skill theo thiết kế đó | 03/12 |
 | D5 | Sinh test theo hộp đen: chỉ dựa vào `api_specification.md` + `README.md`; không đọc logic route trong `server.js` khi sinh/thiết kế test (chỉ đọc setup/seed để dựng môi trường) | 03/12 |
-| D6 | Thứ tự: khung + môi trường → SV phác skill → skill v1 → chạy thử trên Login (= Generate API 1) → sửa skill → Coupon, Admin status | 03/12 |
+| D6 | Thứ tự: khung + môi trường → SV phác skill → skill v1 → chạy thử trên Profile (= Generate API 1) → sửa skill → Coupon, Admin status | 03/12 |
 | D7 | HW05-LOG: revert lượt #208 (sau khi nộp) về HEAD | 03/12 |
 
 ## 8. Lịch (đường găng: hạn 09:00 09/12)
 | Ngày | Việc |
 |---|---|
 | T5 03/12 tối | Khung HW06, SUT chạy, hook log; SV phác thiết kế skill |
-| T6 04/12 | Skill v1; API 1 Login: generate → audit |
+| T6 04/12 | Skill v1; API 1 Profile: generate → audit |
 | T7 05/12 | API 2, API 3: generate → audit |
 | CN 06/12 | Extend 3 API; chạy Newman; SV viết bug + issue |
 | T2 07/12 | Postman features, CI (2 commit), Excel, OpenAPI/schema |
@@ -116,7 +116,7 @@ HW06/
 ├── README.md                       # tự chấm + test summary
 ├── 23120255_HW06_Report.md/.pdf
 ├── spec/                           # openapi.yaml (tuỳ chọn), schema_assumptions.md
-├── api1-login/  api2-coupon/  api3-order-status/
+├── api1-profile/  api2-coupon/  api3-order-status/
 │   └── tc.json, audit.md, extend_sv.md, gap_analysis_sv.md
 ├── postman/                        # collection.json, environment.json, data/*.csv
 ├── newman/                         # report HTML lượt chính thức

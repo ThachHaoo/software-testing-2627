@@ -18,7 +18,7 @@ Chi tiết kế hoạch, danh sách nộp (§4), mâu thuẫn trong đề (§6 M
 
 | API | Endpoint | Căn cứ | Thư mục |
 |---|---|---|---|
-| A – Login | `POST /api/login` | FR-02 | `api1-login/` |
+| A – Update profile | `PUT /api/users/me` | FR-04, SEC-06 | `api1-profile/` |
 | B – Apply coupon | `POST /api/apply-coupon` | FR-09 | `api2-coupon/` |
 | C – Admin order status | `PUT /api/admin/orders/:id/status` | FR-18 + FR-10 | `api3-order-status/` |
 
@@ -41,12 +41,12 @@ File mỗi API: `tc.json`, `audit.md`, `extend_sv.md`, `gap_analysis_sv.md`.
 
 | Mã | Quyết định | Ngày |
 |---|---|---|
-| D1 | 3 API như §2 trên; đã báo nhóm | 03/12 |
+| D1 | 3 API như §2 trên; đã báo nhóm. Đổi A từ `POST /api/login` sang `PUT /api/users/me` ngày 03/12 để giảm trùng với bạn cùng nhóm (trùng 1/3, hợp lệ). Login vẫn dùng ở folder `00-setup` để lấy token | 03/12 |
 | D2 | CI hướng (a): commit A chạy bộ ổn định (TC đã biết lỗi gắn cờ `SKIP_KNOWN_BUGS`, kèm link issue) → pass hết; commit B bật lại 1 TC có bug → 1 fail. Report ghi "pass hết trừ N TC đã biết lỗi" | 03/12 |
 | D3 | Postman + Newman + `newman-reporter-htmlextra`; schema bằng `pm.response.to.have.jsonSchema`. Schemathesis chỉ làm thêm nếu còn thời gian | 03/12 |
 | D4 | Agent Skill tự xây (không cài nguyên skill công khai); đoạn mượn ghi nguồn + giấy phép. SV phác thiết kế + sơ đồ trước, Claude Code viết skill theo thiết kế đó | 03/12 |
 | D5 | **Hộp đen**: sinh/thiết kế test chỉ dựa vào `api_specification.md` + `README.md`; **không đọc logic route trong `server.js`**. Chỉ đọc setup/seed (`setup_guide.md`, `database.js` phần seed) để dựng môi trường | 03/12 |
-| D6 | Thứ tự: khung + môi trường → SV phác skill → skill v1 → chạy thử trên Login (= Generate API 1) → sửa skill → Coupon, Admin status | 03/12 |
+| D6 | Thứ tự: khung + môi trường → SV phác skill → skill v1 → chạy thử trên Profile (= Generate API 1) → sửa skill → Coupon, Admin status | 03/12 |
 | L | Prompt log HW06 lấy lượt từ **2026-12-03 17:00**; notes/extra ở `HW06/appendix/` | 03/12 |
 
 ## 5. Môi trường
@@ -66,5 +66,5 @@ File mỗi API: `tc.json`, `audit.md`, `extend_sv.md`, `gap_analysis_sv.md`.
 
 ## 7. Mẫu commit
 
-`HW06: <API> bước <k> – <mô tả>` — vd `HW06: Login bước 1 – generate 38 TC`, `HW06: Coupon bước 2 – audit`.
+`HW06: <API> bước <k> – <mô tả>` — vd `HW06: Profile bước 1 – generate 38 TC`, `HW06: Coupon bước 2 – audit`.
 Việc chung: `HW06: <mô tả>` (vd `HW06: khung bài, cập nhật harness, môi trường Newman`).
