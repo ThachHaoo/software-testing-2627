@@ -87,6 +87,7 @@ Mỗi bước của mỗi API = 1 commit.
 | D4 | Agent Skill tự xây (không cài nguyên skill công khai); ý/đoạn mượn từ nguồn ngoài thì ghi nguồn + giấy phép. SV tự phác thiết kế + sơ đồ trước, Claude Code viết skill theo thiết kế đó | 03/12 |
 | D5 | Sinh test theo hộp đen: chỉ dựa vào `api_specification.md` + `README.md`; không đọc logic route trong `server.js` khi sinh/thiết kế test (chỉ đọc setup/seed để dựng môi trường) | 03/12 |
 | D6 | Thứ tự: khung + môi trường → SV phác skill → skill v1 → chạy thử trên Login (= Generate API 1) → sửa skill → Coupon, Admin status | 03/12 |
+| D7 | HW05-LOG: revert lượt #208 (sau khi nộp) về HEAD | 03/12 |
 
 ## 8. Lịch (đường găng: hạn 09:00 09/12)
 | Ngày | Việc |
@@ -100,6 +101,9 @@ Mỗi bước của mỗi API = 1 commit.
 | T4 09/12 | Trước 09:00: chỉ nộp thay nếu cần |
 
 ## 9. Khai cho Audit (ghi dần)
+- AI (Claude Code) cập nhật harness: `CLAUDE.md`, `HARNESS_SETUP.md`, `tools/hw.toml`, `.claude/settings.json` – `c1ea116`.
+- AI (Claude Code) viết `HW06/CLAUDE.md` (tóm từ report_plan) – `c1ea116`.
+- AI (phiên claude.ai) tóm tắt slide (`context/HW06_slide_notes.md`), chuyển đề sang `.md` (`context/HW06_assignment.md`), lập `report_plan.md`.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
