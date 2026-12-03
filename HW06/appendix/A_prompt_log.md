@@ -109,6 +109,35 @@ Newman 6.2.3 + htmlextra 1.23.1 cài xong. Giờ smoke test SUT.
 Smoke OK. Tìm Excel incremental.
 
 Excel: HW03 là bản mới nhất. Viết HW06/CLAUDE.md.
+
+Log HW05 vẫn 207 lượt. Cập nhật §4 report_plan.
+
+Xong bước 0. Commit `c1ea116`. Backend vẫn chạy nền ở :3000.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 bước 0: dựng khung bài, cập nhật harness, môi trường Newman, smoke test.
+- **Di chuyển file (SV đã chọn):** `../HW06/report_plan.md` chuyển vào `HW06/report_plan.md`. `context/private/HW06_assignment.md` và `HW06_slide_notes.md` chuyển ra `context/` và đã commit (repo public).
+- **File đã sửa:**
+  - `CLAUDE.md`: bảng bài (HW05 đã nộp, HW06 đang làm); thêm 3 skill `usability-evaluation`, `playwright-ddt-automation`, `jmeter-perf-testing`; §0 mục 5 (slide_notes); §1 ngoại lệ api_spec cho HW06; mục "Bài học HW05" 4 ý.
+  - `HARNESS_SETUP.md`: §1 đổi thành repo public; §6 thêm bước 10 "rà quy tắc chung với đề mới".
+  - `tools/hw.toml`: HW06, since `2026-12-03 17:00`. Cấu hình HW05 giữ dạng comment, until `2026-11-30 23:38`.
+  - `.claude/settings.json`: thêm 4 luật deny cho HW06 và allow `Bash(npx newman*)`.
+  - Tạo mới: `HW06/CLAUDE.md` (65 dòng), `.gitattributes`, cây thư mục theo §11, `appendix/prompt_log_notes.toml` + `prompt_log_extra.toml`, `package.json` + `package-lock.json`. Cập nhật §4 của report_plan.
+- **Kiểm tra:**
+  - `git archive`: zip không có `report_plan.md`, `CLAUDE.md`, `.gitkeep`; dung lượng 27.706 B.
+  - Prompt log HW06 hiện có 3 lượt; #2 là "không rõ model" do lệnh bị ngắt.
+- **Log HW05:** 207 lượt trước và 207 lượt sau khi đổi hook.
+  - Bất thường: file `HW05/appendix/A_prompt_log.md` ở working tree đã bị hook ghi thêm lượt #208 (23:54 30/11, lệnh dọn sau nộp). Chưa commit; em **chưa revert**, đúng như lệnh.
+- **Smoke test** (header `X-Student-Id: 23120255`):
+  - `GET /api/products` trả 200, 5 sản phẩm.
+  - `POST /api/login` với `test@eshop.com` trả 200, role user.
+  - `POST /api/login` với `admin@eshop.com` / `Admin123!` trả 200, role admin.
+- **Version:** node v24.15.0, npm 11.12.1, newman 6.2.3, newman-reporter-htmlextra 1.23.1 (ghim chính xác). `npm audit` có báo lỗ hổng trong cây phụ thuộc, em chưa xử lý.
+- **Excel:** bản mới nhất là `HW03/excel/23120255_HW03_Checklist.xlsx`, gồm 3 sheet Test Cases / Checklist / Test Summary Report. HW04 và HW05 không có Excel. Chưa sửa.
+- **Bất thường SUT:** `../eshop-sut` có `frontend-mobile/App.js` bị sửa, chưa commit, từ trước. Không ảnh hưởng backend.
+- **Commit:** `c1ea116` HW06: khung bài, cập nhật harness, môi trường Newman. Không push.
+- **Cần quyết định:**
+  - HW05-LOG: lượt #208 ở working tree xử lý thế nào? (a) `git checkout` về HEAD, (b) để nguyên, không commit.
 ```
 *File AI ghi/gửi trong lượt này:* `prompt_log_notes.toml`, `prompt_log_extra.toml`, `.gitattributes`, `package.json`, `CLAUDE.md`
 
@@ -116,4 +145,182 @@ Excel: HW03 là bản mới nhất. Viết HW06/CLAUDE.md.
 
 ---
 
-**Tổng:** 3 lượt; Claude Opus 5.5 2 lượt (#1, #3); Claude (không rõ model) 1 lượt (#2).
+## #4 | 17:37 03/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – dọn sau bước 0:
+1. git checkout -- HW05/appendix/A_prompt_log.md. Kiểm git status HW05/ sạch.
+2. report_plan.md: §7 thêm "D7 – HW05-LOG: revert lượt #208 (sau khi nộp) về HEAD, 03/12".
+   §9 "Khai cho Audit" thêm: AI cập nhật harness (CLAUDE.md, HARNESS_SETUP.md, hw.toml, settings.json) – c1ea116;
+   HW06/CLAUDE.md; phiên thảo luận tóm tắt slide (context/HW06_slide_notes.md), chuyển đề sang .md, lập report_plan.
+3. Commit: "HW06: ghi quyết định D7, khai Audit bước 0". Báo cáo ngắn.
+```
+
+**Output:**
+```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** dọn việc còn lại sau bước 0. Em revert lượt #208 trong prompt log HW05, ghi D7 vào report_plan và bổ sung phần khai Audit cho bước 0.
+- **File đã sửa:**
+  - `HW05/appendix/A_prompt_log.md`: đã đưa về đúng bản ở HEAD. `git status HW05/` giờ sạch.
+  - `HW06/report_plan.md`: thêm dòng D7 vào §7; thêm 3 dòng khai Audit vào §9.
+- **Kết quả kiểm tra:**
+  - `git status HW05/` sạch.
+  - Lint và test: không chạy (lượt này không có).
+- **Commit:** `14b7c6d` HW06: ghi quyết định D7, khai Audit bước 0. Em chưa push.
+- **Cần quyết định:** không có điểm nào chặn bước kế tiếp.
+- `HW06/appendix/A_prompt_log.md` có thay đổi do hook ghi thêm lượt mới. Em chưa commit file này vì lệnh chỉ nêu report_plan; sẽ gộp vào commit sau.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #5 | 17:38 03/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – khung Postman + CI (chưa có TC nghiệp vụ). Đọc HW06/CLAUDE.md.
+
+1. HW06/postman/:
+   - HW06_API.postman_collection.json (v2.1). Pre-request cấp collection: gắn header X-Student-Id: {{studentId}}
+     cho mọi request + console.log("X-Student-Id:", ...).
+     Folder "00-setup": login user, login admin (lưu token vào biến), GET /api/products.
+     Test chỉ kiểm status 200 + token tồn tại.
+   - env.local.json và env.ci.json: baseUrl http://localhost:3000, studentId 23120255, tài khoản theo CLAUDE.md §1.
+2. .github/workflows/hw06-newman.yml:
+   - Trigger: workflow_dispatch + push vào HW06/postman/**, HW06/package*.json, chính file workflow.
+   - Checkout repo + tkob-team/eshop-sut @ de0f48f. Node cùng major với máy (v24).
+   - npm ci backend → chạy server nền → chờ :3000 (curl lặp, timeout).
+   - cd HW06 && npm ci && newman run (reporter cli + htmlextra) → upload artifact report HTML.
+   - Không dùng secret: tài khoản seed là công khai.
+3. Chạy local bằng newman với env.local → lưu report vào HW06/newman/_trial/ (thư mục thử,
+   thêm vào .git/info/exclude). Kiểm output CLI có hostname localhost.
+4. Commit: "HW06: khung Postman (X-Student-Id, env, setup) + CI Newman". KHÔNG push.
+
+Báo cáo: số request/assertion pass, đường dẫn report thử, các bước SV cần làm để chạy CI lần đầu.
+```
+
+**Output:**
+```
+Viết collection + env.
+
+Newman local pass. Không có parser YAML sẵn → bỏ kiểm cú pháp workflow, ghi vào báo cáo. Commit.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** dựng khung Postman (header X-Student-Id, 2 env, folder 00-setup) và CI Newman. Chưa có TC nghiệp vụ.
+- **File đã tạo:**
+  - `HW06/postman/HW06_API.postman_collection.json` (v2.1). Pre-request cấp collection dùng `headers.upsert` cho X-Student-Id và `console.log`. Folder 00-setup gồm 3 request; token lưu vào biến collection `userToken` / `adminToken`.
+  - `HW06/postman/env.local.json`, `env.ci.json`.
+  - `.github/workflows/hw06-newman.yml`.
+- **Chạy thử local:**
+  - 3/3 request pass, 5/5 assertion pass, 0 failed, exit code 0.
+  - CLI in đúng `POST http://localhost:3000/api/login` và `GET http://localhost:3000/api/products`, có dòng console `'X-Student-Id:', '23120255'`.
+  - Report thử: `HW06/newman/_trial/hw06-newman-trial.html` (đã thêm vào `.git/info/exclude`, chưa xoá để SV xem).
+- **Chưa kiểm:** cú pháp YAML của workflow chưa kiểm ở máy, vì không có parser YAML (Python không có module `yaml`, node_modules không có js-yaml). Lần chạy CI đầu tiên sẽ là lần kiểm đầu tiên.
+- **Ghi chú:** Newman 6.2.3 trên Node 24 in cảnh báo `DEP0176 fs.F_OK`. Không ảnh hưởng kết quả.
+- **Commit:** `11de99a` HW06: khung Postman (X-Student-Id, env, setup) + CI Newman. Không push. `A_prompt_log.md` do hook ghi vẫn chưa commit.
+- **SV cần làm để chạy CI lần đầu:**
+  1. `git push` (workflow chỉ nhận trigger khi file đã nằm trên GitHub).
+  2. Mở repo → Actions; nếu được hỏi thì bật Actions.
+  3. Vì push này có sửa `HW06/postman/**` và file workflow nên CI tự chạy. Nếu không chạy thì vào Actions → "HW06 Newman" → Run workflow.
+  4. Xem log: có dòng "Backend sẵn sàng", Newman 3/3 request. Tải artifact `hw06-newman-report` (report HTML + server.log).
+  5. Lấy ảnh và link lượt chạy cho `ci/CI_CD_Report.md`. Lượt "pass hết / 1 fail" theo D2 làm sau, khi đã có TC.
+- **Cần quyết định:** không có điểm nào chặn.
+```
+*File AI ghi/gửi trong lượt này:* `HW06_API.postman_collection.json`, `hw06-newman.yml`
+
+**Xử lý:** [...]
+
+---
+
+## #6 | 17:42 03/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – sửa CI: bước checkout SUT fail (dán lỗi vào đây).
+Lấy SHA đầy đủ: git -C ../eshop-sut rev-parse de0f48f → thay SUT_REF trong .github/workflows/hw06-newman.yml
+bằng SHA 40 ký tự (giữ comment de0f48f). Commit: "HW06: CI dùng SHA đầy đủ của SUT". Không push.
+```
+
+**Output:**
+```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** sửa bước checkout SUT đang fail trong CI. `SUT_REF` giờ dùng SHA đầy đủ 40 ký tự.
+- **File đã sửa:** `.github/workflows/hw06-newman.yml`
+  - `SUT_REF: de0f48f5b40939692e7029943295d44788f617ea`.
+  - Vẫn giữ comment `de0f48f` bên cạnh.
+- **Lỗi CI:** tin nhắn chưa có lỗi được dán. Em sửa theo phỏng đoán trong lệnh là checkout không nhận SHA rút gọn, chưa đối chiếu với log thật.
+- **Kiểm tra:** chưa chạy CI, cần SV push.
+- **Commit:** `d3190b5` HW06: CI dùng SHA đầy đủ của SUT. Chưa push.
+- `A_prompt_log.md` do hook ghi vẫn chưa commit.
+- **Cần quyết định:** không có. Nếu sau khi push mà CI vẫn fail, SV dán log bước checkout để em xem nguyên nhân.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #7 | 17:47 03/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06).
+1. git mv HW06/api1-login HW06/api1-profile.
+2. Sửa report_plan.md: §2 rubric dòng 1, §4/§5 nếu có nhắc login, §7 D1 (ghi "đổi A từ login sang users/me ngày 03/12
+   để giảm trùng với bạn cùng nhóm – trùng 1/3, hợp lệ"), §11 cây thư mục.
+   Sửa HW06/CLAUDE.md tương ứng.
+3. Giữ folder 00-setup (login vẫn cần để lấy token), không đổi collection.
+4. Commit: "HW06: đổi API A sang PUT /api/users/me (D1)". Không push.
+```
+
+**Output:**
+```
+`git add` lỗi pathspec, nên commit `09a8a96` chỉ có lệnh đổi tên thư mục. Không amend được, em tạo thêm một commit cho 2 file .md.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** đổi API A từ `POST /api/login` sang `PUT /api/users/me` (FR-04, SEC-06), theo D1.
+- **Kiểm căn cứ:** FR-04 có ở README:62, SEC-06 có ở README:283. `PUT /api/users/me` có ở api_specification.md:65.
+- **File đã tạo/sửa:**
+  - Đổi tên thư mục `HW06/api1-login` thành `HW06/api1-profile`.
+  - `HW06/report_plan.md`: §2 rubric dòng 1; §7 D1, có ghi lý do đổi; §11 cây thư mục.
+    - Sửa thêm ngoài lệnh cho nhất quán: §7 D6 và §8 lịch đổi "Login" thành "Profile".
+    - §4/§5: không có chỗ nào nhắc login nên không sửa.
+  - `HW06/CLAUDE.md`: bảng §2, D1, D6, ví dụ mẫu commit.
+    - Giữ dòng về lockout ở §5, vì folder 00-setup vẫn đăng nhập để lấy token.
+  - Collection không đổi.
+- **Commit:** 2 commit, không push:
+  - `09a8a96` HW06: đổi API A sang PUT /api/users/me (D1): chỉ có lệnh đổi tên thư mục.
+  - `66e612c` HW06: đổi API A sang PUT /api/users/me (D1) – report_plan, CLAUDE.md.
+  - Thành 2 commit là lỗi của em: lệnh `git add` có đường dẫn cũ `api1-login` đã không còn, nên báo pathspec lỗi và không stage 2 file .md. Em không amend mà tạo commit thứ hai.
+- `A_prompt_log.md` (do hook ghi) vẫn chưa commit.
+- **Cần quyết định:** không có.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #8 | 17:50 03/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06: report_plan §9 thêm "AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – 66e612c".
+on_stop.py --manual, commit kèm A_prompt_log.md: "HW06: khai Audit, cập nhật prompt log". Không push.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 8 lượt; Claude Opus 5.5 7 lượt (#1, #3, #4, #5, #6, #7, #8); Claude (không rõ model) 1 lượt (#2).

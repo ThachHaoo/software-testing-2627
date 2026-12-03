@@ -104,6 +104,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI (Claude Code) cập nhật harness: `CLAUDE.md`, `HARNESS_SETUP.md`, `tools/hw.toml`, `.claude/settings.json` – `c1ea116`.
 - AI (Claude Code) viết `HW06/CLAUDE.md` (tóm từ report_plan) – `c1ea116`.
 - AI (phiên claude.ai) tóm tắt slide (`context/HW06_slide_notes.md`), chuyển đề sang `.md` (`context/HW06_assignment.md`), lập `report_plan.md`.
+- AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – `66e612c`.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
