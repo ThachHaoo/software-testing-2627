@@ -9,7 +9,8 @@ File này chỉ giữ **phần chung** cho mọi bài. Đề, phạm vi, quy tr�
 | HW02 – Domain Testing | `HW02/CLAUDE.md` | đã nộp |
 | HW03 – GUI & Usability | `HW03/CLAUDE.md` | đã nộp |
 | HW04 – Automation Testing | `HW04/CLAUDE.md` | đã nộp |
-| HW05 – Performance Testing | `HW05/CLAUDE.md` | **đang làm** |
+| HW05 – Performance Testing | `HW05/CLAUDE.md` | đã nộp |
+| HW06 – API Testing | `HW06/CLAUDE.md` | **đang làm** |
 
 ## Vai trò của phiên Claude Code này: người thực hiện
 
@@ -45,7 +46,7 @@ Việc thảo luận, lên kế hoạch, review và hướng dẫn diễn ra ở
 2. Skill khoá học **`cs423-ai-first-homework`** (đồng bộ từ tài khoản claude.ai) — luật AI-01, Homework Policies, biểu mẫu AI-02→AI-06. Nếu `/skills` không thấy skill này, báo người dùng ngay (có thể chưa đăng nhập bằng tài khoản claude.ai).
 3. `context/HW01_lessons.md` — bài học rút ra từ HW01 (riêng quy tắc prompt log đã đổi, xem mục 4).
 4. Đề bài: `context/HWxx_assignment.md`.
-5. Bài giảng: `context/private/*.pdf` (không commit).
+5. Bài giảng: đọc `context/HWxx_slide_notes.md` nếu có; chỉ mở PDF bài giảng (`context/private/*.pdf`, không commit) khi cần tra chi tiết.
 6. Bắt đầu bài mới: làm theo `HARNESS_SETUP.md` mục 6.
 
 Skill dùng trong repo:
@@ -58,12 +59,15 @@ Skill dùng trong repo:
 | `qa-evidence-review` | đồng bộ từ claude.ai | trước khi kết luận Pass/Fail/bug |
 | `domain-bva-testing` | `.claude/skills/` (bài nộp Agent Skill của HW02) | Domain + BVA từng bước |
 | `gui-checklist-testing` | `.claude/skills/` (bài nộp Agent Skill của HW03) | checklist GUI + chạy đa nền tảng |
+| `usability-evaluation` | `.claude/skills/` (HW03) | usability test moderated, SUS/SEQ |
+| `playwright-ddt-automation` | `.claude/skills/` (bài nộp Agent Skill của HW04) | TC → Playwright data-driven đa trình duyệt |
+| `jmeter-perf-testing` | `.claude/skills/` (bài nộp Agent Skill của HW05) | JMeter load/stress/spike/soak |
 | `test-case-writing` | `.claude/skills/` (của giảng viên, giữ nguyên) | schema JSON, linter, xuất Word/Excel nếu cần |
 
 ## 1. SUT chung (EShop)
 
 - SUT = fork nhóm `tkob-team/eshop-sut` @ **`de0f48f`** (= repo gốc `ttbhanh/eshop-sut` commit `85af3ba` + `.gitignore`, không đổi mã). GitHub Issues của nhóm ở fork này. SUT clone ở `../eshop-sut` (cạnh repo, không chép vào repo); mở bằng `/add-dir ../eshop-sut` nếu chưa truy cập được.
-- Test basis: `../eshop-sut/README.md` (SRS v2.0). SRS là oracle; code chỉ để biết tên trường/nhãn/endpoint thật. `api_specification.md`: không dùng làm căn cứ Expected/Yêu cầu.
+- Test basis: `../eshop-sut/README.md` (SRS v2.0). SRS là oracle; code chỉ để biết tên trường/nhãn/endpoint thật. `api_specification.md`: mặc định không dùng làm căn cứ Expected/Yêu cầu. **Riêng HW06** dùng cả `api_specification.md` và README; mâu thuẫn thì README thắng + ghi giả định.
 - Chạy trên **Windows (PowerShell), không chạy trong WSL2**. Backend :3000, web :5173, admin :5174.
 - Tài khoản: admin `admin@eshop.com` / `Admin123!` (setup_guide ghi `admin123` — sai so với seed), user `test@eshop.com` / `Test1234!`.
 - **Mỗi lần `node server.js` khởi động, CSDL bị xoá và seed lại**; giỏ hàng nằm trong RAM (`userCarts`). Restart backend = mất tài khoản/sản phẩm/giỏ đã tạo. Viết precondition và cleanup theo đặc điểm này.
@@ -103,6 +107,13 @@ Skill dùng trong repo:
 - **Demo / chạy thử** ghi vào thư mục chưa track, thêm vào `.git/info/exclude` (không sửa `.gitignore`), dọn ngay sau khi xong; không để demo lẫn vào config/report chính thức.
 - **Sau mỗi review** (SV sửa spec/script AI): cập nhật skill/template ngay theo lỗi vừa sửa, rồi **chạy thử E2E skill trên nhánh tạm** trước khi quay video skill.
 - **Transcript claude.ai thiếu** → SV xuất dữ liệu tài khoản claude.ai (`conversations.json`), lấy hội thoại theo `uuid` ghi vào `.transcripts/claude-ai_session_<HW>_p<n>.json`; `tools/extract_prompt_log.py` có bộ đọc định dạng này. Xuất lại trước khi chốt log lần cuối.
+
+### Bài học HW05
+
+- **Script sinh form không ghi đè ô SV**: ô/dòng SV trong vùng marker phải qua `merge_sv`; sắp đè dòng SV → dừng, không ghi file nào. Kiểm chạy 2 lần liên tiếp không đổi byte (lần chạy `d80369d` của HW05 đã đè §3.1, §10, §11). Mẫu: docstring `tools/forms_hw05.py`.
+- **AI-02 có mốc cắt** (`--until <hash>`): commit đóng gói sau mốc gom 1 dòng, không thành hàng chấm; mốc ghi lại trong AI-02.
+- **Đo zip sớm**: tạo thử `git archive` và đo dung lượng từ giữa bài, không đợi lúc đóng gói (HW05 phải chia 2 zip vì jtl > 20 MB).
+- **Lệnh tự đủ định nghĩa**: mọi mã/viết tắt trong lệnh (vd `DEMO=a`) phải được định nghĩa ngay trong lệnh hoặc file nó trỏ tới; mã chưa định nghĩa → dừng, hỏi, không tự đoán (`HW05/notes/skill_e2e_issues.md` E1).
 
 ## 4. Prompt log (tự động)
 

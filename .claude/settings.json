@@ -18,7 +18,8 @@
       "Bash(git log*)",
       "Bash(git add*)",
       "Bash(git commit*)",
-      "Bash(npx playwright test*)"
+      "Bash(npx playwright test*)",
+      "Bash(npx newman*)"
     ],
     "deny": [
       "Edit(/HW02/appendix/ai-outputs/**)",
@@ -36,7 +37,11 @@
       "Edit(/HW05/appendix/ai-outputs/**)",
       "Write(/HW05/appendix/ai-outputs/**)",
       "Edit(/HW05/appendix/A_prompt_log.md)",
-      "Write(/HW05/appendix/A_prompt_log.md)"
+      "Write(/HW05/appendix/A_prompt_log.md)",
+      "Edit(/HW06/appendix/ai-outputs/**)",
+      "Write(/HW06/appendix/ai-outputs/**)",
+      "Edit(/HW06/appendix/A_prompt_log.md)",
+      "Write(/HW06/appendix/A_prompt_log.md)"
     ]
   },
   "hooks": {

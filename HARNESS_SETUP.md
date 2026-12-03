@@ -5,7 +5,7 @@
 - **Claude Code** đăng nhập bằng **tài khoản claude.ai** (không dùng API key) để các skill của tài khoản (`cs423-ai-first-homework`, `test-design-istqb`, `hw-submission-audit`, `qa-evidence-review`) tự đồng bộ về máy.
 - **Python ≥ 3.11** gọi được bằng lệnh `python` (`python --version`). Hook và script chỉ dùng thư viện chuẩn.
 - **Node 22** (đã có khi dựng SUT).
-- Repo bài nộp nên **Private**. Nếu không đổi được (không phải chủ repo), **chỉ commit cục bộ và push sau hạn nộp**.
+- Repo bài nộp **public** (đề HW04 §12 bắt buộc, các bài sau giữ nguyên) → không commit transcript, ảnh có thông tin cá nhân, file trong `context/private/`.
 - Fork nhóm `tkob-team/eshop-sut` → Settings → Features → bật **Issues**.
 
 ## 2. Chép gói vào repo
@@ -79,4 +79,5 @@ Làm trong commit đầu của bài (`HWxx: khung bài …`), trước lượt A
 7. **Hỏi SV ngay từ đầu** (ghi vào `HWxx/CLAUDE.md`): **deadline thật** (giờ + ngày, đối chiếu Moodle, không chỉ đề) và **trình duyệt/thiết bị SV dùng thật** (phiên bản) – nền tảng kế hoạch phải là thứ SV chạy tay được.
 8. **Quy tắc ảnh chốt trước lượt chạy tay** (ghi vào RUN/hướng dẫn): nội dung overlay theo đề, chụp gì (item Failed, ảnh tổng quan…), tên file theo item `P<n>_<id>_<k>.png`, thư mục gốc gitignore (`evidence_raw/`) + thư mục nộp.
 9. **Khung cho SV điền** (file kết quả chạy, item SV bổ sung, phiếu phiên…) sinh từ schema/check script của skill, không viết tay – để check script bắt được trường trống/sai giá trị.
-10. `python tools/hooks/on_stop.py --manual` → commit prompt log; nhắc SV push.
+10. **Rà quy tắc chung của `CLAUDE.md` gốc so với đề mới** (căn cứ test basis, tài liệu bắt buộc, repo public/private, giới hạn AI): chỗ đề mới khác → ghi ngoại lệ ở `CLAUDE.md` gốc (ghi rõ "riêng HWxx") hoặc `HWxx/CLAUDE.md`.
+11. `python tools/hooks/on_stop.py --manual` → commit prompt log; nhắc SV push.

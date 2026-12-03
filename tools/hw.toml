@@ -9,22 +9,32 @@
 #   4. Kiểm: python tools/hooks/on_stop.py --manual → log mới chỉ có lượt của bài mới (lượt bài cũ lọt vào → exclude).
 #   5. export_commit_log.ps1 không cần tham số: tự lấy hw ở đây.
 
-hw    = "HW05"
-since = "2026-11-23 12:39"    # bỏ các lượt AI trước mốc này ("YYYY-MM-DD" hoặc "YYYY-MM-DD HH:MM", giờ Asia/Saigon)
-# until = "2026-11-30"        # bỏ các lượt sau mốc này (bật khi đã nộp)
+hw    = "HW06"
+since = "2026-12-03 17:00"    # bỏ các lượt AI trước mốc này ("YYYY-MM-DD" hoặc "YYYY-MM-DD HH:MM", giờ Asia/Saigon)
+# until = "2026-12-09 09:00"  # bỏ các lượt sau mốc này (bật khi đã nộp)
 # Lượt của bài khác lọt sau mốc since (khoá giờ như notes: "YYYY-MM-DD HH:MM", "…#k", khoảng "A .. B").
 exclude = []
-title = "Prompt Log – HW05"
+title = "Prompt Log – HW06"
 name  = "Lê Tấn Hiệp"
 mssv  = "23120255"
 
 # Đường dẫn tính từ gốc repo
-log   = "HW05/appendix/A_prompt_log.md"
-notes = "HW05/appendix/prompt_log_notes.toml"
-extra = "HW05/appendix/prompt_log_extra.toml"
+log   = "HW06/appendix/A_prompt_log.md"
+notes = "HW06/appendix/prompt_log_notes.toml"
+extra = "HW06/appendix/prompt_log_extra.toml"
 transcripts = ".transcripts"   # bản sao transcript (gitignore, KHÔNG nộp, KHÔNG push); chỉ đọc file ở gốc thư mục này
 # Transcript bài cũ đã chuyển vào .transcripts/<HW>/ (HW02, HW03, HW04). Trích lại log bài cũ:
 #   bật khối cấu hình bài đó và đặt transcripts = ".transcripts/HWxx".
+
+# --- Cấu hình HW05 (đã nộp 30/11; tag hw05-submitted = 64aa000; log trong zip 207 lượt, #207 = 23:38 30/11) ---
+# hw    = "HW05"
+# since = "2026-11-23 12:39"
+# until = "2026-11-30 23:38"
+# title = "Prompt Log – HW05"
+# log   = "HW05/appendix/A_prompt_log.md"
+# notes = "HW05/appendix/prompt_log_notes.toml"
+# extra = "HW05/appendix/prompt_log_extra.toml"
+# transcripts = ".transcripts"   # transcript HW05 vẫn ở gốc .transcripts/ (chưa chuyển vào .transcripts/HW05)
 
 # --- Cấu hình HW04 (đã nộp 18/11; log đã commit 0b03c20, 126 lượt) ---
 # hw    = "HW04"
