@@ -49,3 +49,19 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập; mã riêng giảm 10.000, ngưỡng 0, max_uses_per_user = 2; user đã áp thành công lần 1 (còn 1 lượt), sau đó admin xóa mã qua DELETE /api/admin/coupons/:id
 - Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "{{code}}", "total_amount": 500000, "user_id": {{uid}}}
 - Expected: Trả 400 vì mã không còn tồn tại trong CSDL dù user vẫn còn lượt dùng; không có discount_amount và final_amount trong response
+
+### CPN-SV-07 – Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body
+
+- Nhóm: security
+- Nguồn: FR-09, API-5.1, A-07, A-02, A-03
+- Tiền điều kiện: User riêng vừa đăng ký và đăng nhập; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết 1 lượt của SAVE10
+- Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "SAVE10", "total_amount": 500000, "user_id": {{uid}}, "max_uses_per_user": 99, "used_count": 0, "is_active": 1}
+- Expected: Trả 400 vì user đã dùng hết lượt theo dữ liệu CSDL, bỏ qua các thuộc tính cấu hình mã giả mạo trong body; không có discount_amount và final_amount trong response
+
+### CPN-SV-08 – Verify apply fixed coupon rejects or calculates safely without precision loss at MAX_SAFE_INTEGER boundary
+
+- Nhóm: domain
+- Nguồn: FR-09, API-5.1, A-01, A-22
+- Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)
+- Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "BIGBUY", "total_amount": 9007199254740992, "user_id": {{uid}}}
+- Expected: Trả 400 nếu từ chối số vượt ngưỡng an toàn, hoặc trả 200 với discount_amount = 50000 và không làm hỏng kiểu dữ liệu số của final_amount

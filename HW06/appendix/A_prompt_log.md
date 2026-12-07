@@ -761,6 +761,52 @@ TC nào vẫn trùng thì liệt kê.
 
 **Output:**
 ```
+Bản đóng băng của api3 dài hơn 2 dòng so với dự kiến. Nghi `\r\n` đã thành xuống dòng thật, em kiểm tra.
+
+Đúng: dòng ORD-SV-04 vỡ bảng. Sửa file làm việc, đóng băng bản mới và commit thêm. Bản `170717` giữ nguyên, không sửa, không amend.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** commit TC SV đã sửa; chạy lại 4b cho 3 API (mỗi API nay có 6 TC SV).
+- **Profile:**
+  - Không nghĩ tới: SV-01 (`is_admin`), SV-02 (CRLF), SV-04 (`text/plain`), SV-05 (số full-width), SV-06 (thiếu token + JSON hỏng).
+  - Đã nghĩ tới nhưng không đưa vào: SV-03 (boolean). **Vẫn trùng lớp** DOM-16, DOM-21.
+- **Coupon:**
+  - Không nghĩ tới: SV-01 (tài khoản đã xoá), SV-02 (giả mạo số tiền), SV-05 (`text/plain`), SV-06 (mã bị xoá khi còn lượt; gần STA-08 nhưng khác trạng thái đầu).
+  - Đã có TC tương đương: SV-03 (`1e-324`, JavaScript đọc thành 0). **Vẫn trùng** DOM-10.
+  - Đã nghĩ tới nhưng không đưa vào: SV-04 (boolean). **Vẫn trùng lớp** DOM-15.
+- **Admin status:**
+  - Không nghĩ tới: SV-02 (user huỷ đơn `shipping`), SV-03 (tài khoản đã xoá), SV-05 (`text/plain`), SV-06 (chủ đơn đã xoá).
+  - Đã nghĩ tới nhưng không đưa vào: SV-01 (user huỷ trước; cùng cặp chuyển với STA-22, khác người huỷ).
+  - Đã có TC tương đương: SV-04 (`confirmed\r\n`). **Vẫn trùng lớp** DOM-09.
+- **TC SV không trùng:** Profile 5, **Coupon 4 (dưới mức 5)**, Admin status 5.
+- **Commit (không push):** `5f12875` SV sửa TC · `19ec5ce` Profile · `52bc761` Coupon · `750768f` và `3425053` Admin status. Admin status có 2 commit vì bản đóng băng `170717` vỡ bảng ở dòng SV-04 (lỗi của AI); dùng bản `170737`. Các bản 4b cũ không đổi.
+- **Check stage 5:** cả 3 vẫn FAIL (15, 15, 14 lỗi) vì `tc.json` chưa sửa theo audit và chưa có TC SV. `gap_analysis_sv.md` chưa commit, chưa có dòng SV-06; dòng của TC vừa thay cần SV xem lại.
+- **Cần quyết định (thêm vào các câu còn chờ ở 3 báo cáo trước):**
+  - Coupon – SV thay SV-03 hoặc SV-04 để đủ 5 TC không trùng?
+  - PRO-SV-02 – Expected "400 hoặc loại bỏ ký tự" trái A-13 (lưu đúng từng ký tự) và chưa đủ rõ để máy kiểm: SV chốt một kết quả + A-xx?
+  - PRO-SV-06 – Profile chưa có A-xx về thứ tự kiểm: thêm?
+  - ORD-SV-06 – nhận 200 hoặc 404, nhưng A-21 ghi đơn còn lại sau khi xoá user: chốt 200?
+  - ORD-SV-04 – tiêu đề nhắc null byte, request không gửi: sửa tiêu đề?
+  - FR-17 (CPN-SV-06), FR-19 (ORD-SV-06) ngoài `fr`: bỏ khỏi Nguồn / thêm vào `api.toml`?
+```
+
+**Xử lý:** [...]
+
+---
+
+## #20 | 17:17 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV thêm CPN-SV-07, CPN-SV-08 vào HW06/api2-coupon/extend_sv.md. Commit "HW06: Coupon – SV thêm TC bổ sung SV-07".
+Cùng với đó cũng sửa các api.toml hoặc extend_sv ở 2 api khác. Kiểm tra nhé
+Chạy lại /api-spec-testgen HW06/api2-coupon 4b (giữ bản đóng băng cũ) → commit.
+Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đương).
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -768,4 +814,4 @@ TC nào vẫn trùng thì liệt kê.
 
 ---
 
-**Tổng:** 19 lượt; Claude Opus 5.5 17 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 20 lượt; Claude Opus 5.5 18 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20); Claude (không rõ model) 2 lượt (#2, #9).
