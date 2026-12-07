@@ -1,0 +1,12 @@
+# Phạm vi API cho skill api-spec-testgen (D1). sec / sec_na: bước 0 xếp đủ SEC-01..07, SV duyệt ở bước 1.
+name = "Apply coupon"
+prefix = "CPN"
+method = "POST"
+endpoint = "/api/apply-coupon"
+fr = ["FR-09"]
+basis = ["../eshop-sut/README.md", "../eshop-sut/api_specification.md"]
+sec = []
+min_tc = 35
+min_sv = 5
+
+[sec_na]

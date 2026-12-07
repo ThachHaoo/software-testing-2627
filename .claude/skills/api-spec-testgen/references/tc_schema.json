@@ -1,0 +1,128 @@
+{
+  "$comment": "Cấu trúc tc.json. check_api_tc.py kiểm theo chính file này (tập con JSON Schema: type, required, properties, additionalProperties, enum, pattern, items, minItems, minLength, anyOf, $ref).",
+  "type": "object",
+  "required": ["api", "partitions", "tcs"],
+  "additionalProperties": false,
+  "properties": {
+    "api": { "type": "string", "minLength": 1 },
+    "partitions": { "type": "array", "items": { "$ref": "#/$defs/partition" } },
+    "tcs": { "type": "array", "items": { "$ref": "#/$defs/tc" } }
+  },
+  "$defs": {
+    "partition": {
+      "type": "object",
+      "required": ["id", "var", "desc", "valid"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^EC-\\d{2,}$" },
+        "var": { "type": "string", "pattern": "^V-\\d{2,}$" },
+        "desc": { "type": "string", "minLength": 1 },
+        "valid": { "type": "boolean" }
+      }
+    },
+    "tc": {
+      "type": "object",
+      "required": ["id", "title", "group", "technique", "origin", "priority", "source", "covers", "precondition", "request", "expected_text", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{2,5}-(DOM|STA|SEC|SCH|SV)-\\d{2,}$" },
+        "title": { "type": "string", "minLength": 10 },
+        "group": { "enum": ["domain", "state", "security", "schema"] },
+        "technique": { "enum": ["EP", "BVA", "ST", "SEC", "SCHEMA", "EG"] },
+        "origin": { "enum": ["AI", "SV", "Both"] },
+        "priority": { "enum": ["High", "Medium", "Low"] },
+        "source": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^(FR-\\d{2}(\\.\\d+)?|SEC-0[1-7]|API-[\\d.]+|A-\\d{2,})$" } },
+        "covers": { "type": "array", "items": { "type": "string", "pattern": "^(EC|T)-\\d{2,}$" } },
+        "precondition": { "type": "string", "minLength": 1 },
+        "vars": { "type": "object" },
+        "setup": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+        "request": { "$ref": "#/$defs/request" },
+        "expected_text": { "type": "string", "minLength": 5 },
+        "expect": { "$ref": "#/$defs/expect" },
+        "verify": { "type": "array", "items": { "$ref": "#/$defs/verify" } },
+        "cleanup": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+        "known_bug": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^https://github\\.com/.+/issues/\\d+$" }] },
+        "enabled": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "auth": {
+      "$comment": "none = không gửi Authorization; user/admin = token lấy ở 00-setup; {bearer} = token tuỳ ý, dùng được {{biến}}; {raw} = nguyên giá trị header Authorization.",
+      "anyOf": [
+        { "enum": ["none", "user", "admin"] },
+        { "type": "object", "required": ["bearer"], "additionalProperties": false, "properties": { "bearer": { "type": "string" } } },
+        { "type": "object", "required": ["raw"], "additionalProperties": false, "properties": { "raw": { "type": "string" } } }
+      ]
+    },
+    "request": {
+      "$comment": "body = giá trị JSON; raw_body = chuỗi gửi nguyên văn (JSON hỏng, số lấy từ biến). Không dùng cả hai.",
+      "type": "object",
+      "required": ["method", "path", "auth"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": { "type": "string", "pattern": "^/" },
+        "auth": { "$ref": "#/$defs/auth" },
+        "headers": { "type": "object" },
+        "body": {},
+        "raw_body": { "type": "string" }
+      }
+    },
+    "step": {
+      "$comment": "Bước dựng/dọn trạng thái, phải trả 2xx. save: {tên biến: đường dẫn JSON trong response}.",
+      "type": "object",
+      "required": ["name", "method", "path", "auth"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": { "type": "string", "pattern": "^/" },
+        "auth": { "$ref": "#/$defs/auth" },
+        "headers": { "type": "object" },
+        "body": {},
+        "raw_body": { "type": "string" },
+        "save": { "type": "object" }
+      }
+    },
+    "verify": {
+      "$comment": "Đọc lại sau request chính (side-effect). expect ở đây cũng là Expected, bị khoá như expect chính.",
+      "type": "object",
+      "required": ["name", "method", "path", "auth", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "method": { "enum": ["GET", "POST"] },
+        "path": { "type": "string", "pattern": "^/" },
+        "auth": { "$ref": "#/$defs/auth" },
+        "headers": { "type": "object" },
+        "body": {},
+        "raw_body": { "type": "string" },
+        "expect": { "$ref": "#/$defs/expect" }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+        "json": { "type": "array", "items": { "$ref": "#/$defs/jsonAssert" } },
+        "schema": { "type": "object" },
+        "headers": { "type": "object" },
+        "body_not_contains": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "max_ms": { "type": "integer" }
+      }
+    },
+    "jsonAssert": {
+      "$comment": "path: a.b.0.c; chuỗi rỗng = cả body. exists/not_exists không cần value.",
+      "type": "object",
+      "required": ["path", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "op": { "enum": ["equals", "not_equals", "exists", "not_exists", "type", "contains", "not_contains", "matches", "one_of", "gt", "gte", "lt", "lte"] },
+        "value": {}
+      }
+    }
+  }
+}
