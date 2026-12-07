@@ -26,13 +26,13 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: PUT /api/admin/orders/{{oid}}/status, auth={"bearer": "{{deletedTok}}"}, body: {"status": "confirmed"}
 - Expected: Trả 401 vì tài khoản gắn với token không còn tồn tại; đọc lại đơn: vẫn là pending
 
-### ORD-SV-04 – Verify update order status rejects boolean value for status field
+### ORD-SV-04 – Verify update order status rejects status containing newline or null byte control characters
 
 - Nhóm: domain
-- Nguồn: A-12, A-04, A-18, A-20
+- Nguồn: FR-10, A-10, A-11, A-04, A-18, A-20
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
-- Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, body: {"status": true}
-- Expected: Trả 400 vì status là kiểu boolean, không phải chuỗi hợp lệ; đọc lại đơn: vẫn là pending
+- Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, body: {"status": "confirmed\r\n"}
+- Expected: Trả 400 vì status chứa ký tự điều khiển xuống dòng không thuộc 5 giá trị hợp lệ; đọc lại đơn: vẫn là pending
 
 ### ORD-SV-05 – Verify update order status rejects text/plain Content-Type header
 
@@ -41,3 +41,11 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, header Content-Type: text/plain, raw body: {"status": "confirmed"}
 - Expected: Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại đơn: vẫn là pending
+
+### ORD-SV-06 – Verify admin can still transition an order even after the owner user account is deleted
+
+- Nhóm: state
+- Nguồn: FR-10, FR-18, FR-19, API-6.2, A-01, A-18, A-20, A-21
+- Tiền điều kiện: User riêng tạo một đơn hàng ở trạng thái pending, sau đó admin xóa tài khoản user này qua DELETE /api/admin/users/:id nhưng đơn hàng vẫn tồn tại trong hệ thống
+- Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, body: {"status": "confirmed"}
+- Expected: Trả 200 (hoặc 404 nếu xóa user kéo theo xóa đơn); kiểm tra qua GET /api/admin/orders trạng thái đơn phản ánh đúng kết quả và không trả lỗi 500

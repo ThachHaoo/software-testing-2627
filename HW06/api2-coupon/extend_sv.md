@@ -18,13 +18,13 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "SAVE10", "total_amount": 500000, "discount_amount": 499000, "final_amount": 1000}
 - Expected: Trả 200; server tự tính discount_amount = 50000 và final_amount = 450000, bỏ qua giá trị giả mạo do client gửi trong body
 
-### CPN-SV-03 – Verify apply coupon succeeds even when user shopping cart is empty
+### CPN-SV-03 – Verify apply coupon rejects non-integer or floating-point subnormal total_amount (1e-324)
 
-- Nhóm: state
-- Nguồn: FR-09, API-4.1, API-5.1, A-01, A-22
-- Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, giỏ hàng đang trống (chưa thêm sản phẩm qua POST /api/cart); mã mẫu SAVE10 (10%, ngưỡng 300.000)
-- Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "SAVE10", "total_amount": 500000, "user_id": {{uid}}}
-- Expected: Trả 200 với discount_amount = 50000, final_amount = 450000 mà không phụ thuộc trạng thái giỏ hàng; gọi GET /api/cart giỏ vẫn trống
+- Nhóm: domain
+- Nguồn: FR-09, A-07, A-02, A-03
+- Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
+- Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "SAVE10", "total_amount": 1e-324, "user_id": {{uid}}}
+- Expected: Trả 400 vì total_amount nhỏ hơn ngưỡng tối thiểu (bị đọc thành 0 trong JS runtime); không có discount_amount và final_amount trong response
 
 ### CPN-SV-04 – Verify apply coupon rejects boolean value for total_amount
 
@@ -41,3 +41,11 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, header Content-Type: text/plain, raw: {"code": "SAVE10", "total_amount": 500000, "user_id": {{uid}}}
 - Expected: Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; không có discount_amount và final_amount trong response
+
+### CPN-SV-06 – Verify two-use coupon is rejected on second attempt if admin deletes the coupon after the first use
+
+- Nhóm: state
+- Nguồn: FR-09, FR-17, API-6.4, A-07, A-02, A-03, A-24
+- Tiền điều kiện: User riêng vừa đăng ký và đăng nhập; mã riêng giảm 10.000, ngưỡng 0, max_uses_per_user = 2; user đã áp thành công lần 1 (còn 1 lượt), sau đó admin xóa mã qua DELETE /api/admin/coupons/:id
+- Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "{{code}}", "total_amount": 500000, "user_id": {{uid}}}
+- Expected: Trả 400 vì mã không còn tồn tại trong CSDL dù user vẫn còn lượt dùng; không có discount_amount và final_amount trong response

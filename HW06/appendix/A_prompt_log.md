@@ -722,6 +722,45 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Com
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** Coupon bước 4 (commit phần SV) và 4b.
+- **Audit 65 TC:** VALID 56 (86,2%), INCOMPLETE 7 (10,8%), INVALID 2 (3,1%).
+  - INCOMPLETE: DOM-01, 03, 19, 32; STA-01, 04; SEC-02. INVALID: DOM-23, DOM-33.
+- **TC của SV:** 5 (2 bảo mật, 1 trạng thái, 1 miền, 1 schema).
+- **4b:** 3 không nghĩ tới (SV-01, 02, 05); 1 đã nghĩ tới nhưng không đưa vào (SV-04, trùng lớp DOM-15); 1 đã có TC tương đương (SV-03 trùng DOM-01, chỉ thêm đọc lại giỏ).
+- **Check stage 5: FAIL, 14 lỗi, 2 cảnh báo cũ (trùng request).** `tc.json` chưa đổi theo bước 4: 9 TC ghi "đã sửa" vẫn là bản AI, 5 TC SV chưa có trong file.
+- **File:** `HW06/api2-coupon/gap_ai_answers.md`, bản đóng băng `api2-coupon_step4b_20261207-165225_gap_ai_answers.md`.
+- **Commit (không push):** `4262474` bước 4 (kèm prompt log) · `89e179d` bước 4b.
+- **Chưa commit:** `gap_analysis_sv.md` của 3 API (lệnh không nhắc tới). Profile và Admin status đã điền bảng; Coupon còn khung trống và ghi nhầm mã ORD-SV-xx (phải là CPN-SV-xx).
+- **Tổng 3 API:** 191 TC AI: VALID 165 (86,4%), INCOMPLETE 21 (11,0%), INVALID 5 (2,6%); 15 TC SV.
+- **Cần quyết định (chặn bước 5 của cả 3 API):**
+  - `tc.json` – SV tự sửa / giao AI chép đúng theo `audit.md` và `extend_sv.md`? (26 TC sửa hoặc tắt, 15 TC SV)
+  - CPN-DOM-23, DOM-33 – tắt thì EC-02 và EC-34 không còn TC phủ, check sẽ báo lỗi: ghi hai lớp này vào `covers` của SCH-03 và SCH-08? (giống PRO-DOM-24 → SEC-10)
+  - Token của tài khoản đã xoá (CPN-SV-01, ORD-SV-03) – A-06 không nhắc trường hợp này: thêm A-xx cho 401? FR-19 ngoài `fr`: bỏ khỏi Nguồn / thêm vào `api.toml`?
+  - `text/plain` (3 API) – chưa A-xx nào cho 415: thêm A-xx nhận 400 hoặc 415 / chọn một mã?
+  - CPN-SV-03 – trùng TC AI: giữ / SV thay TC khác? (giống PRO-SV-02, PRO-SV-05)
+  - Các điểm riêng của Profile (SV-01) và Admin status (DOM-19, SV-02, tài khoản phụ ở SV-03) trong hai báo cáo trước vẫn chờ trả lời.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #19 | 17:06 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã sửa extend_sv.md của 3 API (api1-profile, api2-coupon, api3-order-status): thay các TC trùng.
+1. Commit phần SV: "HW06: SV sửa TC bổ sung 3 API (thay TC trùng)".
+2. Chạy lại /api-spec-testgen HW06/<từng API> 4b cho cả 3 API (api1-profile, api2-coupon, api3-order-status).
+   Bản đóng băng 4b cũ giữ nguyên (là bằng chứng), bản mới đóng băng với timestamp mới. Mỗi API 1 commit.
+Báo cáo theo từng API: mỗi TC SV → đã nghĩ tới / không nghĩ tới / đã có TC tương đương (mã TC AI);
+TC nào vẫn trùng thì liệt kê.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -729,4 +768,4 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Com
 
 ---
 
-**Tổng:** 18 lượt; Claude Opus 5.5 16 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 19 lượt; Claude Opus 5.5 17 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19); Claude (không rõ model) 2 lượt (#2, #9).
