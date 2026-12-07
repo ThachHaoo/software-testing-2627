@@ -849,6 +849,68 @@ Commit "HW06: AI review dữ kiện gap analysis". Báo cáo: số điểm mỗi
 
 **Output:**
 ```
+Commit phần SV, rồi kiểm bằng script: mọi mã được nhắc có tồn tại không, đúng `#n` không. Kiểm luôn các khẳng định em thấy đáng ngờ.
+
+Mọi mã đều tồn tại và cột "AI trả lời" khớp. Phần khẳng định có một số chỗ lệch với file. Viết 3 bản review.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** commit gap analysis của SV; AI review dữ kiện 3 file (không sửa file SV, không đề xuất câu chữ).
+- **Số điểm cần xem lại:**
+  - Profile: 8 – `HW06/api1-profile/gap_review_ai.md`
+  - Coupon: 11 – `HW06/api2-coupon/gap_review_ai.md`
+  - Admin status: 4 – `HW06/api3-order-status/gap_review_ai.md`
+- **Khớp:** mọi mã TC, A-xx, `#n`, file đóng băng và commit được nhắc đều có thật. Tiền tố đúng; PRO-STA-07 trong Coupon và Admin status là dẫn chiếu có chủ đích. Cột "AI trả lời" khớp bản mới nhất 20/20 dòng.
+- **Điểm lặp ở nhiều API:**
+  - Dòng Căn cứ chưa dẫn bản 4b mới nhất (3 API).
+  - "Bỏ qua HTTP header": AI có xét `Authorization`, chỉ thiếu `Content-Type` (3 API).
+  - "Minimum set"/"mỗi lớp 1 đại diện": skill không có quy tắc này (3 API).
+  - "Không kế thừa giữa các phiên/API độc lập": cả 3 API làm trong cùng phiên, và AI có mang nhiều giả định của Profile sang (Coupon, Admin status).
+- **Sai dữ kiện rõ nhất:**
+  - CPN-SV-08: `MAX_SAFE_INTEGER` là 9007199254740991, không phải …992.
+  - Coupon, nhận xét chung: "đầy đủ C1–C5" trái A-23 (`is_active` chưa phủ).
+  - PRO-SV-06: Profile làm trước, nên chưa có quy tắc thứ tự nào để kế thừa.
+- **Sai sót của AI:** `gap_ai_answers.md` có 2 chỗ sai (PRO-SV-06 "mỗi TC chỉ sai một thứ"; CPN-SV-07 thiếu S-06) và 1 chỗ đã cũ (ORD-SV-04). Đã ghi trong file review, chưa sửa bản gốc.
+- **Commit (không push):** `e16f28c` SV viết gap analysis 3 API (kèm prompt log) · `e164769` AI review dữ kiện gap analysis.
+- **Cần quyết định:**
+  - 3 chỗ trong `gap_ai_answers.md` – chạy 4b thêm lần nữa để đính chính / giữ nguyên, chỉ ghi trong review?
+  - Các câu chặn bước 5 ở báo cáo trước (`tc.json`, A-xx còn thiếu, lớp EC của TC bị tắt…) vẫn chờ trả lời.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #22 | 17:37 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – gộp bước 5–6 cho api1-profile, api2-coupon, api3-order-status.
+(Nếu SV có sửa gap_analysis_sv.md sau review: commit trước "HW06: SV sửa gap analysis theo review".)
+report_plan §9 thêm: "AI sai trong gap_ai_answers.md: PRO-SV-06 ('mỗi TC chỉ sai một thứ'), CPN-SV-07 (thiếu S-06),
+ORD-SV-04 (mô tả bản cũ) – ghi ở gap_review_ai.md, giữ nguyên bản đóng băng".
+
+1. Quyết định của SV → ghi A-xx mới vào assumptions.md của API tương ứng, đánh dấu "SV quyết 07/12, sau bước 4":
+ - Token của tài khoản đã xoá → 401; kiểm danh tính trước quyền và trước validate body
+   (Coupon, Admin status; áp cho PRO-SV-06; nhất quán Profile A-11).
+ - Body text/plain (3 API) → chấp nhận 400 hoặc 415, và dữ liệu không đổi (đọc lại).
+ - ORD-SV-02 → chấp nhận 400 hoặc 403, và trạng thái đơn không đổi (đọc lại).
+ - PRO-SV-01: user thường gọi GET /api/admin/users → 403 (FR-12, RFC 9110 §15.5.4).
+ - CPN-SV-08: chốt 200, final_amount = 9007199254690992 theo công thức FR-09.
+ - CPN-SV-01: thêm FR-19 vào fr của Coupon. CPN-SV-07: thêm A-17 vào Nguồn.
+ - ORD-SV-03: tài khoản phụ là user (đặc tả không có API tạo admin).
+ - TC bị tắt → lớp chuyển sang covers: PRO-DOM-24→SEC-10, CPN-DOM-23→SCH-03, CPN-DOM-33→SCH-08.
+ - ORD-DOM-19: so khớp chuỗi ^{{uid}}$ (lỗi script, ý Expected giữ nguyên).
+2. tc.json 3 API: AI CHÉP NGUYÊN VĂN theo audit.md ("Đã sửa gì"; INVALID → tắt) + extend_sv.md. Không diễn giải;
+   chỗ mơ hồ liệt kê vào báo cáo. Commit "HW06: tc.json theo audit + TC SV (AI chép)".
+3. check stage 5 từng API tới khi PASS; chỉ sửa định dạng, lỗi về nghĩa Expected thì dừng và báo.
+4. Render (bước 5) 3 API → Newman (bước 6) trên EShop local, theo quy tắc sửa lỗi script của skill (≤ 2 vòng, mỗi vòng 1 commit).
+   Chưa kết luận bug.
+Báo cáo: A-xx đã thêm; chỗ mơ hồ khi chép; check từng API; Passed/Failed/Blocked/ScriptError/Skipped theo API; đường dẫn report HTML.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -856,4 +918,4 @@ Commit "HW06: AI review dữ kiện gap analysis". Báo cáo: số điểm mỗi
 
 ---
 
-**Tổng:** 21 lượt; Claude Opus 5.5 19 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 22 lượt; Claude Opus 5.5 20 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22); Claude (không rõ model) 2 lượt (#2, #9).
