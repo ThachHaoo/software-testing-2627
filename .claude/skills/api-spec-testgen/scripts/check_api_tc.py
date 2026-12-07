@@ -101,7 +101,7 @@ class Checker:
         if unknown := sorted((sec | na) - set(ALL_SEC)):
             self.err.append(f"api.toml: mã lạ {unknown}")
         if approved:
-            n = text.count(PLACEHOLDER)
+            n = re.sub(r"<!--.*?-->", "", text, flags=re.S).count(PLACEHOLDER)  # chú thích của template có nhắc tên ô
             if n:
                 self.err.append(f"assumptions.md: còn {n} ô '{PLACEHOLDER}…' – SV chưa duyệt xong (bước 1)")
             for i, c in self.survey_ids["A"].items():
