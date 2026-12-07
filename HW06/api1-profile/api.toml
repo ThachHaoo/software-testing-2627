@@ -1,12 +1,17 @@
-# Phạm vi API cho skill api-spec-testgen (D1). sec / sec_na: bước 0 xếp đủ SEC-01..07, SV duyệt ở bước 1.
+# Phạm vi API cho skill api-spec-testgen (D1). sec / sec_na: AI xếp ở bước 0, SV duyệt ở bước 1.
 name = "Update profile"
 prefix = "PRO"
 method = "PUT"
 endpoint = "/api/users/me"
 fr = ["FR-04"]
 basis = ["../eshop-sut/README.md", "../eshop-sut/api_specification.md"]
-sec = ["SEC-06"]
+# SEC-02: API cần token · SEC-05: name/shipping_address là chuỗi tự do ghi vào CSDL · SEC-06: nêu đích danh API này
+sec = ["SEC-02", "SEC-05", "SEC-06"]
 min_tc = 35
 min_sv = 5
 
 [sec_na]
+"SEC-01" = "Cách lưu mật khẩu nằm trong CSDL, không quan sát được qua API này; việc response không lộ mật khẩu kiểm theo A-04"
+"SEC-03" = "Không phải API Admin: mọi người dùng đã đăng nhập đều được gọi"
+"SEC-04" = "Yêu cầu về hiển thị trên UI; API chỉ kiểm được chuỗi lưu nguyên văn (A-20)"
+"SEC-07" = "API này không xử lý OTP"
