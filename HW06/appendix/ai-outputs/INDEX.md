@@ -2,3 +2,4 @@
 - 15:29 07/12/2026 · `api1-profile_step2_20261207-152903_tc.json` · bước 2 · #12 · sha256 01dfddc26f5f
 - 15:31 07/12/2026 · `api1-profile_step3_20261207-153147_tc.json` · bước 3 · #13 · sha256 5c97207bc419
 - 15:33 07/12/2026 · `api2-coupon_step0_20261207-153317_assumptions.md` · bước 0 · #13 · sha256 5c8d1edae26e
+- 15:46 07/12/2026 · `api2-coupon_step2_20261207-154619_tc.json` · bước 2 · #14 · sha256 c2d4bdad3152
