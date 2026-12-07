@@ -12,3 +12,4 @@
 - 16:52 07/12/2026 · `api2-coupon_step4b_20261207-165225_gap_ai_answers.md` · bước 4b · #18 · sha256 2eb6c652e718
 - 17:07 07/12/2026 · `api1-profile_step4b_20261207-170716_gap_ai_answers.md` · bước 4b · #19 · sha256 5a2ab053394a
 - 17:07 07/12/2026 · `api2-coupon_step4b_20261207-170717_gap_ai_answers.md` · bước 4b · #19 · sha256 5b5b6a7ca43d
+- 17:07 07/12/2026 · `api3-order-status_step4b_20261207-170717_gap_ai_answers.md` · bước 4b · #19 · sha256 bd9e8ba4b2a5
