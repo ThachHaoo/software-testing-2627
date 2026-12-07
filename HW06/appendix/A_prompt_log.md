@@ -615,11 +615,46 @@ Báo cáo: số TC 4 nhóm + check; kết quả thử {{$day±N}}.
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Hàm ngày chạy đúng cả ở `setup` lẫn request chính, 5/5 assertion. Commit phần chung rồi sinh TC cho Admin status.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** Admin status bước 1 (commit), 2, 3; report_plan §6 và §9; `TZ` cho CI; thử `{{$day±N}}`.
+- **Admin status bước 1:** SV điền OK 21/21 A-xx và §7, không sửa nội dung khác.
+- **Admin status, 69 TC:** 21 miền, 25 trạng thái, 13 bảo mật, 10 schema. Check stage 3: PASS, 0 lỗi, 0 cảnh báo. Em đối chiếu thêm bằng script: 25 TC trạng thái khớp đúng từng dòng T-01..T-25. Chưa chạy trên SUT.
+- **Thử `{{$day±N}}`:** đạt, 5/5 assertion, Newman exit 0.
+  - Dùng item do chính script render sinh, gửi tới server echo tạm trên máy (2 request: setup và request chính), không gọi EShop.
+  - Giá trị gửi đi đúng: hôm qua 2026-12-06, hôm nay 2026-12-07, ngày mai 2026-12-08. Chạy lại với `TZ=Asia/Ho_Chi_Minh` cũng đạt.
+- **Giới hạn của `TZ`:** hàm luôn lấy ngày UTC, nên đặt `TZ` không bỏ được giới hạn A-19. CI cũng phải chạy từ 07:00 đến 24:00 giờ Việt Nam thì CPN-DOM-20..22 mới đáng tin.
+- **report_plan:** §9 thêm dòng `ed4e46b`. §6 thêm M8, vì A-15 là dòng loại `mâu thuẫn` và SV đã duyệt theo sơ đồ (400). Sửa kèm "M1–M7" thành "M1–M8" trong `HW06/CLAUDE.md`.
+- **CI:** thêm `TZ: Asia/Ho_Chi_Minh` ở env của job trong `hw06-newman.yml`; chưa chạy trên GitHub.
+- **File:** `HW06/api3-order-status/` (`tc.json`, khung `audit.md`, `extend_sv.md`); bản đóng băng bước 2 và 3 ở `HW06/appendix/ai-outputs/`.
+- **Commit (không push):** `0db6832` bước 1 (kèm prompt log) · `ce3eaf3` CI và report_plan · `fde06ea` bước 2 · `aaa0fdd` bước 3.
+- **Tổng 3 API:** 191 TC do AI sinh (Profile 57, Coupon 65, Admin status 69).
+- **Việc của SV 🔒 (bước 4, chặn bước 5 render):** chấm đủ `audit.md` của 3 API và viết ≥ 5 TC mỗi API trong `extend_sv.md`. Trong lúc đó AI không gợi ý TC còn thiếu.
+- **Cần quyết định:** không có.
+```
+*File AI ghi/gửi trong lượt này:* `build_ord.py`
+
+**Xử lý:** [...]
+
+---
+
+## #16 | 16:24 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã chấm xong audit.md và viết extend_sv.md của HW06/api3-order-status. Commit "HW06: <API> bước 4 – SV audit + TC bổ sung".
+/api-spec-testgen HW06/<api> 4b → commit. Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID, số TC SV, check.
+```
+
+**Output:**
+```
+Lệnh còn `<API>`/`<api>`, nhưng câu đầu nêu rõ `HW06/api3-order-status`. Em xem trạng thái file trước khi làm gì.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 15 lượt; Claude Opus 5.5 13 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 16 lượt; Claude Opus 5.5 14 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16); Claude (không rõ model) 2 lượt (#2, #9).
