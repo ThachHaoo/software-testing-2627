@@ -651,10 +651,49 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api3-order-statu
 **Output:**
 ```
 Lệnh còn `<API>`/`<api>`, nhưng câu đầu nêu rõ `HW06/api3-order-status`. Em xem trạng thái file trước khi làm gì.
+
+Chỉ `api3-order-status` được SV điền xong, hai API kia còn trống. Vậy `<API>` = Admin status, không mơ hồ. Commit phần SV, rồi chạy 4b.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** Admin status bước 4 (commit phần SV) và 4b. Lệnh còn `<API>`/`<api>`; em hiểu là `api3-order-status` vì chỉ API này đã điền xong (Profile và Coupon chưa chấm dòng nào).
+- **Audit 69 TC:** VALID 61 (88,4%), INCOMPLETE 7 (10,1%), INVALID 1 (1,4%).
+  - INCOMPLETE: DOM-01, 06, 18, 19; STA-01; SEC-08, 12. INVALID: SCH-10.
+- **TC của SV:** 5 (2 trạng thái, 1 bảo mật, 1 miền, 1 schema).
+- **4b:** 1 đã nghĩ tới nhưng không đưa vào (SV-01), 4 không nghĩ tới. SV-04 trùng lớp EC-17 với DOM-12 và DOM-13.
+- **Check stage 5: FAIL, 13 lỗi, 1 cảnh báo.** `tc.json` chưa đổi theo bước 4:
+  - 8 lỗi: cột "Đã sửa gì" ghi đã sửa, nhưng 8 TC trên trong `tc.json` vẫn là bản AI.
+  - 5 lỗi: ORD-SV-01..05 chưa có trong `tc.json`.
+  - Cảnh báo: chưa có `gap_analysis_sv.md` (SV viết 🔒).
+- **File:** `HW06/api3-order-status/gap_ai_answers.md`, bản đóng băng `api3-order-status_step4b_20261207-162540_gap_ai_answers.md`.
+- **Commit (không push):** `431e363` bước 4 – SV audit + TC bổ sung (kèm prompt log) · `1b957a2` bước 4b.
+- **Cần quyết định (chặn bước 5):**
+  - `tc.json` – SV tự sửa 8 TC và thêm 5 TC / giao AI chép đúng theo `audit.md` và `extend_sv.md`?
+  - DOM-19 – `user_id equals {{uid}}` sẽ so số với chuỗi nên luôn fail: cho dùng `matches ^{{uid}}$` (cùng ý)?
+  - SV-02, SV-05 – nhận 400/403 và 400/415, nhưng chưa A-xx nào cho phép nhiều mã ở đây: thêm A-xx / chọn một mã?
+  - SV-03 – nguồn FR-19 ngoài `fr` của `api.toml` nên check sẽ báo lỗi: bỏ FR-19 / thêm vào `fr`?
+  - SV-03 – Expected 401 nhưng A-06 không nhắc tài khoản đã xoá: thêm A-xx? Tài khoản phụ là user hay admin? (token user thường thì A-07 cho 403; đặc tả không có API tạo admin)
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 16 lượt; Claude Opus 5.5 14 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16); Claude (không rõ model) 2 lượt (#2, #9).
+## #17 | 16:41 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Commit "HW06: api1-profile bước 4 – SV audit + TC bổ sung".
+/api-spec-testgen HW06/api1-profile 4b → commit. Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID, số TC SV, check.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 17 lượt; Claude Opus 5.5 15 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17); Claude (không rõ model) 2 lượt (#2, #9).
