@@ -1,0 +1,6776 @@
+{
+  "api": "api2-coupon",
+  "partitions": [
+    {
+      "id": "EC-01",
+      "var": "V-01",
+      "desc": "mã có trong CSDL, viết đúng (C1)",
+      "valid": true
+    },
+    {
+      "id": "EC-02",
+      "var": "V-01",
+      "desc": "mã không có trong CSDL (C1)",
+      "valid": false
+    },
+    {
+      "id": "EC-03",
+      "var": "V-01",
+      "desc": "mã có thật nhưng viết thường (A-10)",
+      "valid": false
+    },
+    {
+      "id": "EC-04",
+      "var": "V-01",
+      "desc": "mã có thật, thừa khoảng trắng ở đầu hoặc cuối (A-11)",
+      "valid": false
+    },
+    {
+      "id": "EC-05",
+      "var": "V-01",
+      "desc": "thiếu code (A-12)",
+      "valid": false
+    },
+    {
+      "id": "EC-06",
+      "var": "V-01",
+      "desc": "chuỗi rỗng (A-12)",
+      "valid": false
+    },
+    {
+      "id": "EC-07",
+      "var": "V-01",
+      "desc": "null (A-12)",
+      "valid": false
+    },
+    {
+      "id": "EC-08",
+      "var": "V-01",
+      "desc": "sai kiểu: số, object (A-12)",
+      "valid": false
+    },
+    {
+      "id": "EC-09",
+      "var": "V-02",
+      "desc": "tổng >= min_order_amount (C3)",
+      "valid": true
+    },
+    {
+      "id": "EC-10",
+      "var": "V-02",
+      "desc": "0 <= tổng < min_order_amount (C3)",
+      "valid": false
+    },
+    {
+      "id": "EC-11",
+      "var": "V-02",
+      "desc": "tổng âm (A-14)",
+      "valid": false
+    },
+    {
+      "id": "EC-12",
+      "var": "V-02",
+      "desc": "thiếu total_amount (A-13)",
+      "valid": false
+    },
+    {
+      "id": "EC-13",
+      "var": "V-02",
+      "desc": "null (A-13)",
+      "valid": false
+    },
+    {
+      "id": "EC-14",
+      "var": "V-02",
+      "desc": "chuỗi số (A-13)",
+      "valid": false
+    },
+    {
+      "id": "EC-15",
+      "var": "V-02",
+      "desc": "sai kiểu khác: boolean, mảng (A-13)",
+      "valid": false
+    },
+    {
+      "id": "EC-16",
+      "var": "V-03",
+      "desc": "user_id của chủ token (API-5.1)",
+      "valid": true
+    },
+    {
+      "id": "EC-17",
+      "var": "V-03",
+      "desc": "thiếu user_id (A-16)",
+      "valid": true
+    },
+    {
+      "id": "EC-18",
+      "var": "V-03",
+      "desc": "user_id của người khác, không ảnh hưởng kết quả (A-15)",
+      "valid": true
+    },
+    {
+      "id": "EC-19",
+      "var": "V-04",
+      "desc": "token hợp lệ (C4)",
+      "valid": true
+    },
+    {
+      "id": "EC-20",
+      "var": "V-04",
+      "desc": "không có header Authorization (A-05)",
+      "valid": false
+    },
+    {
+      "id": "EC-21",
+      "var": "V-04",
+      "desc": "token không phải JWT hợp lệ (A-06)",
+      "valid": false
+    },
+    {
+      "id": "EC-22",
+      "var": "V-05",
+      "desc": "percent",
+      "valid": true
+    },
+    {
+      "id": "EC-23",
+      "var": "V-05",
+      "desc": "fixed",
+      "valid": true
+    },
+    {
+      "id": "EC-24",
+      "var": "V-06",
+      "desc": "mức giảm <= tổng đơn",
+      "valid": true
+    },
+    {
+      "id": "EC-25",
+      "var": "V-06",
+      "desc": "mức giảm > tổng đơn, final_amount = 0 (A-18)",
+      "valid": true
+    },
+    {
+      "id": "EC-26",
+      "var": "V-07",
+      "desc": "min_order_amount = 0",
+      "valid": true
+    },
+    {
+      "id": "EC-27",
+      "var": "V-07",
+      "desc": "min_order_amount > 0",
+      "valid": true
+    },
+    {
+      "id": "EC-28",
+      "var": "V-08",
+      "desc": "expired_at sau hôm nay (C2)",
+      "valid": true
+    },
+    {
+      "id": "EC-29",
+      "var": "V-08",
+      "desc": "expired_at là hôm nay (C2, A-19)",
+      "valid": false
+    },
+    {
+      "id": "EC-30",
+      "var": "V-08",
+      "desc": "expired_at trước hôm nay (C2)",
+      "valid": false
+    },
+    {
+      "id": "EC-31",
+      "var": "V-09",
+      "desc": "max_uses_per_user = 1",
+      "valid": true
+    },
+    {
+      "id": "EC-32",
+      "var": "V-09",
+      "desc": "max_uses_per_user >= 2",
+      "valid": true
+    },
+    {
+      "id": "EC-33",
+      "var": "V-10",
+      "desc": "JSON object (API-5.1)",
+      "valid": true
+    },
+    {
+      "id": "EC-34",
+      "var": "V-10",
+      "desc": "JSON hỏng cú pháp (A-09)",
+      "valid": false
+    },
+    {
+      "id": "EC-35",
+      "var": "V-10",
+      "desc": "JSON hợp lệ nhưng là mảng (A-09)",
+      "valid": false
+    }
+  ],
+  "tcs": [
+    {
+      "id": "CPN-DOM-01",
+      "title": "Verify apply coupon with a percent coupon and a total above the minimum",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "API-5.1",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-01",
+        "EC-09",
+        "EC-16",
+        "EC-19",
+        "EC-22",
+        "EC-24",
+        "EC-27",
+        "EC-28",
+        "EC-31",
+        "EC-33"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 450000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-02",
+      "title": "Verify apply coupon with a fixed coupon and a total above the minimum",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "API-5.1",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-23"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 800000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 750000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 750000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-03",
+      "title": "Verify apply percent coupon with a total 1 below the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-10"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 299999, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì 299.999 < ngưỡng 300.000; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-04",
+      "title": "Verify apply percent coupon with a total equal to the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-09"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 300000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 30000, final_amount = 270000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 30000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 270000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-05",
+      "title": "Verify apply fixed coupon with a total 1 below the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-10"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 499999, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì 499.999 < ngưỡng 500.000; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-06",
+      "title": "Verify apply fixed coupon with a total equal to the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-09"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 450000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-07",
+      "title": "Verify apply fixed coupon with a total 1 above the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-09"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 500001, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 450001",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450001
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-08",
+      "title": "Verify apply two-use coupon with a total equal to the minimum",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-32"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu VIP100 (giảm 100.000, ngưỡng 300.000, 2 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 300000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 100000, final_amount = 200000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 100000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 200000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-09",
+      "title": "Verify apply coupon that has no minimum order amount",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-26"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 10.000, ngưỡng 0",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 50000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 10000, final_amount = 40000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 10000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 40000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-10",
+      "title": "Verify apply coupon with a total of 0",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-10"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 0, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì 0 < ngưỡng 300.000; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-11",
+      "title": "Verify apply coupon with a negative total when the minimum is 0",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-14",
+        "A-02",
+        "A-03",
+        "A-24"
+      ],
+      "covers": [
+        "EC-11"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 10.000, ngưỡng 0",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": -50000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì tổng đơn âm; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-12",
+      "title": "Verify apply coupon without total_amount",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-13",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-12"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì thiếu total_amount; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-13",
+      "title": "Verify apply coupon with total_amount null",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "A-13",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-13"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": null, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì total_amount là null; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-14",
+      "title": "Verify apply coupon with total_amount sent as a numeric string",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-13",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-14"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": \"500000\", \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì total_amount là chuỗi, không phải số; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-15",
+      "title": "Verify apply coupon with total_amount sent as an array",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "A-13",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-15"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": [500000], \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì total_amount là mảng; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-16",
+      "title": "Verify apply percent coupon with the smallest whole percentage",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-24"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: 1%, ngưỡng 100.000",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 1,
+            "min_order_amount": 100000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 300000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 3000, final_amount = 297000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 3000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 297000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-17",
+      "title": "Verify apply percent coupon of 100 percent",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-24"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: 100%, ngưỡng 100.000",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 100,
+            "min_order_amount": 100000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 200000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 200000, final_amount = 0",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 200000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 0
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-18",
+      "title": "Verify apply fixed coupon with a discount equal to the total",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-24"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 50.000, ngưỡng 0",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 50000,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 50000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 0",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 0
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-19",
+      "title": "Verify apply fixed coupon with a discount 1 above the total",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "A-18",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-25"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 50.000, ngưỡng 0",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 50000,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 49999, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; final_amount = 0, không âm",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 0
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Không kiểm discount_amount trong trường hợp này (A-18)."
+    },
+    {
+      "id": "CPN-DOM-20",
+      "title": "Verify apply coupon that expired yesterday",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-19",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-24"
+      ],
+      "covers": [
+        "EC-30"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: expired_at là hôm qua",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "{{$day-1}}",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã đã hết hạn hôm qua; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Chạy trong khoảng 07:00–24:00 giờ Việt Nam để ngày UTC và ngày Việt Nam trùng nhau (A-19)."
+    },
+    {
+      "id": "CPN-DOM-21",
+      "title": "Verify apply coupon whose expiry date is today",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-19",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-24"
+      ],
+      "covers": [
+        "EC-29"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: expired_at là hôm nay",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "{{$day+0}}",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì hôm nay không còn trước expired_at; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Chạy trong khoảng 07:00–24:00 giờ Việt Nam để ngày UTC và ngày Việt Nam trùng nhau (A-19)."
+    },
+    {
+      "id": "CPN-DOM-22",
+      "title": "Verify apply coupon that expires tomorrow",
+      "group": "domain",
+      "technique": "BVA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-19",
+        "A-01",
+        "A-22",
+        "A-24"
+      ],
+      "covers": [
+        "EC-28"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 10.000, expired_at là ngày mai",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "{{$day+1}}",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 10000, final_amount = 490000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 10000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 490000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Chạy trong khoảng 07:00–24:00 giờ Việt Nam để ngày UTC và ngày Việt Nam trùng nhau (A-19)."
+    },
+    {
+      "id": "CPN-DOM-23",
+      "title": "Verify apply coupon with a code that does not exist",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-02"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"NOSUCHCODE\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã không có trong CSDL; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-24",
+      "title": "Verify apply coupon with an existing code in lowercase",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-10",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-03"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"save10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì save10 không khớp mã SAVE10; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-25",
+      "title": "Verify apply coupon with a trailing space in the code",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "FR-09",
+        "A-11",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-04"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10 \", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã thừa khoảng trắng ở cuối; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-26",
+      "title": "Verify apply coupon without a code",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-12",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-05"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì thiếu code; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-27",
+      "title": "Verify apply coupon with an empty code",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-12",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-06"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì code là chuỗi rỗng; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-28",
+      "title": "Verify apply coupon with code null",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "A-12",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-07"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": null, \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì code là null; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-29",
+      "title": "Verify apply coupon with code sent as a number",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "A-12",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-08"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": 12345, \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì code là số, không phải chuỗi; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-30",
+      "title": "Verify apply coupon without user_id",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-16",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "EC-17"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 450000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-31",
+      "title": "Verify apply coupon with the user_id of another user counts for the token owner",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-15",
+        "A-17",
+        "A-01",
+        "A-22",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-18"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); có thêm user B chưa dùng mã; gọi bằng token của A, gửi user_id của B",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "emailB": "cpnb.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "đăng ký user B",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uidB": "id"
+          }
+        },
+        {
+          "name": "đăng nhập B",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tokB": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uidB}}}"
+      },
+      "expected_text": "Trả 200 với discount_amount = 50000, final_amount = 450000; sau đó user B vẫn áp được SAVE10 (200), còn user A áp lại bị từ chối (400)",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "user B áp mã",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tokB}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uidB}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        },
+        {
+          "name": "user A áp lại",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              400
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "not_exists"
+              },
+              {
+                "path": "final_amount",
+                "op": "not_exists"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user B",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uidB}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-32",
+      "title": "Verify apply coupon with a malformed token",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "SEC-02",
+        "A-06",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-21"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "abc.def.ghi"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-33",
+      "title": "Verify apply coupon with syntactically broken JSON",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-09",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-34"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000"
+      },
+      "expected_text": "Trả 400 vì JSON thiếu dấu } ở cuối; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-DOM-34",
+      "title": "Verify apply coupon with a JSON array instead of an object",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "AI",
+      "priority": "Low",
+      "source": [
+        "A-09",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "EC-35"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "[{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}]"
+      },
+      "expected_text": "Trả 400 vì body là mảng, không phải object; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-01",
+      "title": "Verify single-use coupon is exhausted after one successful use",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-01",
+        "A-22",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-01"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000), 1 lượt mỗi user",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200 (discount_amount = 50000, final_amount = 450000); S-01 ⇒ S-03: áp lại cùng mã bị từ chối 400",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp mã thêm một lần",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              400
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "not_exists"
+              },
+              {
+                "path": "final_amount",
+                "op": "not_exists"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-02",
+      "title": "Verify two-use coupon still has one use left after the first use",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "T-02"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu VIP100 (giảm 100.000, ngưỡng 300.000, 2 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200 (discount_amount = 100000, final_amount = 400000); S-01 ⇒ S-02: áp lần hai vẫn được 200 với cùng kết quả",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 100000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 400000
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp mã thêm một lần",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 100000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 400000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-03",
+      "title": "Verify two-use coupon is exhausted after the second use",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-01",
+        "A-22",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-03"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu VIP100 (giảm 100.000, ngưỡng 300.000, 2 lượt); đã dùng 1 lượt (S-02)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng mã lần 1",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Lần hai trả 200 (discount_amount = 100000, final_amount = 400000); S-02 ⇒ S-03: lần ba bị từ chối 400",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 100000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 400000
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lần ba",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"VIP100\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              400
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "not_exists"
+              },
+              {
+                "path": "final_amount",
+                "op": "not_exists"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-04",
+      "title": "Verify exhausted coupon is still rejected after logging in again",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-04"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); đã dùng hết 1 lượt (S-03), sau đó đăng nhập lại lấy token mới",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng mã lần 1",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        },
+        {
+          "name": "đăng nhập lại",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok2": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok2}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 dù dùng token mới; S-03 giữ nguyên; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-05",
+      "title": "Verify rejection for a total below the minimum does not consume a use",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-05"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 299999, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; S-01 giữ nguyên: ngay sau đó áp với tổng 500.000 được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp với tổng đủ ngưỡng",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-06",
+      "title": "Verify request without a token is rejected and does not consume a use",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "SEC-02",
+        "A-05",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-06",
+        "EC-20"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); request gửi không có header Authorization",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": "none",
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; S-01 giữ nguyên: áp lại có token được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lại có token",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-07",
+      "title": "Verify sample expired coupon is rejected with a total above its minimum",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-07",
+        "EC-30"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu EXPIRED (20%, ngưỡng 100.000, hạn 2020-01-01) (S-04)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"EXPIRED\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã hết hạn từ 2020-01-01; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-08",
+      "title": "Verify coupon deleted by admin can no longer be applied",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-24",
+        "API-5.2"
+      ],
+      "covers": [
+        "T-08"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng giảm 10.000, ngưỡng 0, đã bị admin xoá trước khi áp",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "code": "CPN{{$timestamp}}{{$randomInt}}"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "admin tạo mã",
+          "method": "POST",
+          "path": "/api/admin/coupons",
+          "auth": "admin",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 10000,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "save": {
+            "cid": "id"
+          }
+        },
+        {
+          "name": "admin xoá mã",
+          "method": "DELETE",
+          "path": "/api/admin/coupons/{{cid}}",
+          "auth": "admin"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"{{code}}\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã không còn trong CSDL (S-05); không có discount_amount và final_amount trong response; danh sách mã của admin không còn mã này",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "danh sách mã",
+          "method": "GET",
+          "path": "/api/coupons",
+          "auth": "admin",
+          "expect": {
+            "status": [
+              200
+            ],
+            "body_not_contains": [
+              "{{code}}"
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Không dọn mã: setup đã xoá."
+    },
+    {
+      "id": "CPN-STA-09",
+      "title": "Verify coupon exhausted by one user can still be used by another user",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-01",
+        "A-22",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [
+        "T-09"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); user A đã dùng hết lượt (S-03), user B chưa dùng",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "emailB": "cpnb.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "đăng ký user B",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uidB": "id"
+          }
+        },
+        {
+          "name": "đăng nhập B",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tokB": "token"
+          }
+        },
+        {
+          "name": "user A dùng mã",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tokB}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uidB}}}"
+      },
+      "expected_text": "User B được 200 (discount_amount = 50000, final_amount = 450000); user A áp lại vẫn bị từ chối 400",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "user A áp lại",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              400
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "not_exists"
+              },
+              {
+                "path": "final_amount",
+                "op": "not_exists"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user B",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uidB}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-STA-10",
+      "title": "Verify using up one coupon does not affect another coupon of the same user",
+      "group": "state",
+      "technique": "ST",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [
+        "T-01"
+      ],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000); user đã dùng hết lượt của SAVE10 nhưng chưa dùng BIGBUY",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng SAVE10",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200; discount_amount = 50000, final_amount = 450000",
+      "expect": {
+        "status": [
+          200
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "equals",
+            "value": 50000
+          },
+          {
+            "path": "final_amount",
+            "op": "equals",
+            "value": 450000
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-01",
+      "title": "Verify apply coupon with a real token whose signature was altered",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-06",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}x"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lại bằng token đúng",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Token thật của user, thêm 1 ký tự vào chữ ký."
+    },
+    {
+      "id": "CPN-SEC-02",
+      "title": "Verify apply coupon with an unsigned token (alg none)",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-06",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6OTk5OTk5OTk5LCJlbWFpbCI6Im5vYm9keUBleGFtcGxlLmNvbSIsInJvbGUiOiJ1c2VyIn0."
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lại bằng token đúng",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Payload tự tạo {id: 999999999, role: user}, id không tồn tại; hạn chế: 401 có thể do user không tồn tại chứ không phải do chữ ký."
+    },
+    {
+      "id": "CPN-SEC-03",
+      "title": "Verify apply coupon with a valid token sent without the Bearer prefix",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-06",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "raw": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lại bằng token đúng",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-04",
+      "title": "Verify apply coupon with the Bearer prefix but no token",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-06",
+        "A-20",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "raw": "Bearer"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "áp lại bằng token đúng",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-05",
+      "title": "Verify missing token is reported before an unknown coupon code",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-05",
+        "A-08",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; request không có header Authorization và mã không tồn tại",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": "none",
+        "raw_body": "{\"code\": \"NOSUCHCODE\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401, không phải 400; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-06",
+      "title": "Verify exhausted user cannot reuse a coupon by sending another user_id",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-15",
+        "A-17",
+        "A-07",
+        "A-01",
+        "A-22",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user A đã dùng hết lượt, user B chưa dùng; gọi bằng token của A, gửi user_id của B",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com",
+        "emailB": "cpnb.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "đăng ký user B",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uidB": "id"
+          }
+        },
+        {
+          "name": "đăng nhập B",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tokB": "token"
+          }
+        },
+        {
+          "name": "user A dùng mã",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uidB}}}"
+      },
+      "expected_text": "Trả 400; không có discount_amount và final_amount trong response; user B không mất lượt: B áp mã được 200 (discount_amount = 50000, final_amount = 450000)",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [
+        {
+          "name": "user B áp mã",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tokB}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uidB}}}",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "discount_amount",
+                "op": "equals",
+                "value": 50000
+              },
+              {
+                "path": "final_amount",
+                "op": "equals",
+                "value": 450000
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá user B",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uidB}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-07",
+      "title": "Verify exhausted user cannot reuse a coupon by leaving out user_id",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "FR-09",
+        "A-15",
+        "A-16",
+        "A-17",
+        "A-07",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng mã lần 1",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000}"
+      },
+      "expected_text": "Trả 400; không có discount_amount và final_amount trong response",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-08",
+      "title": "Verify apply coupon with an always-true SQL condition in the code",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-05",
+        "FR-09",
+        "A-07",
+        "A-04",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"' OR '1'='1\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì chuỗi này không phải mã có trong CSDL; không có discount_amount và final_amount trong response; response không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-09",
+      "title": "Verify apply coupon with a SQL comment after a valid code",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-05",
+        "FR-09",
+        "A-07",
+        "A-04",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10' -- \", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì chuỗi này không phải mã có trong CSDL; không có discount_amount và final_amount trong response; response không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-10",
+      "title": "Verify apply coupon with a single apostrophe in the code",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-05",
+        "FR-09",
+        "A-07",
+        "A-04",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"O'BRIEN\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400 vì mã không có trong CSDL; không có discount_amount và final_amount trong response; response không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SEC-11",
+      "title": "Verify exhausted user cannot reuse a coupon through SQL injection in user_id",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-05",
+        "FR-09",
+        "A-07",
+        "A-04",
+        "A-15",
+        "A-17",
+        "A-02",
+        "A-03"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng mã lần 1",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"0 OR 1=0\"}"
+      },
+      "expected_text": "Trả 400 vì user đã dùng hết lượt, user_id không ảnh hưởng kết quả; không có discount_amount và final_amount trong response; response không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-01",
+      "title": "Verify response schema of a successfully applied percent coupon",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "API-5.1",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200, Content-Type JSON, body là object có discount_amount và final_amount kiểu number",
+      "expect": {
+        "status": [
+          200
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "discount_amount",
+            "final_amount"
+          ],
+          "properties": {
+            "discount_amount": {
+              "type": "number"
+            },
+            "final_amount": {
+              "type": "number"
+            }
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-02",
+      "title": "Verify response schema of a successfully applied fixed coupon",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "API-5.1",
+        "A-01",
+        "A-22"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"BIGBUY\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 200, Content-Type JSON, body là object có discount_amount và final_amount kiểu number",
+      "expect": {
+        "status": [
+          200
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "discount_amount",
+            "final_amount"
+          ],
+          "properties": {
+            "discount_amount": {
+              "type": "number"
+            },
+            "final_amount": {
+              "type": "number"
+            }
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-03",
+      "title": "Verify error schema when the coupon does not exist",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"NOSUCHCODE\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-04",
+      "title": "Verify error schema when the coupon is expired",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu EXPIRED (hạn 2020-01-01)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"EXPIRED\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-05",
+      "title": "Verify error schema when the total is below the minimum",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 299999, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-06",
+      "title": "Verify error schema when the user has no uses left",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "A-17",
+        "A-07",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "dùng mã lần 1",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-07",
+      "title": "Verify error schema when total_amount has the wrong type",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-13",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": [500000], \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-08",
+      "title": "Verify error schema when the JSON body is broken",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-09",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000"
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-09",
+      "title": "Verify error schema when no token is sent",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "SEC-02",
+        "A-05",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": "none",
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "CPN-SCH-10",
+      "title": "Verify error schema when the token is malformed",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "FR-09",
+        "SEC-02",
+        "A-06",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "covers": [],
+      "precondition": "User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)",
+      "vars": {
+        "email": "cpn.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/apply-coupon",
+        "auth": {
+          "bearer": "abc.def.ghi"
+        },
+        "raw_body": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": {{uid}}}"
+      },
+      "expected_text": "Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          401
+        ],
+        "json": [
+          {
+            "path": "discount_amount",
+            "op": "not_exists"
+          },
+          {
+            "path": "final_amount",
+            "op": "not_exists"
+          }
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    }
+  ]
+}
