@@ -442,6 +442,52 @@ Báo cáo: đường dẫn file bước 0, số biến/trạng thái/A-xx, SEC n
 
 **Output:**
 ```
+Đọc thêm FR-12 và FR-19: có thể có căn cứ cho mã 401/403 và cho việc xoá tài khoản.
+
+Hai tài liệu không nêu mã lỗi HTTP nào, nên toàn bộ mã 4xx là giả định. Viết `assumptions.md` và xếp SEC.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** (1) bỏ qua thư mục Postman desktop, commit ảnh console; (2) `/api-spec-testgen HW06/api1-profile 0`.
+- **Thư mục Postman:** đúng là metadata của Postman desktop: `.postman/resources.yaml` (id workspace, đường dẫn collection) và `postman/` (6 thư mục con rỗng, `globals` rỗng). Đã thêm `/.postman/` và `/postman/` vào `.gitignore`, không xoá; `HW06/postman/` không bị chặn. Ảnh console đã xem trước khi commit, không có email hay token.
+- **File bước 0:** `HW06/api1-profile/assumptions.md`, `HW06/api1-profile/api.toml`. Bản đóng băng: `HW06/appendix/ai-outputs/api1-profile_step0_20261207-151435_assumptions.md`.
+- **Số lượng:** 8 biến, 4 trạng thái, 7 chuyển trạng thái (3 hợp lệ, 4 không), 26 A-xx (6 schema, 6 status, 10 miền, 2 trạng thái, 2 mâu thuẫn). FR-04 không có máy trạng thái nghiệp vụ nên dùng trạng thái phiên và dữ liệu hồ sơ.
+- **SEC trong phạm vi:**
+  - SEC-02: API cần token.
+  - SEC-05: `name` và `shipping_address` là chuỗi tự do ghi vào CSDL.
+  - SEC-06: nêu đích danh API cập nhật hồ sơ.
+- **SEC ngoài phạm vi:**
+  - SEC-01: không quan sát được cách lưu mật khẩu qua API này (việc không lộ mật khẩu kiểm theo A-04).
+  - SEC-03: không phải API Admin.
+  - SEC-04: yêu cầu về hiển thị trên UI.
+  - SEC-07: không xử lý OTP.
+- **Kiểm tra:** check stage 0 PASS (0 lỗi, 0 cảnh báo). Chưa gọi API, không đọc `server.js`.
+- **Commit:** `ffadb99` (ảnh, `.gitignore`, prompt log) · `67ed8a3` HW06: Profile bước 0 – khảo sát đặc tả, biến/trạng thái/giả định. Không push.
+- **Cần quyết định (bước 1 🔒, chặn bước 2):** SV điền `OK`/`BỎ` cho 26 A-xx và dòng duyệt ở §7. Đặc tả không nêu mã lỗi HTTP nào, nên mọi mã 4xx là giả định. Các điểm ảnh hưởng nhiều Expected nhất:
+  - A-09 – dữ liệu sai: 400 và không trường nào được cập nhật?
+  - A-07/A-08 – thiếu token hoặc token sai: đều 401?
+  - A-18 – thiếu trường: giữ giá trị cũ + 200 / trả 400?
+  - A-16 – `phone` rỗng: không hợp lệ / coi là xoá số?
+  - A-11 – token của tài khoản đã xoá: 401 / 404?
+  - A-21 – body có `role`: nhận 200, 400 hoặc 403, miễn `role` không đổi?
+```
+*File AI ghi/gửi trong lượt này:* `assumptions.md`, `api.toml`
+
+**Xử lý:** [...]
+
+---
+
+## #12 | 15:26 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã duyệt HW06/api1-profile/assumptions.md (bước 1; SV sửa cột "Vì sao" của A-06, A-07, A-09 – giữ nguyên, nếu check báo lệch với bản đóng băng thì ghi là SV sửa).
+Commit "HW06: Profile bước 1 – SV duyệt giả định".
+Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: số TC theo nhóm, kết quả check.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -449,4 +495,4 @@ Báo cáo: đường dẫn file bước 0, số biến/trạng thái/A-xx, SEC n
 
 ---
 
-**Tổng:** 11 lượt; Claude Opus 5.5 9 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 12 lượt; Claude Opus 5.5 10 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12); Claude (không rõ model) 2 lượt (#2, #9).
