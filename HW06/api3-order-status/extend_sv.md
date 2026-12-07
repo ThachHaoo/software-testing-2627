@@ -26,7 +26,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: PUT /api/admin/orders/{{oid}}/status, auth={"bearer": "{{deletedTok}}"}, body: {"status": "confirmed"}
 - Expected: Trả 401 vì tài khoản gắn với token không còn tồn tại; đọc lại đơn: vẫn là pending
 
-### ORD-SV-04 – Verify update order status rejects status containing newline or null byte control characters
+### ORD-SV-04 – Verify update order status rejects status containing newline control characters
 
 - Nhóm: domain
 - Nguồn: FR-10, A-10, A-11, A-04, A-18, A-20
@@ -48,4 +48,4 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Nguồn: FR-10, FR-18, FR-19, API-6.2, A-01, A-18, A-20, A-21
 - Tiền điều kiện: User riêng tạo một đơn hàng ở trạng thái pending, sau đó admin xóa tài khoản user này qua DELETE /api/admin/users/:id nhưng đơn hàng vẫn tồn tại trong hệ thống
 - Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, body: {"status": "confirmed"}
-- Expected: Trả 200 (hoặc 404 nếu xóa user kéo theo xóa đơn); kiểm tra qua GET /api/admin/orders trạng thái đơn phản ánh đúng kết quả và không trả lỗi 500
+- Expected: Trả 200; kiểm tra qua GET /api/admin/orders trạng thái đơn phản ánh đúng kết quả confirmed và không trả lỗi 500

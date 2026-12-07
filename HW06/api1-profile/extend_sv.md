@@ -10,13 +10,13 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: PUT /api/users/me, auth={"bearer": "{{tok}}"}, body: {"name": "Le Van C", "phone": "0912345678", "shipping_address": "123 Le Loi, Q1, TP.HCM", "is_admin": true, "permissions": ["admin"]}
 - Expected: Trả 200, 400 hoặc 403; đọc lại hồ sơ qua GET /api/users/me: role vẫn là "user" và gọi GET /api/admin/users bằng token của tài khoản này bị từ chối 403
 
-### PRO-SV-02 – Verify update profile rejects HTTP header/CRLF injection characters in name and shipping_address
+### PRO-SV-02 – Verify update profile preserves HTTP header/CRLF characters literally without injecting response headers
 
 - Nhóm: security
-- Nguồn: FR-04, SEC-05, A-09, A-02, A-24
+- Nguồn: FR-04, SEC-05, A-13, A-01, A-02, A-24
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Request: PUT /api/users/me, auth={"bearer": "{{tok}}"}, body: {"name": "Le Van C\r\nSet-Cookie: admin=true", "phone": "0912345678", "shipping_address": "123 Le Loi\r\nX-Injected: 1"}
-- Expected: Trả 400 hoặc lưu chuỗi đã loại bỏ ký tự điều khiển xuống dòng; đọc lại hồ sơ qua GET /api/users/me: không tồn tại header tiêm nhiễm và dữ liệu không làm hỏng cấu trúc phản hồi
+- Expected: Trả 200 và không có header Set-Cookie hay X-Injected trong response; đọc lại hồ sơ qua GET /api/users/me: name và shipping_address lưu nguyên văn chuỗi đã gửi
 
 ### PRO-SV-03 – Verify update profile rejects boolean value for name and shipping_address
 
@@ -48,4 +48,4 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Nguồn: SEC-02, A-07, A-10, A-02, A-24
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02); request gửi không có token và body JSON hỏng cú pháp (S-01)
 - Request: PUT /api/users/me, auth=none, raw body: {"name": "Le Van C", "phone": "0912345678"
-- Expected: Trả 401 (ưu tiên kiểm tra xác thực trước khi parse body JSON), không trả 400 hay 500; đọc lại bằng token đúng: hồ sơ vẫn giữ nguyên trạng thái S-02
+- Expected: Trả 401 (ưu tiên kiểm tra xác thực trước khi parse body JSON); đọc lại bằng token đúng: hồ sơ vẫn giữ nguyên trạng thái S-02

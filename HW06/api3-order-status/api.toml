@@ -3,7 +3,7 @@ name = "Admin order status"
 prefix = "ORD"
 method = "PUT"
 endpoint = "/api/admin/orders/:id/status"
-fr = ["FR-18", "FR-10"]
+fr = ["FR-18", "FR-10", "FR-19"]
 basis = ["../eshop-sut/README.md", "../eshop-sut/api_specification.md"]
 # SEC-02: API cần token · SEC-03: API Admin, phải kiểm role · SEC-05: id và status do client gửi, dùng trong truy vấn
 sec = ["SEC-02", "SEC-03", "SEC-05"]
