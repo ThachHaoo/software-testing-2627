@@ -4,7 +4,10 @@
   "private": true,
   "description": "HW06 API Testing - EShop (23120255): Postman collection chạy bằng Newman",
   "scripts": {
-    "newman:version": "newman --version"
+    "newman:version": "newman --version",
+    "official:profile": "node scripts/run_newman.mjs api1-profile",
+    "official:coupon": "node scripts/run_newman.mjs api2-coupon",
+    "official:order": "node scripts/run_newman.mjs api3-order-status"
   },
   "devDependencies": {
     "newman": "6.2.3",
