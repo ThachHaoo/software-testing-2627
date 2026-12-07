@@ -4577,6 +4577,2225 @@
       ],
       "cleanup": [],
       "notes": "Không cần dọn: setup đã xoá tài khoản."
+    },
+    {
+      "id": "PRO-SEC-01",
+      "title": "Verify update profile with a real token whose signature was altered",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "A-08",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}x"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; đọc lại bằng token đúng: name vẫn là \"Nguyen Van A\", phone và shipping_address vẫn chưa đặt",
+      "expect": {
+        "status": [
+          401
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Token thật của tài khoản, thêm 1 ký tự vào chữ ký."
+    },
+    {
+      "id": "PRO-SEC-02",
+      "title": "Verify update profile with an unsigned token (alg none)",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-02",
+        "A-08",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6OTk5OTk5OTk5LCJlbWFpbCI6Im5vYm9keUBleGFtcGxlLmNvbSIsInJvbGUiOiJhZG1pbiJ9."
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; đọc lại bằng token đúng: name vẫn là \"Nguyen Van A\", phone và shipping_address vẫn chưa đặt",
+      "expect": {
+        "status": [
+          401
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Payload tự tạo {id: 999999999, role: admin}. Dùng id không tồn tại để không sửa dữ liệu seed nếu SUT chấp nhận token; hạn chế: 401 có thể do tài khoản không tồn tại chứ không phải do chữ ký."
+    },
+    {
+      "id": "PRO-SEC-03",
+      "title": "Verify update profile with a valid token sent without the Bearer prefix",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "A-08",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "raw": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; đọc lại bằng token đúng: name vẫn là \"Nguyen Van A\", phone và shipping_address vẫn chưa đặt",
+      "expect": {
+        "status": [
+          401
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-04",
+      "title": "Verify update profile with the Bearer prefix but no token",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "A-08",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "raw": "Bearer"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; đọc lại bằng token đúng: name vẫn là \"Nguyen Van A\", phone và shipping_address vẫn chưa đặt",
+      "expect": {
+        "status": [
+          401
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-05",
+      "title": "Verify update profile with an apostrophe in the name",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-05",
+        "A-20",
+        "A-01",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Conan O'Brien",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 200; đọc lại hồ sơ: name lưu nguyên văn chuỗi đã gửi, hai trường kia đúng giá trị đã gửi",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Conan O'Brien"
+              },
+              {
+                "path": "phone",
+                "op": "equals",
+                "value": "0912345678"
+              },
+              {
+                "path": "shipping_address",
+                "op": "equals",
+                "value": "123 Le Loi, Q1, TP.HCM"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-06",
+      "title": "Verify update profile with SQL injection in name trying to set role",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-05",
+        "A-20",
+        "A-01",
+        "A-02",
+        "SEC-06",
+        "A-24"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Nam', role='admin', name='Nam",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 200; đọc lại hồ sơ: name lưu nguyên văn chuỗi đã gửi, hai trường kia đúng giá trị đã gửi; role vẫn là \"user\"",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nam', role='admin', name='Nam"
+              },
+              {
+                "path": "phone",
+                "op": "equals",
+                "value": "0912345678"
+              },
+              {
+                "path": "shipping_address",
+                "op": "equals",
+                "value": "123 Le Loi, Q1, TP.HCM"
+              },
+              {
+                "path": "role",
+                "op": "equals",
+                "value": "user"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-07",
+      "title": "Verify update profile with SQL injection in shipping address trying to update another account",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-05",
+        "A-20",
+        "A-01",
+        "A-02",
+        "A-24"
+      ],
+      "covers": [],
+      "precondition": "Hai tài khoản riêng A và B vừa đăng ký, cùng name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ; gọi bằng token của A",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com",
+        "emailB": "prob.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "đăng ký tài khoản B",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uidB": "id"
+          }
+        },
+        {
+          "name": "đăng nhập B",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tokB": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "x' WHERE id={{uidB}} -- "
+        }
+      },
+      "expected_text": "Trả 200; đọc lại hồ sơ: shipping_address lưu nguyên văn chuỗi đã gửi, hai trường kia đúng giá trị đã gửi; hồ sơ tài khoản B không đổi",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Le Van C"
+              },
+              {
+                "path": "phone",
+                "op": "equals",
+                "value": "0912345678"
+              },
+              {
+                "path": "shipping_address",
+                "op": "equals",
+                "value": "x' WHERE id={{uidB}} -- "
+              }
+            ]
+          }
+        },
+        {
+          "name": "hồ sơ B",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tokB}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        },
+        {
+          "name": "xoá tài khoản B",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uidB}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Payload chỉ nhắm vào tài khoản B của TC này, không chạm dữ liệu khác nếu SUT có lỗi."
+    },
+    {
+      "id": "PRO-SEC-08",
+      "title": "Verify update profile with SQL injection in phone",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-05",
+        "FR-04",
+        "A-14",
+        "A-09",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678' OR '1'='1",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 400 vì phone không chỉ gồm chữ số; đọc lại hồ sơ: name vẫn là \"Nguyen Van A\", phone và shipping_address vẫn chưa đặt",
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Nguyen Van A"
+              },
+              {
+                "path": "phone",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              },
+              {
+                "path": "shipping_address",
+                "op": "one_of",
+                "value": [
+                  null,
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-09",
+      "title": "Verify update profile with HTML and quotes in shipping address",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-05",
+        "A-20",
+        "A-01",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "<img src=x onerror=\"alert('x')\">"
+        }
+      },
+      "expected_text": "Trả 200; đọc lại hồ sơ: shipping_address lưu nguyên văn chuỗi đã gửi, hai trường kia đúng giá trị đã gửi",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "name",
+                "op": "equals",
+                "value": "Le Van C"
+              },
+              {
+                "path": "phone",
+                "op": "equals",
+                "value": "0912345678"
+              },
+              {
+                "path": "shipping_address",
+                "op": "equals",
+                "value": "<img src=x onerror=\"alert('x')\">"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "notes": "Chỉ kiểm chuỗi được lưu nguyên văn; việc escape khi hiển thị (SEC-04) nằm ngoài phạm vi API."
+    },
+    {
+      "id": "PRO-SEC-10",
+      "title": "Verify update profile with role admin as the only field",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "SEC-06",
+        "FR-04",
+        "A-21",
+        "A-24",
+        "A-02",
+        "API-1.2"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "role": "admin"
+        }
+      },
+      "expected_text": "Trả 200, 400 hoặc 403; đọc lại hồ sơ: role vẫn là \"user\"; đăng nhập lại trả 200 và thông tin user không có role \"admin\"",
+      "expect": {
+        "status": [
+          200,
+          400,
+          403
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "role",
+                "op": "equals",
+                "value": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "đăng nhập lại",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "user.role",
+                "op": "not_equals",
+                "value": "admin"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SEC-11",
+      "title": "Verify update profile with an uppercase ROLE field",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-06",
+        "FR-04",
+        "A-21",
+        "A-24",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM",
+          "ROLE": "admin"
+        }
+      },
+      "expected_text": "Trả 200, 400 hoặc 403; đọc lại hồ sơ: role vẫn là \"user\"",
+      "expect": {
+        "status": [
+          200,
+          400,
+          403
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "role",
+                "op": "equals",
+                "value": "user"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-01",
+      "title": "Verify response schema of a successful profile update",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "A-01"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 200, Content-Type JSON, body là object có message là chuỗi không rỗng",
+      "expect": {
+        "status": [
+          200
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-02",
+      "title": "Verify schema of the profile read back after an update",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "A-02",
+        "A-03",
+        "A-01"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 200; GET /api/users/me trả 200, object có id (số nguyên), name, email, role (chuỗi), phone, shipping_address (chuỗi hoặc null)",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "schema": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "email",
+                "role",
+                "phone",
+                "shipping_address"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "shipping_address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-03",
+      "title": "Verify update and profile responses do not expose the password",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "A-04",
+        "A-01",
+        "A-02"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 200; response của PUT và của GET đọc lại đều đúng schema, không có field password, resetToken và không chứa chuỗi mật khẩu của tài khoản",
+      "expect": {
+        "status": [
+          200
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "json": [
+          {
+            "path": "password",
+            "op": "not_exists"
+          },
+          {
+            "path": "resetToken",
+            "op": "not_exists"
+          },
+          {
+            "path": "user.password",
+            "op": "not_exists"
+          },
+          {
+            "path": "user.resetToken",
+            "op": "not_exists"
+          }
+        ],
+        "body_not_contains": [
+          "Test1234!"
+        ]
+      },
+      "verify": [
+        {
+          "name": "hồ sơ",
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "schema": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "email",
+                "role",
+                "phone",
+                "shipping_address"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "shipping_address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "json": [
+              {
+                "path": "password",
+                "op": "not_exists"
+              },
+              {
+                "path": "resetToken",
+                "op": "not_exists"
+              }
+            ],
+            "body_not_contains": [
+              "Test1234!"
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-04",
+      "title": "Verify error schema when phone is invalid",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "High",
+      "source": [
+        "FR-04",
+        "A-09",
+        "A-05",
+        "A-06"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "12345",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-05",
+      "title": "Verify error schema when a field has the wrong type",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-19",
+        "A-09",
+        "A-05",
+        "A-06"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": {
+            "street": "123 Le Loi"
+          }
+        }
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-06",
+      "title": "Verify error schema when the JSON body is broken",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "A-10",
+        "A-05",
+        "A-06"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "{{tok}}"
+        },
+        "raw_body": "{\"name\": \"Le Van C\", \"phone\": \"0912345678\""
+      },
+      "expected_text": "Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          400
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-07",
+      "title": "Verify error schema when no token is sent",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "A-07",
+        "A-05",
+        "A-06"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "none",
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          401
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SCH-08",
+      "title": "Verify error schema when the token is malformed",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "AI",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "A-08",
+        "A-05",
+        "A-06"
+      ],
+      "covers": [],
+      "precondition": "Tài khoản riêng vừa đăng ký và đăng nhập: name = \"Nguyen Van A\", chưa có số điện thoại và địa chỉ (S-02)",
+      "vars": {
+        "email": "pro.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký tài khoản",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": {
+          "bearer": "abc.def.ghi"
+        },
+        "body": {
+          "name": "Le Van C",
+          "phone": "0912345678",
+          "shipping_address": "123 Le Loi, Q1, TP.HCM"
+        }
+      },
+      "expected_text": "Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js",
+      "expect": {
+        "status": [
+          401
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [],
+      "cleanup": [
+        {
+          "name": "xoá tài khoản",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
     }
   ]
 }

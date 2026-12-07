@@ -1,2 +1,3 @@
 - 15:14 07/12/2026 · `api1-profile_step0_20261207-151435_assumptions.md` · bước 0 · #11 · sha256 7c993c2e9918
 - 15:29 07/12/2026 · `api1-profile_step2_20261207-152903_tc.json` · bước 2 · #12 · sha256 01dfddc26f5f
+- 15:31 07/12/2026 · `api1-profile_step3_20261207-153147_tc.json` · bước 3 · #13 · sha256 5c97207bc419
