@@ -689,6 +689,39 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Co
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** Profile bước 4 (commit phần SV) và 4b.
+- **Audit 57 TC:** VALID 48 (84,2%), INCOMPLETE 7 (12,3%), INVALID 2 (3,5%).
+  - INCOMPLETE: DOM-01, 03, 23, 26; STA-01, 07; SEC-10. INVALID: DOM-24, SCH-04.
+- **TC của SV:** 5 (2 trạng thái, 1 bảo mật, 1 miền, 1 schema).
+- **4b:** 2 không nghĩ tới (SV-01, SV-04); 1 đã nghĩ tới nhưng không đưa vào (SV-03); 2 đã có TC tương đương (SV-02 trùng lớp DOM-28, SV-05 trùng ý STA-05).
+- **Check stage 5: FAIL, 14 lỗi, 1 cảnh báo cũ (STA-03 dùng GET).** Giống Admin status, `tc.json` chưa đổi theo bước 4: 9 TC ghi "đã sửa" vẫn là bản AI, 5 TC SV chưa có trong file.
+- **File:** `HW06/api1-profile/gap_ai_answers.md`, bản đóng băng `api1-profile_step4b_20261207-164233_gap_ai_answers.md`.
+- **Commit (không push):** `59a6d5d` bước 4 (kèm prompt log) · `e26bc98` bước 4b.
+- **Chưa commit:** `gap_analysis_sv.md` của cả 3 API, vì lệnh không nhắc tới. Bản Profile còn là khung trống và ghi nhầm mã ORD-SV-xx (phải là PRO-SV-xx); check không phát hiện được vì khung không dùng ô `<SV …>`.
+- **Cần quyết định (chặn bước 5):**
+  - `tc.json` (Profile và Admin status) – SV tự sửa / giao AI chép đúng theo `audit.md` và `extend_sv.md`?
+  - DOM-24 – tắt TC này thì lớp EC-24 (gửi `role`) không còn TC phủ, check sẽ báo lỗi: cho ghi EC-24 vào `covers` của SEC-10?
+  - SV-01 – Expected 403 ở `GET /api/admin/users` chưa có A-xx hay nguồn nào đỡ mã này: thêm A-xx?
+  - SV-04 – nhận 400 hoặc 415, nhưng A-10 chỉ cho 400 và chỉ nói JSON hỏng hoặc không phải object: thêm A-xx / chọn một mã? (cùng câu hỏi với ORD-SV-05)
+  - SV-02, SV-05 – trùng với TC AI: giữ / thay TC khác? Đề yêu cầu ≥ 5 TC SV và giải thích vì sao AI sót, mà hai ý này AI không sót. AI không gợi ý TC thay thế.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #18 | 16:51 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Commit "HW06: api2-coupon bước 4 – SV audit + TC bổ sung".
+/api-spec-testgen HW06/api2-coupon 4b → commit. Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID, số TC SV, check.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -696,4 +729,4 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Co
 
 ---
 
-**Tổng:** 17 lượt; Claude Opus 5.5 15 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 18 lượt; Claude Opus 5.5 16 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18); Claude (không rõ model) 2 lượt (#2, #9).
