@@ -1,0 +1,2794 @@
+HW06 api3-order-status – MSSV 23120255 – 2026-12-08 01:33:25
+SUT de0f48f · server.js không đổi · bài nộp db43e98
+(node:5428) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06_API – EShop (23120255)
+
+□ 00-setup
+└ Login user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 27ms]
+  √  status 200
+  √  token tồn tại
+
+└ Login admin
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  status 200
+  √  token tồn tại
+
+└ Get products
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 4ms]
+  √  status 200
+
+□ api3-order-status
+└ [ORD-DOM-01] Verify update order status with an id that has no order
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [ORD-DOM-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [ORD-DOM-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-DOM-01] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  [ORD-DOM-01] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/999999999/status [404 Not Found, 301B, 7ms]
+  √  [ORD-DOM-01] status 404
+  √  [ORD-DOM-01] schema
+
+└ [ORD-DOM-01] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/1 [200 OK, 404B, 3ms]
+  √  [ORD-DOM-01] đọc lại đơn: status 200
+  √  [ORD-DOM-01] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/3 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-01] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-02] Verify update order status with letters as the order id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [ORD-DOM-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 4ms]
+  √  [ORD-DOM-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-DOM-02] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 8ms]
+  √  [ORD-DOM-02] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/abc/status [404 Not Found, 301B, 5ms]
+  √  [ORD-DOM-02] status 400/404
+
+└ [ORD-DOM-02] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/2 [200 OK, 404B, 3ms]
+  √  [ORD-DOM-02] đọc lại đơn: status 200
+  √  [ORD-DOM-02] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/4 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-02] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-03] Verify update order status with order id 0
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [ORD-DOM-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [ORD-DOM-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-DOM-03] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  [ORD-DOM-03] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 2ms]
+  √  [ORD-DOM-03] status 400/404
+
+└ [ORD-DOM-03] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/3 [200 OK, 404B, 3ms]
+  √  [ORD-DOM-03] đọc lại đơn: status 200
+  √  [ORD-DOM-03] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/5 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-03] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-04] Verify update order status with a negative order id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [ORD-DOM-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [ORD-DOM-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-DOM-04] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  [ORD-DOM-04] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/-4/status [404 Not Found, 301B, 4ms]
+  √  [ORD-DOM-04] status 400/404
+
+└ [ORD-DOM-04] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/4 [200 OK, 404B, 4ms]
+  √  [ORD-DOM-04] đọc lại đơn: status 200
+  √  [ORD-DOM-04] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/6 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-04] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-05] Verify update order status with a decimal order id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [ORD-DOM-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [ORD-DOM-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-05] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  [ORD-DOM-05] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/5.5/status [404 Not Found, 301B, 3ms]
+  √  [ORD-DOM-05] status 400/404
+
+└ [ORD-DOM-05] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/5 [200 OK, 404B, 3ms]
+  √  [ORD-DOM-05] đọc lại đơn: status 200
+  √  [ORD-DOM-05] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/7 [200 OK, 293B, 4ms]
+  √  [ORD-DOM-05] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-06] Verify update order status with a status outside the five values
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  √  [ORD-DOM-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [ORD-DOM-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-06] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 4ms]
+  √  [ORD-DOM-06] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/6/status [400 Bad Request, 340B, 3ms]
+  √  [ORD-DOM-06] status 400
+
+└ [ORD-DOM-06] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/6 [200 OK, 404B, 4ms]
+  √  [ORD-DOM-06] đọc lại đơn: status 200
+  √  [ORD-DOM-06] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/8 [200 OK, 293B, 4ms]
+  √  [ORD-DOM-06] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-07] Verify update order status with the spelling cancelled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  √  [ORD-DOM-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [ORD-DOM-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-07] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  [ORD-DOM-07] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/7/status [400 Bad Request, 338B, 3ms]
+  √  [ORD-DOM-07] status 400
+
+└ [ORD-DOM-07] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/7 [200 OK, 404B, 4ms]
+  √  [ORD-DOM-07] đọc lại đơn: status 200
+  √  [ORD-DOM-07] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/9 [200 OK, 293B, 4ms]
+  √  [ORD-DOM-07] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-08] Verify update order status with an uppercase status
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-DOM-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-08] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  [ORD-DOM-08] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/8/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-DOM-08] status 400
+
+└ [ORD-DOM-08] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/8 [200 OK, 405B, 4ms]
+  √  [ORD-DOM-08] đọc lại đơn: status 200
+  √  [ORD-DOM-08] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/10 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-08] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-09] Verify update order status with a trailing space in the status
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-DOM-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-DOM-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-09] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 4ms]
+  √  [ORD-DOM-09] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/9/status [400 Bad Request, 339B, 2ms]
+  √  [ORD-DOM-09] status 400
+
+└ [ORD-DOM-09] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/9 [200 OK, 405B, 2ms]
+  √  [ORD-DOM-09] đọc lại đơn: status 200
+  √  [ORD-DOM-09] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/11 [200 OK, 293B, 7ms]
+  √  [ORD-DOM-09] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-10] Verify update order status with an empty status
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-DOM-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-DOM-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-DOM-10] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-DOM-10] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/10/status [400 Bad Request, 329B, 4ms]
+  √  [ORD-DOM-10] status 400
+
+└ [ORD-DOM-10] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/10 [200 OK, 406B, 2ms]
+  √  [ORD-DOM-10] đọc lại đơn: status 200
+  √  [ORD-DOM-10] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/12 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-10] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-11] Verify update order status with status null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-DOM-11] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-DOM-11] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-11] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-DOM-11] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/11/status [400 Bad Request, 333B, 4ms]
+  √  [ORD-DOM-11] status 400
+
+└ [ORD-DOM-11] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/11 [200 OK, 406B, 2ms]
+  √  [ORD-DOM-11] đọc lại đơn: status 200
+  √  [ORD-DOM-11] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-11] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/13 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-11] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-12] Verify update order status with status sent as a number
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-DOM-12] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-DOM-12] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-12] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-DOM-12] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/12/status [400 Bad Request, 330B, 3ms]
+  √  [ORD-DOM-12] status 400
+
+└ [ORD-DOM-12] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/12 [200 OK, 406B, 2ms]
+  √  [ORD-DOM-12] đọc lại đơn: status 200
+  √  [ORD-DOM-12] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-12] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/14 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-12] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-13] Verify update order status with status sent as an array
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-DOM-13] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-13] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-13] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-DOM-13] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/13/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-DOM-13] status 400
+
+└ [ORD-DOM-13] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/13 [200 OK, 406B, 3ms]
+  √  [ORD-DOM-13] đọc lại đơn: status 200
+  √  [ORD-DOM-13] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-13] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/15 [200 OK, 293B, 7ms]
+  √  [ORD-DOM-13] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-14] Verify update order status without the status field
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-DOM-14] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-14] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-14] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-DOM-14] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/14/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-DOM-14] status 400
+
+└ [ORD-DOM-14] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/14 [200 OK, 406B, 2ms]
+  √  [ORD-DOM-14] đọc lại đơn: status 200
+  √  [ORD-DOM-14] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-14] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/16 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-14] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-15] Verify update order status without a token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-DOM-15] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-15] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-15] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-DOM-15] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/15/status [401 Unauthorized, 301B, 2ms]
+  √  [ORD-DOM-15] status 401
+
+└ [ORD-DOM-15] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/15 [200 OK, 406B, 3ms]
+  √  [ORD-DOM-15] đọc lại đơn: status 200
+  √  [ORD-DOM-15] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-15] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/17 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-15] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-16] Verify update order status with a malformed token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-DOM-16] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-16] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-DOM-16] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-DOM-16] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/16/status [403 Forbidden, 295B, 2ms]
+  1. [ORD-DOM-16] status 401
+
+└ [ORD-DOM-16] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/16 [200 OK, 406B, 2ms]
+  √  [ORD-DOM-16] đọc lại đơn: status 200
+  √  [ORD-DOM-16] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-16] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/18 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-16] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-17] Verify update order status with the token of the user who owns the order
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-DOM-17] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-DOM-17] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-DOM-17] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-DOM-17] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/17/status [200 OK, 301B, 4ms]
+  2. [ORD-DOM-17] status 403
+
+└ [ORD-DOM-17] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/17 [200 OK, 408B, 2ms]
+  √  [ORD-DOM-17] đọc lại đơn: status 200
+  3. [ORD-DOM-17] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-17] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/19 [200 OK, 293B, 6ms]
+  √  [ORD-DOM-17] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-18] Verify update order status does not write an extra total_amount field
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-DOM-18] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-DOM-18] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-18] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-DOM-18] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  [ORD-DOM-18] status 200/400
+
+└ [ORD-DOM-18] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/18 [200 OK, 408B, 2ms]
+  √  [ORD-DOM-18] đọc lại đơn: status 200
+  √  [ORD-DOM-18] đọc lại đơn: status one_of ["confirmed","pending"]
+  √  [ORD-DOM-18] đọc lại đơn: total_amount equals 200000
+
+└ [ORD-DOM-18] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/20 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-18] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-19] Verify update order status does not write an extra user_id field
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-DOM-19] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-19] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-DOM-19] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-DOM-19] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  √  [ORD-DOM-19] status 200/400
+
+└ [ORD-DOM-19] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/19 [200 OK, 408B, 2ms]
+  √  [ORD-DOM-19] đọc lại đơn: status 200
+  √  [ORD-DOM-19] đọc lại đơn: status one_of ["confirmed","pending"]
+  √  [ORD-DOM-19] đọc lại đơn: user_id matches "^{{uid}}$"
+
+└ [ORD-DOM-19] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/21 [200 OK, 293B, 3ms]
+  √  [ORD-DOM-19] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-20] Verify update order status with syntactically broken JSON
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [ORD-DOM-20] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-DOM-20] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-DOM-20] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-DOM-20] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/20/status [400 Bad Request, 1.49kB, 3ms]
+  √  [ORD-DOM-20] status 400
+
+└ [ORD-DOM-20] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/20 [200 OK, 406B, 1ms]
+  √  [ORD-DOM-20] đọc lại đơn: status 200
+  √  [ORD-DOM-20] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-20] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/22 [200 OK, 293B, 7ms]
+  √  [ORD-DOM-20] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-DOM-21] Verify update order status with a JSON array instead of an object
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-DOM-21] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-DOM-21] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-DOM-21] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-DOM-21] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/21/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-DOM-21] status 400
+
+└ [ORD-DOM-21] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/21 [200 OK, 406B, 1ms]
+  √  [ORD-DOM-21] đọc lại đơn: status 200
+  √  [ORD-DOM-21] đọc lại đơn: status equals "pending"
+
+└ [ORD-DOM-21] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/23 [200 OK, 293B, 5ms]
+  √  [ORD-DOM-21] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-01] Verify admin can change order status from pending to confirmed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [ORD-STA-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-01] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-STA-01] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-01] status 200
+  √  [ORD-STA-01] schema
+
+└ [ORD-STA-01] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/22 [200 OK, 408B, 1ms]
+  √  [ORD-STA-01] đọc lại đơn: status 200
+  √  [ORD-STA-01] đọc lại đơn: status equals "confirmed"
+
+└ [ORD-STA-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/24 [200 OK, 293B, 5ms]
+  √  [ORD-STA-01] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-02] Verify admin can change order status from pending to canceled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-02] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-02] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/23/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-02] status 200
+
+└ [ORD-STA-02] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/23 [200 OK, 407B, 3ms]
+  √  [ORD-STA-02] đọc lại đơn: status 200
+  √  [ORD-STA-02] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/25 [200 OK, 293B, 6ms]
+  √  [ORD-STA-02] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-03] Verify admin can change order status from confirmed to shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-STA-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-03] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 8ms]
+  √  [ORD-STA-03] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/24/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-03] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/24/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-03] status 200
+
+└ [ORD-STA-03] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/24 [200 OK, 407B, 4ms]
+  √  [ORD-STA-03] đọc lại đơn: status 200
+  √  [ORD-STA-03] đọc lại đơn: status equals "shipping"
+
+└ [ORD-STA-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/26 [200 OK, 293B, 5ms]
+  √  [ORD-STA-03] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-04] Verify admin can change order status from confirmed to canceled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-04] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-04] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/25/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-04] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/25/status [200 OK, 301B, 7ms]
+  √  [ORD-STA-04] status 200
+
+└ [ORD-STA-04] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/25 [200 OK, 407B, 4ms]
+  √  [ORD-STA-04] đọc lại đơn: status 200
+  √  [ORD-STA-04] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/27 [200 OK, 293B, 6ms]
+  √  [ORD-STA-04] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-05] Verify admin can change order status from shipping to delivered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-STA-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-05] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-05] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-05] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-05] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-05] status 200
+
+└ [ORD-STA-05] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/26 [200 OK, 408B, 3ms]
+  √  [ORD-STA-05] đọc lại đơn: status 200
+  √  [ORD-STA-05] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/28 [200 OK, 293B, 5ms]
+  √  [ORD-STA-05] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-06] Verify admin cannot set order status to pending again when it is already pending
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-STA-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-STA-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-06] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-06] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/27/status [400 Bad Request, 336B, 3ms]
+  √  [ORD-STA-06] status 400
+
+└ [ORD-STA-06] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/27 [200 OK, 406B, 1ms]
+  √  [ORD-STA-06] đọc lại đơn: status 200
+  √  [ORD-STA-06] đọc lại đơn: status equals "pending"
+
+└ [ORD-STA-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/29 [200 OK, 293B, 6ms]
+  √  [ORD-STA-06] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-07] Verify admin cannot change order status from pending to shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-STA-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-STA-07] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-07] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/28/status [400 Bad Request, 337B, 3ms]
+  √  [ORD-STA-07] status 400
+
+└ [ORD-STA-07] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/28 [200 OK, 406B, 3ms]
+  √  [ORD-STA-07] đọc lại đơn: status 200
+  √  [ORD-STA-07] đọc lại đơn: status equals "pending"
+
+└ [ORD-STA-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/30 [200 OK, 293B, 7ms]
+  √  [ORD-STA-07] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-08] Verify admin cannot change order status from pending to delivered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-STA-08] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-08] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/29/status [400 Bad Request, 338B, 3ms]
+  √  [ORD-STA-08] status 400
+
+└ [ORD-STA-08] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/29 [200 OK, 406B, 2ms]
+  √  [ORD-STA-08] đọc lại đơn: status 200
+  √  [ORD-STA-08] đọc lại đơn: status equals "pending"
+
+└ [ORD-STA-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/31 [200 OK, 293B, 7ms]
+  √  [ORD-STA-08] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-09] Verify admin cannot change order status from confirmed to pending
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-STA-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-STA-09] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-09] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/30/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-09] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/30/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-STA-09] status 400
+
+└ [ORD-STA-09] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/30 [200 OK, 408B, 1ms]
+  √  [ORD-STA-09] đọc lại đơn: status 200
+  √  [ORD-STA-09] đọc lại đơn: status equals "confirmed"
+
+└ [ORD-STA-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/32 [200 OK, 293B, 7ms]
+  √  [ORD-STA-09] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-10] Verify admin cannot set order status to confirmed again when it is already confirmed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-STA-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-10] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-10] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-10] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/31/status [400 Bad Request, 340B, 4ms]
+  √  [ORD-STA-10] status 400
+
+└ [ORD-STA-10] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/31 [200 OK, 408B, 2ms]
+  √  [ORD-STA-10] đọc lại đơn: status 200
+  √  [ORD-STA-10] đọc lại đơn: status equals "confirmed"
+
+└ [ORD-STA-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/33 [200 OK, 293B, 4ms]
+  √  [ORD-STA-10] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-11] Verify admin cannot change order status from confirmed to delivered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-11] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-11] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-11] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-11] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/32/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-11] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/32/status [400 Bad Request, 340B, 2ms]
+  √  [ORD-STA-11] status 400
+
+└ [ORD-STA-11] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/32 [200 OK, 408B, 2ms]
+  √  [ORD-STA-11] đọc lại đơn: status 200
+  √  [ORD-STA-11] đọc lại đơn: status equals "confirmed"
+
+└ [ORD-STA-11] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/34 [200 OK, 293B, 7ms]
+  √  [ORD-STA-11] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-12] Verify admin cannot change order status from shipping to pending
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-12] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-12] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-12] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 8ms]
+  √  [ORD-STA-12] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 7ms]
+  √  [ORD-STA-12] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 7ms]
+  √  [ORD-STA-12] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/33/status [400 Bad Request, 337B, 3ms]
+  √  [ORD-STA-12] status 400
+
+└ [ORD-STA-12] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/33 [200 OK, 407B, 2ms]
+  √  [ORD-STA-12] đọc lại đơn: status 200
+  √  [ORD-STA-12] đọc lại đơn: status equals "shipping"
+
+└ [ORD-STA-12] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/35 [200 OK, 293B, 6ms]
+  √  [ORD-STA-12] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-13] Verify admin cannot change order status from shipping to confirmed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [ORD-STA-13] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-13] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-13] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-STA-13] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/34/status [200 OK, 301B, 10ms]
+  √  [ORD-STA-13] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/34/status [200 OK, 301B, 8ms]
+  √  [ORD-STA-13] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/34/status [400 Bad Request, 339B, 3ms]
+  √  [ORD-STA-13] status 400
+
+└ [ORD-STA-13] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/34 [200 OK, 407B, 3ms]
+  √  [ORD-STA-13] đọc lại đơn: status 200
+  √  [ORD-STA-13] đọc lại đơn: status equals "shipping"
+
+└ [ORD-STA-13] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/36 [200 OK, 293B, 7ms]
+  √  [ORD-STA-13] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-14] Verify admin cannot set order status to shipping again when it is already shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-STA-14] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-STA-14] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-STA-14] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-14] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/35/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-14] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/35/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-14] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/35/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-STA-14] status 400
+
+└ [ORD-STA-14] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/35 [200 OK, 407B, 3ms]
+  √  [ORD-STA-14] đọc lại đơn: status 200
+  √  [ORD-STA-14] đọc lại đơn: status equals "shipping"
+
+└ [ORD-STA-14] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/37 [200 OK, 293B, 7ms]
+  √  [ORD-STA-14] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-15] Verify admin cannot change order status from shipping to canceled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-15] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-15] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-15] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-STA-15] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/36/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-15] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/36/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-15] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/36/status [400 Bad Request, 338B, 3ms]
+  √  [ORD-STA-15] status 400
+
+└ [ORD-STA-15] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/36 [200 OK, 407B, 3ms]
+  √  [ORD-STA-15] đọc lại đơn: status 200
+  √  [ORD-STA-15] đọc lại đơn: status equals "shipping"
+
+└ [ORD-STA-15] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/38 [200 OK, 293B, 6ms]
+  √  [ORD-STA-15] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-16] Verify admin cannot change order status from delivered to pending
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-STA-16] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-16] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-STA-16] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-16] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-16] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-16] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-16] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/37/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-STA-16] status 400
+
+└ [ORD-STA-16] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/37 [200 OK, 408B, 3ms]
+  √  [ORD-STA-16] đọc lại đơn: status 200
+  √  [ORD-STA-16] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-16] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/39 [200 OK, 293B, 5ms]
+  √  [ORD-STA-16] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-17] Verify admin cannot change order status from delivered to confirmed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-17] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-17] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-17] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-STA-17] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-17] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 3ms]
+  √  [ORD-STA-17] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-17] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/38/status [400 Bad Request, 340B, 3ms]
+  √  [ORD-STA-17] status 400
+
+└ [ORD-STA-17] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/38 [200 OK, 408B, 3ms]
+  √  [ORD-STA-17] đọc lại đơn: status 200
+  √  [ORD-STA-17] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-17] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/40 [200 OK, 293B, 5ms]
+  √  [ORD-STA-17] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-18] Verify admin cannot change order status from delivered to shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-18] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-18] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-18] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-18] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-18] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-18] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-18] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/39/status [400 Bad Request, 339B, 3ms]
+  √  [ORD-STA-18] status 400
+
+└ [ORD-STA-18] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/39 [200 OK, 408B, 2ms]
+  √  [ORD-STA-18] đọc lại đơn: status 200
+  √  [ORD-STA-18] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-18] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/41 [200 OK, 293B, 7ms]
+  √  [ORD-STA-18] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-19] Verify admin cannot set order status to delivered again when it is already delivered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [ORD-STA-19] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-19] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-19] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-19] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/40/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-19] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/40/status [200 OK, 301B, 7ms]
+  √  [ORD-STA-19] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/40/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-19] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/40/status [400 Bad Request, 340B, 2ms]
+  √  [ORD-STA-19] status 400
+
+└ [ORD-STA-19] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/40 [200 OK, 408B, 2ms]
+  √  [ORD-STA-19] đọc lại đơn: status 200
+  √  [ORD-STA-19] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-19] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/42 [200 OK, 293B, 5ms]
+  √  [ORD-STA-19] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-20] Verify admin cannot change order status from delivered to canceled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [ORD-STA-20] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-20] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-STA-20] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-20] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/41/status [200 OK, 301B, 3ms]
+  √  [ORD-STA-20] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/41/status [200 OK, 301B, 4ms]
+  √  [ORD-STA-20] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/41/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-20] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/41/status [400 Bad Request, 339B, 3ms]
+  √  [ORD-STA-20] status 400
+
+└ [ORD-STA-20] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/41 [200 OK, 408B, 1ms]
+  √  [ORD-STA-20] đọc lại đơn: status 200
+  √  [ORD-STA-20] đọc lại đơn: status equals "delivered"
+
+└ [ORD-STA-20] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/43 [200 OK, 293B, 5ms]
+  √  [ORD-STA-20] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-21] Verify admin cannot change order status from canceled to pending
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-21] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-21] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-21] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-STA-21] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/42/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-21] SETUP 5 – admin đặt canceled: 2xx
+  PUT http://localhost:3000/api/admin/orders/42/status [400 Bad Request, 337B, 3ms]
+  √  [ORD-STA-21] status 400
+
+└ [ORD-STA-21] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/42 [200 OK, 407B, 2ms]
+  √  [ORD-STA-21] đọc lại đơn: status 200
+  √  [ORD-STA-21] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-21] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/44 [200 OK, 293B, 6ms]
+  √  [ORD-STA-21] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-22] Verify admin cannot change order status from canceled to confirmed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-22] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-22] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-22] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-STA-22] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/43/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-22] SETUP 5 – admin đặt canceled: 2xx
+  PUT http://localhost:3000/api/admin/orders/43/status [400 Bad Request, 339B, 2ms]
+  √  [ORD-STA-22] status 400
+
+└ [ORD-STA-22] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/43 [200 OK, 407B, 3ms]
+  √  [ORD-STA-22] đọc lại đơn: status 200
+  √  [ORD-STA-22] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-22] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/45 [200 OK, 293B, 6ms]
+  √  [ORD-STA-22] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-23] Verify admin cannot change order status from canceled to shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [ORD-STA-23] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-STA-23] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-23] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-STA-23] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/44/status [200 OK, 301B, 3ms]
+  √  [ORD-STA-23] SETUP 5 – admin đặt canceled: 2xx
+  PUT http://localhost:3000/api/admin/orders/44/status [400 Bad Request, 338B, 2ms]
+  √  [ORD-STA-23] status 400
+
+└ [ORD-STA-23] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/44 [200 OK, 407B, 3ms]
+  √  [ORD-STA-23] đọc lại đơn: status 200
+  √  [ORD-STA-23] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-23] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/46 [200 OK, 293B, 5ms]
+  √  [ORD-STA-23] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-24] Verify admin cannot change order status from canceled to delivered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-STA-24] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-STA-24] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-STA-24] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-24] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/45/status [200 OK, 301B, 5ms]
+  √  [ORD-STA-24] SETUP 5 – admin đặt canceled: 2xx
+  PUT http://localhost:3000/api/admin/orders/45/status [200 OK, 301B, 7ms]
+  4. [ORD-STA-24] status 400
+
+└ [ORD-STA-24] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/45 [200 OK, 408B, 4ms]
+  √  [ORD-STA-24] đọc lại đơn: status 200
+  5. [ORD-STA-24] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-24] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/47 [200 OK, 293B, 7ms]
+  √  [ORD-STA-24] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-STA-25] Verify admin cannot set order status to canceled again when it is already canceled
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  √  [ORD-STA-25] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-STA-25] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-STA-25] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-STA-25] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/46/status [200 OK, 301B, 6ms]
+  √  [ORD-STA-25] SETUP 5 – admin đặt canceled: 2xx
+  PUT http://localhost:3000/api/admin/orders/46/status [400 Bad Request, 338B, 3ms]
+  √  [ORD-STA-25] status 400
+
+└ [ORD-STA-25] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/46 [200 OK, 407B, 3ms]
+  √  [ORD-STA-25] đọc lại đơn: status 200
+  √  [ORD-STA-25] đọc lại đơn: status equals "canceled"
+
+└ [ORD-STA-25] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/48 [200 OK, 293B, 11ms]
+  √  [ORD-STA-25] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-01] Verify update order status with a real admin token whose signature was altered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 12ms]
+  √  [ORD-SEC-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SEC-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-SEC-01] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SEC-01] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/47/status [403 Forbidden, 295B, 3ms]
+  6. [ORD-SEC-01] status 401
+
+└ [ORD-SEC-01] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/47 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-01] đọc lại đơn: status 200
+  √  [ORD-SEC-01] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/49 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-01] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-02] Verify update order status with an unsigned token claiming role admin (alg none)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SEC-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-02] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-SEC-02] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/48/status [403 Forbidden, 295B, 3ms]
+  7. [ORD-SEC-02] status 401
+
+└ [ORD-SEC-02] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/48 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-02] đọc lại đơn: status 200
+  √  [ORD-SEC-02] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/50 [200 OK, 293B, 10ms]
+  √  [ORD-SEC-02] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-03] Verify update order status with a valid admin token sent without the Bearer prefix
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-SEC-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SEC-03] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SEC-03] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/49/status [401 Unauthorized, 301B, 3ms]
+  √  [ORD-SEC-03] status 401
+
+└ [ORD-SEC-03] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/49 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-03] đọc lại đơn: status 200
+  √  [ORD-SEC-03] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/51 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-03] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-04] Verify update order status with the Bearer prefix but no token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SEC-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-SEC-04] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SEC-04] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/50/status [401 Unauthorized, 301B, 4ms]
+  √  [ORD-SEC-04] status 401
+
+└ [ORD-SEC-04] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/50 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-04] đọc lại đơn: status 200
+  √  [ORD-SEC-04] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/52 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-04] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-05] Verify user cannot change the order status of another user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-05] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SEC-05] SETUP 4 – đặt hàng: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [ORD-SEC-05] SETUP 5 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 4ms]
+  √  [ORD-SEC-05] SETUP 6 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-05] SETUP 7 – thêm vào giỏ B: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SEC-05] SETUP 8 – đặt hàng B: 2xx
+  PUT http://localhost:3000/api/admin/orders/51/status [200 OK, 301B, 6ms]
+  8. [ORD-SEC-05] status 403
+
+└ [ORD-SEC-05] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/51 [200 OK, 408B, 5ms]
+  √  [ORD-SEC-05] đọc lại đơn: status 200
+  9. [ORD-SEC-05] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-05] đọc lại 2 – đơn B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/52 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-05] đọc lại đơn B: status 200
+  √  [ORD-SEC-05] đọc lại đơn B: status equals "pending"
+
+└ [ORD-SEC-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/53 [200 OK, 293B, 5ms]
+  √  [ORD-SEC-05] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-05] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/54 [200 OK, 293B, 5ms]
+  √  [ORD-SEC-05] CLEANUP 2 – xoá user B: 2xx
+
+└ [ORD-SEC-06] Verify user cannot cancel their own order through the admin API
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SEC-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SEC-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-06] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SEC-06] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/53/status [200 OK, 301B, 9ms]
+ 10. [ORD-SEC-06] status 403
+
+└ [ORD-SEC-06] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/53 [200 OK, 407B, 2ms]
+  √  [ORD-SEC-06] đọc lại đơn: status 200
+ 11. [ORD-SEC-06] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/55 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-06] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-07] Verify user cannot gain admin rights by sending role admin in the body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [ORD-SEC-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SEC-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SEC-07] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SEC-07] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/54/status [200 OK, 301B, 8ms]
+ 12. [ORD-SEC-07] status 403
+
+└ [ORD-SEC-07] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/54 [200 OK, 408B, 4ms]
+  √  [ORD-SEC-07] đọc lại đơn: status 200
+ 13. [ORD-SEC-07] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/56 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-07] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-08] Verify role is checked before the status value
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-SEC-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-SEC-08] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SEC-08] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/55/status [400 Bad Request, 338B, 2ms]
+ 14. [ORD-SEC-08] status 403
+
+└ [ORD-SEC-08] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/55 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-08] đọc lại đơn: status 200
+  √  [ORD-SEC-08] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/57 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-08] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-09] Verify role is checked before the order is looked up
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [ORD-SEC-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-SEC-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-09] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SEC-09] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/999999999/status [404 Not Found, 301B, 3ms]
+ 15. [ORD-SEC-09] status 403
+
+└ [ORD-SEC-09] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/56 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-09] đọc lại đơn: status 200
+  √  [ORD-SEC-09] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/58 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-09] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-10] Verify missing token is reported before an unknown order
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SEC-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SEC-10] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SEC-10] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/999999999/status [401 Unauthorized, 301B, 2ms]
+  √  [ORD-SEC-10] status 401
+
+└ [ORD-SEC-10] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/57 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-10] đọc lại đơn: status 200
+  √  [ORD-SEC-10] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/59 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-10] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-11] Verify update order status with SQL injection in the order id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [ORD-SEC-11] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-11] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-SEC-11] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SEC-11] SETUP 4 – đặt hàng: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-11] SETUP 5 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 4ms]
+  √  [ORD-SEC-11] SETUP 6 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-SEC-11] SETUP 7 – thêm vào giỏ B: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SEC-11] SETUP 8 – đặt hàng B: 2xx
+  PUT http://localhost:3000/api/admin/orders/0%20OR%20id%3D59/status [404 Not Found, 301B, 3ms]
+  √  [ORD-SEC-11] status 400/404
+
+└ [ORD-SEC-11] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/58 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-11] đọc lại đơn: status 200
+  √  [ORD-SEC-11] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-11] đọc lại 2 – đơn B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/59 [200 OK, 406B, 2ms]
+  √  [ORD-SEC-11] đọc lại đơn B: status 200
+  √  [ORD-SEC-11] đọc lại đơn B: status equals "pending"
+
+└ [ORD-SEC-11] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/60 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-11] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-11] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/61 [200 OK, 293B, 5ms]
+  √  [ORD-SEC-11] CLEANUP 2 – xoá user B: 2xx
+
+└ [ORD-SEC-12] Verify update order status with SQL injection in the status
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-12] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SEC-12] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SEC-12] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  √  [ORD-SEC-12] SETUP 4 – đặt hàng: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SEC-12] SETUP 5 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 5ms]
+  √  [ORD-SEC-12] SETUP 6 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SEC-12] SETUP 7 – thêm vào giỏ B: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SEC-12] SETUP 8 – đặt hàng B: 2xx
+  PUT http://localhost:3000/api/admin/orders/60/status [400 Bad Request, 355B, 3ms]
+  √  [ORD-SEC-12] status 400
+  √  [ORD-SEC-12] body không chứa SQLITE
+  √  [ORD-SEC-12] body không chứa node_modules
+  √  [ORD-SEC-12] body không chứa .js:
+
+└ [ORD-SEC-12] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/60 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-12] đọc lại đơn: status 200
+  √  [ORD-SEC-12] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-12] đọc lại 2 – đơn B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/61 [200 OK, 406B, 4ms]
+  √  [ORD-SEC-12] đọc lại đơn B: status 200
+  √  [ORD-SEC-12] đọc lại đơn B: status equals "pending"
+
+└ [ORD-SEC-12] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/62 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-12] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SEC-12] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/63 [200 OK, 293B, 6ms]
+  √  [ORD-SEC-12] CLEANUP 2 – xoá user B: 2xx
+
+└ [ORD-SEC-13] Verify update order status with a single apostrophe in the status
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [ORD-SEC-13] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SEC-13] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SEC-13] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 8ms]
+  √  [ORD-SEC-13] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/62/status [400 Bad Request, 339B, 5ms]
+  √  [ORD-SEC-13] status 400
+
+└ [ORD-SEC-13] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/62 [200 OK, 406B, 3ms]
+  √  [ORD-SEC-13] đọc lại đơn: status 200
+  √  [ORD-SEC-13] đọc lại đơn: status equals "pending"
+
+└ [ORD-SEC-13] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/64 [200 OK, 293B, 7ms]
+  √  [ORD-SEC-13] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-01] Verify response schema of a successful status change
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SCH-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [ORD-SCH-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-SCH-01] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SCH-01] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/63/status [200 OK, 301B, 7ms]
+  √  [ORD-SCH-01] status 200
+  √  [ORD-SCH-01] schema
+  √  [ORD-SCH-01] header Content-Type chứa application/json
+
+└ [ORD-SCH-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/65 [200 OK, 293B, 5ms]
+  √  [ORD-SCH-01] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-02] Verify schema of the order read back after a status change
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SCH-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SCH-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  [ORD-SCH-02] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SCH-02] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/64/status [200 OK, 301B, 3ms]
+  √  [ORD-SCH-02] status 200
+
+└ [ORD-SCH-02] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/64 [200 OK, 408B, 5ms]
+  √  [ORD-SCH-02] đọc lại đơn: status 200
+  √  [ORD-SCH-02] đọc lại đơn: schema
+  √  [ORD-SCH-02] đọc lại đơn: header Content-Type chứa application/json
+
+└ [ORD-SCH-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/66 [200 OK, 293B, 8ms]
+  √  [ORD-SCH-02] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-03] Verify error schema when the transition is not allowed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SCH-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SCH-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SCH-03] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SCH-03] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/65/status [200 OK, 301B, 6ms]
+  √  [ORD-SCH-03] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/65/status [200 OK, 301B, 5ms]
+  √  [ORD-SCH-03] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/admin/orders/65/status [200 OK, 301B, 4ms]
+  √  [ORD-SCH-03] SETUP 7 – admin đặt delivered: 2xx
+  PUT http://localhost:3000/api/admin/orders/65/status [400 Bad Request, 339B, 1ms]
+  √  [ORD-SCH-03] status 400
+  √  [ORD-SCH-03] schema
+  √  [ORD-SCH-03] header Content-Type chứa application/json
+  √  [ORD-SCH-03] body không chứa SQLITE
+  √  [ORD-SCH-03] body không chứa node_modules
+  √  [ORD-SCH-03] body không chứa .js:
+
+└ [ORD-SCH-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/67 [200 OK, 293B, 7ms]
+  √  [ORD-SCH-03] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-04] Verify error schema when the status value is unknown
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [ORD-SCH-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SCH-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SCH-04] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-SCH-04] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/66/status [400 Bad Request, 339B, 3ms]
+  √  [ORD-SCH-04] status 400
+  √  [ORD-SCH-04] schema
+  √  [ORD-SCH-04] header Content-Type chứa application/json
+  √  [ORD-SCH-04] body không chứa SQLITE
+  √  [ORD-SCH-04] body không chứa node_modules
+  √  [ORD-SCH-04] body không chứa .js:
+
+└ [ORD-SCH-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/68 [200 OK, 293B, 4ms]
+  √  [ORD-SCH-04] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-05] Verify error schema when the JSON body is broken
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SCH-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-SCH-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SCH-05] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SCH-05] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/67/status [400 Bad Request, 1.49kB, 2ms]
+  √  [ORD-SCH-05] status 400
+ 16. [ORD-SCH-05] schema
+ 17. [ORD-SCH-05] header Content-Type chứa application/json
+  √  [ORD-SCH-05] body không chứa SQLITE
+ 18. [ORD-SCH-05] body không chứa node_modules
+ 19. [ORD-SCH-05] body không chứa .js:
+
+└ [ORD-SCH-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/69 [200 OK, 293B, 3ms]
+  √  [ORD-SCH-05] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-06] Verify error schema when no token is sent
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SCH-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SCH-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SCH-06] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SCH-06] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/68/status [401 Unauthorized, 301B, 2ms]
+  √  [ORD-SCH-06] status 401
+  √  [ORD-SCH-06] schema
+  √  [ORD-SCH-06] header Content-Type chứa application/json
+  √  [ORD-SCH-06] body không chứa SQLITE
+  √  [ORD-SCH-06] body không chứa node_modules
+  √  [ORD-SCH-06] body không chứa .js:
+
+└ [ORD-SCH-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/70 [200 OK, 293B, 7ms]
+  √  [ORD-SCH-06] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-07] Verify error schema when the token is malformed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [ORD-SCH-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-SCH-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SCH-07] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-SCH-07] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/69/status [403 Forbidden, 295B, 3ms]
+ 20. [ORD-SCH-07] status 401
+  √  [ORD-SCH-07] schema
+  √  [ORD-SCH-07] header Content-Type chứa application/json
+  √  [ORD-SCH-07] body không chứa SQLITE
+  √  [ORD-SCH-07] body không chứa node_modules
+  √  [ORD-SCH-07] body không chứa .js:
+
+└ [ORD-SCH-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/71 [200 OK, 293B, 5ms]
+  √  [ORD-SCH-07] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-08] Verify error schema when the caller is not an admin
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SCH-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SCH-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SCH-08] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [ORD-SCH-08] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/70/status [200 OK, 301B, 5ms]
+ 21. [ORD-SCH-08] status 403
+  √  [ORD-SCH-08] schema
+  √  [ORD-SCH-08] header Content-Type chứa application/json
+  √  [ORD-SCH-08] body không chứa SQLITE
+  √  [ORD-SCH-08] body không chứa node_modules
+  √  [ORD-SCH-08] body không chứa .js:
+
+└ [ORD-SCH-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/72 [200 OK, 293B, 10ms]
+  √  [ORD-SCH-08] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SCH-09] Verify error schema when the order does not exist
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SCH-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [ORD-SCH-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  [ORD-SCH-09] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SCH-09] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/999999999/status [404 Not Found, 301B, 5ms]
+  √  [ORD-SCH-09] status 404
+  √  [ORD-SCH-09] schema
+  √  [ORD-SCH-09] header Content-Type chứa application/json
+  √  [ORD-SCH-09] body không chứa SQLITE
+  √  [ORD-SCH-09] body không chứa node_modules
+  √  [ORD-SCH-09] body không chứa .js:
+
+└ [ORD-SCH-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/73 [200 OK, 293B, 4ms]
+  √  [ORD-SCH-09] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-01] Verify admin cannot transition order after user has already canceled it
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SV-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SV-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SV-01] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SV-01] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/orders/72/cancel [200 OK, 308B, 6ms]
+  √  [ORD-SV-01] SETUP 5 – user tự huỷ đơn: 2xx
+  PUT http://localhost:3000/api/admin/orders/72/status [400 Bad Request, 339B, 2ms]
+  √  [ORD-SV-01] status 400
+
+└ [ORD-SV-01] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/72 [200 OK, 407B, 5ms]
+  √  [ORD-SV-01] đọc lại đơn: status 200
+  √  [ORD-SV-01] đọc lại đơn: status equals "canceled"
+
+└ [ORD-SV-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/74 [200 OK, 293B, 8ms]
+  √  [ORD-SV-01] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-02] Verify user cannot cancel order after admin has moved it to shipping
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SV-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SV-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  [ORD-SV-02] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SV-02] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/73/status [200 OK, 301B, 4ms]
+  √  [ORD-SV-02] SETUP 5 – admin đặt confirmed: 2xx
+  PUT http://localhost:3000/api/admin/orders/73/status [200 OK, 301B, 4ms]
+  √  [ORD-SV-02] SETUP 6 – admin đặt shipping: 2xx
+  PUT http://localhost:3000/api/orders/73/cancel [200 OK, 308B, 3ms]
+ 22. [ORD-SV-02] status 400/403
+
+└ [ORD-SV-02] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/73 [200 OK, 407B, 1ms]
+  √  [ORD-SV-02] đọc lại đơn: status 200
+ 23. [ORD-SV-02] đọc lại đơn: status equals "shipping"
+
+└ [ORD-SV-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/75 [200 OK, 293B, 7ms]
+  √  [ORD-SV-02] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-03] Verify update order status rejects token of a deleted user account
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SV-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SV-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SV-03] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SV-03] SETUP 4 – đặt hàng: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [ORD-SV-03] SETUP 5 – đăng ký tài khoản phụ: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 3ms]
+  √  [ORD-SV-03] SETUP 6 – đăng nhập tài khoản phụ: 2xx
+  DELETE http://localhost:3000/api/admin/users/77 [200 OK, 293B, 3ms]
+  √  [ORD-SV-03] SETUP 7 – admin xoá tài khoản phụ: 2xx
+  PUT http://localhost:3000/api/admin/orders/74/status [200 OK, 301B, 7ms]
+ 24. [ORD-SV-03] status 401
+
+└ [ORD-SV-03] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/74 [200 OK, 408B, 4ms]
+  √  [ORD-SV-03] đọc lại đơn: status 200
+ 25. [ORD-SV-03] đọc lại đơn: status equals "pending"
+
+└ [ORD-SV-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/76 [200 OK, 293B, 8ms]
+  √  [ORD-SV-03] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-04] Verify update order status rejects status containing newline control characters
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SV-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SV-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  [ORD-SV-04] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  [ORD-SV-04] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/75/status [400 Bad Request, 342B, 4ms]
+  √  [ORD-SV-04] status 400
+
+└ [ORD-SV-04] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/75 [200 OK, 406B, 4ms]
+  √  [ORD-SV-04] đọc lại đơn: status 200
+  √  [ORD-SV-04] đọc lại đơn: status equals "pending"
+
+└ [ORD-SV-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/78 [200 OK, 293B, 9ms]
+  √  [ORD-SV-04] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-05] Verify update order status rejects text/plain Content-Type header
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [ORD-SV-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [ORD-SV-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SV-05] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  [ORD-SV-05] SETUP 4 – đặt hàng: 2xx
+  PUT http://localhost:3000/api/admin/orders/76/status [500 Internal Server Error, 1.65kB, 3ms]
+ 26. [ORD-SV-05] status 400/415
+ 27. [ORD-SV-05] schema
+  √  [ORD-SV-05] body không chứa SQLITE
+ 28. [ORD-SV-05] body không chứa node_modules
+ 29. [ORD-SV-05] body không chứa .js:
+
+└ [ORD-SV-05] đọc lại 1 – đơn
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/orders/76 [200 OK, 406B, 2ms]
+  √  [ORD-SV-05] đọc lại đơn: status 200
+  √  [ORD-SV-05] đọc lại đơn: status equals "pending"
+
+└ [ORD-SV-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/79 [200 OK, 293B, 7ms]
+  √  [ORD-SV-05] CLEANUP 1 – xoá user: 2xx
+
+└ [ORD-SV-06] Verify admin can still transition an order even after the owner user account is deleted
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [ORD-SV-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [ORD-SV-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  [ORD-SV-06] SETUP 3 – thêm vào giỏ: 2xx
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  √  [ORD-SV-06] SETUP 4 – đặt hàng: 2xx
+  DELETE http://localhost:3000/api/admin/users/80 [200 OK, 293B, 5ms]
+  √  [ORD-SV-06] SETUP 5 – admin xoá chủ đơn: 2xx
+  PUT http://localhost:3000/api/admin/orders/77/status [200 OK, 301B, 7ms]
+  √  [ORD-SV-06] status 200
+
+└ [ORD-SV-06] đọc lại 1 – danh sách đơn của admin
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 12.33kB, 4ms]
+  √  [ORD-SV-06] đọc lại danh sách đơn của admin: status 200
+  √  [ORD-SV-06] đọc lại danh sách đơn của admin: id={{oid}}.status equals "confirmed"
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             575 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             222 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             441 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             695 │              29 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 21s                                     │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 75.06kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 27ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                                                                     
+                                                                                                                                                 
+ 01.  AssertionError  [ORD-DOM-16] status 401                                                                                                    
+                      expected 403 to be one of [ 401 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-DOM-16] Verify update order status with a malformed token"                                
+                                                                                                                                                 
+ 02.  AssertionError  [ORD-DOM-17] status 403                                                                                                    
+                      expected 200 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-DOM-17] Verify update order status with the token of the user who owns the order"         
+                                                                                                                                                 
+ 03.  AssertionError  [ORD-DOM-17] đọc lại đơn: status equals "pending"                                                                          
+                      expected 'confirmed' to deeply equal 'pending'                                                                             
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-DOM-17] đọc lại 1 – đơn"                                                                  
+                                                                                                                                                 
+ 04.  AssertionError  [ORD-STA-24] status 400                                                                                                    
+                      expected 200 to be one of [ 400 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-STA-24] Verify admin cannot change order status from canceled to delivered"               
+                                                                                                                                                 
+ 05.  AssertionError  [ORD-STA-24] đọc lại đơn: status equals "canceled"                                                                         
+                      expected 'delivered' to deeply equal 'canceled'                                                                            
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-STA-24] đọc lại 1 – đơn"                                                                  
+                                                                                                                                                 
+ 06.  AssertionError  [ORD-SEC-01] status 401                                                                                                    
+                      expected 403 to be one of [ 401 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-01] Verify update order status with a real admin token whose signature was altered"   
+                                                                                                                                                 
+ 07.  AssertionError  [ORD-SEC-02] status 401                                                                                                    
+                      expected 403 to be one of [ 401 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-02] Verify update order status with an unsigned token claiming role admin (alg none)" 
+                                                                                                                                                 
+ 08.  AssertionError  [ORD-SEC-05] status 403                                                                                                    
+                      expected 200 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-05] Verify user cannot change the order status of another user"                       
+                                                                                                                                                 
+ 09.  AssertionError  [ORD-SEC-05] đọc lại đơn: status equals "pending"                                                                          
+                      expected 'confirmed' to deeply equal 'pending'                                                                             
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-05] đọc lại 1 – đơn"                                                                  
+                                                                                                                                                 
+ 10.  AssertionError  [ORD-SEC-06] status 403                                                                                                    
+                      expected 200 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-06] Verify user cannot cancel their own order through the admin API"                  
+                                                                                                                                                 
+ 11.  AssertionError  [ORD-SEC-06] đọc lại đơn: status equals "pending"                                                                          
+                      expected 'canceled' to deeply equal 'pending'                                                                              
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-06] đọc lại 1 – đơn"                                                                  
+                                                                                                                                                 
+ 12.  AssertionError  [ORD-SEC-07] status 403                                                                                                    
+                      expected 200 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-07] Verify user cannot gain admin rights by sending role admin in the body"           
+                                                                                                                                                 
+ 13.  AssertionError  [ORD-SEC-07] đọc lại đơn: status equals "pending"                                                                          
+                      expected 'confirmed' to deeply equal 'pending'                                                                             
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-07] đọc lại 1 – đơn"                                                                  
+                                                                                                                                                 
+ 14.  AssertionError  [ORD-SEC-08] status 403                                                                                                    
+                      expected 400 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-08] Verify role is checked before the status value"                                   
+                                                                                                                                                 
+ 15.  AssertionError  [ORD-SEC-09] status 403                                                                                                    
+                      expected 404 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SEC-09] Verify role is checked before the order is looked up"                             
+                                                                                                                                                 
+ 16.  AssertionError  [ORD-SCH-05] schema                                                                                                        
+                      response không phải JSON: <!DOCTYPE html>                                                                                  
+                      <html lang="en">                                                                                                           
+                      <head>                                                                                                                     
+                      <meta charset="utf-8">                                                                                                     
+                      <title>Error</title>                                                                                                       
+                      </head>                                                                                                                    
+                      <body>                                                                                                                     
+                      <                                                                                                                          
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-05] Verify error schema when the JSON body is broken"                                 
+                                                                                                                                                 
+ 17.  AssertionError  [ORD-SCH-05] header Content-Type chứa application/json                                                                     
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                                          
+                      at assertion:2 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-05] Verify error schema when the JSON body is broken"                                 
+                                                                                                                                                 
+ 18.  AssertionError  [ORD-SCH-05] body không chứa node_modules                                                                                  
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                            
+                      at assertion:4 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-05] Verify error schema when the JSON body is broken"                                 
+                                                                                                                                                 
+ 19.  AssertionError  [ORD-SCH-05] body không chứa .js:                                                                                          
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                    
+                      at assertion:5 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-05] Verify error schema when the JSON body is broken"                                 
+                                                                                                                                                 
+ 20.  AssertionError  [ORD-SCH-07] status 401                                                                                                    
+                      expected 403 to be one of [ 401 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-07] Verify error schema when the token is malformed"                                  
+                                                                                                                                                 
+ 21.  AssertionError  [ORD-SCH-08] status 403                                                                                                    
+                      expected 200 to be one of [ 403 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SCH-08] Verify error schema when the caller is not an admin"                              
+                                                                                                                                                 
+ 22.  AssertionError  [ORD-SV-02] status 400/403                                                                                                 
+                      expected 200 to be one of [ 400, 403 ]                                                                                     
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-02] Verify user cannot cancel order after admin has moved it to shipping"              
+                                                                                                                                                 
+ 23.  AssertionError  [ORD-SV-02] đọc lại đơn: status equals "shipping"                                                                          
+                      expected 'canceled' to deeply equal 'shipping'                                                                             
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-02] đọc lại 1 – đơn"                                                                   
+                                                                                                                                                 
+ 24.  AssertionError  [ORD-SV-03] status 401                                                                                                     
+                      expected 200 to be one of [ 401 ]                                                                                          
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-03] Verify update order status rejects token of a deleted user account"                
+                                                                                                                                                 
+ 25.  AssertionError  [ORD-SV-03] đọc lại đơn: status equals "pending"                                                                           
+                      expected 'confirmed' to deeply equal 'pending'                                                                             
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-03] đọc lại 1 – đơn"                                                                   
+                                                                                                                                                 
+ 26.  AssertionError  [ORD-SV-05] status 400/415                                                                                                 
+                      expected 500 to be one of [ 400, 415 ]                                                                                     
+                      at assertion:0 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-05] Verify update order status rejects text/plain Content-Type header"                 
+                                                                                                                                                 
+ 27.  AssertionError  [ORD-SV-05] schema                                                                                                         
+                      response không phải JSON: <!DOCTYPE html>                                                                                  
+                      <html lang="en">                                                                                                           
+                      <head>                                                                                                                     
+                      <meta charset="utf-8">                                                                                                     
+                      <title>Error</title>                                                                                                       
+                      </head>                                                                                                                    
+                      <body>                                                                                                                     
+                      <                                                                                                                          
+                      at assertion:1 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-05] Verify update order status rejects text/plain Content-Type header"                 
+                                                                                                                                                 
+ 28.  AssertionError  [ORD-SV-05] body không chứa node_modules                                                                                   
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                            
+                      at assertion:3 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-05] Verify update order status rejects text/plain Content-Type header"                 
+                                                                                                                                                 
+ 29.  AssertionError  [ORD-SV-05] body không chứa .js:                                                                                           
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                    
+                      at assertion:4 in test-script                                                                                              
+                      inside "api3-order-status / [ORD-SV-05] Verify update order status rejects text/plain Content-Type header"                 
+
+Newman exit 1 (có assertion fail) · HTML newman\official\api3-order-status.html: 4.3 MB

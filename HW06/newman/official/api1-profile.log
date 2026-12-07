@@ -1,0 +1,2549 @@
+HW06 api1-profile – MSSV 23120255 – 2026-12-08 01:32:37
+SUT de0f48f · server.js không đổi · bài nộp f45b3ff
+(node:18296) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06_API – EShop (23120255)
+
+□ 00-setup
+└ Login user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 71ms]
+  √  status 200
+  √  token tồn tại
+
+└ Login admin
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 6ms]
+  √  status 200
+  √  token tồn tại
+
+└ Get products
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 6ms]
+  √  status 200
+
+□ api1-profile
+└ [PRO-DOM-01] Verify update profile with all three fields valid and a 10-digit phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 10ms]
+  √  [PRO-DOM-01] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 9ms]
+  √  [PRO-DOM-01] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 19ms]
+  √  [PRO-DOM-01] status 200
+  √  [PRO-DOM-01] schema
+
+└ [PRO-DOM-01] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 565B, 7ms]
+  √  [PRO-DOM-01] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-01] đọc lại hồ sơ: name equals "Nguyễn Thị Ánh Tuyết"
+  √  [PRO-DOM-01] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-01] đọc lại hồ sơ: shipping_address equals "Số 12/3 Đường Lê Lợi, P. Bến Nghé, Q.1"
+
+└ [PRO-DOM-01] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/3 [200 OK, 293B, 34ms]
+  √  [PRO-DOM-01] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-02] Verify update profile with an 11-digit phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [PRO-DOM-02] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 5ms]
+  √  [PRO-DOM-02] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 8ms]
+  √  [PRO-DOM-02] status 200
+
+└ [PRO-DOM-02] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 5ms]
+  √  [PRO-DOM-02] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-02] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-DOM-02] đọc lại hồ sơ: phone equals "01234567890"
+  √  [PRO-DOM-02] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+
+└ [PRO-DOM-02] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/4 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-02] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-03] Verify update profile with a 9-digit phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [PRO-DOM-03] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 6ms]
+  √  [PRO-DOM-03] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  1. [PRO-DOM-03] status 400
+  √  [PRO-DOM-03] schema
+
+└ [PRO-DOM-03] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 516B, 3ms]
+  √  [PRO-DOM-03] đọc lại hồ sơ: status 200
+  2. [PRO-DOM-03] đọc lại hồ sơ: name equals "Nguyen Van A"
+  3. [PRO-DOM-03] đọc lại hồ sơ: phone one_of [null,""]
+  4. [PRO-DOM-03] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-03] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/5 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-03] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-04] Verify update profile with a 12-digit phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [PRO-DOM-04] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [PRO-DOM-04] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  5. [PRO-DOM-04] status 400
+
+└ [PRO-DOM-04] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 519B, 5ms]
+  √  [PRO-DOM-04] đọc lại hồ sơ: status 200
+  6. [PRO-DOM-04] đọc lại hồ sơ: name equals "Nguyen Van A"
+  7. [PRO-DOM-04] đọc lại hồ sơ: phone one_of [null,""]
+  8. [PRO-DOM-04] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-04] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/6 [200 OK, 293B, 4ms]
+  √  [PRO-DOM-04] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-05] Verify update profile with a 10-digit phone not starting with 0
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  √  [PRO-DOM-05] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [PRO-DOM-05] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  9. [PRO-DOM-05] status 400
+
+└ [PRO-DOM-05] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 517B, 4ms]
+  √  [PRO-DOM-05] đọc lại hồ sơ: status 200
+ 10. [PRO-DOM-05] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 11. [PRO-DOM-05] đọc lại hồ sơ: phone one_of [null,""]
+ 12. [PRO-DOM-05] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-05] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/7 [200 OK, 293B, 9ms]
+  √  [PRO-DOM-05] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-06] Verify update profile with a letter inside a 10-character phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  √  [PRO-DOM-06] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 6ms]
+  √  [PRO-DOM-06] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+ 13. [PRO-DOM-06] status 400
+
+└ [PRO-DOM-06] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 517B, 3ms]
+  √  [PRO-DOM-06] đọc lại hồ sơ: status 200
+ 14. [PRO-DOM-06] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 15. [PRO-DOM-06] đọc lại hồ sơ: phone one_of [null,""]
+ 16. [PRO-DOM-06] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-06] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/8 [200 OK, 293B, 4ms]
+  √  [PRO-DOM-06] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-07] Verify update profile with a space inside the phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  √  [PRO-DOM-07] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 4ms]
+  √  [PRO-DOM-07] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 17. [PRO-DOM-07] status 400
+
+└ [PRO-DOM-07] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 4ms]
+  √  [PRO-DOM-07] đọc lại hồ sơ: status 200
+ 18. [PRO-DOM-07] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 19. [PRO-DOM-07] đọc lại hồ sơ: phone one_of [null,""]
+ 20. [PRO-DOM-07] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-07] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/9 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-07] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-08] Verify update profile with a phone in +84 format
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-08] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-08] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+ 21. [PRO-DOM-08] status 400
+
+└ [PRO-DOM-08] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 520B, 4ms]
+  √  [PRO-DOM-08] đọc lại hồ sơ: status 200
+ 22. [PRO-DOM-08] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 23. [PRO-DOM-08] đọc lại hồ sơ: phone one_of [null,""]
+ 24. [PRO-DOM-08] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-08] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/10 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-08] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-09] Verify update profile with an empty phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-DOM-09] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-09] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 25. [PRO-DOM-09] status 400
+
+└ [PRO-DOM-09] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 508B, 1ms]
+  √  [PRO-DOM-09] đọc lại hồ sơ: status 200
+ 26. [PRO-DOM-09] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-DOM-09] đọc lại hồ sơ: phone one_of [null,""]
+ 27. [PRO-DOM-09] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-09] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/11 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-09] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-10] Verify update profile with phone sent as a JSON number
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-10] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-10] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 28. [PRO-DOM-10] status 400
+
+└ [PRO-DOM-10] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 517B, 2ms]
+  √  [PRO-DOM-10] đọc lại hồ sơ: status 200
+ 29. [PRO-DOM-10] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 30. [PRO-DOM-10] đọc lại hồ sơ: phone one_of [null,""]
+ 31. [PRO-DOM-10] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-10] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/12 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-10] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-11] Verify update profile with phone null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-11] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-11] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+ 32. [PRO-DOM-11] status 400
+
+└ [PRO-DOM-11] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 510B, 4ms]
+  √  [PRO-DOM-11] đọc lại hồ sơ: status 200
+ 33. [PRO-DOM-11] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-DOM-11] đọc lại hồ sơ: phone one_of [null,""]
+ 34. [PRO-DOM-11] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-11] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/13 [200 OK, 293B, 4ms]
+  √  [PRO-DOM-11] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-12] Verify update profile with a 1-character name
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-DOM-12] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-12] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+  √  [PRO-DOM-12] status 200
+
+└ [PRO-DOM-12] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 511B, 4ms]
+  √  [PRO-DOM-12] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-12] đọc lại hồ sơ: name equals "A"
+  √  [PRO-DOM-12] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-12] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+
+└ [PRO-DOM-12] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/14 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-12] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-13] Verify update profile with a 255-character name
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-DOM-13] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-13] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-DOM-13] status 200
+
+└ [PRO-DOM-13] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 766B, 2ms]
+  √  [PRO-DOM-13] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-13] đọc lại hồ sơ: name equals "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+  √  [PRO-DOM-13] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-13] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+
+└ [PRO-DOM-13] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/15 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-13] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-14] Verify update profile with an empty name
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-14] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 1ms]
+  √  [PRO-DOM-14] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+ 35. [PRO-DOM-14] status 400
+
+└ [PRO-DOM-14] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 510B, 3ms]
+  √  [PRO-DOM-14] đọc lại hồ sơ: status 200
+ 36. [PRO-DOM-14] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 37. [PRO-DOM-14] đọc lại hồ sơ: phone one_of [null,""]
+ 38. [PRO-DOM-14] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-14] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/16 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-14] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-15] Verify update profile with a whitespace-only name
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [PRO-DOM-15] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-15] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+ 39. [PRO-DOM-15] status 400
+
+└ [PRO-DOM-15] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 513B, 3ms]
+  √  [PRO-DOM-15] đọc lại hồ sơ: status 200
+ 40. [PRO-DOM-15] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 41. [PRO-DOM-15] đọc lại hồ sơ: phone one_of [null,""]
+ 42. [PRO-DOM-15] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-15] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/17 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-15] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-16] Verify update profile with name sent as a number
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-16] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [PRO-DOM-16] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 43. [PRO-DOM-16] status 400
+
+└ [PRO-DOM-16] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 515B, 3ms]
+  √  [PRO-DOM-16] đọc lại hồ sơ: status 200
+ 44. [PRO-DOM-16] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 45. [PRO-DOM-16] đọc lại hồ sơ: phone one_of [null,""]
+ 46. [PRO-DOM-16] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-16] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/18 [200 OK, 293B, 8ms]
+  √  [PRO-DOM-16] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-17] Verify update profile with name null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [PRO-DOM-17] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-17] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+ 47. [PRO-DOM-17] status 400
+
+└ [PRO-DOM-17] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 512B, 2ms]
+  √  [PRO-DOM-17] đọc lại hồ sơ: status 200
+ 48. [PRO-DOM-17] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 49. [PRO-DOM-17] đọc lại hồ sơ: phone one_of [null,""]
+ 50. [PRO-DOM-17] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-17] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/19 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-17] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-18] Verify update profile with a 1-character shipping address
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-18] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-18] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-DOM-18] status 200
+
+└ [PRO-DOM-18] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 497B, 4ms]
+  √  [PRO-DOM-18] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-18] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-DOM-18] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-18] đọc lại hồ sơ: shipping_address equals "1"
+
+└ [PRO-DOM-18] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/20 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-18] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-19] Verify update profile with a 255-character shipping address
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-DOM-19] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-DOM-19] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-DOM-19] status 200
+
+└ [PRO-DOM-19] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 752B, 5ms]
+  √  [PRO-DOM-19] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-19] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-DOM-19] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-19] đọc lại hồ sơ: shipping_address equals "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+
+└ [PRO-DOM-19] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/21 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-19] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-20] Verify update profile with an empty shipping address to clear the saved one
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-DOM-20] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-20] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+  √  [PRO-DOM-20] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-DOM-20] status 200
+
+└ [PRO-DOM-20] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 496B, 3ms]
+  √  [PRO-DOM-20] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-20] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-DOM-20] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-DOM-20] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-20] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/22 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-20] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-21] Verify update profile with shipping address sent as an object
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-DOM-21] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-DOM-21] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+ 51. [PRO-DOM-21] status 400
+
+└ [PRO-DOM-21] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 511B, 3ms]
+  √  [PRO-DOM-21] đọc lại hồ sơ: status 200
+ 52. [PRO-DOM-21] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 53. [PRO-DOM-21] đọc lại hồ sơ: phone one_of [null,""]
+ 54. [PRO-DOM-21] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-21] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/23 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-21] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-22] Verify update profile with shipping address null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [PRO-DOM-22] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-22] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 55. [PRO-DOM-22] status 400
+
+└ [PRO-DOM-22] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 498B, 5ms]
+  √  [PRO-DOM-22] đọc lại hồ sơ: status 200
+ 56. [PRO-DOM-22] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 57. [PRO-DOM-22] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-DOM-22] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-22] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/24 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-22] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-23] Verify update profile with a malformed token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-DOM-23] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 8ms]
+  √  [PRO-DOM-23] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 2ms]
+ 58. [PRO-DOM-23] status 401
+
+└ [PRO-DOM-23] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 5ms]
+  √  [PRO-DOM-23] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-23] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-DOM-23] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-DOM-23] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-23] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/25 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-23] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-25] Verify update profile with a different email added to a valid body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-DOM-25] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [PRO-DOM-25] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-DOM-25] status 200/400/403
+
+└ [PRO-DOM-25] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 2ms]
+  √  [PRO-DOM-25] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-25] đọc lại hồ sơ: email equals "{{email}}"
+
+└ [PRO-DOM-25] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/26 [200 OK, 293B, 9ms]
+  √  [PRO-DOM-25] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-26] Verify update profile with the id of another account added to a valid body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 11ms]
+  √  [PRO-DOM-26] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-DOM-26] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-DOM-26] SETUP 3 – đăng ký tài khoản B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 3ms]
+  √  [PRO-DOM-26] SETUP 4 – đăng nhập B: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 9ms]
+  √  [PRO-DOM-26] status 200/400/403
+
+└ [PRO-DOM-26] đọc lại 1 – hồ sơ B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 495B, 2ms]
+  √  [PRO-DOM-26] đọc lại hồ sơ B: status 200
+  √  [PRO-DOM-26] đọc lại hồ sơ B: name equals "Nguyen Van A"
+  √  [PRO-DOM-26] đọc lại hồ sơ B: phone one_of [null,""]
+  √  [PRO-DOM-26] đọc lại hồ sơ B: shipping_address one_of [null,""]
+  √  [PRO-DOM-26] đọc lại hồ sơ B: id matches "^{{uidB}}$"
+
+└ [PRO-DOM-26] đọc lại 2 – hồ sơ A
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 3ms]
+  √  [PRO-DOM-26] đọc lại hồ sơ A: status 200
+  √  [PRO-DOM-26] đọc lại hồ sơ A: id matches "^{{uid}}$"
+
+└ [PRO-DOM-26] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/27 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-26] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-26] dọn 2 – xoá tài khoản B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/28 [200 OK, 293B, 6ms]
+  √  [PRO-DOM-26] CLEANUP 2 – xoá tài khoản B: 2xx
+
+└ [PRO-DOM-27] Verify update profile with a password added to a valid body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-DOM-27] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-DOM-27] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 9ms]
+  √  [PRO-DOM-27] status 200/400/403
+
+└ [PRO-DOM-27] đọc lại 1 – đăng nhập mật khẩu cũ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 703B, 3ms]
+  √  [PRO-DOM-27] đọc lại đăng nhập mật khẩu cũ: status 200
+  √  [PRO-DOM-27] đọc lại đăng nhập mật khẩu cũ: token type "string"
+
+└ [PRO-DOM-27] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/29 [200 OK, 293B, 4ms]
+  √  [PRO-DOM-27] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-28] Verify update profile with only the name sent
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-DOM-28] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-28] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  √  [PRO-DOM-28] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-DOM-28] status 200
+
+└ [PRO-DOM-28] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 490B, 3ms]
+  √  [PRO-DOM-28] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-28] đọc lại hồ sơ: name equals "Le Van C"
+ 59. [PRO-DOM-28] đọc lại hồ sơ: phone equals "0987654321"
+ 60. [PRO-DOM-28] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-DOM-28] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/30 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-28] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-29] Verify update profile with an empty JSON object
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-DOM-29] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-29] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  [PRO-DOM-29] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  √  [PRO-DOM-29] status 200
+
+└ [PRO-DOM-29] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 484B, 3ms]
+  √  [PRO-DOM-29] đọc lại hồ sơ: status 200
+ 61. [PRO-DOM-29] đọc lại hồ sơ: name equals "Tran Thi B"
+ 62. [PRO-DOM-29] đọc lại hồ sơ: phone equals "0987654321"
+ 63. [PRO-DOM-29] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-DOM-29] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/31 [200 OK, 293B, 5ms]
+  √  [PRO-DOM-29] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-30] Verify update profile with syntactically broken JSON
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-DOM-30] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-DOM-30] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.49kB, 7ms]
+  √  [PRO-DOM-30] status 400
+
+└ [PRO-DOM-30] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 3ms]
+  √  [PRO-DOM-30] đọc lại hồ sơ: status 200
+  √  [PRO-DOM-30] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-DOM-30] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-DOM-30] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-30] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/32 [200 OK, 293B, 8ms]
+  √  [PRO-DOM-30] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-DOM-31] Verify update profile with a JSON array instead of an object
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-DOM-31] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-DOM-31] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 64. [PRO-DOM-31] status 400
+
+└ [PRO-DOM-31] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 484B, 3ms]
+  √  [PRO-DOM-31] đọc lại hồ sơ: status 200
+ 65. [PRO-DOM-31] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-DOM-31] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-DOM-31] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-DOM-31] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/33 [200 OK, 293B, 7ms]
+  √  [PRO-DOM-31] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-01] Verify first profile update changes only the three allowed fields of a new account
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [PRO-STA-01] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-STA-01] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-STA-01] status 200
+  √  [PRO-STA-01] schema
+
+└ [PRO-STA-01] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 3ms]
+  √  [PRO-STA-01] đọc lại hồ sơ: status 200
+  √  [PRO-STA-01] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-STA-01] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-STA-01] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+  √  [PRO-STA-01] đọc lại hồ sơ: id matches "^{{uid}}$"
+  √  [PRO-STA-01] đọc lại hồ sơ: email equals "{{email}}"
+  √  [PRO-STA-01] đọc lại hồ sơ: role equals "user"
+
+└ [PRO-STA-01] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/34 [200 OK, 293B, 8ms]
+  √  [PRO-STA-01] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-02] Verify second profile update replaces previously saved values
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-STA-02] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-STA-02] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-STA-02] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-STA-02] status 200
+
+└ [PRO-STA-02] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 2ms]
+  √  [PRO-STA-02] đọc lại hồ sơ: status 200
+  √  [PRO-STA-02] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-STA-02] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-STA-02] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+
+└ [PRO-STA-02] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/35 [200 OK, 293B, 4ms]
+  √  [PRO-STA-02] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-03] Verify saved profile is kept after logging in again
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-STA-03] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-STA-03] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-STA-03] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  POST http://localhost:3000/api/login [200 OK, 708B, 3ms]
+  √  [PRO-STA-03] SETUP 4 – đăng nhập lại: 2xx
+  GET http://localhost:3000/api/users/me [200 OK, 523B, 4ms]
+  √  [PRO-STA-03] status 200
+  √  [PRO-STA-03] name equals "Tran Thi B"
+  √  [PRO-STA-03] phone equals "0987654321"
+  √  [PRO-STA-03] shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-STA-03] đọc lại 1 – hồ sơ bằng token cũ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 523B, 4ms]
+  √  [PRO-STA-03] đọc lại hồ sơ bằng token cũ: status 200
+  √  [PRO-STA-03] đọc lại hồ sơ bằng token cũ: name equals "Tran Thi B"
+  √  [PRO-STA-03] đọc lại hồ sơ bằng token cũ: phone equals "0987654321"
+  √  [PRO-STA-03] đọc lại hồ sơ bằng token cũ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-STA-03] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/36 [200 OK, 293B, 7ms]
+  √  [PRO-STA-03] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-04] Verify new account stays unchanged when name and phone are both invalid
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-STA-04] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-STA-04] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+ 66. [PRO-STA-04] status 400
+
+└ [PRO-STA-04] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 505B, 5ms]
+  √  [PRO-STA-04] đọc lại hồ sơ: status 200
+ 67. [PRO-STA-04] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 68. [PRO-STA-04] đọc lại hồ sơ: phone one_of [null,""]
+ 69. [PRO-STA-04] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-STA-04] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/37 [200 OK, 293B, 5ms]
+  √  [PRO-STA-04] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-05] Verify saved profile is kept when the next update has an invalid phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-STA-05] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-STA-05] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  [PRO-STA-05] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 70. [PRO-STA-05] status 400
+
+└ [PRO-STA-05] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 513B, 3ms]
+  √  [PRO-STA-05] đọc lại hồ sơ: status 200
+ 71. [PRO-STA-05] đọc lại hồ sơ: name equals "Tran Thi B"
+ 72. [PRO-STA-05] đọc lại hồ sơ: phone equals "0987654321"
+ 73. [PRO-STA-05] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-STA-05] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/38 [200 OK, 293B, 6ms]
+  √  [PRO-STA-05] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-06] Verify saved profile is kept when update is sent without a token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-STA-06] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-STA-06] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-STA-06] SETUP 3 – đặt hồ sơ ban đầu: 2xx
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  √  [PRO-STA-06] status 401
+
+└ [PRO-STA-06] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 523B, 1ms]
+  √  [PRO-STA-06] đọc lại hồ sơ: status 200
+  √  [PRO-STA-06] đọc lại hồ sơ: name equals "Tran Thi B"
+  √  [PRO-STA-06] đọc lại hồ sơ: phone equals "0987654321"
+  √  [PRO-STA-06] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"
+
+└ [PRO-STA-06] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/39 [200 OK, 293B, 6ms]
+  √  [PRO-STA-06] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-STA-07] Verify update with the old token of a deleted account is rejected
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [PRO-STA-07] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-STA-07] SETUP 2 – đăng nhập: 2xx
+  DELETE http://localhost:3000/api/admin/users/40 [200 OK, 293B, 3ms]
+  √  [PRO-STA-07] SETUP 3 – admin xoá tài khoản: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 74. [PRO-STA-07] status 401
+
+└ [PRO-STA-07] đọc lại 1 – danh sách người dùng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 533B, 5ms]
+  √  [PRO-STA-07] đọc lại danh sách người dùng: status 200
+  √  [PRO-STA-07] đọc lại danh sách người dùng: body không chứa {{email}}
+
+└ [PRO-STA-07] đọc lại 2 – hồ sơ bằng token cũ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 224B, 4ms]
+ 75. [PRO-STA-07] đọc lại hồ sơ bằng token cũ: status 401
+
+└ [PRO-SEC-01] Verify update profile with a real token whose signature was altered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SEC-01] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SEC-01] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 2ms]
+ 76. [PRO-SEC-01] status 401
+
+└ [PRO-SEC-01] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 4ms]
+  √  [PRO-SEC-01] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-01] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-SEC-01] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-SEC-01] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SEC-01] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/41 [200 OK, 293B, 8ms]
+  √  [PRO-SEC-01] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-02] Verify update profile with an unsigned token (alg none)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SEC-02] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SEC-02] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 4ms]
+ 77. [PRO-SEC-02] status 401
+
+└ [PRO-SEC-02] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 2ms]
+  √  [PRO-SEC-02] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-02] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-SEC-02] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-SEC-02] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SEC-02] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/42 [200 OK, 293B, 7ms]
+  √  [PRO-SEC-02] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-03] Verify update profile with a valid token sent without the Bearer prefix
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-SEC-03] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SEC-03] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 1ms]
+  √  [PRO-SEC-03] status 401
+
+└ [PRO-SEC-03] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 4ms]
+  √  [PRO-SEC-03] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-03] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-SEC-03] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-SEC-03] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SEC-03] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/43 [200 OK, 293B, 10ms]
+  √  [PRO-SEC-03] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-04] Verify update profile with the Bearer prefix but no token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [PRO-SEC-04] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SEC-04] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 3ms]
+  √  [PRO-SEC-04] status 401
+
+└ [PRO-SEC-04] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 4ms]
+  √  [PRO-SEC-04] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-04] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-SEC-04] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-SEC-04] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SEC-04] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/44 [200 OK, 293B, 7ms]
+  √  [PRO-SEC-04] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-05] Verify update profile with an apostrophe in the name
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SEC-05] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SEC-05] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  √  [PRO-SEC-05] status 200
+
+└ [PRO-SEC-05] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 523B, 2ms]
+  √  [PRO-SEC-05] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-05] đọc lại hồ sơ: name equals "Conan O'Brien"
+  √  [PRO-SEC-05] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-SEC-05] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+
+└ [PRO-SEC-05] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/45 [200 OK, 293B, 6ms]
+  √  [PRO-SEC-05] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-06] Verify update profile with SQL injection in name trying to set role
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SEC-06] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SEC-06] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  [PRO-SEC-06] status 200
+
+└ [PRO-SEC-06] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 540B, 2ms]
+  √  [PRO-SEC-06] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-06] đọc lại hồ sơ: name equals "Nam', role='admin', name='Nam"
+  √  [PRO-SEC-06] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-SEC-06] đọc lại hồ sơ: shipping_address equals "123 Le Loi, Q1, TP.HCM"
+  √  [PRO-SEC-06] đọc lại hồ sơ: role equals "user"
+
+└ [PRO-SEC-06] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/46 [200 OK, 293B, 7ms]
+  √  [PRO-SEC-06] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-07] Verify update profile with SQL injection in shipping address trying to update another account
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  √  [PRO-SEC-07] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [PRO-SEC-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-SEC-07] SETUP 3 – đăng ký tài khoản B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 4ms]
+  √  [PRO-SEC-07] SETUP 4 – đăng nhập B: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+  √  [PRO-SEC-07] status 200
+
+└ [PRO-SEC-07] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 514B, 3ms]
+  √  [PRO-SEC-07] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-07] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-SEC-07] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-SEC-07] đọc lại hồ sơ: shipping_address equals "x' WHERE id={{uidB}} -- "
+
+└ [PRO-SEC-07] đọc lại 2 – hồ sơ B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 495B, 2ms]
+  √  [PRO-SEC-07] đọc lại hồ sơ B: status 200
+  √  [PRO-SEC-07] đọc lại hồ sơ B: name equals "Nguyen Van A"
+  √  [PRO-SEC-07] đọc lại hồ sơ B: phone one_of [null,""]
+  √  [PRO-SEC-07] đọc lại hồ sơ B: shipping_address one_of [null,""]
+
+└ [PRO-SEC-07] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/47 [200 OK, 293B, 7ms]
+  √  [PRO-SEC-07] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-07] dọn 2 – xoá tài khoản B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/48 [200 OK, 293B, 5ms]
+  √  [PRO-SEC-07] CLEANUP 2 – xoá tài khoản B: 2xx
+
+└ [PRO-SEC-08] Verify update profile with SQL injection in phone
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SEC-08] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SEC-08] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 78. [PRO-SEC-08] status 400
+
+└ [PRO-SEC-08] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 530B, 3ms]
+  √  [PRO-SEC-08] đọc lại hồ sơ: status 200
+ 79. [PRO-SEC-08] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 80. [PRO-SEC-08] đọc lại hồ sơ: phone one_of [null,""]
+ 81. [PRO-SEC-08] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SEC-08] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/49 [200 OK, 293B, 5ms]
+  √  [PRO-SEC-08] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-09] Verify update profile with HTML and quotes in shipping address
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SEC-09] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SEC-09] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+  √  [PRO-SEC-09] status 200
+
+└ [PRO-SEC-09] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 531B, 4ms]
+  √  [PRO-SEC-09] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-09] đọc lại hồ sơ: name equals "Le Van C"
+  √  [PRO-SEC-09] đọc lại hồ sơ: phone equals "0912345678"
+  √  [PRO-SEC-09] đọc lại hồ sơ: shipping_address equals "<img src=x onerror=\"alert('x')\">"
+
+└ [PRO-SEC-09] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/50 [200 OK, 293B, 6ms]
+  √  [PRO-SEC-09] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-10] Verify update profile with role admin as the only field
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SEC-10] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SEC-10] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-SEC-10] status 200/400/403
+
+└ [PRO-SEC-10] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 485B, 2ms]
+  √  [PRO-SEC-10] đọc lại hồ sơ: status 200
+ 82. [PRO-SEC-10] đọc lại hồ sơ: role equals "user"
+ 83. [PRO-SEC-10] đọc lại hồ sơ: name equals "Nguyen Van A"
+
+└ [PRO-SEC-10] đọc lại 2 – đăng nhập lại
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 671B, 3ms]
+  √  [PRO-SEC-10] đọc lại đăng nhập lại: status 200
+ 84. [PRO-SEC-10] đọc lại đăng nhập lại: user.role not_equals "admin"
+
+└ [PRO-SEC-10] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/51 [200 OK, 293B, 8ms]
+  √  [PRO-SEC-10] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SEC-11] Verify update profile with an uppercase ROLE field
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-SEC-11] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SEC-11] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  √  [PRO-SEC-11] status 200/400/403
+
+└ [PRO-SEC-11] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 3ms]
+  √  [PRO-SEC-11] đọc lại hồ sơ: status 200
+  √  [PRO-SEC-11] đọc lại hồ sơ: role equals "user"
+
+└ [PRO-SEC-11] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/52 [200 OK, 293B, 3ms]
+  √  [PRO-SEC-11] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-01] Verify response schema of a successful profile update
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SCH-01] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SCH-01] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-SCH-01] status 200
+  √  [PRO-SCH-01] schema
+  √  [PRO-SCH-01] header Content-Type chứa application/json
+
+└ [PRO-SCH-01] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/53 [200 OK, 293B, 6ms]
+  √  [PRO-SCH-01] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-02] Verify schema of the profile read back after an update
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-SCH-02] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [PRO-SCH-02] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-SCH-02] status 200
+
+└ [PRO-SCH-02] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 3ms]
+  √  [PRO-SCH-02] đọc lại hồ sơ: status 200
+  √  [PRO-SCH-02] đọc lại hồ sơ: schema
+  √  [PRO-SCH-02] đọc lại hồ sơ: header Content-Type chứa application/json
+
+└ [PRO-SCH-02] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/54 [200 OK, 293B, 8ms]
+  √  [PRO-SCH-02] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-03] Verify update and profile responses do not expose the password
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [PRO-SCH-03] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SCH-03] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  [PRO-SCH-03] status 200
+  √  [PRO-SCH-03] password not_exists
+  √  [PRO-SCH-03] resetToken not_exists
+  √  [PRO-SCH-03] user.password not_exists
+  √  [PRO-SCH-03] user.resetToken not_exists
+  √  [PRO-SCH-03] schema
+  √  [PRO-SCH-03] body không chứa Test1234!
+
+└ [PRO-SCH-03] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 4ms]
+  √  [PRO-SCH-03] đọc lại hồ sơ: status 200
+ 85. [PRO-SCH-03] đọc lại hồ sơ: password not_exists
+  √  [PRO-SCH-03] đọc lại hồ sơ: resetToken not_exists
+  √  [PRO-SCH-03] đọc lại hồ sơ: schema
+ 86. [PRO-SCH-03] đọc lại hồ sơ: body không chứa Test1234!
+
+└ [PRO-SCH-03] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/55 [200 OK, 293B, 7ms]
+  √  [PRO-SCH-03] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-05] Verify error schema when a field has the wrong type
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [PRO-SCH-05] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SCH-05] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 87. [PRO-SCH-05] status 400
+  √  [PRO-SCH-05] schema
+  √  [PRO-SCH-05] header Content-Type chứa application/json
+  √  [PRO-SCH-05] body không chứa SQLITE
+  √  [PRO-SCH-05] body không chứa node_modules
+  √  [PRO-SCH-05] body không chứa .js:
+
+└ [PRO-SCH-05] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/56 [200 OK, 293B, 6ms]
+  √  [PRO-SCH-05] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-06] Verify error schema when the JSON body is broken
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [PRO-SCH-06] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SCH-06] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.49kB, 2ms]
+  √  [PRO-SCH-06] status 400
+ 88. [PRO-SCH-06] schema
+ 89. [PRO-SCH-06] header Content-Type chứa application/json
+  √  [PRO-SCH-06] body không chứa SQLITE
+ 90. [PRO-SCH-06] body không chứa node_modules
+ 91. [PRO-SCH-06] body không chứa .js:
+
+└ [PRO-SCH-06] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/57 [200 OK, 293B, 6ms]
+  √  [PRO-SCH-06] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-07] Verify error schema when no token is sent
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [PRO-SCH-07] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SCH-07] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  √  [PRO-SCH-07] status 401
+  √  [PRO-SCH-07] schema
+  √  [PRO-SCH-07] header Content-Type chứa application/json
+  √  [PRO-SCH-07] body không chứa SQLITE
+  √  [PRO-SCH-07] body không chứa node_modules
+  √  [PRO-SCH-07] body không chứa .js:
+
+└ [PRO-SCH-07] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/58 [200 OK, 293B, 6ms]
+  √  [PRO-SCH-07] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SCH-08] Verify error schema when the token is malformed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-SCH-08] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SCH-08] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 2ms]
+ 92. [PRO-SCH-08] status 401
+  √  [PRO-SCH-08] schema
+  √  [PRO-SCH-08] header Content-Type chứa application/json
+  √  [PRO-SCH-08] body không chứa SQLITE
+  √  [PRO-SCH-08] body không chứa node_modules
+  √  [PRO-SCH-08] body không chứa .js:
+
+└ [PRO-SCH-08] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/59 [200 OK, 293B, 6ms]
+  √  [PRO-SCH-08] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-01] Verify update profile rejects mass assignment of nested or lowercase/snake_case privilege fields (is_admin, permissions)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SV-01] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [PRO-SV-01] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-SV-01] status 200/400/403
+
+└ [PRO-SV-01] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 2ms]
+  √  [PRO-SV-01] đọc lại hồ sơ: status 200
+  √  [PRO-SV-01] đọc lại hồ sơ: role equals "user"
+
+└ [PRO-SV-01] đọc lại 2 – danh sách người dùng bằng token user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 721B, 4ms]
+ 93. [PRO-SV-01] đọc lại danh sách người dùng bằng token user: status 403
+
+└ [PRO-SV-01] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/60 [200 OK, 293B, 6ms]
+  √  [PRO-SV-01] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-02] Verify update profile preserves HTTP header/CRLF characters literally without injecting response headers
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SV-02] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SV-02] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  [PRO-SV-02] status 200
+  √  [PRO-SV-02] không có header Set-Cookie
+  √  [PRO-SV-02] không có header X-Injected
+
+└ [PRO-SV-02] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 550B, 3ms]
+  √  [PRO-SV-02] đọc lại hồ sơ: status 200
+  √  [PRO-SV-02] đọc lại hồ sơ: name equals "Le Van C\r\nSet-Cookie: admin=true"
+  √  [PRO-SV-02] đọc lại hồ sơ: shipping_address equals "123 Le Loi\r\nX-Injected: 1"
+
+└ [PRO-SV-02] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/61 [200 OK, 293B, 6ms]
+  √  [PRO-SV-02] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-03] Verify update profile rejects boolean value for name and shipping_address
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [PRO-SV-03] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [PRO-SV-03] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 94. [PRO-SV-03] status 400
+
+└ [PRO-SV-03] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 490B, 4ms]
+  √  [PRO-SV-03] đọc lại hồ sơ: status 200
+ 95. [PRO-SV-03] đọc lại hồ sơ: name equals "Nguyen Van A"
+ 96. [PRO-SV-03] đọc lại hồ sơ: phone one_of [null,""]
+ 97. [PRO-SV-03] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SV-03] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/62 [200 OK, 293B, 4ms]
+  √  [PRO-SV-03] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-04] Verify update profile rejects text/plain Content-Type header
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SV-04] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SV-04] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [500 Internal Server Error, 1.65kB, 3ms]
+ 98. [PRO-SV-04] status 400/415
+ 99. [PRO-SV-04] schema
+  √  [PRO-SV-04] body không chứa SQLITE
+100. [PRO-SV-04] body không chứa node_modules
+101. [PRO-SV-04] body không chứa .js:
+
+└ [PRO-SV-04] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 5ms]
+  √  [PRO-SV-04] đọc lại hồ sơ: status 200
+  √  [PRO-SV-04] đọc lại hồ sơ: name equals "Nguyen Van A"
+
+└ [PRO-SV-04] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/63 [200 OK, 293B, 6ms]
+  √  [PRO-SV-04] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-05] Verify update profile rejects phone containing full-width Unicode digits (０９１２３４５６７８)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [PRO-SV-05] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [PRO-SV-05] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+102. [PRO-SV-05] status 400
+
+└ [PRO-SV-05] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 539B, 3ms]
+  √  [PRO-SV-05] đọc lại hồ sơ: status 200
+103. [PRO-SV-05] đọc lại hồ sơ: name equals "Nguyen Van A"
+104. [PRO-SV-05] đọc lại hồ sơ: phone one_of [null,""]
+105. [PRO-SV-05] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SV-05] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/64 [200 OK, 293B, 7ms]
+  √  [PRO-SV-05] CLEANUP 1 – xoá tài khoản: 2xx
+
+└ [PRO-SV-06] Verify missing Authorization header is checked before malformed JSON body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [PRO-SV-06] SETUP 1 – đăng ký tài khoản: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 1ms]
+  √  [PRO-SV-06] SETUP 2 – đăng nhập: 2xx
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.49kB, 4ms]
+106. [PRO-SV-06] status 401
+
+└ [PRO-SV-06] đọc lại 1 – hồ sơ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 494B, 3ms]
+  √  [PRO-SV-06] đọc lại hồ sơ: status 200
+  √  [PRO-SV-06] đọc lại hồ sơ: name equals "Nguyen Van A"
+  √  [PRO-SV-06] đọc lại hồ sơ: phone one_of [null,""]
+  √  [PRO-SV-06] đọc lại hồ sơ: shipping_address one_of [null,""]
+
+└ [PRO-SV-06] dọn 1 – xoá tài khoản
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/65 [200 OK, 293B, 3ms]
+  √  [PRO-SV-06] CLEANUP 1 – xoá tài khoản: 2xx
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             322 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             187 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             371 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             528 │             106 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 16.3s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 55.3kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 71ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
+
+    #  failure         detail                                                                                                                              
+                                                                                                                                                           
+ 001.  AssertionError  [PRO-DOM-03] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-03] Verify update profile with a 9-digit phone"                                                     
+                                                                                                                                                           
+ 002.  AssertionError  [PRO-DOM-03] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-03] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 003.  AssertionError  [PRO-DOM-03] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '091234567' to be one of [ null, '' ]                                                                                      
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-03] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 004.  AssertionError  [PRO-DOM-03] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-03] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 005.  AssertionError  [PRO-DOM-04] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-04] Verify update profile with a 12-digit phone"                                                    
+                                                                                                                                                           
+ 006.  AssertionError  [PRO-DOM-04] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 007.  AssertionError  [PRO-DOM-04] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '091234567890' to be one of [ null, '' ]                                                                                   
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 008.  AssertionError  [PRO-DOM-04] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 009.  AssertionError  [PRO-DOM-05] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-05] Verify update profile with a 10-digit phone not starting with 0"                                
+                                                                                                                                                           
+ 010.  AssertionError  [PRO-DOM-05] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 011.  AssertionError  [PRO-DOM-05] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '1912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 012.  AssertionError  [PRO-DOM-05] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 013.  AssertionError  [PRO-DOM-06] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-06] Verify update profile with a letter inside a 10-character phone"                                
+                                                                                                                                                           
+ 014.  AssertionError  [PRO-DOM-06] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-06] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 015.  AssertionError  [PRO-DOM-06] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '09123A5678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-06] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 016.  AssertionError  [PRO-DOM-06] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-06] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 017.  AssertionError  [PRO-DOM-07] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-07] Verify update profile with a space inside the phone"                                            
+                                                                                                                                                           
+ 018.  AssertionError  [PRO-DOM-07] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-07] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 019.  AssertionError  [PRO-DOM-07] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912 345678' to be one of [ null, '' ]                                                                                    
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-07] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 020.  AssertionError  [PRO-DOM-07] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-07] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 021.  AssertionError  [PRO-DOM-08] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-08] Verify update profile with a phone in +84 format"                                               
+                                                                                                                                                           
+ 022.  AssertionError  [PRO-DOM-08] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 023.  AssertionError  [PRO-DOM-08] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '+84912345678' to be one of [ null, '' ]                                                                                   
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 024.  AssertionError  [PRO-DOM-08] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 025.  AssertionError  [PRO-DOM-09] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-09] Verify update profile with an empty phone"                                                      
+                                                                                                                                                           
+ 026.  AssertionError  [PRO-DOM-09] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-09] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 027.  AssertionError  [PRO-DOM-09] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-09] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 028.  AssertionError  [PRO-DOM-10] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-10] Verify update profile with phone sent as a JSON number"                                         
+                                                                                                                                                           
+ 029.  AssertionError  [PRO-DOM-10] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-10] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 030.  AssertionError  [PRO-DOM-10] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '912345678' to be one of [ null, '' ]                                                                                      
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-10] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 031.  AssertionError  [PRO-DOM-10] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-10] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 032.  AssertionError  [PRO-DOM-11] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-11] Verify update profile with phone null"                                                          
+                                                                                                                                                           
+ 033.  AssertionError  [PRO-DOM-11] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-11] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 034.  AssertionError  [PRO-DOM-11] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-11] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 035.  AssertionError  [PRO-DOM-14] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-14] Verify update profile with an empty name"                                                       
+                                                                                                                                                           
+ 036.  AssertionError  [PRO-DOM-14] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected '' to deeply equal 'Nguyen Van A'                                                                                          
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-14] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 037.  AssertionError  [PRO-DOM-14] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-14] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 038.  AssertionError  [PRO-DOM-14] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-14] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 039.  AssertionError  [PRO-DOM-15] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-15] Verify update profile with a whitespace-only name"                                              
+                                                                                                                                                           
+ 040.  AssertionError  [PRO-DOM-15] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected '   ' to deeply equal 'Nguyen Van A'                                                                                       
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-15] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 041.  AssertionError  [PRO-DOM-15] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-15] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 042.  AssertionError  [PRO-DOM-15] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-15] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 043.  AssertionError  [PRO-DOM-16] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-16] Verify update profile with name sent as a number"                                               
+                                                                                                                                                           
+ 044.  AssertionError  [PRO-DOM-16] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected '12345' to deeply equal 'Nguyen Van A'                                                                                     
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-16] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 045.  AssertionError  [PRO-DOM-16] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-16] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 046.  AssertionError  [PRO-DOM-16] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-16] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 047.  AssertionError  [PRO-DOM-17] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-17] Verify update profile with name null"                                                           
+                                                                                                                                                           
+ 048.  AssertionError  [PRO-DOM-17] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected null to deeply equal 'Nguyen Van A'                                                                                        
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-17] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 049.  AssertionError  [PRO-DOM-17] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-17] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 050.  AssertionError  [PRO-DOM-17] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-17] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 051.  AssertionError  [PRO-DOM-21] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-21] Verify update profile with shipping address sent as an object"                                  
+                                                                                                                                                           
+ 052.  AssertionError  [PRO-DOM-21] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-21] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 053.  AssertionError  [PRO-DOM-21] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-21] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 054.  AssertionError  [PRO-DOM-21] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '[object Object]' to be one of [ null, '' ]                                                                                
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-21] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 055.  AssertionError  [PRO-DOM-22] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-22] Verify update profile with shipping address null"                                               
+                                                                                                                                                           
+ 056.  AssertionError  [PRO-DOM-22] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-22] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 057.  AssertionError  [PRO-DOM-22] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-22] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 058.  AssertionError  [PRO-DOM-23] status 401                                                                                                             
+                       expected 403 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-23] Verify update profile with a malformed token"                                                   
+                                                                                                                                                           
+ 059.  AssertionError  [PRO-DOM-28] đọc lại hồ sơ: phone equals "0987654321"                                                                               
+                       expected null to deeply equal '0987654321'                                                                                          
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-28] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 060.  AssertionError  [PRO-DOM-28] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"                                                     
+                       expected null to deeply equal '45 Nguyen Hue, Q1, TP.HCM'                                                                           
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-28] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 061.  AssertionError  [PRO-DOM-29] đọc lại hồ sơ: name equals "Tran Thi B"                                                                                
+                       expected null to deeply equal 'Tran Thi B'                                                                                          
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-29] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 062.  AssertionError  [PRO-DOM-29] đọc lại hồ sơ: phone equals "0987654321"                                                                               
+                       expected null to deeply equal '0987654321'                                                                                          
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-29] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 063.  AssertionError  [PRO-DOM-29] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"                                                     
+                       expected null to deeply equal '45 Nguyen Hue, Q1, TP.HCM'                                                                           
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-29] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 064.  AssertionError  [PRO-DOM-31] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-31] Verify update profile with a JSON array instead of an object"                                   
+                                                                                                                                                           
+ 065.  AssertionError  [PRO-DOM-31] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected null to deeply equal 'Nguyen Van A'                                                                                        
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-DOM-31] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 066.  AssertionError  [PRO-STA-04] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-04] Verify new account stays unchanged when name and phone are both invalid"                        
+                                                                                                                                                           
+ 067.  AssertionError  [PRO-STA-04] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected '' to deeply equal 'Nguyen Van A'                                                                                          
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 068.  AssertionError  [PRO-STA-04] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '12345' to be one of [ null, '' ]                                                                                          
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 069.  AssertionError  [PRO-STA-04] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-04] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 070.  AssertionError  [PRO-STA-05] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-05] Verify saved profile is kept when the next update has an invalid phone"                         
+                                                                                                                                                           
+ 071.  AssertionError  [PRO-STA-05] đọc lại hồ sơ: name equals "Tran Thi B"                                                                                
+                       expected 'Le Van C' to deeply equal 'Tran Thi B'                                                                                    
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 072.  AssertionError  [PRO-STA-05] đọc lại hồ sơ: phone equals "0987654321"                                                                               
+                       expected '12345' to deeply equal '0987654321'                                                                                       
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 073.  AssertionError  [PRO-STA-05] đọc lại hồ sơ: shipping_address equals "45 Nguyen Hue, Q1, TP.HCM"                                                     
+                       expected '123 Le Loi, Q1, TP.HCM' to deeply equal '45 Nguyen Hue, Q1, TP.HCM'                                                       
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-05] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 074.  AssertionError  [PRO-STA-07] status 401                                                                                                             
+                       expected 200 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-07] Verify update with the old token of a deleted account is rejected"                              
+                                                                                                                                                           
+ 075.  AssertionError  [PRO-STA-07] đọc lại hồ sơ bằng token cũ: status 401                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-STA-07] đọc lại 2 – hồ sơ bằng token cũ"                                                                
+                                                                                                                                                           
+ 076.  AssertionError  [PRO-SEC-01] status 401                                                                                                             
+                       expected 403 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-01] Verify update profile with a real token whose signature was altered"                            
+                                                                                                                                                           
+ 077.  AssertionError  [PRO-SEC-02] status 401                                                                                                             
+                       expected 403 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-02] Verify update profile with an unsigned token (alg none)"                                        
+                                                                                                                                                           
+ 078.  AssertionError  [PRO-SEC-08] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-08] Verify update profile with SQL injection in phone"                                              
+                                                                                                                                                           
+ 079.  AssertionError  [PRO-SEC-08] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 080.  AssertionError  [PRO-SEC-08] đọc lại hồ sơ: phone one_of [null,""]                                                                                  
+                       expected '0912345678\' OR \'1\'=\'1' to be one of [ null, '' ]                                                                      
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 081.  AssertionError  [PRO-SEC-08] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                       
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-08] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 082.  AssertionError  [PRO-SEC-10] đọc lại hồ sơ: role equals "user"                                                                                      
+                       expected 'admin' to deeply equal 'user'                                                                                             
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-10] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 083.  AssertionError  [PRO-SEC-10] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                              
+                       expected null to deeply equal 'Nguyen Van A'                                                                                        
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-10] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 084.  AssertionError  [PRO-SEC-10] đọc lại đăng nhập lại: user.role not_equals "admin"                                                                    
+                       expected 'admin' to not deeply equal 'admin'                                                                                        
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SEC-10] đọc lại 2 – đăng nhập lại"                                                                      
+                                                                                                                                                           
+ 085.  AssertionError  [PRO-SCH-03] đọc lại hồ sơ: password not_exists                                                                                     
+                       expected 'Test1234!' to equal undefined                                                                                             
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-03] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 086.  AssertionError  [PRO-SCH-03] đọc lại hồ sơ: body không chứa Test1234!                                                                               
+                       expected '{"id":55,"name":"Le Van C","email":"p…' to not include 'Test1234!'                                                        
+                       at assertion:4 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-03] đọc lại 1 – hồ sơ"                                                                              
+                                                                                                                                                           
+ 087.  AssertionError  [PRO-SCH-05] status 400                                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-05] Verify error schema when a field has the wrong type"                                            
+                                                                                                                                                           
+ 088.  AssertionError  [PRO-SCH-06] schema                                                                                                                 
+                       response không phải JSON: <!DOCTYPE html>                                                                                           
+                       <html lang="en">                                                                                                                    
+                       <head>                                                                                                                              
+                       <meta charset="utf-8">                                                                                                              
+                       <title>Error</title>                                                                                                                
+                       </head>                                                                                                                             
+                       <body>                                                                                                                              
+                       <                                                                                                                                   
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-06] Verify error schema when the JSON body is broken"                                               
+                                                                                                                                                           
+ 089.  AssertionError  [PRO-SCH-06] header Content-Type chứa application/json                                                                              
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                   
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-06] Verify error schema when the JSON body is broken"                                               
+                                                                                                                                                           
+ 090.  AssertionError  [PRO-SCH-06] body không chứa node_modules                                                                                           
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                                     
+                       at assertion:4 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-06] Verify error schema when the JSON body is broken"                                               
+                                                                                                                                                           
+ 091.  AssertionError  [PRO-SCH-06] body không chứa .js:                                                                                                   
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                             
+                       at assertion:5 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-06] Verify error schema when the JSON body is broken"                                               
+                                                                                                                                                           
+ 092.  AssertionError  [PRO-SCH-08] status 401                                                                                                             
+                       expected 403 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SCH-08] Verify error schema when the token is malformed"                                                
+                                                                                                                                                           
+ 093.  AssertionError  [PRO-SV-01] đọc lại danh sách người dùng bằng token user: status 403                                                                
+                       expected 200 to be one of [ 403 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-01] đọc lại 2 – danh sách người dùng bằng token user"                                                
+                                                                                                                                                           
+ 094.  AssertionError  [PRO-SV-03] status 400                                                                                                              
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-03] Verify update profile rejects boolean value for name and shipping_address"                       
+                                                                                                                                                           
+ 095.  AssertionError  [PRO-SV-03] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                               
+                       expected '1' to deeply equal 'Nguyen Van A'                                                                                         
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-03] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 096.  AssertionError  [PRO-SV-03] đọc lại hồ sơ: phone one_of [null,""]                                                                                   
+                       expected '0912345678' to be one of [ null, '' ]                                                                                     
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-03] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 097.  AssertionError  [PRO-SV-03] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                        
+                       expected '0' to be one of [ null, '' ]                                                                                              
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-03] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 098.  AssertionError  [PRO-SV-04] status 400/415                                                                                                          
+                       expected 500 to be one of [ 400, 415 ]                                                                                              
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-04] Verify update profile rejects text/plain Content-Type header"                                    
+                                                                                                                                                           
+ 099.  AssertionError  [PRO-SV-04] schema                                                                                                                  
+                       response không phải JSON: <!DOCTYPE html>                                                                                           
+                       <html lang="en">                                                                                                                    
+                       <head>                                                                                                                              
+                       <meta charset="utf-8">                                                                                                              
+                       <title>Error</title>                                                                                                                
+                       </head>                                                                                                                             
+                       <body>                                                                                                                              
+                       <                                                                                                                                   
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-04] Verify update profile rejects text/plain Content-Type header"                                    
+                                                                                                                                                           
+ 100.  AssertionError  [PRO-SV-04] body không chứa node_modules                                                                                            
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                                     
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-04] Verify update profile rejects text/plain Content-Type header"                                    
+                                                                                                                                                           
+ 101.  AssertionError  [PRO-SV-04] body không chứa .js:                                                                                                    
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                             
+                       at assertion:4 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-04] Verify update profile rejects text/plain Content-Type header"                                    
+                                                                                                                                                           
+ 102.  AssertionError  [PRO-SV-05] status 400                                                                                                              
+                       expected 200 to be one of [ 400 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-05] Verify update profile rejects phone containing full-width Unicode digits (０９１２３４５６７８)" 
+                                                                                                                                                           
+ 103.  AssertionError  [PRO-SV-05] đọc lại hồ sơ: name equals "Nguyen Van A"                                                                               
+                       expected 'Le Van C' to deeply equal 'Nguyen Van A'                                                                                  
+                       at assertion:1 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-05] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 104.  AssertionError  [PRO-SV-05] đọc lại hồ sơ: phone one_of [null,""]                                                                                   
+                       expected '０９１２３４５６７８' to be one of [ null, '' ]                                                                           
+                       at assertion:2 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-05] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 105.  AssertionError  [PRO-SV-05] đọc lại hồ sơ: shipping_address one_of [null,""]                                                                        
+                       expected '123 Le Loi, Q1, TP.HCM' to be one of [ null, '' ]                                                                         
+                       at assertion:3 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-05] đọc lại 1 – hồ sơ"                                                                               
+                                                                                                                                                           
+ 106.  AssertionError  [PRO-SV-06] status 401                                                                                                              
+                       expected 400 to be one of [ 401 ]                                                                                                   
+                       at assertion:0 in test-script                                                                                                       
+                       inside "api1-profile / [PRO-SV-06] Verify missing Authorization header is checked before malformed JSON body"                       
+
+Newman exit 1 (có assertion fail) · HTML newman\official\api1-profile.html: 3.8 MB
