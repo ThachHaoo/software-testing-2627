@@ -488,6 +488,43 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** commit bước 1 (SV duyệt) và chạy `/api-spec-testgen HW06/api1-profile 2`.
+- **Bước 1:** SV điền OK cho 26/26 A-xx và dòng phạm vi §7. So với bản đóng băng bước 0, ngoài các ô duyệt chỉ khác cột "Vì sao" của A-06, A-07, A-09: **SV sửa**, em giữ nguyên.
+- **Bước 2, số TC theo nhóm:** tổng 38 TC, đều do AI sinh.
+  - Miền: 31 TC (24 EP, 7 BVA), phủ 34 lớp tương đương của 8 biến (lớp "không gửi token" do TC trạng thái STA-06 phủ).
+  - Trạng thái: 7 TC, mỗi chuyển T-01..T-07 một TC.
+  - Bảo mật và schema: 0, thuộc bước 3.
+- **Kết quả check stage 2:** PASS, 0 lỗi, 1 cảnh báo. PRO-STA-03 dùng GET thay vì PUT là có chủ đích, vì sự kiện được kiểm là đăng nhập lại. Chưa chạy TC nào trên SUT.
+- **File:** `HW06/api1-profile/tc.json`. Bản đóng băng: `HW06/appendix/ai-outputs/api1-profile_step2_20261207-152903_tc.json`.
+- **Sửa skill ngoài lệnh (cần khai Audit):** check đếm nhầm chuỗi `<SV duyệt>` trong dòng chú thích của template thành ô chưa duyệt nên sẽ chặn bước 2. Đã sửa 1 dòng trong `check_api_tc.py`, commit riêng.
+- **Commit (không push):**
+  - `e6ab0d9` HW06: Profile bước 1 – SV duyệt giả định (kèm prompt log)
+  - `b9d1ebb` HW06: skill api-spec-testgen – check bỏ qua chú thích HTML khi đếm ô SV chưa duyệt
+  - `94ec57e` HW06: Profile bước 2 – sinh 38 TC (31 miền, 7 trạng thái)
+- **Lưu ý cho lúc audit:** PRO-DOM-24..27 (gửi thêm `role`, `email`, `id`, `password`) nhận 200, 400 hoặc 403 theo A-21..A-23. Kết luận dựa vào bước đọc lại, không dựa vào mã HTTP.
+- **Cần quyết định:** không có. Bước kế: `/api-spec-testgen HW06/api1-profile 3`.
+```
+*File AI ghi/gửi trong lượt này:* `build_pro2.py`
+
+**Xử lý:** [...]
+
+---
+
+## #13 | 15:30 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+report_plan §9 thêm: "AI sửa skill ngoài lệnh: check bỏ qua chú thích HTML – b9d1ebb".
+/api-spec-testgen HW06/api1-profile 3 → commit theo skill.
+Sau đó /api-spec-testgen HW06/api2-coupon 0 → commit.
+Báo cáo: Profile – số TC theo 4 nhóm + tổng, check; TC bước 3 nào trùng ý với PRO-DOM-24..27 (chỉ liệt kê).
+Coupon – số biến/trạng thái/A-xx, SEC trong/ngoài phạm vi.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -495,4 +532,4 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 
 ---
 
-**Tổng:** 12 lượt; Claude Opus 5.5 10 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 13 lượt; Claude Opus 5.5 10 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12); Claude (không rõ model) 3 lượt (#2, #9, #13).
