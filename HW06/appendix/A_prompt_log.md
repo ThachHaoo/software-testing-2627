@@ -807,6 +807,48 @@ Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đươn
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** commit TC SV mới của Coupon, kiểm phần SV sửa ở 2 API kia, chạy lại 4b cho Coupon.
+- **CPN-SV-07: không nghĩ tới.** AI coi `max_uses_per_user` là dữ liệu của mã, không có TC nào gửi field này trong body áp mã. Gần nhất là SEC-06, 07, 11 (cùng mục tiêu vượt lượt, nhưng qua `user_id`), không tính là trùng.
+- **CPN-SV-08: không nghĩ tới** biên số nguyên an toàn. Gần nhất là DOM-02 và DOM-07 (cùng lớp EC-09), không tính là trùng.
+- **TC SV không trùng:** Profile 5/6, Coupon 6/8 (SV-03, SV-04 vẫn trùng), Admin status 5/6. Cả 3 API đạt mức ≥ 5.
+- **Kiểm phần SV sửa, đã ổn:**
+  - PRO-SV-02: nay khớp A-13 (200, lưu nguyên văn).
+  - ORD-SV-04: tiêu đề bỏ null byte. ORD-SV-06: chốt 200.
+  - `api.toml`: Coupon thêm FR-17, Admin status thêm FR-19.
+- **Commit (không push):** `4bc0934` Coupon SV-07 và SV-08, `api.toml`, prompt log · `2bf9209` phần SV sửa ở Profile và Admin status (tách riêng) · `7de8e05` Coupon 4b lần 3, bản đóng băng `171828`. Các bản cũ giữ nguyên.
+- **Check stage 5:** cả 3 vẫn FAIL (15, 17, 14 lỗi), chỉ còn lỗi `tc.json` chưa sửa theo audit và chưa có TC SV.
+- **Chưa cập nhật:** `gap_ai_answers.md` của Profile và Admin status còn mô tả PRO-SV-02 và ORD-SV-04 theo bản cũ; kết luận không đổi. `gap_analysis_sv.md` của 3 API chưa commit.
+- **Cần quyết định (chặn bước 5):**
+  - `tc.json` – SV tự sửa / giao AI chép theo `audit.md` và `extend_sv.md`? (26 TC sửa hoặc tắt, 20 TC SV)
+  - CPN-SV-08 – nhận 400 hoặc 200 nên TC gần như luôn Pass. Theo công thức FR-09 là 200, `final_amount` = 9007199254690992: chốt giá trị này / thêm A-xx cho 400?
+  - CPN-SV-01 – Nguồn còn FR-19, ngoài `fr` của Coupon: bỏ / thêm?
+  - CPN-SV-07 – "đã dùng hết lượt" dựa vào A-17 nhưng Nguồn chưa có: thêm A-17?
+  - A-xx còn thiếu: token tài khoản đã xoá → 401 (CPN-SV-01, ORD-SV-03); `text/plain` → 400/415 (3 API); ORD-SV-02 → 400/403; PRO-SV-01 → 403; PRO-SV-06 → thứ tự kiểm.
+  - ORD-SV-03 – tài khoản phụ là user hay admin?
+  - TC bị tắt (PRO-DOM-24, CPN-DOM-23, CPN-DOM-33) – chuyển lớp EC sang SEC-10, SCH-03, SCH-08?
+  - ORD-DOM-19 – dùng `matches ^{{uid}}$` thay `equals`?
+```
+
+**Xử lý:** [...]
+
+---
+
+## #21 | 17:27 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã viết xong gap_analysis_sv.md của 3 API. Commit: "HW06: SV viết gap analysis 3 API".
+Review DỮ KIỆN từng file (không sửa file SV, không đề xuất câu chữ), ghi vào HW06/<api>/gap_review_ai.md:
+ - mã TC, A-xx, #n được nhắc có tồn tại không; mã TC đúng tiền tố API (PRO/CPN/ORD);
+ - cột "AI trả lời" có khớp gap_ai_answers.md MỚI NHẤT không;
+ - chỗ khẳng định quá mức so với bằng chứng (ví dụ "AI luôn…" khi chỉ có 1 ví dụ).
+Commit "HW06: AI review dữ kiện gap analysis". Báo cáo: số điểm mỗi API + đường dẫn.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -814,4 +856,4 @@ Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đươn
 
 ---
 
-**Tổng:** 20 lượt; Claude Opus 5.5 18 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 21 lượt; Claude Opus 5.5 19 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21); Claude (không rõ model) 2 lượt (#2, #9).
