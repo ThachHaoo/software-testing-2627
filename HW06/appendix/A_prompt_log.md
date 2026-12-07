@@ -572,6 +572,49 @@ Báo cáo: Coupon số TC 4 nhóm + check; Admin status biến/trạng thái/A-x
 
 **Output:**
 ```
+Thêm biến ngày tương đối `{{$day+N}}` vào script render. Đây là thay đổi nhỏ cho skill, commit riêng.
+
+Bước 3 PASS; A-21 và A-23 là giả định "không viết TC" nên không được dẫn. Commit, rồi khảo sát API 3.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** Coupon bước 1 (commit), 2, 3; Admin status bước 0.
+- **Coupon bước 1:** SV điền OK 24/24 A-xx và §7; SV sửa thêm cột "Vì sao" của A-07 (dẫn RFC 9110).
+- **Coupon, 65 TC:** 34 miền, 10 trạng thái, 11 bảo mật, 10 schema. Check stage 3: PASS, 0 lỗi, 2 cảnh báo trùng request (STA-01 với DOM-01, STA-05 với DOM-03). Giữ cả hai vì TC trạng thái áp mã thêm lần nữa để kiểm lượt dùng. Chưa chạy trên SUT.
+- **Khi chạy Coupon:** DOM-20..22 (hạn hôm qua/hôm nay/ngày mai) chỉ chạy từ 07:00 đến 24:00 giờ Việt Nam (A-19).
+- **Admin status:** 4 biến, 5 trạng thái, 25 chuyển (đủ 5×5: 5 hợp lệ, 20 không), 21 A-xx (5 schema, 8 status, 4 miền, 3 trạng thái, 1 mâu thuẫn). Check stage 0: PASS, 0 lỗi, 0 cảnh báo.
+- **SEC của Admin status:** trong phạm vi: SEC-02 (cần token), SEC-03 (phải kiểm `role`), SEC-05 (`id`, `status` dùng trong truy vấn). Ngoài phạm vi: SEC-01 (không xử lý mật khẩu), SEC-04 (hiển thị trên UI), SEC-06 (chỉ cho API hồ sơ), SEC-07 (không có OTP).
+- **Sửa skill ngoài lệnh (cần khai Audit, chưa ghi §9):** `ed4e46b` thêm biến `{{$day±N}}` vì Postman không có ngày tương đối. Mới thử riêng hàm bằng Node, chưa chạy qua Newman.
+- **File:** `HW06/api2-coupon/` (`tc.json`, khung `audit.md`, `extend_sv.md`), `HW06/api3-order-status/` (`assumptions.md`, `api.toml`); bản đóng băng ở `HW06/appendix/ai-outputs/`.
+- **Commit (không push):** `0e60769` Coupon bước 1 · `ed4e46b` skill · `14f7cb7` Coupon bước 2 · `2f59041` Coupon bước 3 · `93270c9` Admin status bước 0.
+- **Cần SV quyết (chặn Admin status bước 2; duyệt đủ 21 A-xx và §7):**
+  - A-15 – admin huỷ đơn `shipping`: 400 theo sơ đồ / 200 theo README:161?
+  - A-16 – đặt lại đúng trạng thái hiện tại (5 cặp): 400 / 200?
+  - A-17 – chuyển không hợp lệ: 400 / 409? (ảnh hưởng 20 cặp)
+  - A-07 – user thường gọi: 403?
+  - A-08, A-09 – đơn không tồn tại: 404; `id` sai dạng: nhận 400 hoặc 404?
+  - A-11 – `CONFIRMED` hoặc thừa khoảng trắng: 400 / 200?
+  - A-20 – setup lấy mã đơn từ `orderId`, biết từ HW05 chứ không có trong đặc tả: chấp nhận?
+```
+*File AI ghi/gửi trong lượt này:* `build_cpn.py`, `assumptions.md`
+
+**Xử lý:** [...]
+
+---
+
+## #15 | 15:53 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã duyệt HW06/api3-order-status/assumptions.md (bước 1). Commit "HW06: Admin status bước 1 – SV duyệt giả định".
+report_plan §9 thêm "AI sửa skill ngoài lệnh: biến {{$day±N}} – ed4e46b"; nếu SV ghi mâu thuẫn A-15 thì thêm M8 vào §6.
+Workflow hw06-newman.yml: env TZ: Asia/Ho_Chi_Minh; chạy Newman local 1 request có {{$day±N}} để kiểm hàm. Commit.
+/api-spec-testgen HW06/api3-order-status 2, rồi 3 → commit từng bước.
+Báo cáo: số TC 4 nhóm + check; kết quả thử {{$day±N}}.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -579,4 +622,4 @@ Báo cáo: Coupon số TC 4 nhóm + check; Admin status biến/trạng thái/A-x
 
 ---
 
-**Tổng:** 14 lượt; Claude Opus 5.5 12 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 15 lượt; Claude Opus 5.5 13 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15); Claude (không rõ model) 2 lượt (#2, #9).
