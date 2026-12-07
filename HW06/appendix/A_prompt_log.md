@@ -951,7 +951,7 @@ Harness sạch, không cần vòng sửa nào. Kiểm nốt số dòng đặc t�
 
 ---
 
-## #23 | 01:06 08/12/2026 | Claude (không rõ model) | [...]
+## #23 | 01:06 08/12/2026 | Claude Opus 5.5 | [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -971,11 +971,22 @@ Commit từng phần. Báo cáo: số nhóm theo 3 loại mỗi API, TC không �
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Bắt đầu phần 1–2. Lưu ý: `extend_sv.md` thật ra sửa ở `97ba23f`, không phải `312484d`. Kiểm bằng git trước khi ghi.
+
+Ghi đúng hash `97ba23f` ở §9, rồi sửa 2 tiêu đề (chỉ bỏ "rejects or" và "admin/"), khoá lại, render.
+
+Viết script chạy (phần 5) trước. Lượt chạy lại dùng chính script này với thư mục thử, nên script được kiểm thật mà không đụng `official/`.
+
+Script chạy đúng, hai chốt chặn hoạt động. Commit rồi so hai lượt và lấy Actual để gom nhóm.
+
+Hai lượt giống hệt nhau. Đọc nốt giả định và dòng đặc tả để gắn căn cứ.
+
+Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thuộc vào đó.
 ```
+*File AI ghi/gửi trong lượt này:* `fail_groups.py`
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 23 lượt; Claude Opus 5.5 20 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22); Claude (không rõ model) 3 lượt (#2, #9, #23).
+**Tổng:** 23 lượt; Claude Opus 5.5 21 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23); Claude (không rõ model) 2 lượt (#2, #9).

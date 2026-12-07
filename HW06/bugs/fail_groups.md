@@ -24,6 +24,44 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 | api2-coupon | 46 | 3 (C01, C03, C05) | 6 (C06, C07, C08, C09, C10, C11) | 3 (C02, C04, C12) |
 | api3-order-status | 16 | 3 (O01, O03, O05) | 3 (O04, O06, O07) | 1 (O02) |
 
+## Quyết định SV (08/12)
+
+| Nhóm | Loại | Quyết định SV | Lý do (SV ghi) |
+|---|---|---|---|
+| P01 | trái FR/SEC | lập: `BUG-P01.md` | - |
+| P02 | chỉ trái A-xx | không lập | <SV viết> |
+| P03 | chỉ trái A-xx | không lập | <SV viết> |
+| P04 | chỉ trái A-xx | không lập | <SV viết> |
+| P05 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |
+| P06 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |
+| P07 | chỉ trái A-xx | không lập | <SV viết> |
+| P08 | chỉ trái A-xx | lập: `BUG-P08.md` | - |
+| P09 | trái FR/SEC | lập: `BUG-P09.md` | - |
+| P10 | chỉ trái A-xx | lập: `BUG-P10.md` | - |
+| P11 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
+| P12 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
+| P13 | chỉ trái A-xx | chưa có quyết định | <SV viết> |
+| P14 | trái FR/SEC | lập: `BUG-P14.md` | - |
+| C01 | trái FR/SEC | lập: `BUG-C01.md` | - |
+| C02 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| C03 | trái FR/SEC | lập: `BUG-C03.md` | - |
+| C04 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| C05 | trái FR/SEC | lập: `BUG-C05.md` | - |
+| C06 | chỉ trái A-xx | lập: `BUG-C06.md` | - |
+| C07 | chỉ trái A-xx | không lập | <SV viết> |
+| C08 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
+| C09 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
+| C10 | chỉ trái A-xx | không lập | <SV viết> |
+| C11 | chỉ trái A-xx | lập: `BUG-C11.md` | - |
+| C12 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| O01 | trái FR/SEC | lập: `BUG-O01.md` | - |
+| O02 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| O03 | trái FR/SEC | lập: `BUG-O03.md` | - |
+| O04 | chỉ trái A-xx | không lập | <SV viết> |
+| O05 | trái FR/SEC | lập: `BUG-O05.md` | - |
+| O06 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
+| O07 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
+
 ## api1-profile – `PUT /api/users/me`
 
 ### P01 – `phone` không đúng định dạng FR-04: chờ 400 và hồ sơ không đổi → nhận 200, giá trị được lưu

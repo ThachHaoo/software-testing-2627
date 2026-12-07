@@ -4,6 +4,8 @@
   python HW06/scripts/fail_groups.py <thư mục lượt chính> [<thư mục lượt so sánh>]     (mỗi thư mục có <api-dir>.json)
 
 Gom theo TỪNG ASSERTION fail: một TC có thể nằm ở nhiều nhóm. Mỗi assertion fail vào nhóm đầu tiên khớp.
+Thêm --bugs: tạo khung bugs/BUG-<mã>.md cho nhóm SV chọn lập (chỉ dữ kiện; file đã có thì KHÔNG đụng vào).
+Cột "Lý do (SV ghi)" trong fail_groups.md được giữ lại khi chạy lại.
 Assertion không thuộc nhóm nào, hoặc TC khai trong nhóm mà không fail → dừng, không ghi file (bảng nhóm đã cũ so với lượt chạy).
 """
 import re
@@ -13,8 +15,8 @@ from pathlib import Path
 HW = Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HW.parent / ".claude/skills/api-spec-testgen/scripts"))
-from _common import die, expect_text, load_tc, md_cell, request_text  # noqa: E402
-from export_excel import body_of, read_newman  # noqa: E402
+from _common import die, expect_text, load_tc, md_cell, md_rows, request_text  # noqa: E402
+from export_excel import body_of, fence, read_newman, sent_text  # noqa: E402
 
 FR, AX, DC = "trái FR/SEC", "chỉ trái A-xx", "dây chuyền"
 AMOUNT = r"(discount_amount|final_amount) equals"
@@ -97,23 +99,61 @@ GROUPS = {
     ]),
 }
 
+# Quyết định của SV (08/12). Mỗi phần tử BUGS là một issue, có thể gộp nhiều nhóm.
+BUGS = [["P01"], ["P09"], ["P14"], ["C01"], ["C03"], ["C05"], ["O01"], ["O03"], ["O05"], ["C06"], ["P10"], ["P05", "P06"], ["P08"],
+        ["P12", "C09", "O07"], ["P11", "C08", "O06"], ["C11"]]
+NO_BUG = ["P07", "O04", "C07", "P02", "P03", "P04", "C10"]
+API_OF = {"P08": "PUT /api/users/me, GET /api/users/me", "P10": "GET /api/users/me", "P14": "GET /api/admin/users", "O05": "PUT /api/orders/:id/cancel"}
+SV = "<SV viết>"
 
-def shown(body):
+
+def shown(body, limit=260):
     body = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]*", "eyJ…", body)
-    return (body[:260] + f"… (cắt, dài {len(body)} ký tự)") if len(body) > 260 else body or "(body rỗng)"
+    return (body[:limit] + f"… (cắt, dài {len(body)} ký tự)") if len(body) > limit else body or "(body rỗng)"
 
 
-def steps_of(r, lines):
-    """Response của đúng những request có assertion fail trong nhóm."""
+def hits(r, lines):
+    """(tên, execution) của đúng những request có assertion fail trong nhóm."""
     out = []
     for ex in [r["ex"], *r["after"]]:
         name = ex["item"]["name"]
         m = re.search(r"\] đọc lại \d+ – (.*)$", name)
         hit = any(f"] đọc lại {m[1]}: " in x for x in lines) if m else name == r["ex"]["item"]["name"] and any("] đọc lại " not in x for x in lines)
         if hit:
-            rs = ex["response"]
-            out.append(f"{'đọc lại ' + m[1] if m else 'request chính'}: {rs['code']} {shown(body_of(rs))}")
+            out.append((f"đọc lại {m[1]}" if m else "request chính", ex))
     return out
+
+
+def steps_of(r, lines):
+    return [f"{name}: {ex['response']['code']} {shown(body_of(ex['response']))}" for name, ex in hits(r, lines)]
+
+
+def short(w):
+    return w.split("] ", 1)[1].split("\n")[0][:200]
+
+
+def bug_file(codes, data, run):
+    """Khung một bug: dữ kiện chép từ tc.json + report; phần SV để trống."""
+    name = "-".join(codes)
+    apis = list(dict.fromkeys(data[c]["api"] for c in codes))
+    out = [f"# BUG-{name}\n", f"- Tiêu đề: {SV}", f"- Severity: {SV}", f"- Priority: {SV}", f"- Ảnh: `HW06/evidence/bug_{name}.png` (SV chụp)\n",
+           f"## Mô tả\n\n{SV}\n", f"## Steps\n\n{SV}\n", f"## Nhận định\n\n{SV}\n",
+           "## Dữ kiện (AI chép bằng script)\n", "SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm trong `HW06/bugs/fail_groups.md`: " + ", ".join(codes) + ".\n",
+           "Report:\n"]
+    out += [f"- {a}: lượt thử {next(d['started'] for d in data.values() if d['api'] == a)} – `{(run / (a + '.html')).resolve().relative_to(HW.parent).as_posix()}` (không commit); "
+            f"lượt chính thức – `HW06/newman/official/{a}.html` (chưa có lúc tạo file này)" for a in apis]
+    for c in codes:
+        d = data[c]
+        out += [f"\n### {c} – `{API_OF.get(c, d['endpoint'])}`\n", f"- TC ({len(d['rows'])}): {', '.join(t['id'] for t, _, _ in d['rows'])}", f"- Nguồn của Expected: {d['basis']}\n"]
+        for t, r, mine in d["rows"]:
+            out += [f"#### {t['id']}\n", f"- Nguồn: {', '.join(t['source'])}", f"- Tiền điều kiện: {t['precondition']}", f"- Request (tc.json): `{request_text(t).split(' · biến:')[0]}`",
+                    f"- Expected (đã khoá): {t['expected_text']}", "- Assertion fail:", *[f"  - `{short(w)}`" for w in mine], ""]
+            steps = hits(r, mine)
+            if all(ex is not r["ex"] for _, ex in steps):  # chỉ fail ở bước đọc lại → vẫn cần request chính
+                steps = [("request chính", r["ex"]), *steps]
+            for step, ex in steps:
+                out += [f"Đã gửi ({step}):\n", fence(sent_text(ex["request"])), "Actual:\n", fence(f"{ex['response']['code']} {ex['response'].get('status', '')}\n\n{shown(body_of(ex['response']), 600)}")]
+    return HW / "bugs" / f"BUG-{name}.md", "\n".join(out).rstrip() + "\n"
 
 
 def code(v):
@@ -124,8 +164,8 @@ def code(v):
 def main():
     if len(sys.argv) < 2:
         die("thiếu thư mục lượt chạy")
-    runs = [Path(p) for p in sys.argv[1:3]]
-    head, body, total = [], [], []
+    runs = [Path(p) for p in sys.argv[1:] if p != "--bugs"][:2]
+    head, body, total, data = [], [], [], {}
     for api, (px, endpoint, groups) in GROUPS.items():
         tcs = {t["id"]: t for t in load_tc(HW / api / "tc.json")["tcs"]}
         res, started = read_newman(runs[0] / f"{api}.json", tcs)
@@ -143,15 +183,17 @@ def main():
         kinds = {FR: [], AX: [], DC: []}
         for gid, kind, sign, basis, note, members in groups:
             rows = []
-            for short, rx in members.items():
-                i = f"{px}-{short}"
+            data[gid] = {"api": api, "endpoint": endpoint, "kind": kind, "basis": basis, "started": started, "rows": []}
+            for num, rx in members.items():
+                i = f"{px}-{num}"
                 mine = [w for w in left.get(i, []) if re.search(rx, w)]
                 if not mine:
                     die(f"{gid}: {i} không có assertion fail nào khớp – bảng nhóm cũ so với lượt chạy")
                 left[i] = [w for w in left[i] if w not in mine]
                 t = tcs[i]
+                data[gid]["rows"].append((t, failed[i], mine))
                 rows.append("| " + " | ".join([i, code(request_text(t).split(" · biến:")[0]), code(t["expected_text"] + "\n→ máy kiểm: " + expect_text(t["expect"])[:260]),
-                                               code("\n".join(steps_of(failed[i], mine))), code("\n".join(w.split("] ", 1)[1].split("\n")[0][:200] for w in mine))]) + " |")
+                                               code("\n".join(steps_of(failed[i], mine))), code("\n".join(short(w) for w in mine))]) + " |")
             kinds[kind].append(gid)
             body += [f"### {gid} – {sign}\n", f"- Loại: **{kind}**", f"- Căn cứ của Expected: {basis}", f"- TC ({len(members)}): {', '.join(f'{px}-{m}' for m in members)}",
                      *([f"- Lưu ý: {note}"] if note else []), "", "<details><summary>Expected / Actual nguyên văn</summary>\n",
@@ -160,6 +202,16 @@ def main():
             die(f"{api}: assertion chưa thuộc nhóm nào: {rest}")
         total.append(f"| {api} | {len(failed)} | " + " | ".join(f"{len(v)} ({', '.join(v) or '-'})" for v in kinds.values()) + " |")
     out = HW / "bugs" / "fail_groups.md"
+    bug_of = {c: "-".join(b) for b in BUGS for c in b}
+    if bad := [c for c in [*bug_of, *NO_BUG] if c not in data]:
+        die(f"mã nhóm không tồn tại: {bad}")
+    old = md_rows(out.read_text(encoding="utf-8"), r"[PCO]\d\d")[0] if out.exists() else {}
+    decide = []
+    for c, d in data.items():
+        what, why = (f"lập: `BUG-{bug_of[c]}.md`", "-") if c in bug_of else ("không lập", SV) if c in NO_BUG else ("lệnh của SV không nêu (nhóm dây chuyền)", "-") if d["kind"] == DC else ("chưa có quyết định", SV)
+        if c in old and len(old[c]) > 3 and old[c][3] not in ("-", SV):
+            why = md_cell(old[c][3])  # SV đã ghi → giữ
+        decide.append(f"| {c} | {d['kind']} | {what} | {why} |")
     out.write_text("\n".join([
         "# Nhóm TC Failed theo dấu hiệu – HW06\n",
         "AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON của Newman (lượt thử, không phải lượt chính thức). Đây là **dữ kiện, không phải bug report**: "
@@ -170,10 +222,19 @@ def main():
         f"- **{AX}**: README/API spec im lặng hoặc mơ hồ; Expected dựa vào giả định SV đã duyệt.",
         f"- **{DC}**: TC có mục tiêu khác nhưng gặp lại dấu hiệu của nhóm gốc. Là nhận định từ dữ liệu quan sát (hộp đen), không từ mã nguồn.",
         "- `expected X to …` trong assertion: X là giá trị nhận được. Token JWT rút thành `eyJ…`; body dài bị cắt có ghi độ dài.\n",
-        "## Độ ổn định\n", *head, "", "## Số nhóm\n", f"| API | TC Failed | {FR} | {AX} | {DC} |", "|---|---|---|---|---|", *total, *body]).rstrip() + "\n",
+        "## Độ ổn định\n", *head, "", "## Số nhóm\n", f"| API | TC Failed | {FR} | {AX} | {DC} |", "|---|---|---|---|---|", *total, "",
+        "## Quyết định SV (08/12)\n", "| Nhóm | Loại | Quyết định SV | Lý do (SV ghi) |", "|---|---|---|---|", *decide, *body]).rstrip() + "\n",
         encoding="utf-8", newline="\n")
     print(f"Đã ghi {out}")
     print("\n".join(head + total))
+    if "--bugs" in sys.argv:
+        for b in BUGS:
+            p, text = bug_file(b, data, runs[0])
+            if p.exists():
+                print(f"Giữ nguyên {p.name} (đã có)")
+            else:
+                p.write_text(text, encoding="utf-8", newline="\n")
+                print(f"Đã tạo {p.name}")
 
 
 if __name__ == "__main__":
