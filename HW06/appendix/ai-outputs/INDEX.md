@@ -7,3 +7,4 @@
 - 15:47 07/12/2026 · `api3-order-status_step0_20261207-154718_assumptions.md` · bước 0 · #14 · sha256 77ca39f5e9a2
 - 15:55 07/12/2026 · `api3-order-status_step2_20261207-155531_tc.json` · bước 2 · #15 · sha256 382abc8d6d4e
 - 15:55 07/12/2026 · `api3-order-status_step3_20261207-155531_tc.json` · bước 3 · #15 · sha256 fa691c6d27fc
+- 16:25 07/12/2026 · `api3-order-status_step4b_20261207-162540_gap_ai_answers.md` · bước 4b · #16 · sha256 582eb030fa56
