@@ -982,6 +982,27 @@ Script chạy đúng, hai chốt chặn hoạt động. Commit rồi so hai lư�
 Hai lượt giống hệt nhau. Đọc nốt giả định và dòng đặc tả để gắn căn cứ.
 
 Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thuộc vào đó.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** xong 5 phần. Chưa chạy lượt chính thức, chưa viết mô tả bug.
+- **Số nhóm Failed** (`HW06/bugs/fail_groups.md`, gom theo từng assertion nên một TC có thể ở nhiều nhóm):
+  - Profile (35 TC): trái FR/SEC 3 (P01, P09, P14) · chỉ trái A-xx 11 · dây chuyền 0
+  - Coupon (46 TC): trái FR/SEC 3 (C01, C03, C05) · chỉ trái A-xx 6 · dây chuyền 3
+  - Admin status (16 TC): trái FR/SEC 3 (O01, O03, O05) · chỉ trái A-xx 3 · dây chuyền 1
+- **TC không ổn định:** không có. Hai lượt (17:41 07/12 và 01:07 08/12) giống nhau về trạng thái, mã HTTP và danh sách assertion fail. Lượt Coupon thứ hai chạy ngoài khung giờ của A-19, nên CPN-DOM-20..22 chưa được kiểm ổn định đúng điều kiện.
+- **Dung lượng HTML:** Profile 3,8 MB · Coupon 3,7 MB · Admin status 4,3 MB. Đều dưới 5 MB, không cần giảm cỡ.
+- **Lệnh SV chạy** (trong `HW06/`, tự restart backend):
+  - `npm run official:profile`
+  - `npm run official:coupon` (chỉ chạy được 07:00–24:00 giờ VN, theo A-19)
+  - `npm run official:order`
+  - Kết quả: `newman/official/<api>.html` và `.log`. Exit 1 là do có TC Failed, bình thường. Muốn chạy đè: thêm `-- --force`.
+  - JSON thô vẫn được ghi, nhưng ở `newman/_trial/official/` (không commit), vì bước xuất Excel cần nó.
+- **Khác với lệnh:** §9 ghi `97ba23f` cho việc sửa `extend_sv.md`, không phải `312484d` (commit đó chỉ chép sang `tc.json`).
+- **Lưu ý:** HTML chính thức sẽ có đường dẫn `D:\HK7\…` từ stack trace của SUT; quét hai lượt thử không thấy username.
+- **Commit (không push):** `7f0f60d` §9 · `c54089d` tiêu đề + rebase · `cf8d48e` lệnh npm · `f45b3ff` nhóm Failed.
+- **Cần quyết định:**
+  - C06 (áp mã quá số lượt, 10 TC) – README:120 không nói lúc nào tính là "đã dùng", Expected dựa vào A-17: lập bug / chỉ ghi câu hỏi về đặc tả / kiểm thêm trường hợp có đặt hàng?
+  - Các nhóm "chỉ trái A-xx" còn lại (19 nhóm) – SV chọn nhóm nào lập issue?
 ```
 *File AI ghi/gửi trong lượt này:* `fail_groups.py`
 
@@ -989,4 +1010,34 @@ Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thu
 
 ---
 
-**Tổng:** 23 lượt; Claude Opus 5.5 21 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23); Claude (không rõ model) 2 lượt (#2, #9).
+## #24 | 01:31 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – khung bug (KHÔNG viết mô tả). SV chọn lập:
+P01, P09, P14, C01, C03, C05, O01, O03, O05 (trái FR/SEC); C06; P10; P05+P06 (gộp); P08;
+P12+C09+O07 (gộp: crash lộ stack trace); P11+C08+O06 (gộp: JSON sai cú pháp lộ stack trace); C11.
+Không lập: P07, O04, C07, P17, P02, P03, P04, C10 → ghi vào fail_groups.md cột "Quyết định SV: không lập" (lý do SV ghi sau).
+Mỗi bug 1 file HW06/bugs/BUG-<mã nhóm>.md: chỉ dữ kiện chép nguyên văn từ fail_groups.md + report thử
+(API, TC, request, Expected + nguồn FR/SEC/A-xx, Actual: status + body rút gọn, đường dẫn report).
+Trường SV để <SV viết>: Tiêu đề, Steps, Mô tả, Nhận định, Severity, Priority. Ảnh: evidence/bug_<mã>.png (SV chụp).
+Commit "HW06: khung bug 16 issue (dữ kiện, AI chép)". Không tạo issue.
+```
+
+**Output:**
+```
+P17 không tồn tại: Profile chỉ có P01–P14. P13 lại không nằm trong danh sách nào. Em không đoán: để P13 "chưa quyết định" rồi hỏi lại, phần còn lại làm đủ.
+
+Khung còn thiếu request chính ở bug chỉ fail khi đọc lại (P09, P14, P06…). Bổ sung rồi tạo lại 16 file vừa sinh (chưa track).
+
+Hai điểm cần xem: phép thử "chạy lại không đổi byte" không in ra kết quả đạt, và `newman/official/` vừa xuất hiện (em không chạy lệnh nào tạo nó).
+
+SV đang tự chạy lượt chính thức, em không đụng `official/`. Phép thử lộ lỗi thật: SV gõ `|` không escape trong ô lý do thì phần sau bị mất khi chạy lại. Sửa.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 24 lượt; Claude Opus 5.5 22 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24); Claude (không rõ model) 2 lượt (#2, #9).

@@ -40,12 +40,12 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 | P10 | chỉ trái A-xx | lập: `BUG-P10.md` | - |
 | P11 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
 | P12 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
-| P13 | chỉ trái A-xx | chưa có quyết định | <SV viết> |
+| P13 | chỉ trái A-xx | không lập | <SV viết> |
 | P14 | trái FR/SEC | lập: `BUG-P14.md` | - |
 | C01 | trái FR/SEC | lập: `BUG-C01.md` | - |
-| C02 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| C02 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | C03 | trái FR/SEC | lập: `BUG-C03.md` | - |
-| C04 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| C04 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | C05 | trái FR/SEC | lập: `BUG-C05.md` | - |
 | C06 | chỉ trái A-xx | lập: `BUG-C06.md` | - |
 | C07 | chỉ trái A-xx | không lập | <SV viết> |
@@ -53,9 +53,9 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 | C09 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
 | C10 | chỉ trái A-xx | không lập | <SV viết> |
 | C11 | chỉ trái A-xx | lập: `BUG-C11.md` | - |
-| C12 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| C12 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | O01 | trái FR/SEC | lập: `BUG-O01.md` | - |
-| O02 | dây chuyền | lệnh của SV không nêu (nhóm dây chuyền) | - |
+| O02 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | O03 | trái FR/SEC | lập: `BUG-O03.md` | - |
 | O04 | chỉ trái A-xx | không lập | <SV viết> |
 | O05 | trái FR/SEC | lập: `BUG-O05.md` | - |

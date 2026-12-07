@@ -102,7 +102,7 @@ GROUPS = {
 # Quyết định của SV (08/12). Mỗi phần tử BUGS là một issue, có thể gộp nhiều nhóm.
 BUGS = [["P01"], ["P09"], ["P14"], ["C01"], ["C03"], ["C05"], ["O01"], ["O03"], ["O05"], ["C06"], ["P10"], ["P05", "P06"], ["P08"],
         ["P12", "C09", "O07"], ["P11", "C08", "O06"], ["C11"]]
-NO_BUG = ["P07", "O04", "C07", "P02", "P03", "P04", "C10"]
+NO_BUG = ["P07", "O04", "C07", "P02", "P03", "P04", "P13", "C10"]
 API_OF = {"P08": "PUT /api/users/me, GET /api/users/me", "P10": "GET /api/users/me", "P14": "GET /api/admin/users", "O05": "PUT /api/orders/:id/cancel"}
 SV = "<SV viết>"
 
@@ -208,7 +208,7 @@ def main():
     old = md_rows(out.read_text(encoding="utf-8"), r"[PCO]\d\d")[0] if out.exists() else {}
     decide = []
     for c, d in data.items():
-        what, why = (f"lập: `BUG-{bug_of[c]}.md`", "-") if c in bug_of else ("không lập", SV) if c in NO_BUG else ("lệnh của SV không nêu (nhóm dây chuyền)", "-") if d["kind"] == DC else ("chưa có quyết định", SV)
+        what, why = (f"lập: `BUG-{bug_of[c]}.md`", "-") if c in bug_of else ("không lập", SV) if c in NO_BUG else ("dây chuyền từ nhóm gốc, không lập riêng", "-") if d["kind"] == DC else ("chưa có quyết định", SV)
         if c in old and len(old[c]) > 3 and old[c][3] not in ("-", SV):
             why = md_cell(" | ".join(old[c][3:]))  # SV đã ghi → giữ, kể cả khi gõ | không escape
         decide.append(f"| {c} | {d['kind']} | {what} | {why} |")
