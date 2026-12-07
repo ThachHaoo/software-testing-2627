@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 15
     env:
       SUT_REF: de0f48f5b40939692e7029943295d44788f617ea   # de0f48f – tkob-team/eshop-sut, xem CLAUDE.md §1 (actions/checkout cần SHA 40 ký tự)
+      TZ: Asia/Ho_Chi_Minh   # backend và Newman cùng múi giờ với máy SV (TC biên hạn dùng của coupon)
     steps:
       - name: Checkout repo bài nộp
         uses: actions/checkout@v4

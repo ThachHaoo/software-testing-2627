@@ -1,7 +1,7 @@
 # HW06/CLAUDE.md — API Testing on EShop (đang làm)
 
 Phần chung (vai trò, khối báo cáo, giới hạn AI, prompt log, git, zip, SUT) ở `CLAUDE.md` gốc. File này chỉ giữ phần riêng HW06.
-Chi tiết kế hoạch, danh sách nộp (§4), mâu thuẫn trong đề (§6 M1–M7), lịch, mục khai Audit: `HW06/report_plan.md` (không nộp).
+Chi tiết kế hoạch, danh sách nộp (§4), mâu thuẫn trong đề (§6 M1–M8), lịch, mục khai Audit: `HW06/report_plan.md` (không nộp).
 
 ## 1. Đề, slide, rubric
 

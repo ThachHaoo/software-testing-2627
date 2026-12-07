@@ -77,6 +77,7 @@ Mỗi bước của mỗi API = 1 commit.
 | M5 | Monitor Postman chạy trên cloud, không gọi được localhost; gói free có thể giới hạn lượt Runner/monitor | Lượt chính thức chạy bằng Newman; monitor/mock minh hoạ, ghi giới hạn |
 | M6 | "≥ 5 TC tự viết" nằm trong pipeline "cho mỗi API" → hiểu là ≥ 5/API (≥ 15 tổng) | Làm ≥ 5/API |
 | M7 | Hostname Newman phải khớp nơi chạy (localhost / 127.0.0.1 được chấp nhận) | Chạy local + CI đều là localhost |
+| M8 | FR-10: sơ đồ không có shipping → canceled, nhưng README:161 ghi khi `shipping` "chỉ Admin mới có thể thao tác" (đọc được là Admin huỷ được) | Theo sơ đồ: Admin huỷ đơn `shipping` là không hợp lệ, 400 (A-15 của `api3-order-status`, SV duyệt) |
 
 ## 7. Quyết định đã chốt
 | Mã | Quyết định | Ngày |
@@ -106,6 +107,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI (phiên claude.ai) tóm tắt slide (`context/HW06_slide_notes.md`), chuyển đề sang `.md` (`context/HW06_assignment.md`), lập `report_plan.md`.
 - AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – `66e612c`.
 - AI sửa skill ngoài lệnh: check bỏ qua chú thích HTML – `b9d1ebb`.
+- AI sửa skill ngoài lệnh: biến `{{$day±N}}` – `ed4e46b`.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
