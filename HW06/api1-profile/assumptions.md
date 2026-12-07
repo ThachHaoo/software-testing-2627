@@ -97,6 +97,9 @@ SV duyệt: `OK` (có thể thêm ghi chú sau OK) hoặc `BỎ` + lý do. Muố
 | A-24 | trạng thái | Im lặng | Ngay sau đăng ký, `phone` và `shipping_address` là null hoặc chuỗi rỗng; `role` là `user` | Đăng ký không nhận hai trường này (API:15-19); README:24 phân biệt user với admin | OK |
 | A-25 | trạng thái | "Địa chỉ giao hàng mặc định" (README:64) | Hồ sơ lưu bền: đăng nhập lại vẫn đọc ra giá trị đã cập nhật; token đang dùng vẫn hợp lệ sau khi cập nhật | "Mặc định" chỉ có nghĩa khi còn giữ ở phiên sau; FR-04 không yêu cầu đăng nhập lại | OK |
 | A-26 | mâu thuẫn | FR-01 bắt buộc xác nhận mật khẩu (README:35); body API-1.1 không có trường này (API:14-20) | Setup đăng ký gửi đúng body API-1.1 (`name`, `email`, `password`). Chỉ dùng để dựng dữ liệu, không kết luận gì về FR-01 | README không cho tên trường xác nhận nên không thể gửi theo README; đăng ký bị từ chối thì TC là Blocked | OK |
+| A-27 | status | Im lặng về thứ tự kiểm; "phải yêu cầu JWT Token hợp lệ" (README:279) | Kiểm danh tính trước quyền và trước khi kiểm body: thiếu token hoặc token không hợp lệ (gồm token của tài khoản đã xoá, A-11) → **401**, dù body cũng sai hoặc là JSON hỏng | Nhất quán với A-11; cùng quyết định cho cả 3 API. Dùng cho PRO-SV-06 | OK – SV quyết 07/12, sau bước 4 |
+| A-28 | status | "Body (JSON)" (API:67); sai `Content-Type`: im lặng | Gửi body với `Content-Type: text/plain` → chấp nhận **400** hoặc **415**, và dữ liệu không đổi (đọc lại) | Đặc tả không phân biệt hai mã; điều bắt buộc là không ghi dữ liệu. Dùng cho PRO-SV-04 | OK – SV quyết 07/12, sau bước 4 |
+| A-29 | status | `/api/admin/*` yêu cầu `role = 'admin'` trong Token (README:177-179), không nêu mã | User thường gọi `GET /api/admin/users` → **403** | FR-12; RFC 9110 §15.5.4. Dùng cho PRO-SV-01 | OK – SV quyết 07/12, sau bước 4 |
 
 ## 7. Duyệt phạm vi
 

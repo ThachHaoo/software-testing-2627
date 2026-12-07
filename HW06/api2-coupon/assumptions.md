@@ -105,6 +105,9 @@ SV duyệt: `OK` (có thể thêm ghi chú sau OK) hoặc `BỎ` + lý do. Muố
 | A-22 | miền | FR-08: backend không chấp nhận `total_amount` do client gửi khi thanh toán (README:107); API-5.1 nhận `total_amount` (API:160) | Ở bước áp mã, "Tổng đơn hàng" và `total` trong công thức là `total_amount` client gửi; không cần có giỏ hàng | README:107 nói về thanh toán; API-5.1 mô tả là "Tính toán tổng tiền sau khi giảm" từ body | OK |
 | A-23 | trạng thái | `is_active = 1` (README:116); body tạo mã không có `is_active` (API:204-213) và không có API sửa mã | Mã admin vừa tạo là đang hoạt động. Mã không hoạt động (S-06) không dựng được qua API nên **không viết TC**, ghi là khoảng chưa phủ của C1 | Sửa thẳng CSDL thì không còn là kiểm thử hộp đen qua API | OK |
 | A-24 | schema | Im lặng về response tạo mã (API:202-213) | `POST /api/admin/coupons` trả 2xx và có `id` của mã vừa tạo ở cấp gốc. Chỉ dùng cho setup và dọn, không kết luận gì về FR-17 | Cùng kiểu với API-1.1 (API:21); cần `id` để xoá mã. Không đúng thì sửa setup ở bước 6 | OK |
+| A-25 | status | Admin xoá được người dùng (README:227); im lặng về token còn lại và thứ tự kiểm | Token của tài khoản đã xoá → **401**; kiểm danh tính trước quyền và trước khi kiểm body | Nhất quán với A-11 của Profile. Dùng cho CPN-SV-01 | OK – SV quyết 07/12, sau bước 4 |
+| A-26 | status | "Body (JSON)" (API:156); sai `Content-Type`: im lặng | Gửi body với `Content-Type: text/plain` → chấp nhận **400** hoặc **415**, và dữ liệu không đổi (đọc lại) | Đặc tả không phân biệt hai mã; điều bắt buộc là không ghi dữ liệu. Dùng cho CPN-SV-05 | OK – SV quyết 07/12, sau bước 4 |
+| A-27 | miền | `final_amount = total - discount_amount` (README:126); giới hạn trên của tổng: im lặng | `total_amount` = 9007199254740992 với mã BIGBUY → **200**, `discount_amount` = 50000, `final_amount` = 9007199254690992 | Theo công thức FR-09. Dùng cho CPN-SV-08 | OK – SV quyết 07/12, sau bước 4 |
 
 ## 7. Duyệt phạm vi
 

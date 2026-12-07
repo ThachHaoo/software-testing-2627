@@ -108,6 +108,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – `66e612c`.
 - AI sửa skill ngoài lệnh: check bỏ qua chú thích HTML – `b9d1ebb`.
 - AI sửa skill ngoài lệnh: biến `{{$day±N}}` – `ed4e46b`.
+- AI sai trong gap_ai_answers.md: PRO-SV-06 ("mỗi TC chỉ sai một thứ"), CPN-SV-07 (thiếu S-06), ORD-SV-04 (mô tả bản cũ) – ghi ở gap_review_ai.md, giữ nguyên bản đóng băng.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)

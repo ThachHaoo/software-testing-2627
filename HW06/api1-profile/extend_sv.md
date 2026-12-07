@@ -5,7 +5,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### PRO-SV-01 – Verify update profile rejects mass assignment of nested or lowercase/snake_case privilege fields (is_admin, permissions)
 
 - Nhóm: security
-- Nguồn: FR-04, SEC-06, A-21, A-01, A-02, A-24
+- Nguồn: FR-04, SEC-06, A-21, A-01, A-02, A-24, A-29
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", role = "user" (S-02)
 - Request: PUT /api/users/me, auth={"bearer": "{{tok}}"}, body: {"name": "Le Van C", "phone": "0912345678", "shipping_address": "123 Le Loi, Q1, TP.HCM", "is_admin": true, "permissions": ["admin"]}
 - Expected: Trả 200, 400 hoặc 403; đọc lại hồ sơ qua GET /api/users/me: role vẫn là "user" và gọi GET /api/admin/users bằng token của tài khoản này bị từ chối 403
@@ -29,7 +29,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### PRO-SV-04 – Verify update profile rejects text/plain Content-Type header
 
 - Nhóm: schema
-- Nguồn: API-2.2, A-10, A-05, A-06, A-24
+- Nguồn: API-2.2, A-10, A-05, A-06, A-24, A-28
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Request: PUT /api/users/me, auth={"bearer": "{{tok}}"}, header Content-Type: text/plain, raw body: {"name": "Le Van C", "phone": "0912345678", "shipping_address": "123 Le Loi, Q1, TP.HCM"}
 - Expected: Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại hồ sơ: name vẫn là "Nguyen Van A"
@@ -45,7 +45,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### PRO-SV-06 – Verify missing Authorization header is checked before malformed JSON body
 
 - Nhóm: state
-- Nguồn: SEC-02, A-07, A-10, A-02, A-24
+- Nguồn: SEC-02, A-07, A-10, A-02, A-24, A-27
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02); request gửi không có token và body JSON hỏng cú pháp (S-01)
 - Request: PUT /api/users/me, auth=none, raw body: {"name": "Le Van C", "phone": "0912345678"
 - Expected: Trả 401 (ưu tiên kiểm tra xác thực trước khi parse body JSON); đọc lại bằng token đúng: hồ sơ vẫn giữ nguyên trạng thái S-02

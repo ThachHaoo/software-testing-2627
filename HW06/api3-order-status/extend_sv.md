@@ -13,7 +13,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### ORD-SV-02 – Verify user cannot cancel order after admin has moved it to shipping
 
 - Nhóm: state
-- Nguồn: FR-10, FR-18, API-4.6, A-04, A-18, A-20
+- Nguồn: FR-10, FR-18, API-4.6, A-04, A-18, A-20, A-24
 - Tiền điều kiện: User riêng có một đơn riêng được admin chuyển lần lượt pending -> confirmed -> shipping qua PUT /api/admin/orders/:id/status
 - Request: PUT /api/orders/{{oid}}/cancel, auth={"bearer": "{{tok}}"}
 - Expected: Trả 400 hoặc 403 vì đơn đã ở trạng thái shipping nên user không được tự hủy; đọc lại đơn qua GET /api/orders/{{oid}}: vẫn là shipping
@@ -21,7 +21,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### ORD-SV-03 – Verify update order status rejects token of a deleted admin/user account
 
 - Nhóm: security
-- Nguồn: SEC-02, SEC-03, FR-19, A-06, A-04, A-18, A-20
+- Nguồn: SEC-02, SEC-03, FR-19, A-06, A-04, A-18, A-20, A-22
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending; tạo một tài khoản phụ lấy token rồi dùng admin xóa tài khoản đó qua DELETE /api/admin/users/:id
 - Request: PUT /api/admin/orders/{{oid}}/status, auth={"bearer": "{{deletedTok}}"}, body: {"status": "confirmed"}
 - Expected: Trả 401 vì tài khoản gắn với token không còn tồn tại; đọc lại đơn: vẫn là pending
@@ -37,7 +37,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 ### ORD-SV-05 – Verify update order status rejects text/plain Content-Type header
 
 - Nhóm: schema
-- Nguồn: API-6.2, A-13, A-02, A-03, A-18, A-20
+- Nguồn: API-6.2, A-13, A-02, A-03, A-18, A-20, A-23
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Request: PUT /api/admin/orders/{{oid}}/status, auth=admin, header Content-Type: text/plain, raw body: {"status": "confirmed"}
 - Expected: Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại đơn: vẫn là pending
