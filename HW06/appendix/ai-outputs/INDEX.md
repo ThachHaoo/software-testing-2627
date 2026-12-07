@@ -8,3 +8,4 @@
 - 15:55 07/12/2026 · `api3-order-status_step2_20261207-155531_tc.json` · bước 2 · #15 · sha256 382abc8d6d4e
 - 15:55 07/12/2026 · `api3-order-status_step3_20261207-155531_tc.json` · bước 3 · #15 · sha256 fa691c6d27fc
 - 16:25 07/12/2026 · `api3-order-status_step4b_20261207-162540_gap_ai_answers.md` · bước 4b · #16 · sha256 582eb030fa56
+- 16:42 07/12/2026 · `api1-profile_step4b_20261207-164233_gap_ai_answers.md` · bước 4b · #17 · sha256 7b76e4933193
