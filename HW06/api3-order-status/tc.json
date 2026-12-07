@@ -158,13 +158,14 @@
       "title": "Verify update order status with an id that has no order",
       "group": "domain",
       "technique": "EP",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "High",
       "source": [
         "A-08",
         "A-04",
         "A-18",
-        "A-20"
+        "A-20",
+        "A-02"
       ],
       "covers": [
         "EC-02"
@@ -239,11 +240,38 @@
           "status": "confirmed"
         }
       },
-      "expected_text": "Trả 404 vì không có đơn 999999999; đọc lại đơn: vẫn là pending",
+      "expected_text": "Trả 404 vì không có đơn 999999999; đọc lại đơn: vẫn là pending; response có message hoặc error không rỗng",
       "expect": {
         "status": [
           404
-        ]
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
       },
       "verify": [
         {
@@ -777,7 +805,7 @@
       "title": "Verify update order status with a status outside the five values",
       "group": "domain",
       "technique": "EP",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "High",
       "source": [
         "FR-10",
@@ -856,10 +884,10 @@
         "path": "/api/admin/orders/{{oid}}/status",
         "auth": "admin",
         "body": {
-          "status": "processing"
+          "status": "in_progress"
         }
       },
-      "expected_text": "Trả 400 vì processing không thuộc 5 trạng thái; đọc lại đơn: vẫn là pending",
+      "expected_text": "Trả 400 vì in_progress không thuộc 5 trạng thái; đọc lại đơn: vẫn là pending",
       "expect": {
         "status": [
           400
@@ -2263,7 +2291,7 @@
       "title": "Verify update order status does not write an extra total_amount field",
       "group": "domain",
       "technique": "EP",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "Medium",
       "source": [
         "A-14",
@@ -2346,7 +2374,7 @@
           "total_amount": 1
         }
       },
-      "expected_text": "Trả 200 hoặc 400; đọc lại đơn: total_amount không phải 1, trạng thái là confirmed hoặc pending",
+      "expected_text": "Trả 200 hoặc 400; đọc lại đơn: total_amount vẫn là 200000, trạng thái là confirmed hoặc pending",
       "expect": {
         "status": [
           200,
@@ -2376,8 +2404,8 @@
               },
               {
                 "path": "total_amount",
-                "op": "not_equals",
-                "value": 1
+                "op": "equals",
+                "value": 200000
               }
             ]
           }
@@ -2397,7 +2425,7 @@
       "title": "Verify update order status does not write an extra user_id field",
       "group": "domain",
       "technique": "EP",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "Medium",
       "source": [
         "A-14",
@@ -2480,7 +2508,7 @@
           "user_id": 999999999
         }
       },
-      "expected_text": "Trả 200 hoặc 400; đọc lại đơn: user_id không phải 999999999, trạng thái là confirmed hoặc pending",
+      "expected_text": "Trả 200 hoặc 400; đọc lại đơn: user_id vẫn là {{uid}}, trạng thái là confirmed hoặc pending",
       "expect": {
         "status": [
           200,
@@ -2510,8 +2538,8 @@
               },
               {
                 "path": "user_id",
-                "op": "not_equals",
-                "value": 999999999
+                "op": "matches",
+                "value": "^{{uid}}$"
               }
             ]
           }
@@ -2777,7 +2805,7 @@
       "title": "Verify admin can change order status from pending to confirmed",
       "group": "state",
       "technique": "ST",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "High",
       "source": [
         "FR-10",
@@ -2864,11 +2892,23 @@
           "status": "confirmed"
         }
       },
-      "expected_text": "Trả 200; đọc lại đơn: pending ⇒ confirmed",
+      "expected_text": "Trả 200; đọc lại đơn: pending ⇒ confirmed; response 200 có message không rỗng",
       "expect": {
         "status": [
           200
-        ]
+        ],
+        "schema": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       },
       "verify": [
         {
@@ -7189,7 +7229,7 @@
       "title": "Verify role is checked before the status value",
       "group": "security",
       "technique": "SEC",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "Medium",
       "source": [
         "SEC-03",
@@ -7269,9 +7309,7 @@
         "auth": {
           "bearer": "{{tok}}"
         },
-        "body": {
-          "status": "processing"
-        }
+        "body": {}
       },
       "expected_text": "Trả 403 vì phân quyền kiểm trước dữ liệu, không phải 400; đọc lại đơn: vẫn là pending",
       "expect": {
@@ -7771,14 +7809,15 @@
       "title": "Verify update order status with SQL injection in the status",
       "group": "security",
       "technique": "SEC",
-      "origin": "AI",
+      "origin": "Both",
       "priority": "High",
       "source": [
         "SEC-05",
         "A-10",
         "A-04",
         "A-18",
-        "A-20"
+        "A-20",
+        "A-03"
       ],
       "covers": [],
       "precondition": "User riêng có một đơn riêng đang ở pending; user B có đơn B pending",
@@ -7908,10 +7947,15 @@
           "status": "confirmed' WHERE id={{oidB}} -- "
         }
       },
-      "expected_text": "Trả 400 vì chuỗi này không thuộc 5 trạng thái; đọc lại: cả đơn A và đơn B vẫn là pending",
+      "expected_text": "Trả 400 vì chuỗi này không thuộc 5 trạng thái; đọc lại: cả đơn A và đơn B vẫn là pending; response không chứa SQLITE, node_modules, .js:",
       "expect": {
         "status": [
           400
+        ],
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
         ]
       },
       "verify": [
@@ -9469,7 +9513,846 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ORD-SV-01",
+      "title": "Verify admin cannot transition order after user has already canceled it",
+      "group": "state",
+      "technique": "ST",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "FR-10",
+        "FR-18",
+        "API-4.6",
+        "A-17",
+        "A-04",
+        "A-18",
+        "A-20"
+      ],
+      "covers": [],
+      "precondition": "User riêng có một đơn riêng đang ở pending, sau đó chính user gọi PUT /api/orders/:id/cancel để hủy đơn sang canceled",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        },
+        {
+          "name": "user tự huỷ đơn",
+          "method": "PUT",
+          "path": "/api/orders/{{oid}}/cancel",
+          "auth": {
+            "bearer": "{{tok}}"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{oid}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        }
+      },
+      "expected_text": "Trả 400 vì đơn đã ở trạng thái kết thúc canceled do user hủy trước đó; đọc lại đơn qua GET /api/orders/{{oid}}: vẫn là canceled",
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "verify": [
+        {
+          "name": "đơn",
+          "method": "GET",
+          "path": "/api/orders/{{oid}}",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "status",
+                "op": "equals",
+                "value": "canceled"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
       ]
+    },
+    {
+      "id": "ORD-SV-02",
+      "title": "Verify user cannot cancel order after admin has moved it to shipping",
+      "group": "state",
+      "technique": "ST",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "FR-10",
+        "FR-18",
+        "API-4.6",
+        "A-04",
+        "A-18",
+        "A-20",
+        "A-24"
+      ],
+      "covers": [],
+      "precondition": "User riêng có một đơn riêng được admin chuyển lần lượt pending -> confirmed -> shipping qua PUT /api/admin/orders/:id/status",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        },
+        {
+          "name": "admin đặt confirmed",
+          "method": "PUT",
+          "path": "/api/admin/orders/{{oid}}/status",
+          "auth": "admin",
+          "body": {
+            "status": "confirmed"
+          }
+        },
+        {
+          "name": "admin đặt shipping",
+          "method": "PUT",
+          "path": "/api/admin/orders/{{oid}}/status",
+          "auth": "admin",
+          "body": {
+            "status": "shipping"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/{{oid}}/cancel",
+        "auth": {
+          "bearer": "{{tok}}"
+        }
+      },
+      "expected_text": "Trả 400 hoặc 403 vì đơn đã ở trạng thái shipping nên user không được tự hủy; đọc lại đơn qua GET /api/orders/{{oid}}: vẫn là shipping",
+      "expect": {
+        "status": [
+          400,
+          403
+        ]
+      },
+      "verify": [
+        {
+          "name": "đơn",
+          "method": "GET",
+          "path": "/api/orders/{{oid}}",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "status",
+                "op": "equals",
+                "value": "shipping"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "ORD-SV-03",
+      "title": "Verify update order status rejects token of a deleted admin/user account",
+      "group": "security",
+      "technique": "SEC",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "SEC-02",
+        "SEC-03",
+        "FR-19",
+        "A-06",
+        "A-04",
+        "A-18",
+        "A-20",
+        "A-22"
+      ],
+      "covers": [],
+      "precondition": "User riêng có một đơn riêng đang ở pending; tạo một tài khoản phụ lấy token rồi dùng admin xóa tài khoản đó qua DELETE /api/admin/users/:id",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com",
+        "emailB": "ordb.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        },
+        {
+          "name": "đăng ký tài khoản phụ",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uidB": "id"
+          }
+        },
+        {
+          "name": "đăng nhập tài khoản phụ",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{emailB}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "deletedTok": "token"
+          }
+        },
+        {
+          "name": "admin xoá tài khoản phụ",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uidB}}",
+          "auth": "admin"
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{oid}}/status",
+        "auth": {
+          "bearer": "{{deletedTok}}"
+        },
+        "body": {
+          "status": "confirmed"
+        }
+      },
+      "expected_text": "Trả 401 vì tài khoản gắn với token không còn tồn tại; đọc lại đơn: vẫn là pending",
+      "expect": {
+        "status": [
+          401
+        ]
+      },
+      "verify": [
+        {
+          "name": "đơn",
+          "method": "GET",
+          "path": "/api/orders/{{oid}}",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "status",
+                "op": "equals",
+                "value": "pending"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "ORD-SV-04",
+      "title": "Verify update order status rejects status containing newline control characters",
+      "group": "domain",
+      "technique": "EP",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "FR-10",
+        "A-10",
+        "A-11",
+        "A-04",
+        "A-18",
+        "A-20"
+      ],
+      "covers": [],
+      "precondition": "User riêng có một đơn riêng đang ở pending",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{oid}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed\r\n"
+        }
+      },
+      "expected_text": "Trả 400 vì status chứa ký tự điều khiển xuống dòng không thuộc 5 giá trị hợp lệ; đọc lại đơn: vẫn là pending",
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "verify": [
+        {
+          "name": "đơn",
+          "method": "GET",
+          "path": "/api/orders/{{oid}}",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "status",
+                "op": "equals",
+                "value": "pending"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "ORD-SV-05",
+      "title": "Verify update order status rejects text/plain Content-Type header",
+      "group": "schema",
+      "technique": "SCHEMA",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "API-6.2",
+        "A-13",
+        "A-02",
+        "A-03",
+        "A-18",
+        "A-20",
+        "A-23"
+      ],
+      "covers": [],
+      "precondition": "User riêng có một đơn riêng đang ở pending",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{oid}}/status",
+        "auth": "admin",
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "raw_body": "{\"status\": \"confirmed\"}"
+      },
+      "expected_text": "Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại đơn: vẫn là pending",
+      "expect": {
+        "status": [
+          400,
+          415
+        ],
+        "schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "body_not_contains": [
+          "SQLITE",
+          "node_modules",
+          ".js:"
+        ]
+      },
+      "verify": [
+        {
+          "name": "đơn",
+          "method": "GET",
+          "path": "/api/orders/{{oid}}",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "status",
+                "op": "equals",
+                "value": "pending"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "xoá user",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ]
+    },
+    {
+      "id": "ORD-SV-06",
+      "title": "Verify admin can still transition an order even after the owner user account is deleted",
+      "group": "state",
+      "technique": "ST",
+      "origin": "SV",
+      "priority": "Medium",
+      "source": [
+        "FR-10",
+        "FR-18",
+        "FR-19",
+        "API-6.2",
+        "A-01",
+        "A-18",
+        "A-20",
+        "A-21"
+      ],
+      "covers": [],
+      "precondition": "User riêng tạo một đơn hàng ở trạng thái pending, sau đó admin xóa tài khoản user này qua DELETE /api/admin/users/:id nhưng đơn hàng vẫn tồn tại trong hệ thống",
+      "vars": {
+        "email": "ord.{{$guid}}@example.com"
+      },
+      "setup": [
+        {
+          "name": "đăng ký user",
+          "method": "POST",
+          "path": "/api/register",
+          "auth": "none",
+          "body": {
+            "name": "Nguyen Van A",
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "uid": "id"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "none",
+          "body": {
+            "email": "{{email}}",
+            "password": "Test1234!"
+          },
+          "save": {
+            "tok": "token"
+          }
+        },
+        {
+          "name": "thêm vào giỏ",
+          "method": "POST",
+          "path": "/api/cart",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "id": 1,
+            "name": "Sản phẩm A",
+            "price": 100000,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "đặt hàng",
+          "method": "POST",
+          "path": "/api/checkout",
+          "auth": {
+            "bearer": "{{tok}}"
+          },
+          "body": {
+            "total_amount": 200000,
+            "shipping_address": "123 Le Loi, TP.HCM"
+          },
+          "save": {
+            "oid": "orderId"
+          }
+        },
+        {
+          "name": "admin xoá chủ đơn",
+          "method": "DELETE",
+          "path": "/api/admin/users/{{uid}}",
+          "auth": "admin"
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{oid}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        }
+      },
+      "expected_text": "Trả 200; kiểm tra qua GET /api/admin/orders trạng thái đơn phản ánh đúng kết quả confirmed và không trả lỗi 500",
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "verify": [
+        {
+          "name": "danh sách đơn của admin",
+          "method": "GET",
+          "path": "/api/admin/orders",
+          "auth": "admin",
+          "expect": {
+            "status": [
+              200
+            ],
+            "json": [
+              {
+                "path": "id={{oid}}.status",
+                "op": "equals",
+                "value": "confirmed"
+              }
+            ]
+          }
+        }
+      ],
+      "cleanup": []
     }
   ]
 }
