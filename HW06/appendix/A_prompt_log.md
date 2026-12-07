@@ -911,6 +911,66 @@ Báo cáo: A-xx đã thêm; chỗ mơ hồ khi chép; check từng API; Passed/F
 
 **Output:**
 ```
+SV có sửa gap analysis: commit trước. Sau đó ghi quyết định vào `assumptions.md`, `api.toml` và `report_plan`.
+
+Check stage 5 PASS cả 3. Trước khi khoá Expected, rà lại lời và `expect` của TC vừa chép.
+
+Lời và `expect` khớp nhau. Commit, khoá bước 5, render.
+
+Chạy Newman: mỗi API khởi động lại backend về seed trước, output vào `newman/_trial/`.
+
+Không có ScriptError/Blocked. Kiểm kỹ danh sách Failed, đề phòng lỗi harness bị tính thành Failed.
+
+Harness sạch, không cần vòng sửa nào. Kiểm nốt số dòng đặc tả em đã trích trong các A-xx mới, và trạng thái repo.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** bước 5–6 cho 3 API đã xong. Đây là lượt thử trên EShop local, chưa phải lượt chính thức, chưa kết luận bug.
+- **A-xx đã thêm ("SV quyết 07/12, sau bước 4"):** Profile A-27, A-28, A-29 · Coupon A-25, A-26, A-27 · Admin status A-22, A-23, A-24.
+- **Check stage 5:** PASS cả 3, 0 lỗi (cảnh báo: Profile 1, Coupon 2, Admin status 0).
+- **Newman (17:41–17:42, restart backend trước mỗi API):**
+  - Profile: 61 TC bật · Passed 26 · Failed 35
+  - Coupon: 71 TC bật · Passed 25 · Failed 46
+  - Admin status: 74 TC bật · Passed 58 · Failed 16
+  - Cả 3: Blocked, ScriptError, Skipped đều 0, nên không dùng vòng sửa script nào. 5 TC tắt không chạy (Profile 2, Coupon 2, Admin status 1). Mọi request trong report có `X-Student-Id`.
+- **Report HTML (không commit):** `HW06/newman/_trial/api1-profile.html`, `api2-coupon.html`, `api3-order-status.html`.
+- **Chỗ mơ hồ khi chép, SV xem lại:**
+  - AI đã sửa `extend_sv.md` theo quyết định: Nguồn của 10 TC, Expected của CPN-SV-05 và CPN-SV-08.
+  - Audit chỉ ghi "thêm kiểm tra X": AI nối thêm vế tương ứng vào lời Expected, và thêm A-xx audit nhắc vào Nguồn của 4 TC (PRO-DOM-03, CPN-SEC-02, ORD-DOM-01, ORD-SEC-12).
+  - CPN-SV-05 "dữ liệu không đổi": dựng bằng áp lại mã với JSON, chờ 200 và đúng số tiền. Bước này đang fail ở số tiền, không phải ở lượt dùng.
+  - Tiêu đề CPN-SV-08 ("rejects or calculates…") và ORD-SV-03 ("admin/user") giữ nguyên văn, rộng hơn Expected đã chốt.
+  - 20 TC SV không ghi priority: AI đặt Medium; technique đặt theo nhóm.
+- **Commit (không push):** `8bb5621` SV sửa gap · `97ba23f` A-xx + §9 · `6b29f7e` skill · `312484d` tc.json · `cf8781b` khoá + render.
+- **Bất thường:** report JSON của Newman nặng 54–158 MB mỗi API; GitHub chặn file > 100 MB, nên lượt chính thức không commit JSON thô.
+- **Cần quyết định:**
+  - `6b29f7e` – AI sửa skill ngoài lệnh (kiểm header không được có, tìm phần tử theo id; cần cho PRO-SV-02, ORD-SV-06), chưa khai ở §9: thêm vào?
+  - Lượt chính thức – SV tự chạy / ra lệnh cho AI chạy? Expected đã khoá; muốn sửa chỗ mơ hồ nào thì phải `--rebase` kèm lý do trước lượt này.
+```
+*File AI ghi/gửi trong lượt này:* `decide.py`, `patch_ops.py`, `apply_sv.py`
+
+**Xử lý:** [...]
+
+---
+
+## #23 | 01:06 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – sau lượt thử bước 6.
+1. report_plan §9 thêm "AI sửa skill ngoài lệnh: kiểm header không được có, tìm phần tử theo id – 6b29f7e";
+   ghi thêm "AI sửa extend_sv.md theo quyết định SV (Nguồn 10 TC, Expected CPN-SV-05/08) – 312484d".
+2. Tiêu đề CPN-SV-08, ORD-SV-03: sửa cho khớp Expected đã chốt (freeze.py --step 5 --rebase "sửa tiêu đề cho khớp Expected, không đổi oracle").
+3. Bước 7 – GOM DỮ KIỆN, không viết mô tả bug: chạy lại lượt thử thêm 1 lần mỗi API (kiểm ổn định; TC đổi kết quả → liệt kê).
+   Ghi HW06/bugs/fail_groups.md: gom TC Failed theo dấu hiệu (endpoint, Expected vs Actual: status/field/giá trị).
+   Mỗi nhóm: danh sách TC, Expected/Actual nguyên văn, căn cứ của Expected → "trái FR/SEC (file:dòng)" / "chỉ trái A-xx" / "dây chuyền từ nhóm …".
+4. Đo dung lượng report HTML từng API; nếu > 5 MB thì đề xuất tuỳ chọn htmlextra giảm cỡ (chưa áp dụng).
+5. Viết lệnh chạy chính thức cho SV tự chạy (npm script trong HW06/package.json): mỗi API 1 lệnh, restart backend trước,
+   output vào HW06/newman/official/ (HTML, không JSON thô), tee log CLI ra file. Chưa chạy.
+Commit từng phần. Báo cáo: số nhóm theo 3 loại mỗi API, TC không ổn định, dung lượng HTML, lệnh SV cần chạy.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -918,4 +978,4 @@ Báo cáo: A-xx đã thêm; chỗ mơ hồ khi chép; check từng API; Passed/F
 
 ---
 
-**Tổng:** 22 lượt; Claude Opus 5.5 20 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22); Claude (không rõ model) 2 lượt (#2, #9).
+**Tổng:** 23 lượt; Claude Opus 5.5 20 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22); Claude (không rõ model) 3 lượt (#2, #9, #23).
