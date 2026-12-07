@@ -114,7 +114,7 @@
       }
     },
     "jsonAssert": {
-      "$comment": "path: a.b.0.c; chuỗi rỗng = cả body. exists/not_exists không cần value.",
+      "$comment": "path: a.b.0.c; id={{oid}}.status = phần tử mảng có id đó; chuỗi rỗng = cả body. exists/not_exists không cần value.",
       "type": "object",
       "required": ["path", "op"],
       "additionalProperties": false,

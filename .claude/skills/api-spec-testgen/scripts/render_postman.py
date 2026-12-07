@@ -25,7 +25,9 @@ const sub = v => typeof v === 'string' ? pm.variables.replaceIn(days(v))
   : Array.isArray(v) ? v.map(sub)
   : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sub(x)])) : v;
 const parse = res => { try { return res.json(); } catch (e) { return undefined; } };
-const dig = (o, path) => path === '' ? o : path.split('.').reduce((x, k) => x === null || x === undefined ? undefined : x[k], o);
+// Bước đi 'id=12' trên mảng: phần tử có id là 12 (so dạng chuỗi).
+const step = (x, k) => Array.isArray(x) && k.includes('=') ? x.find(e => e && String(e[k.split('=')[0]]) === k.split('=')[1]) : x[k];
+const dig = (o, path) => path === '' ? o : path.split('.').reduce((x, k) => x === null || x === undefined ? undefined : step(x, k), o);
 """.strip()
 
 PRE = r"""
@@ -94,9 +96,11 @@ const jsonBody = () => {
 const t = (name, fn) => pm.test(`[${TC.id}] ${TC.where}${name}`, fn);
 t(`status ${e.status.join('/')}`, () => pm.expect(res.code).to.be.oneOf(e.status));
 for (const j of e.json || []) t(`${j.path || '(body)'} ${j.op}${'value' in j ? ' ' + JSON.stringify(j.value) : ''}`,
-  () => OPS[j.op](dig(jsonBody(), j.path), sub(j.value)));
+  () => OPS[j.op](dig(jsonBody(), sub(j.path)), sub(j.value)));
 if (e.schema) t('schema', () => { jsonBody(); pm.response.to.have.jsonSchema(e.schema); });
-for (const [k, v] of Object.entries(e.headers || {})) t(`header ${k} chứa ${v}`, () => pm.expect(String(res.headers.get(k))).to.include(v));
+for (const [k, v] of Object.entries(e.headers || {})) v === null
+  ? t(`không có header ${k}`, () => pm.expect(res.headers.has(k)).to.equal(false))
+  : t(`header ${k} chứa ${v}`, () => pm.expect(String(res.headers.get(k))).to.include(v));
 for (const s of e.body_not_contains || []) t(`body không chứa ${s}`, () => pm.expect(res.text()).to.not.include(sub(s)));
 if (e.max_ms) t(`≤ ${e.max_ms} ms`, () => pm.expect(res.responseTime).to.be.at.most(e.max_ms));
 """.strip()
