@@ -13,3 +13,4 @@
 - 17:07 07/12/2026 · `api1-profile_step4b_20261207-170716_gap_ai_answers.md` · bước 4b · #19 · sha256 5a2ab053394a
 - 17:07 07/12/2026 · `api2-coupon_step4b_20261207-170717_gap_ai_answers.md` · bước 4b · #19 · sha256 5b5b6a7ca43d
 - 17:07 07/12/2026 · `api3-order-status_step4b_20261207-170717_gap_ai_answers.md` · bước 4b · #19 · sha256 bd9e8ba4b2a5
+- 17:07 07/12/2026 · `api3-order-status_step4b_20261207-170737_gap_ai_answers.md` · bước 4b · #19, thay bản 170717 bị vỡ dòng ORD-SV-04 · sha256 2fcd9ed794e5
