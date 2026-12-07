@@ -99,6 +99,7 @@ Mỗi bước của mỗi API = 1 commit.
 | CN 06/12 | Extend 3 API; chạy Newman; SV viết bug + issue |
 | T2 07/12 | Postman features, CI (2 commit), Excel, OpenAPI/schema |
 | T3 08/12 | Report, Critique, forms, video skill; **nộp bản an toàn tối 08/12** |
+| T3 08/12 sáng (từ 07:00) | SV chạy `npm run official:coupon` → AI chạy lại `scripts/fail_groups.py` với JSON của lượt **chính thức** (`newman/_trial/official/`); chỉ làm mới phần "Dữ kiện" của 16 file `bugs/BUG-*.md` khi các ô `<SV viết>` còn trống (script hiện bỏ qua mọi file BUG đã có, cần thêm chế độ làm mới) |
 | T4 09/12 | Trước 09:00: chỉ nộp thay nếu cần |
 
 ## 9. Khai cho Audit (ghi dần)
