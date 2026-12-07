@@ -19,7 +19,9 @@ from _common import die, enabled, latest_frozen, load_api
 from check_api_tc import Checker, report
 
 COMMON = r"""
-const sub = v => typeof v === 'string' ? pm.variables.replaceIn(v)
+// {{$day+N}} / {{$day-N}}: ngày UTC hôm nay ± N dạng YYYY-MM-DD (Postman không có biến ngày tương đối).
+const days = v => v.replace(/\{\{\$day([+-]\d+)\}\}/g, (_, n) => new Date(Date.now() + Number(n) * 864e5).toISOString().slice(0, 10));
+const sub = v => typeof v === 'string' ? pm.variables.replaceIn(days(v))
   : Array.isArray(v) ? v.map(sub)
   : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sub(x)])) : v;
 const parse = res => { try { return res.json(); } catch (e) { return undefined; } };

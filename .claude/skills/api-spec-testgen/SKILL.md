@@ -186,6 +186,7 @@ python $S/export_excel.py <api-dir> --newman <json lượt chính thức> --xlsx
 - **`status`** một giá trị. Nhiều giá trị chỉ khi A-xx cho phép, vì nhận nhiều mã là verdict mơ hồ.
 - **Không chỉ kiểm status:** thêm giá trị body, schema, hoặc đọc lại khi TC đổi dữ liệu.
 - **Độc lập:** dữ liệu riêng qua `vars` + `setup`. Giá trị trong `vars` tính một lần mỗi TC; `{{$timestamp}}` đặt thẳng trong body thì mỗi nơi một giá trị. Dùng dữ liệu seed chung thì `cleanup` phải trả lại.
+- Ngày sát biên: `{{$day+0}}`, `{{$day+1}}`, `{{$day-1}}` = ngày UTC hôm nay ± N (YYYY-MM-DD). Chỉ dùng trong `vars` hoặc `setup`; request chính lấy qua biến đặt ở `vars`.
 - `raw_body` cho JSON hỏng hoặc số lấy từ biến (`{"id": {{orderId}}}`).
 - `not_exists` cho field không được lộ; `null` và thiếu field là hai trường hợp khác nhau.
 
