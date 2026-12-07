@@ -1,7 +1,7 @@
 # AI trả lời: đã nghĩ tới TC của SV chưa – Apply coupon
 
-So 6 TC trong `extend_sv.md` với bản đóng băng `api2-coupon_step0_20261207-153317_assumptions.md` (bước 0), `…_step2_20261207-154619_tc.json` và `…_step3_20261207-154717_tc.json`.
-Lần 2, sau khi SV thay TC trùng (`5f12875`). Câu trả lời lần 1 giữ nguyên ở `api2-coupon_step4b_20261207-165225_gap_ai_answers.md`; TC SV không đổi thì câu trả lời không đổi.
+So 8 TC trong `extend_sv.md` với bản đóng băng `api2-coupon_step0_20261207-153317_assumptions.md` (bước 0), `…_step2_20261207-154619_tc.json` và `…_step3_20261207-154717_tc.json`.
+Lần 3, sau khi SV thêm SV-07 và SV-08 (`4bc0934`). Lần 1 và lần 2 giữ nguyên ở `api2-coupon_step4b_20261207-165225_gap_ai_answers.md` và `api2-coupon_step4b_20261207-170717_gap_ai_answers.md`; câu trả lời cho SV-01..06 không đổi.
 File này chỉ nêu dữ kiện. Phân tích vì sao AI sót do SV viết ở `gap_analysis_sv.md`.
 
 | TC SV | Đã nghĩ tới? | Bằng chứng | TC AI gần nhất |
@@ -12,3 +12,5 @@ File này chỉ nêu dữ kiện. Phân tích vì sao AI sót do SV viết ở `
 | CPN-SV-04 – `total_amount` là boolean | Đã nghĩ tới nhưng không đưa vào | A-13 ghi "sai kiểu (chuỗi, kể cả chuỗi số như `"500000"`, boolean, mảng)"; EC-15 ghi "boolean, mảng". Bước 2 chỉ lấy mảng làm đại diện | **Trùng lớp** với CPN-DOM-15: cùng EC-15, cùng Expected 400, khác giá trị |
 | CPN-SV-05 – `Content-Type: text/plain` | Không nghĩ tới | Không có `text/plain` hay mã 415 trong cả ba bản đóng băng. V-10 chỉ xét nội dung body, không xét header `Content-Type` | CPN-DOM-33, CPN-SCH-08: JSON hỏng cú pháp. Không tương đương vì body của SV là JSON đúng |
 | CPN-SV-06 – mã bị xoá khi user còn 1 lượt | Không nghĩ tới | T-08 của bước 0 chỉ xét xoá mã từ S-01 (chưa dùng lần nào). Không có chuyển nào từ S-02 (đã dùng, còn lượt) khi mã bị xoá | CPN-STA-08: cùng sự kiện xoá mã và cùng Expected 400, nhưng từ S-01. Khác trạng thái đầu nên không tính là trùng |
+| CPN-SV-07 – user hết lượt gửi kèm `max_uses_per_user`, `used_count`, `is_active` | Không nghĩ tới | Bước 0 coi `max_uses_per_user` là dữ liệu của mã, ghi "không gửi trong request" (dòng dưới bảng V-05..V-09); `is_active` chỉ xuất hiện ở C1 và A-23. Không TC nào của AI gửi các field này trong body áp mã, và `used_count` không có trong bản đóng băng nào | CPN-SEC-06, CPN-SEC-07, CPN-SEC-11: cùng mục tiêu vượt giới hạn lượt và cùng Expected 400, nhưng qua `user_id`. Khác đường tấn công nên không tính là trùng |
+| CPN-SV-08 – `total_amount` = 9007199254740992 | Không nghĩ tới biên này | Không có MAX_SAFE_INTEGER hay số nào gần mức đó trong cả ba bản đóng băng. Khi sinh bước 2, AI có lướt qua ý "tổng tiền rất lớn" rồi bỏ vì cho là ít giá trị, nhưng không nghĩ tới giới hạn số nguyên an toàn; việc này không ghi trong file nào nên SV không kiểm chứng được | CPN-DOM-02, CPN-DOM-07: cùng mã BIGBUY, cùng lớp EC-09 (tổng >= ngưỡng), nhưng không ở biên biểu diễn số. Không tính là trùng |
