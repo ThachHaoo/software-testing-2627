@@ -316,6 +316,40 @@ on_stop.py --manual, commit kèm A_prompt_log.md: "HW06: khai Audit, cập nhậ
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** ghi thêm một dòng khai Audit vào report_plan §9 và cập nhật prompt log HW06.
+- **File đã sửa:**
+  - `HW06/report_plan.md`: §9 thêm dòng "AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – `66e612c`".
+  - `HW06/appendix/A_prompt_log.md`: hook trích lại, hiện có 8 lượt.
+- **Kết quả:**
+  - `on_stop.py --manual` chạy xong, working tree sạch.
+  - Log chưa có lượt đang chạy này. Hook sẽ ghi nó khi lượt kết thúc, nên file log sẽ lại báo thay đổi chưa commit.
+- **Commit:** `ec5d86b` HW06: khai Audit, cập nhật prompt log. Không push.
+- **Cần quyết định:** không có.
+
+No response requested.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #9 | 14:51 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+<task-notification>
+<task-id>b25b7mmxt</task-id>
+<tool-use-id>toolu_01AnNE3SqRSXwmCgFBnM4UN5</tool-use-id>
+<status>stopped</status>
+<summary>Background shell command didn't finish before the previous session ended</summary>
+<note>No completion record was found for it in the previous session. It may have been stopped (via the UI, Monitor timeout, or agent teardown — these leave no transcript marker), or it may have been running when the previous Claude Code process exited. Check the output file for partial results before assuming it completed.</note>
+</task-notification>
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -323,4 +357,96 @@ on_stop.py --manual, commit kèm A_prompt_log.md: "HW06: khai Audit, cập nhậ
 
 ---
 
-**Tổng:** 8 lượt; Claude Opus 5.5 7 lượt (#1, #3, #4, #5, #6, #7, #8); Claude (không rõ model) 1 lượt (#2).
+## #10 | 14:52 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – viết Agent Skill v1 "api-spec-testgen" theo thiết kế của SV (ảnh sơ đồ: HW06/skill/design_draft.png – SV đặt vào).
+Dùng skill skill-creator làm hướng dẫn cấu trúc. CHƯA sinh TC cho API nào.
+
+Các bước (thiết kế SV): 0 AI khảo sát spec+README → biến/trạng thái/A-xx · 1 SV🔒 duyệt · 2 AI TC miền (EP/BVA) + state
+→ check + freeze · 3 AI TC SEC + schema (đủ ≥35, 4 nhóm) → check + freeze · 4 SV🔒 audit + ≥5 TC tự viết · 5 script render
+collection · 6 chạy Newman + AI sửa lỗi script (không sửa Expected) · 7 script Excel (không đè ô SV) + gom dữ kiện TC Fail → SV viết bug.
+
+SỬA (SV duyệt):
+ a) Thêm bước 4b: AI trả lời "đã nghĩ/không nghĩ tới" cho TC của SV → SV viết gap_analysis_sv.md 🔒.
+ b) Đầu bước 5 chạy lại check (kể cả TC SV thêm: id, nguồn/A-xx).
+ c) Bước 6: "lỗi script" = setup non-2xx / lỗi JS / 0 assertion; assertion so Expected fail = kết quả thật, không đụng.
+    Tối đa 2 vòng, mỗi vòng 1 commit. Setup fail → Blocked.
+ d) Render: tên request chứa mã TC; cờ known_bug → biến SKIP_KNOWN_BUGS (D2); pre-request X-Student-Id kế thừa collection.
+ e) Bước 0: giả định schema response là A-xx; hộp đen (D5).
+ f) Bản đóng băng ở HW06/appendix/ai-outputs/, ngoài thư mục Newman nạp.
+
+Cấu trúc: SKILL.md (≤300 dòng) · references/ (tc_schema.json, assumptions_template.md, checklist 7 thuộc tính từ
+context/HW06_slide_notes.md §4) · scripts/ check_api_tc.py, freeze.py, render_postman.py, export_excel.py.
+Gọi: /api-spec-testgen HW06/api1-profile <bước>; mỗi API có api.toml (method, endpoint, FR, SEC liên quan).
+Kiểm script bằng 1 fixture nhỏ tự tạo trong thư mục chưa track (.git/info/exclude), dọn xong mới commit.
+Commit: "HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết)". Không push. Báo cáo ngắn.
+```
+
+**Output:**
+```
+Đọc sơ đồ của SV, skill-creator và cấu trúc skill có sẵn trước khi viết.
+
+Chỉ dùng skill-creator cho cấu trúc, không chạy vòng eval bằng subagent: lệnh yêu cầu kiểm bằng fixture. Xem sơ đồ, mẫu skill cũ và layout Excel.
+
+Giờ viết SKILL.md và hai file reference, sửa một chỗ: lượt chạy thiếu TC không được xoá kết quả cũ trong Excel.
+
+Lỗi escape `\n` trong bản vá của em. Sửa và chạy lại từ bước 3.
+
+Shell nuốt một lớp `\`, nên bản vá lại ra xuống dòng thật. Dùng Edit, và kiểm các chỗ khác có `\\` xem có bị ảnh hưởng không.
+
+Các chỗ khác nguyên vẹn. Chỉ sửa đúng dòng đó, rồi gom kịch bản fixture vào một file.
+
+Vá bằng thay chuỗi quá rối; viết lại trọn file render cho sạch.
+
+Shell lại nuốt `\\`. Ghi bản vá bằng Write để giữ nguyên ký tự.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** viết Agent Skill v1 `api-spec-testgen` theo sơ đồ của SV, kèm các sửa đổi a–f. Chưa sinh TC cho API nào.
+- **File đã tạo:**
+  - `.claude/skills/api-spec-testgen/`: `SKILL.md` (195 dòng), 3 file references, 4 script theo lệnh và `_common.py` (hàm dùng chung, thêm ngoài danh sách).
+  - `api.toml` cho 3 API, mã TC `PRO` / `CPN` / `ORD`. Bước 0 sẽ xếp SEC-01..07 vào trong hoặc ngoài phạm vi.
+  - Commit kèm `HW06/skill/design_draft.png` của SV.
+- **Kiểm tra:** chạy fixture 10 TC với mock server và Newman thật, đã dọn.
+  - Check chặn đúng khi: SV chưa duyệt, TC dẫn A-xx đã bỏ, TC SV lệch `extend_sv.md`, đổi Expected sau khi khoá, xoá TC AI.
+  - Triage tách đúng Passed, Failed, Blocked, ScriptError, Skipped. Không request nào thiếu X-Student-Id.
+  - Excel: 0 ô HW03 bị đổi, giữ ô SV đã sửa, chạy lại cùng lượt không đổi file.
+  - Chưa kiểm: chạy trên EShop thật, mở Excel xem công thức. Giới hạn 2 vòng sửa chỉ là quy tắc trong SKILL.md, script không chặn.
+- **Điểm cần biết:**
+  - Report Newman chỉ giữ request cuối của mỗi item. Vì vậy đọc lại và dọn dữ liệu là request riêng (tên có mã TC), setup vẫn ở pre-request như sơ đồ. Số request nhiều hơn số TC, nên report phải đếm theo mã TC.
+  - Excel nối dòng vào sheet Test Cases và Test Summary Report, thêm 5 cột cuối. Sheet Checklist chưa đụng.
+  - SV muốn đổi Expected sau khi khoá thì dùng `freeze.py --step 5 --rebase "<lý do>"`, lý do được ghi vào `INDEX.md`.
+- **Commit:** `a6ddd2c` HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết). Không push.
+- **Chưa commit, không do em tạo:** `.postman/`, `postman/` ở gốc repo và `HW06/evidence/console_x_student_id.png`.
+- **Cần quyết định:** không có điểm chặn. Bước kế: `/api-spec-testgen HW06/api1-profile 0`. Hạn nộp 09:00 09/12, đang chậm khoảng 3 ngày so với lịch §8.
+```
+*File AI ghi/gửi trong lượt này:* `run.sh`, `render_postman.py`, `newman_part.txt`, `excel.sh`
+
+**Xử lý:** [...]
+
+---
+
+## #11 | 15:12 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+1. Xem nội dung .postman/ và postman/ ở gốc repo (chỉ liệt kê). Nếu là metadata của Postman desktop thì thêm 2 thư mục vào .gitignore,
+   không xoá. Commit HW06/evidence/console_x_student_id.png + .gitignore + prompt log:
+   "HW06: ảnh console X-Student-Id (SV chụp), bỏ qua thư mục Postman desktop".
+2. /api-spec-testgen HW06/api1-profile 0 → commit theo quy ước của skill.
+Báo cáo: đường dẫn file bước 0, số biến/trạng thái/A-xx, SEC nào trong/ngoài phạm vi (kèm lý do 1 dòng).
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 11 lượt; Claude Opus 5.5 9 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11); Claude (không rõ model) 2 lượt (#2, #9).
