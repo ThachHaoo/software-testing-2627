@@ -210,7 +210,7 @@ def main():
     for c, d in data.items():
         what, why = (f"lập: `BUG-{bug_of[c]}.md`", "-") if c in bug_of else ("không lập", SV) if c in NO_BUG else ("lệnh của SV không nêu (nhóm dây chuyền)", "-") if d["kind"] == DC else ("chưa có quyết định", SV)
         if c in old and len(old[c]) > 3 and old[c][3] not in ("-", SV):
-            why = md_cell(old[c][3])  # SV đã ghi → giữ
+            why = md_cell(" | ".join(old[c][3:]))  # SV đã ghi → giữ, kể cả khi gõ | không escape
         decide.append(f"| {c} | {d['kind']} | {what} | {why} |")
     out.write_text("\n".join([
         "# Nhóm TC Failed theo dấu hiệu – HW06\n",
