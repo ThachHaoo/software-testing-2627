@@ -511,7 +511,7 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 
 ---
 
-## #13 | 15:30 07/12/2026 | Claude (không rõ model) | [...]
+## #13 | 15:30 07/12/2026 | Claude Opus 5.5 | [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -525,6 +525,53 @@ Coupon – số biến/trạng thái/A-xx, SEC trong/ngoài phạm vi.
 
 **Output:**
 ```
+Commit dòng khai Audit trước. Đồng thời đọc đặc tả coupon cho phần sau.
+
+Bước 3 PASS. Đóng băng, dựng khung cho SV, commit, rồi xem `api.toml` của coupon.
+
+Khung bước 3 đúng. Commit Profile; kiểm thêm xem các bài trước đã từng chạy API coupon chưa để ghi trung thực trong phần nguồn.
+
+Không mở nội dung HW03 về coupon, để Expected chỉ lấy từ đặc tả. Viết khảo sát.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** khai Audit ở report_plan §9; Profile bước 3; Coupon bước 0.
+- **Profile, 57 TC:** 31 miền, 7 trạng thái, 11 bảo mật, 8 schema (bước 3 thêm 19, không sửa TC bước 2). Check stage 3: PASS, 0 lỗi, 1 cảnh báo cũ (PRO-STA-03 dùng GET có chủ đích). Chưa chạy trên SUT.
+- **TC bước 3 trùng ý với PRO-DOM-24..27:**
+  - DOM-24 (`role`): PRO-SEC-10 (chỉ gửi `role`, thêm đăng nhập lại) và PRO-SEC-11 (`ROLE` viết hoa). PRO-SEC-06 trùng một phần: cùng kiểm `role` không đổi, nhưng qua SQL injection trong `name`.
+  - DOM-26 (`id` tài khoản khác): PRO-SEC-07 trùng một phần, cùng kiểm tài khoản B không đổi, nhưng qua SQL injection trong địa chỉ.
+  - DOM-25 (`email`), DOM-27 (`password`): không có.
+- **Coupon:** 10 biến (5 biến là dữ liệu của mã), 6 trạng thái, 9 chuyển (4 hợp lệ, 5 không), 24 A-xx (5 schema, 4 status, 10 miền, 3 trạng thái, 2 mâu thuẫn). Check stage 0: PASS, 0 lỗi, 0 cảnh báo.
+- **SEC của Coupon:** trong phạm vi: SEC-02 (C4 bắt buộc JWT), SEC-05 (`code` dùng để tra CSDL). Ngoài phạm vi: SEC-01 (không xử lý mật khẩu), SEC-03 (không phải API Admin), SEC-04 (hiển thị trên UI), SEC-06 (chỉ cho API hồ sơ), SEC-07 (không có OTP).
+- **File:** `HW06/api1-profile/` (`tc.json`, khung `audit.md`, `extend_sv.md`), `HW06/api2-coupon/` (`assumptions.md`, `api.toml`); bản đóng băng ở `HW06/appendix/ai-outputs/`.
+- **Commit (không push):** `56c260d` khai Audit + prompt log · `ca443f5` Profile bước 3 · `db4d43e` Coupon bước 0.
+- **Khoảng chưa phủ:** mã có `is_active` khác 1 không dựng được qua API trong đặc tả (A-23), nên không có TC.
+- **Việc của SV 🔒:** Profile bước 4 (chấm 57 dòng `audit.md`, viết ≥ 5 TC); Coupon bước 1 (duyệt 24 A-xx và §7).
+- **Cần quyết định (chặn Coupon bước 2):**
+  - A-17 – tính một lần dùng khi nào: áp mã thành công / chỉ khi đặt hàng? (đổi thì phải viết lại T-01..T-04, T-09)
+  - A-07 – mã không tồn tại: 400 / 404?
+  - A-15, A-16 – lượt tính theo token và bỏ qua `user_id`; thiếu `user_id`: 200 / 400?
+  - A-18 – giảm nhiều hơn tổng đơn: `final_amount` = 0 / cho phép âm?
+  - A-10, A-11 – `save10` và mã thừa khoảng trắng: 400 / 200?
+```
+*File AI ghi/gửi trong lượt này:* `build_pro3.py`, `assumptions.md`
+
+**Xử lý:** [...]
+
+---
+
+## #14 | 15:43 07/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã duyệt HW06/api2-coupon/assumptions.md (bước 1). Commit "HW06: Coupon bước 1 – SV duyệt giả định".
+/api-spec-testgen HW06/api2-coupon 2, rồi 3 → commit từng bước.
+/api-spec-testgen HW06/api3-order-status 0 → commit.
+Báo cáo: Coupon số TC 4 nhóm + check; Admin status biến/trạng thái/A-xx, SEC, các A-xx cần SV quyết.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -532,4 +579,4 @@ Coupon – số biến/trạng thái/A-xx, SEC trong/ngoài phạm vi.
 
 ---
 
-**Tổng:** 13 lượt; Claude Opus 5.5 10 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12); Claude (không rõ model) 3 lượt (#2, #9, #13).
+**Tổng:** 14 lượt; Claude Opus 5.5 12 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14); Claude (không rõ model) 2 lượt (#2, #9).
