@@ -7545,7 +7545,7 @@
     },
     {
       "id": "CPN-SV-08",
-      "title": "Verify apply fixed coupon rejects or calculates safely without precision loss at MAX_SAFE_INTEGER boundary",
+      "title": "Verify apply fixed coupon calculates safely without precision loss at MAX_SAFE_INTEGER boundary",
       "group": "domain",
       "technique": "EP",
       "origin": "SV",

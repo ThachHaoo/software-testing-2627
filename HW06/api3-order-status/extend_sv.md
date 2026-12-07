@@ -18,7 +18,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: PUT /api/orders/{{oid}}/cancel, auth={"bearer": "{{tok}}"}
 - Expected: Trả 400 hoặc 403 vì đơn đã ở trạng thái shipping nên user không được tự hủy; đọc lại đơn qua GET /api/orders/{{oid}}: vẫn là shipping
 
-### ORD-SV-03 – Verify update order status rejects token of a deleted admin/user account
+### ORD-SV-03 – Verify update order status rejects token of a deleted user account
 
 - Nhóm: security
 - Nguồn: SEC-02, SEC-03, FR-19, A-06, A-04, A-18, A-20, A-22

@@ -9792,7 +9792,7 @@
     },
     {
       "id": "ORD-SV-03",
-      "title": "Verify update order status rejects token of a deleted admin/user account",
+      "title": "Verify update order status rejects token of a deleted user account",
       "group": "security",
       "technique": "SEC",
       "origin": "SV",

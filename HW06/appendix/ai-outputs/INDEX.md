@@ -18,3 +18,5 @@
 - 17:40 07/12/2026 · `api1-profile_step5_20261207-174050_tc.json` · bước 5 · #22 · sha256 de776eeecb6e
 - 17:40 07/12/2026 · `api2-coupon_step5_20261207-174051_tc.json` · bước 5 · #22 · sha256 2877ff38e201
 - 17:40 07/12/2026 · `api3-order-status_step5_20261207-174051_tc.json` · bước 5 · #22 · sha256 251884c3a624
+- 01:06 08/12/2026 · `api2-coupon_step5_20261208-010640_tc.json` · bước 5 · #23 · sha256 5dbf9c326275 · REBASE: sửa tiêu đề cho khớp Expected, không đổi oracle
+- 01:06 08/12/2026 · `api3-order-status_step5_20261208-010640_tc.json` · bước 5 · #23 · sha256 5955b1412903 · REBASE: sửa tiêu đề cho khớp Expected, không đổi oracle

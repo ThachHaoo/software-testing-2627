@@ -58,7 +58,7 @@ Mỗi TC một khối. Nguồn: mã cách nhau bằng dấu phẩy (FR-xx, SEC-x
 - Request: POST /api/apply-coupon, auth={"bearer": "{{tok}}"}, raw: {"code": "SAVE10", "total_amount": 500000, "user_id": {{uid}}, "max_uses_per_user": 99, "used_count": 0, "is_active": 1}
 - Expected: Trả 400 vì user đã dùng hết lượt theo dữ liệu CSDL, bỏ qua các thuộc tính cấu hình mã giả mạo trong body; không có discount_amount và final_amount trong response
 
-### CPN-SV-08 – Verify apply fixed coupon rejects or calculates safely without precision loss at MAX_SAFE_INTEGER boundary
+### CPN-SV-08 – Verify apply fixed coupon calculates safely without precision loss at MAX_SAFE_INTEGER boundary
 
 - Nhóm: domain
 - Nguồn: FR-09, API-5.1, A-01, A-22, A-27
