@@ -1,12 +1,18 @@
-# Phạm vi API cho skill api-spec-testgen (D1). sec / sec_na: bước 0 xếp đủ SEC-01..07, SV duyệt ở bước 1.
+# Phạm vi API cho skill api-spec-testgen (D1). sec / sec_na: AI xếp ở bước 0, SV duyệt ở bước 1.
 name = "Apply coupon"
 prefix = "CPN"
 method = "POST"
 endpoint = "/api/apply-coupon"
 fr = ["FR-09"]
 basis = ["../eshop-sut/README.md", "../eshop-sut/api_specification.md"]
-sec = []
+# SEC-02: C4 của FR-09 bắt buộc JWT · SEC-05: code là chuỗi client gửi, dùng để tra CSDL
+sec = ["SEC-02", "SEC-05"]
 min_tc = 35
 min_sv = 5
 
 [sec_na]
+"SEC-01" = "API này không nhận, không lưu và không trả mật khẩu"
+"SEC-03" = "Không phải API Admin: mọi người dùng đã đăng nhập đều được áp mã"
+"SEC-04" = "Yêu cầu về hiển thị trên UI; API này không lưu chuỗi người dùng nhập để hiển thị lại"
+"SEC-06" = "Chỉ áp dụng cho API cập nhật hồ sơ (đã kiểm ở api1-profile)"
+"SEC-07" = "API này không xử lý OTP"
