@@ -87,6 +87,8 @@ def main():
         if cfg.get(key):
             val = str(ROOT / cfg[key]) if key in ("notes", "extra") else cfg[key]
             cmd += [flag, val]
+    if cfg.get("separate_claude_ai"):
+        cmd.append("--separate-claude-ai")
     for e in cfg.get("exclude", []):
         cmd += ["--exclude", e]
     (ROOT / cfg["log"]).parent.mkdir(parents=True, exist_ok=True)

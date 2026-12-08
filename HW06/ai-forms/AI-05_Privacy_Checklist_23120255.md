@@ -21,7 +21,7 @@
 - [ ] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân. (em tự xác nhận)
 - [ ] Không paste nguyên si tài liệu có bản quyền lên AI. (em tự xác nhận)
 - [ ] Không paste code công ty / code open-source giới hạn license. (em tự xác nhận)
-- [ ] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md`; chờ xuất transcript claude.ai lần cuối, chưa tick*
+- [ ] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md`; chờ bản xuất claude.ai cuối trước khi nộp, chưa tick*
 
 ## 3. Trước khi nộp bài
 

@@ -2,6 +2,500 @@
 **Họ tên:** Lê Tấn Hiệp | **MSSV:** 23120255 | **Công cụ AI:** Claude (không rõ model), Claude Opus 5.5
 
 > Prompt và output được trích tự động, nguyên văn, từ transcript của công cụ AI bằng script `tools/extract_prompt_log.py` (không qua AI). Section, Mục đích và Xử lý do em tự ghi.
+>
+> Cách đánh số: `#n` là lượt Claude Code, `C<n>` là lượt của phiên thảo luận claude.ai; hai dãy đánh số riêng, các lượt xếp chung theo thời gian. Bản xuất dữ liệu claude.ai không ghi model.
+
+---
+
+## C1 | 17:06 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Giờ tôi sẽ bắt đầu thực hiện HW06 nhé /cs423-ai-first-homework . Đầu tiên đọc đề giúp tôi. Sau đó tôi sẽ gửi list các slide để bạn yêu cầu mình gửi cho bạn nhé.
+```
+*Đính kèm:* `2026.HW06.API Testing_En.pdf`
+
+**Output:**
+```
+# HW06 – API Testing: tóm tắt đề
+
+**Thông tin chung:** làm cá nhân, ước tính 10 giờ, nộp trên Moodle. Cấp độ AI là **Cấp 4**. Phần Learning Outcomes và §8 yêu cầu Bloom-AI **G9.2, G9.3, G9.4, G9.5**. Bảng đầu đề ghi chung "G9.1→G9.6 tuỳ bài", nên trong report em ghi G9.2–G9.5. Tên zip: `23120255_HW06_AI_API_<điểm 3 số>.zip`.
+
+## Bảng điểm
+| # | Tiêu chí | Điểm |
+|---|---|---|
+| 1–3 | Mỗi API một pipeline đủ 5 bước: sinh test, audit, mở rộng, chạy, báo bug | 30 × 3 |
+| 4 | Agent Skill (bộ sinh test API dùng AI) | 10 |
+
+Rubric không có điểm riêng cho CI/CD, Postman features, Audit hay Critique. Nhưng §17 ghi **thiếu bất kỳ tài liệu bắt buộc nào là 0 điểm**, nên các phần đó vẫn phải có đủ.
+
+## Pipeline cho mỗi API (chọn 3 API: 1 thuộc Pool A, 1 Pool B, 1 Pool C)
+1. **Generate (G9.2):** cho AI đọc `api_specification.md` và dẫn nó **từng bước**, mục tiêu **≥ 35 TC mỗi API**. Các TC phải phủ 4 nhóm:
+   - phân hoạch miền cho mọi tham số;
+   - chuyển trạng thái FR-10: pending → confirmed → shipping → delivered, cộng luật huỷ đơn;
+   - bảo mật SEC-01 đến SEC-07 (SQLi, IDOR, leo thang vai trò);
+   - kiểm schema response.
+2. **Audit (G9.3):** gắn VALID / INVALID / INCOMPLETE cho từng TC kèm lý do, rồi sửa các TC sai hoặc thiếu.
+3. **Extend:** em **tự viết ≥ 5 TC** mà AI bỏ sót, ưu tiên bảo mật và chuyển trạng thái, rồi giải thích vì sao AI sót. Theo cấu trúc đề thì mức này áp dụng cho **mỗi API**, tức tối thiểu 15 TC.
+4. **Execute:** chạy bằng Postman + Newman. **Mọi request** phải có header `X-Student-Id: 23120255` (đặt bằng pre-request script). Xuất report HTML của Newman.
+5. **Bugs:** viết trong report .md **và** tạo issue trên GitHub Issues, mỗi issue có ảnh chụp lỗi.
+
+## Yêu cầu chung cho cả bộ test
+- **Postman features:** dùng được càng nhiều càng tốt (workspace, collection, variables, environment, data-driven với Collection Runner, monitor, mock server) và liệt kê trong report.
+- **CI/CD:** chạy Newman trong GitHub Actions, viết CI/CD report ngắn có ảnh và link, kèm **2 commit mẫu**: một lượt pipeline pass hết, một lượt có đúng 1 TC fail.
+- **Agent Skill (G9.5):** sơ đồ **tự vẽ** (không do AI sinh) cộng pseudocode. Skill tái sử dụng được và video YouTube là phần khuyến khích.
+- **AI Critique** 200–300 từ (em tự viết).
+- **Commit** cho mỗi bước của mỗi API, nộp kèm commit log dạng text.
+
+## Chỗ dễ sót hoặc mâu thuẫn
+1. **Lượt CI pass hết sẽ đụng bug thật.** Nếu SUT có bug thì TC tương ứng luôn fail, nên phải chốt cách xử lý từ đầu. Ví dụ: commit A chạy bộ test ổn định, commit B thêm hoặc bật lại một TC fail. Cách làm phải ghi trung thực trong CI/CD report.
+2. **Monitor và mock server chạy trên Postman cloud**, monitor không gọi được localhost. Có thể dùng mock server cho phần tạo collection, còn monitor thì chạy ngoài hoặc ghi rõ giới hạn. Cái nào không dùng thì ghi là không dùng, không làm cho có.
+3. **Hostname trong output Newman** phải khớp nơi chạy (chấp nhận localhost / 127.0.0.1). **Ảnh console của pre-request script** là bằng chứng chống gian lận, em phải tự chụp.
+4. **Excel test cases + test summary** nằm trong danh sách file nộp, nối tiếp file Excel incremental của các bài trước.
+5. **README** phải có bảng tự đánh giá và test summary: số API; số TC sinh ra / thêm / chạy / pass / fail; số bug.
+6. **Trùng lựa chọn trong nhóm:** không được trùng **cả bộ 3 API** với thành viên khác, nên cần hỏi bạn nhóm trước khi chốt.
+7. **OpenAPI là tuỳ chọn**, nhưng nếu nhờ AI chuyển đổi thì phải audit luôn bản đó.
+8. **Câu tuyên bố nguyên văn** phải giữ đúng: *"I use AI tools for the following tasks,"*.
+9. PDF cần cho **report chính**, **AI Critique** và **AI Audit Report**.
+
+## Biểu mẫu AI cho HW06
+| Mã | Bắt buộc? | Ghi chú |
+|---|---|---|
+| AI-02 Audit Report | Có (phụ lục) | Bảng audit theo suite cho mỗi API, cộng từng TC đã sửa |
+| AI-03 Disclosure | Có | Số lượt và dải mã # lấy từ prompt log trích bằng script |
+| AI-04 Reflective | Không | Chỉ dành cho project, seminar, đồ án |
+| AI-05 Privacy Checklist | Có, làm cuối | Mục cam kết cá nhân em tự tick |
+| AI-06 Acknowledgement | Đã nộp tuần 1 | Không nộp lại |
+
+Thư mục `HW06/ai-forms/` sẽ có: `AI-02_Audit_Report_23120255.md/.pdf`, `AI-03_Disclosure_23120255.md/.pdf`, `AI-05_Privacy_Checklist_23120255.md/.pdf`.
+
+## Em cần trả lời trước khi bắt đầu
+1. **Deadline thật trên Moodle** (ngày và giờ)?
+2. **Bạn nhóm đã chọn API nào chưa?** Để tránh trùng bộ 3.
+3. Em dùng **Postman** hay Karate/RestAssured? Mặc định là Postman + Newman.
+
+Giờ em gửi danh sách slide, anh sẽ chỉ ra những slide cần đọc kỹ (ví dụ phần API testing, chuyển trạng thái, bảo mật, schema validation).
+```
+
+**Xử lý:** [...]
+
+---
+
+## C2 | 17:09 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+1. Deadline thật: 9h sáng 9/12/2026. 
+2. Chưa ai chọn
+3. Mình đã từng dùng Postman, nhưng bạn cũng có thể gợi ý hơn cho bài toán. Kiểu như bonus, hoặc là có lợi thế gì đó hơn.
+
+List slide:
+
+PS D:\HK7\Testing\Slides> ls
+
+
+    Directory: D:\HK7\Testing\Slides
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         9/23/2026   1:28 PM                Refs
+-a----         9/23/2026   1:28 PM         975373 AI-Coding-Methodologies V2.0 EN.pdf
+-a----         9/23/2026   1:28 PM        2617758 EN.02-Software Testing Introduction.pdf
+-a----         9/23/2026   1:28 PM         413205 EN.API Testing (Redesigned) — Requirements, Techniques, Examples.pdf
+-a----         9/23/2026   1:28 PM         473213 EN.Automation & Regression Testing AI-First (Redesigned).pdf
+-a----         9/23/2026   1:28 PM         681135 EN.CI-CD_Harness_Demo.pdf
+-a----         9/23/2026   1:28 PM         640278 EN.Code Coverage — Academic (Redesigned.pdf
+-a----         9/23/2026   1:28 PM         541317 EN.DB Testing AI-First (Detailed).pdf
+-a----         9/23/2026   1:28 PM        2160677 EN.GUI + Usability + Compatibility Testing AI-First (Combined).pdf
+-a----         9/23/2026   1:28 PM         579310 EN.Mutation Testing — Academic (Redesigned).pdf
+-a----         9/23/2026   1:28 PM         636250 EN.Performance & Stress Testing AI-First (Redesigned).pdf
+-a----        10/19/2026   3:02 PM         633123 EN.SCENARIO TESTING (Redesigned v2).pdf
+-a----        10/19/2026   3:02 PM         849764 EN.Test_Cases_AI_First.pdf
+-a----         9/23/2026   1:28 PM         326711 EN_CICD_TestHarness.pdf
+-a----         9/23/2026   1:28 PM        1288054 S01.2_Software Testing Introduction.pdf
+-a----         9/23/2026   1:28 PM        1498779 S01_Software Testing Introduction & Software Testing Life Cycle.pdf
+-a----         9/23/2026   1:28 PM         612504 S02_Software Testing Life Cycle.pdf
+-a----         9/23/2026   1:28 PM         556472 S03_Testing Approaches.pdf
+-a----         9/23/2026   1:28 PM         636876 S04_Domain Testing.pdf
+-a----         9/23/2026   1:28 PM         606273 S05_Decision Table Testing.pdf
+-a----         9/23/2026   1:28 PM        1614859 S06.1_State Transition Tesing.pdf
+-a----         9/23/2026   1:28 PM         449088 S06.2_Use Cases Testing.pdf
+-a----         9/23/2026   1:28 PM         477309 S07_Test Case.pdf
+-a----         9/23/2026   1:28 PM         875979 S08_Test Report.pdf
+-a----         9/23/2026   1:28 PM         429115 S09.1_Requirement Analysis.pdf
+-a----         9/23/2026   1:28 PM         421164 S09.2_Test Planning.pdf
+-a----         9/23/2026   1:28 PM        1556692 S10_Test Management.pdf
+-a----         9/23/2026   1:28 PM         749119 S11.1_Security Testing.pdf
+-a----         9/23/2026   1:28 PM         728969 S11.2_Performance Testing.pdf
+-a----         9/23/2026   1:28 PM         477650 S12_Automation testing.pdf
+-a----         9/23/2026   1:28 PM         890386 S13_GUI Testing & Usability Testing.pdf
+-a----         9/23/2026   1:28 PM        2864477 S14_Unit Testing & White Box Testing.pdf
+
+
+PS D:\HK7\Testing\Slides> cd .\Refs\
+PS D:\HK7\Testing\Slides\Refs> ls
+
+
+    Directory: D:\HK7\Testing\Slides\Refs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         9/23/2026   1:28 PM        1212532 2023.EN.FUNCTIONAL TESTING - State Transtition.pdf
+-a----         9/23/2026   1:28 PM        2500809 EN.02-Software Testing Introduction.pdf
+-a----         9/23/2026   1:28 PM         204908 En.AgileTesting.pdf
+-a----         9/23/2026   1:28 PM         398054 EN.Code Coverage.pdf
+-a----         9/23/2026   1:28 PM         808446 En.DevOps.pdf
+-a----         9/23/2026   1:28 PM         671179 EN.DOMAIN TESTING - UC Analysis.pdf
+-a----         9/23/2026   1:28 PM         245101 EN.DOMAIN TESTING.Exe.pdf
+-a----         9/23/2026   1:28 PM         130114 EN.DOMAIN TESTING.pdf
+-a----         9/23/2026   1:28 PM        1165127 EN.FUNCTIONAL TESTING - State Transtition.pdf
+-a----         9/23/2026   1:28 PM         295983 En.MobileTesting.pdf
+-a----         9/23/2026   1:28 PM          98305 EN.QA and QC.pdf
+-a----         9/23/2026   1:28 PM         181332 EN.SCENARIO TESTING.pdf
+-a----         9/23/2026   1:28 PM        1548584 EN.UsabilityTesting.pdf
+-a----         9/23/2026   1:28 PM         223881 GUI-VulqUpdated.UsabilityTesting.pdf
+-a----         9/23/2026   1:28 PM         146954 How to write better testcases.pdf
+-a----         9/23/2026   1:28 PM        1269838 ISO 9126 - Validation - Verification - Testing.pdf
+-a----         9/23/2026   1:28 PM         187209 lec.code-inspections.pdf
+-a----         9/23/2026   1:28 PM         126616 lec.documentation-testing.pdf
+-a----         9/23/2026   1:28 PM         606776 Performance-Stress-Automation-Regresstion Testing.pdf
+-a----         9/23/2026   1:28 PM         527314 Refs.security-testing.pdf
+-a----         9/23/2026   1:28 PM         177071 Reporting and Annnalyzing Bugs.pdf
+-a----         9/23/2026   1:28 PM         144309 Review.pdf
+-a----         9/23/2026   1:28 PM         164976 SCENARIO TESTING.pdf
+-a----         9/23/2026   1:28 PM         103342 Testing GUI Applications.pdf
+```
+
+**Output:**
+```
+Hạn nộp là **9:00 thứ Tư 9/12**, tính từ giờ còn khoảng 5,5 ngày. Chưa ai trong nhóm chọn API, nên em được chọn trước.
+
+## Slide cần gửi
+
+**Bắt buộc (4 file):**
+1. `EN.API Testing (Redesigned) — Requirements, Techniques, Examples.pdf`: slide chính của bài, quyết định cách thiết kế TC, kiểm schema và cách chấm.
+2. `S11.1_Security Testing.pdf`: phục vụ nhóm TC SEC-01 đến SEC-07 (SQLi, IDOR, leo thang vai trò).
+3. `S06.1_State Transition Tesing.pdf`: phục vụ FR-10 (vòng đời đơn hàng và luật huỷ).
+4. `EN.CI-CD_Harness_Demo.pdf` + `EN_CICD_TestHarness.pdf`: phục vụ pipeline GitHub Actions và 2 commit mẫu.
+
+**Nên có (2 file):**
+5. `EN.Test_Cases_AI_First.pdf`: cách dẫn AI sinh TC từng bước và cách audit (G9.2/G9.3).
+6. `AI-Coding-Methodologies V2.0 EN.pdf`: dùng cho phần Agent Skill / bộ sinh test (G9.5, 10 điểm).
+
+**Bỏ qua:** các slide còn lại. Domain Testing em đã làm kỹ ở HW02, chỉ cần khi gặp chỗ cụ thể thì xem lại. Bug report em cũng đã làm ở các bài trước.
+
+## Công cụ: nên giữ Postman + Newman
+- **Postman là công cụ mặc định của đề.** Danh sách "Postman features" và file collection `.json` đều nằm trong danh sách nộp. Nếu đổi sang Karate/RestAssured, em phải tự chứng minh "tính năng tương đương" mà không có điểm cộng nào.
+- **Newman chạy được trong GitHub Actions bằng một lệnh**, không cần cài JVM như Karate/RestAssured.
+- **Agent Skill khớp với Postman:** bộ sinh test nhận spec và xuất thẳng file collection Postman, rồi Newman chạy luôn. Như vậy skill tạo ra artifact chạy được, chứ không chỉ một bảng TC.
+
+**Phần làm thêm có lợi thật (chọn tuỳ thời gian):**
+- **`newman-reporter-htmlextra`**: report HTML chi tiết hơn reporter mặc định, có request/response của từng TC, tiện chụp ảnh làm evidence bug. Tốn rất ít công.
+- **Kiểm schema bằng `pm.response.to.have.jsonSchema(...)`** (Postman dùng thư viện Ajv bên dưới). Đây là cách làm đúng cho yêu cầu "response khớp spec chính xác", thay vì chỉ kiểm vài field.
+- **Chuyển spec sang OpenAPI** (tuỳ chọn trong đề): bản này dùng chung cho 3 việc là import vào Postman, làm nguồn schema, và làm đầu vào cho Agent Skill. Nếu nhờ AI chuyển thì phải audit thêm một artifact.
+- **Schemathesis** (fuzz tự sinh từ OpenAPI) là phần thưởng thêm, có thể tìm ra bug mà AI bỏ sót. Chỉ nên làm khi phần bắt buộc đã xong.
+
+**Lưu ý về giới hạn của Postman:**
+- Monitor chạy trên cloud của Postman nên không gọi được localhost.
+- Gói miễn phí có thể giới hạn số lượt Collection Runner và monitor. Em kiểm trong tài khoản của mình, anh không chắc con số hiện tại.
+- Vì vậy: các lượt chạy chính thức đều dùng Newman. Collection Runner chỉ dùng để chứng minh tính năng data-driven. Monitor và mock server làm ở mức minh hoạ và ghi rõ giới hạn trong report.
+
+Em upload 6 file trên. Đọc xong anh sẽ đề xuất bộ 3 API và lập `report_plan.md`.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C3 | 17:11 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Mình gửi bạn các slide bạn cần nhé.
+```
+*Đính kèm:* `EN.API Testing Redesigned — Requirements Techniques Examples.pdf`, `S11.1_Security Testing.pdf`, `S06.1_State Transition Tesing.pdf`, `EN.CI-CD_Harness_Demo.pdf`, `EN_CICD_TestHarness.pdf`, `EN.Test_Cases_AI_First.pdf`, `AI-Coding-Methodologies V2.0 EN.pdf`
+
+**Output:**
+```
+Anh đã đọc 7 file slide, clone repo SUT để đọc `api_specification.md`, `README.md` và danh sách route trong `backend/server.js`. Anh chưa đọc logic xử lý trong code để không lộ bug trước khi em tự tìm.
+
+## Ý chính từ slide, áp vào HW06
+
+**1. API Testing (slide chính)**
+- Mỗi TC kiểm 6 thứ: **status, body, schema, header, thời gian phản hồi, side-effect**. Với side-effect (thay đổi dữ liệu sau khi gọi API) thì phải gọi API khác đọc lại để xác nhận.
+- Kỹ thuật thiết kế: positive/negative, EP và BVA trên input, error contract (đúng mã 400/401/403/404, không lộ stack trace).
+- Bảo mật bám **OWASP API Top 10**. Ba mục khớp thẳng với EShop:
+  - API1 BOLA, tức IDOR;
+  - API3 Property-level auth, ứng với SEC-06 (đổi `role`);
+  - API5 Function-level auth, ứng với SEC-03 (user thường gọi API admin).
+- Slide gợi ý pipeline CI: Newman, sau đó Schemathesis, sau đó gate. Phần "AI-first" chia vai: AI sinh test từ spec là *guide*, fuzz là *sensor*. Cách chia này dùng được cho Agent Skill.
+
+**2. State Transition**
+- Phải có **bảng trạng thái liệt kê cả chuyển đổi không hợp lệ**, không chỉ các đường hợp lệ trên sơ đồ.
+- Đo độ phủ theo all-states / all-transitions (0-switch). 1-switch là phần thưởng thêm.
+- Mẫu TC: `Precondition (state) | Event | Expected | S→S`. Áp cho FR-10 (5 trạng thái) và cơ chế khoá tài khoản FR-02.
+
+**3. Security**
+- Các nhóm ca kiểm thử: dò tài khoản tồn tại qua thông báo lỗi khác nhau (username enumeration), xác thực lỗi nhưng vẫn cho vào (fail-open), SQLi, bỏ qua bước trong quy trình nhiều bước, user thường truy cập chức năng admin.
+
+**4. Test Cases AI-First**
+- Mẫu prompt **ROLE / CONTEXT / TASK / FORMAT / CONSTRAINTS**, rồi hỏi lặp "còn input nào bị sót".
+- **7 thuộc tính** của TC tốt (Accurate, Economical, Repeatable, Traceable, Appropriate, Self-standing, Self-cleaning) dùng làm thước đo cho lý do VALID/INVALID/INCOMPLETE.
+- 4 kiểu lỗi AI hay mắc: bịa Expected, TC trùng nhau, sót biên miền, bịa field không tồn tại.
+
+**5. CI/CD**
+- Mẫu `ci.yml`: trigger, dựng SUT, chạy test, upload artifact, gate.
+- **Demo của thầy chạy trên chính EShop: 12 pass / 27 fail.** Nghĩa là SUT có cài sẵn nhiều bug, nên lượt "pass hết" là vấn đề thật (xem bên dưới).
+
+**6. AI Coding Methodologies**
+- 4 tầng **Prompt → Context → Harness → Loop** là khung thiết kế hợp cho bộ sinh test:
+  - Context: spec + README;
+  - Harness: kiểm schema, chạy Newman;
+  - Loop: sinh test, chạy, đánh giá, sửa.
+
+## Chỗ khác đề, phải ghi vào report
+1. **SEC-01 đến SEC-07 nằm ở `README.md` §9, không nằm trong `api_specification.md`** như đề nói. Luật nghiệp vụ (FR-02 khoá 3 lần, FR-08 backend tự tính tổng, FR-10 state machine) cũng nằm trong README. Khi cho AI sinh test phải đưa **cả hai file**.
+2. **Spec gần như không mô tả response.** Chỉ register, forgot-password và apply-coupon có ví dụ body. Yêu cầu "schema khớp spec chính xác" vì vậy thiếu căn cứ. Em phải **chốt giả định schema** trước khi chạy test. Bản OpenAPI (tuỳ chọn) là chỗ hợp lý để ghi các giả định này, nên nó gần như thành bắt buộc trên thực tế.
+3. Mục 4.6 của api_spec ghi huỷ đơn "chỉ khi chưa giao", còn FR-10 ghi `shipping` thì user không được huỷ. Trạng thái "shipping" cũng là "chưa giao", nên hai chỗ mâu thuẫn. Theo FR-10 vì chi tiết hơn, và ghi giả định.
+4. **CI "pass hết" khi SUT có bug.** Anh đề xuất hai hướng, em chọn sau:
+   - (a) commit A chạy bộ ổn định gồm các TC pass, commit B bật lại 1 TC fail. Ghi trung thực trong CI/CD report.
+   - (b) làm giống demo của thầy: trên fork, sửa 1 bug của SUT để TC đó chuyển đỏ sang xanh.
+
+## Đề xuất bộ 3 API
+| Pool | API | Lý do chọn |
+|---|---|---|
+| A | `POST /api/login` (FR-02) | Có phân hoạch email/mật khẩu, **trạng thái khoá tài khoản** (đếm lần sai, khoá 30 s, mở khoá), SQLi (SEC-05), dò tài khoản, kiểm schema token/user |
+| B | `POST /api/checkout` (FR-08, tạo đơn ở trạng thái `pending` của FR-10) | Có phân hoạch `total_amount`/`shipping_address`, **gian lận tổng tiền** (FR-08), SEC-02, side-effect giỏ hàng. Đơn tạo ra ở đây là tiền điều kiện cho API Pool C |
+| C | `PUT /api/admin/orders/:id/status` (FR-18 + FR-10) | **Toàn bộ state machine** 5 trạng thái, gồm trạng thái kết thúc và chuyển đổi không hợp lệ, cộng SEC-03 (user thường gọi API admin) |
+
+Ba API nối thành một luồng: login → checkout → admin đổi trạng thái. Như vậy dùng chung được environment, token và dữ liệu, đúng với yêu cầu chain request của Postman.
+
+**Phương án thay thế** nếu em muốn khác:
+- A: `forgot-password` + `reset-password` (FR-03, SEC-07). Bảo mật rất dày nhưng có 2 endpoint.
+- B: `PUT /api/orders/:id/cancel` (luật huỷ của user, IDOR), nhưng trùng state machine với C.
+- B: `POST /api/apply-coupon` (FR-09: 5 điều kiện, dễ vượt 35 TC), nhưng đây là ví dụ thầy đã dùng trong demo CI.
+
+Em chốt bộ 3 API, và báo trước em nghiêng về hướng (a) hay (b) cho CI nếu đã có ý. Chốt xong anh lập `HW06/report_plan.md` và viết lệnh ngắn cho Claude Code: dựng SUT, tạo khung `HW06/`, hook trích prompt log.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C4 | 17:14 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Bạn thấy phương án nào dễ làm, dễ chứng minh điểm,... nói chung là dễ nhất>
+```
+
+**Output:**
+```
+Bộ dễ nhất là **A = Login, B = Apply coupon, C = Admin đổi trạng thái đơn**. Chỉ đổi Pool B so với đề xuất trước.
+
+| Pool | API | Vì sao dễ |
+|---|---|---|
+| A | `POST /api/login` (FR-02) | Luật rõ: sai 3 lần thì khoá 30 s, bộ đếm tăng đúng 1. Tự có phần chuyển trạng thái (đếm lần sai, khoá, mở khoá) mà không phải dựng dữ liệu phức tạp. Mỗi TC tự đăng ký user mới trong pre-request nên các TC không ảnh hưởng nhau. Chỗ tốn công duy nhất là phải chờ 30 s trong script. |
+| B | `POST /api/apply-coupon` (FR-09) | **Dễ chứng minh nhất.** README có 5 điều kiện, công thức tính và 4 mã mẫu với số liệu cụ thể, nên Expected là con số chính xác (ví dụ SAVE10 với đơn 500.000 thì giảm 50.000). Bảng quyết định 5 điều kiện cộng biên ngưỡng `>=` cộng loại percent/fixed là đủ 35 TC. Đây cũng là **API duy nhất mà spec ghi tên field response** (`discount_amount`, `final_amount`), nên phần kiểm schema có căn cứ. Phần trạng thái có sẵn ở số lượt dùng mã (C5). |
+| C | `PUT /api/admin/orders/:id/status` (FR-18 + FR-10) | Sơ đồ trạng thái vẽ sẵn: 5 trạng thái × 5 đích là 25 cặp, phân rõ hợp lệ và không hợp lệ, cộng auth/role/id/giá trị status sai là vượt 35. Oracle không cần tranh luận. Chi phí: pre-request phải tạo đơn rồi đẩy tới trạng thái cần test (gọi checkout làm bước chuẩn bị). |
+
+So với `checkout`: Expected của checkout phụ thuộc giỏ hàng, giá sản phẩm và cách backend tự tính tổng, nên khó viết oracle chắc chắn hơn coupon.
+
+Việc thầy đã dùng coupon trong demo CI không bị cấm, vì đề chỉ cấm trùng **cả bộ 3 API** giữa các thành viên nhóm. Ngược lại, demo đó cho thấy FR-09 là vùng thầy chủ động cài bug, nên khả năng tìm được bug thật cao.
+
+## CI: chọn hướng (a)
+Hướng (b) phải sửa **mọi** bug mà bộ test chạm tới thì pipeline mới xanh hết, rất tốn công. Hướng (a):
+- Gắn cờ các TC đang fail vì bug đã báo, ví dụ biến `SKIP_KNOWN_BUGS` hoặc tách folder riêng.
+- **Commit A:** CI chạy bộ ổn định, pass hết.
+- **Commit B:** bật lại 1 TC có bug, đúng 1 TC fail.
+- CI/CD report ghi rõ "pass hết **trừ N TC đã biết lỗi**, kèm danh sách và link issue" để TA không hiểu nhầm là bộ test sạch lỗi.
+
+Em đồng ý bộ này thì anh lập `report_plan.md` và viết lệnh dựng môi trường cho Claude Code.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C5 | 17:16 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Oke, giúp mình viết tin nhắn để thông báo đồng đội là mình đã chọn pool nhé
+```
+
+**Output:**
+```
+Có 2 bản: bản ngắn chỉ báo chọn API, bản thứ hai thêm lưu ý SEC-01 → SEC-07 nằm trong README. Bản thứ hai chỉ chia sẻ thông tin về đề nên không vi phạm quy định "không chép prompt" giữa các sinh viên. Em chỉ cần tránh gửi prompt hoặc skill của mình cho bạn.
+
+Gửi xong em báo anh, anh sẽ lập `report_plan.md` và viết lệnh dựng môi trường cho Claude Code.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C6 | 17:18 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Oke, gửi rồi. Trước khi lập report_plan và dựng môi trường cho Claude Code. Bạn có nghĩ chúng ta nên viết SKILL trước không. Kiểu viết SKILL cho bài tập này ấy, như là có thể lên mạng, tìm các nguồn mà public các skill để lấy skill liên quan đến bài tập về để làm, hoặc bạn tự tạo. Hoặc là bạn có thể lên lấy rồi mang về custom, hoặc là lên tham khảo rồi tự tạo cho mình chẳng hạn
+```
+
+**Output:**
+```
+Có, nên làm skill sớm, nhưng không nên làm trước tiên và không nên lấy skill có sẵn về dùng nguyên.
+
+## Vì sao nên có skill sớm
+Skill ở bài này là **bộ sinh test API**: vừa là sản phẩm được chấm (G9.5, 10 điểm), vừa là công cụ chạy bước 1 Generate cho cả 3 API. Nếu skill tách việc sinh test thành các bước, mỗi bước đóng băng output và commit riêng, thì nó tự đáp ứng yêu cầu "dẫn AI từng bước, không dùng một prompt chung chung". Em đã có sẵn mẫu này từ HW02 (`testing-technique-skill-template`: từng bước, một file JSON, freeze, check, render, merge).
+
+## Skill công khai: tham khảo, không cài nguyên
+Trên mạng có khá nhiều:
+- Plugin chính thức của Postman cài một bộ skill cho coding agent, trong đó skill api-testing chạy test API từ dòng lệnh: một request, cả collection có assertion, hoặc đối chiếu traffic thật của app với contract của collection.
+- Skill `postman-collection-generator` của LambdaTest (giấy phép MIT) sinh file Postman Collection v2.1 JSON import được ngay, từ mô tả API bằng ngôn ngữ tự nhiên hoặc lệnh cURL.
+- Một số skill cộng đồng loại "automating-api-testing".
+
+Không nên cài nguyên, vì 4 lý do:
+1. **Không đạt G9.5.** Đề yêu cầu em tự thiết kế và sơ đồ phải tự vẽ. Lấy skill người khác về thì phần "Create" rất yếu khi vấn đáp.
+2. **Ngược đúng điều đề cấm.** Các skill chung này sinh test một lèo từ spec. Chúng không có các bước theo kỹ thuật của môn: EP/BVA, bảng trạng thái gồm chuyển đổi không hợp lệ, ma trận SEC, oracle dẫn nguồn đặc tả.
+3. **Rủi ro bảo mật.** Một skill api-testing cộng đồng bị chấm mức rủi ro trung bình. Lý do là skill hướng dẫn tải một Postman MCP server từ repo GitHub của bên thứ ba, và xử lý dữ liệu ngoài từ response API, kết quả collection và report Newman, tức có nguy cơ prompt injection. Skill chính thức của Postman thì cần API key và chạy qua cloud, không gọi được localhost.
+4. **Phải khai báo.** Chép ý hoặc đoạn code từ skill công khai nào thì phải ghi nguồn và giấy phép trong report và Audit.
+
+**Đáng lấy:** cấu trúc Collection v2.1 JSON (tham khảo bản MIT của LambdaTest, ghi nguồn) và cách chạy Newman. Phần quy trình kỹ thuật kiểm thử thì tự xây.
+
+## Lưu ý về "tự vẽ"
+Đề định nghĩa "self-drawn" là **em ra quyết định thiết kế**. Vì vậy anh không nên đưa sẵn danh sách bước của skill cho em. Cách an toàn:
+1. Anh đưa **ràng buộc đầu vào**, chỉ lấy từ đề và slide: 4 nhóm phủ, ≥ 35 TC, oracle phải có nguồn, đầu ra là collection Postman cộng Excel, khung Prompt → Context → Harness → Loop.
+2. **Em tự phác** các bước và sơ đồ (khoảng 15 phút, giấy hoặc draw.io).
+3. Anh góp ý chỗ thiếu so với ràng buộc. Em chốt.
+4. Claude Code viết skill theo thiết kế của em. Phần này khai trong Audit.
+
+## Thứ tự đề xuất
+1. `report_plan.md` + dựng môi trường (SUT chạy được, khung `HW06/`, hook prompt log). Skill cần SUT đang chạy để chạy thử.
+2. Em phác thiết kế skill và sơ đồ.
+3. Claude Code viết skill v1.
+4. **Chạy thử trên Login.** Lần chạy này chính là bước Generate của API 1. Lỗi phát hiện được sửa vào skill ngay (bài học HW04).
+5. Chạy skill cho Coupon và Admin status, có thể quay video luôn.
+
+Em đồng ý thứ tự này thì anh làm bước 1 trước.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C7 | 17:21 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Oke, đồng ý, làm bước 1 nhé. Chắc bạn biết mình làm ở trong folder mà repo local software-testing-2626, đã add dir eshop-sut rồi. Và A_prompt_log.md vẫn còn đang tự viết log kể từ HW trước
+```
+
+**Output:**
+````
+Anh đã gửi file `report_plan.md`. Em đặt nó vào `HW06/report_plan.md` rồi dán lệnh sau cho Claude Code:
+
+```
+HW06 (API Testing) – bước 0: dựng khung + môi trường. Đọc HW06/report_plan.md trước.
+
+1. Prompt log: hook Stop đang ghi theo HW05. Đổi sang ghi HW06/appendix/A_prompt_log.md,
+   chỉ lấy lượt từ 2026-12-03 17:00 trở đi. HW05 đã nộp (tag hw05-submitted): không sửa gì trong HW05/.
+   Nếu HW05/appendix/A_prompt_log.md đã bị ghi thêm sau tag thì chỉ báo lại, chưa revert.
+2. Tạo cây thư mục HW06 theo §11 report_plan (chỉ thư mục + .gitkeep, chưa viết nội dung).
+3. SUT: chạy backend eshop-sut tại localhost:3000 theo setup_guide.md. Smoke test bằng curl:
+   GET /api/products, POST /api/login (tài khoản user + admin mẫu lấy từ setup_guide/seed).
+   Hộp đen: KHÔNG đọc logic route trong server.js, chỉ đọc setup/seed.
+4. Công cụ: tạo HW06/package.json, devDependencies newman + newman-reporter-htmlextra (ghi version).
+   Kiểm tra node -v.
+5. Tìm file Excel incremental mới nhất của các HW trước (đường dẫn + tên sheet), chưa sửa.
+6. Cập nhật cột Trạng thái §4 report_plan bằng ls thật.
+7. Commit: "HW06: khung bài, report_plan, hook prompt log, môi trường Newman".
+
+Cuối cùng in khối Báo cáo ngắn: hook đổi gì, smoke test (status code), tài khoản mẫu,
+version node/newman, Excel tìm thấy ở đâu, HW05 log có bị ghi thêm không.
+```
+
+Có 2 chỗ em kiểm lại:
+- Em gõ tên repo là `software-testing-2626`, nhưng repo HW trước là `software-testing-2627`. Anh đoán em gõ nhầm, lệnh trên không ghi tên repo nên không ảnh hưởng.
+- Trong lúc Claude Code chạy, em tự phác các bước của skill và sơ đồ (khoảng 15 phút, theo D4). Phác xong gửi anh, anh góp ý theo ràng buộc của đề.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C8 | 17:23 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Khoan đã, trước khi tải về và dùng prompt trên, bạn nghĩ có cần cập nhật CLAUDE.md cũng như HARNESS_SETUP của software-testing-2627 không?
+```
+
+**Output:**
+````
+Có, nên cập nhật trước. Anh đã đọc `CLAUDE.md` và `HARNESS_SETUP.md` trên repo public của em và thấy 4 chỗ cần sửa. Chỗ thứ nhất là quan trọng nhất.
+
+## Cần sửa
+1. **`CLAUDE.md` §1 đang cấm dùng `api_specification.md`** ("không dùng làm căn cứ Expected/Yêu cầu"). HW06 lại bắt buộc đưa spec này cho AI. Nếu không sửa, Claude Code sẽ bỏ qua spec khi sinh test. Sửa thành: căn cứ mặc định vẫn là README (SRS); riêng HW06 dùng **cả hai**, khi mâu thuẫn thì README thắng và ghi giả định (khớp M1, M3 trong report_plan).
+2. **Bảng bài đầu `CLAUDE.md`** vẫn ghi HW05 "đang làm". Đổi HW05 thành "đã nộp", thêm dòng HW06 "đang làm". Bảng skill thiếu 4 skill đã có trong `.claude/skills/`: `jmeter-perf-testing`, `playwright-ddt-automation`, `usability-evaluation`, `gui-checklist-testing` đã có nhưng cần kiểm lại.
+3. **Bài học HW05 chưa có trong `CLAUDE.md`**: script sinh form không được ghi đè ô của SV; AI-02 phải có mốc cắt; đo dung lượng zip sớm; lệnh cho session mới phải tự đủ định nghĩa. Nên thêm một mục ngắn như mục bài học HW03/HW04.
+4. **`HARNESS_SETUP.md`**: §1 vẫn khuyên repo Private, trong khi repo đã public theo yêu cầu đề. §6 nên thêm một bước: *"rà quy tắc chung trong CLAUDE.md gốc có mâu thuẫn với đề mới không"*. Chính chỗ (1) là ví dụ cho bước này.
+
+Ngoài ra, prompt anh viết lúc nãy làm tay việc mà §6 đã quy định sẵn: đổi hook qua `tools/hw.toml`, thêm luật deny, tạo `HWxx/CLAUDE.md`, `.gitattributes`. Anh viết lại theo đúng checklist đó.
+
+## Lệnh mới cho Claude Code (thay lệnh cũ)
+Trước khi chạy, em làm 2 việc:
+- Đặt `report_plan.md` vào `HW06/`.
+- Chép PDF đề và 7 slide vào `context/private/`.
+
+```
+HW06 (API Testing) – bước 0: khung bài theo HARNESS_SETUP.md §6. Đọc HW06/report_plan.md trước.
+
+A. Sửa harness chung:
+ 1. CLAUDE.md gốc:
+    - Bảng bài: HW05 đã nộp, thêm HW06 đang làm.
+    - Bảng skill: bổ sung các skill có trong .claude/skills/ mà chưa liệt kê.
+    - §1: api_specification.md mặc định không phải căn cứ; riêng HW06 dùng cả nó và README,
+      mâu thuẫn thì README thắng + ghi giả định.
+    - Thêm mục "Bài học HW05" (4 ý, lấy từ HW05/CLAUDE.md hoặc report của HW05; không có nguồn thì hỏi):
+      forms không ghi đè ô SV · AI-02 có mốc cắt · đo zip sớm · lệnh tự đủ định nghĩa.
+ 2. HARNESS_SETUP.md: §1 sửa ý "repo Private" (repo đã public theo đề);
+    §6 thêm bước "rà quy tắc chung của CLAUDE.md gốc so với đề mới".
+
+B. Checklist §6 cho HW06:
+ - tools/hw.toml: hw = "HW06", since = "2026-12-03 17:00"; giữ cấu hình HW05 dạng comment.
+   Kiểm số lượt của HW05 không đổi (HW05 đã nộp, tag hw05-submitted, không sửa gì trong HW05/).
+ - settings.json: 4 luật deny cho HW06 + allow "Bash(npx newman*)".
+ - HW06/CLAUDE.md (≤120 dòng) tóm từ report_plan: 3 API, D1–D6, hộp đen (không đọc logic route server.js),
+   mẫu commit "HW06: <API> bước <k> – …".
+ - context/HW06_assignment.md (pdftotext từ PDF đề trong context/private/).
+ - HW06/.gitattributes: report_plan.md export-ignore, kiểm bằng git archive.
+ - Tạo cây thư mục theo §11 của report_plan (.gitkeep) + prompt_log_notes.toml / prompt_log_extra.toml.
+ - HW06/package.json: devDependencies newman + newman-reporter-htmlextra.
+
+C. Smoke test SUT (PowerShell, backend :3000): GET /api/products,
+   POST /api/login bằng tài khoản user và admin ghi trong CLAUDE.md §1.
+D. Tìm file Excel incremental mới nhất của các HW trước (đường dẫn + tên sheet), chưa sửa.
+E. Cập nhật cột Trạng thái §4 report_plan bằng ls. on_stop.py --manual.
+   Commit: "HW06: khung bài, cập nhật harness, môi trường Newman".
+
+Báo cáo theo mẫu CLAUDE.md: các file đã sửa, số lượt log HW05 trước/sau, smoke test (status), version newman, vị trí Excel.
+```
+
+Các thay đổi harness này là artifact AI, sẽ ghi vào mục "Khai cho Audit" của report_plan. Chạy xong em dán khối báo cáo về đây.
+````
+
+**Xử lý:** [...]
 
 ---
 
@@ -51,6 +545,47 @@ version node/newman, Excel tìm thấy ở đâu, HW05 log có bị ghi thêm kh
 ```
 (không có output dạng văn bản)
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C9 | 17:26 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+**Mục đích:** [...]
+
+**Prompt:**
+```
+tại sao lại phải chép slide vào trong đó nhỉ? Vậy thì context sẽ lớn, bạn có thể đọc slide rồi chỉ đưa cho nó docs những điều cần biết thôi được không? Hay là phải đưa cả 7 slide
+```
+
+**Output:**
+````
+Không cần chép cả 7 slide. Anh đã tóm thành một file ghi chú khoảng 1 trang mỗi slide, chỉ giữ những gì Claude Code cần khi làm bài. Đúng là nên làm vậy, vì `CLAUDE.md` §0 đang bảo đọc `context/private/*.pdf`, tức Claude Code có thể tự đọc 7 PDF và tốn context không cần thiết.
+
+Anh gửi 2 file, em đặt vào `context/`:
+- `HW06_slide_notes.md`: tóm tắt 7 slide bằng lời của anh, không chép nguyên văn. Đây là artifact AI nên phải khai trong Audit. Khi trích dẫn trong report thì ghi tên slide gốc, không ghi file này.
+- `HW06_assignment.md`: đề chuyển từ PDF sang text, như các bài trước. Claude Code không phải tự chạy pdftotext nữa.
+
+Đề nghị giữ PDF ở máy em làm bản gốc để tra cứu khi cần, nhưng không cần chép vào `context/private/`.
+
+Lệnh cho Claude Code sửa 3 chỗ so với bản trước:
+
+1. Thêm vào cuối mục **A.1**:
+```
+    - §0 mục 5: đổi thành "đọc context/HWxx_slide_notes.md nếu có; chỉ mở PDF bài giảng khi cần tra chi tiết".
+```
+
+2. Trong mục **B**, **xoá** dòng:
+```
+ - context/HW06_assignment.md (pdftotext từ PDF đề trong context/private/).
+```
+và thay bằng:
+```
+ - context/HW06_assignment.md và context/HW06_slide_notes.md đã có sẵn (do SV đặt vào); ghi tên 2 file này vào HW06/CLAUDE.md.
+```
+
+3. Trước khi chạy, em chỉ cần đặt `report_plan.md` vào `HW06/` và 2 file trên vào `context/`. Không cần chép slide.
+````
 
 **Xử lý:** [...]
 
@@ -146,6 +681,89 @@ Xong bước 0. Commit `c1ea116`. Backend vẫn chạy nền ở :3000.
 
 ---
 
+## C10 | 17:36 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 bước 0: dựng khung bài, cập nhật harness, môi trường Newman, smoke test.
+- Di chuyển file (SV đã chọn): ../HW06/report_plan.md chuyển vào HW06/report_plan.md. context/private/HW06_assignment.md và HW06_slide_notes.md chuyển ra context/ và đã commit (repo public).
+- File đã sửa:
+  - CLAUDE.md: bảng bài (HW05 đã nộp, HW06 đang làm); thêm 3 skill usability-evaluation, playwright-ddt-automation, jmeter-perf-testing; §0 mục 5 (slide_notes); §1 ngoại lệ api_spec cho HW06; mục "Bài học HW05" 4 ý.
+  - HARNESS_SETUP.md: §1 đổi thành repo public; §6 thêm bước 10 "rà quy tắc chung với đề mới".
+  - tools/hw.toml: HW06, since 2026-12-03 17:00. Cấu hình HW05 giữ dạng comment, until 2026-11-30 23:38.
+  - .claude/settings.json: thêm 4 luật deny cho HW06 và allow Bash(npx newman*).
+  - Tạo mới: HW06/CLAUDE.md (65 dòng), .gitattributes, cây thư mục theo §11, appendix/prompt_log_notes.toml + prompt_log_extra.toml, package.json + package-lock.json. Cập nhật §4 của report_plan.
+- Kiểm tra:
+  - git archive: zip không có report_plan.md, CLAUDE.md, .gitkeep; dung lượng 27.706 B.
+  - Prompt log HW06 hiện có 3 lượt; #2 là "không rõ model" do lệnh bị ngắt.
+- Log HW05: 207 lượt trước và 207 lượt sau khi đổi hook.
+  - Bất thường: file HW05/appendix/A_prompt_log.md ở working tree đã bị hook ghi thêm lượt #208 (23:54 30/11, lệnh dọn sau nộp). Chưa commit; em chưa revert, đúng như lệnh.
+- Smoke test (header X-Student-Id: 23120255):
+  - GET /api/products trả 200, 5 sản phẩm.
+  - POST /api/login với test@eshop.com trả 200, role user.
+  - POST /api/login với admin@eshop.com / Admin123! trả 200, role admin.
+- Version: node v24.15.0, npm 11.12.1, newman 6.2.3, newman-reporter-htmlextra 1.23.1 (ghim chính xác). npm audit có báo lỗ hổng trong cây phụ thuộc, em chưa xử lý.
+- Excel: bản mới nhất là HW03/excel/23120255_HW03_Checklist.xlsx, gồm 3 sheet Test Cases / Checklist / Test Summary Report. HW04 và HW05 không có Excel. Chưa sửa.
+- Bất thường SUT: ../eshop-sut có frontend-mobile/App.js bị sửa, chưa commit, từ trước. Không ảnh hưởng backend.
+- Commit: c1ea116 HW06: khung bài, cập nhật harness, môi trường Newman. Không push.
+- Cần quyết định:
+  - HW05-LOG: lượt #208 ở working tree xử lý thế nào? (a) git checkout về HEAD, (b) để nguyên, không commit.
+```
+
+**Output:**
+````
+## Quyết định HW05-LOG: chọn (a), `git checkout` về HEAD
+HW05 đã nộp và có tag. Lượt #208 xảy ra sau khi nộp nên không thuộc HW05. Revert giữ thư mục HW05 đúng trạng thái đã nộp. Hook giờ đọc cấu hình HW06 (HW05 đã thành comment, `until` 23:38) nên sẽ không ghi vào HW05 nữa. Lượt #208 vẫn còn trong transcript, không mất dữ liệu.
+
+## Các điểm khác trong báo cáo
+- **Excel:** HW04 và HW05 không làm Excel, nên HW06 nối tiếp từ file của HW03. Giữ các dòng HW03, thêm TC với cột HW = HW06, dòng lịch sử ghi rõ HW04/HW05 không có Excel. Phần này làm ở bước Excel, chưa cần bây giờ.
+- **npm audit:** đây là devDependency của newman, chỉ chạy local và trong CI, không deploy đi đâu. Bỏ qua và ghi một dòng trong report là được.
+- **Node v24 trên máy** (harness ghi Node 22): không sao. Khi viết CI, ghim cùng version với máy để kết quả local và CI giống nhau.
+- **`App.js` mobile bị sửa:** không liên quan backend. CI sẽ checkout fork sạch.
+
+Lệnh cho Claude Code:
+
+```
+HW06 – dọn sau bước 0:
+1. git checkout -- HW05/appendix/A_prompt_log.md. Kiểm git status HW05/ sạch.
+2. report_plan.md: §7 thêm "D7 – HW05-LOG: revert lượt #208 (sau khi nộp) về HEAD, 03/12".
+   §9 "Khai cho Audit" thêm: AI cập nhật harness (CLAUDE.md, HARNESS_SETUP.md, hw.toml, settings.json) – c1ea116;
+   HW06/CLAUDE.md; phiên thảo luận tóm tắt slide (context/HW06_slide_notes.md), chuyển đề sang .md, lập report_plan.
+3. Commit: "HW06: ghi quyết định D7, khai Audit bước 0". Báo cáo ngắn.
+```
+
+## Bước tiếp theo: em phác thiết kế skill
+Phần này em tự quyết, anh chỉ đưa các ràng buộc lấy từ đề và slide:
+
+| # | Ràng buộc | Nguồn |
+|---|---|---|
+| R1 | Đầu vào: `api_specification.md` + `README.md` (FR, SEC) và tên 1 API | Đề §4, M1 |
+| R2 | Đầu ra ≥ 35 TC/API, phủ đủ 4 nhóm: miền / trạng thái / SEC / schema | Đề §6.1 |
+| R3 | Mỗi TC có Expected với **nguồn** (FR, SEC, mục spec) hoặc **mã giả định**. Spec im lặng thì không tự bịa | Slide Test Cases, skill môn |
+| R4 | Chạy theo **từng bước**, output trung gian được đóng băng để audit. Không sinh một lèo | Đề §2, §6.1 |
+| R5 | Đầu ra chạy được: Postman collection (có header `X-Student-Id`) và các dòng cho Excel | Đề §6.4, §14 |
+| R6 | Dùng lại được cho API khác của SUT. Video demo chạy trên 1 API | Đề §7 |
+| R7 | Các bước 🔒 của người (audit verdict, TC tự viết, bug) là **điểm dừng**, AI không điền thay | AI-01, bài học HW04 |
+| R8 | Có sơ đồ tự vẽ và pseudocode. Có thể dùng khung Prompt → Context → Harness → Loop | Đề §7, slide AI Methodologies |
+
+Câu hỏi em cần tự trả lời khi phác:
+1. Skill có mấy bước, mỗi bước sinh ra file gì?
+2. Người kiểm duyệt ở những điểm nào?
+3. Dữ liệu TC để ở dạng gì (một file JSON như HW02, hay cách khác)?
+4. Chỗ spec im lặng thì xử lý thế nào?
+5. Làm sao kiểm đủ 4 nhóm và ≥ 35 TC?
+6. Từ dữ liệu TC sinh ra collection Postman bằng cách nào?
+
+Em phác ra giấy hoặc draw.io, chụp hoặc gõ lại các bước rồi gửi anh. Anh sẽ chỉ góp ý chỗ chưa đáp ứng ràng buộc, không thiết kế thay em.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #4 | 17:37 03/12/2026 | Claude Opus 5.5 | §2 Môi trường và công cụ
 **Mục đích:** [...]
 
@@ -173,6 +791,57 @@ HW06 – dọn sau bước 0:
 - **Cần quyết định:** không có điểm nào chặn bước kế tiếp.
 - `HW06/appendix/A_prompt_log.md` có thay đổi do hook ghi thêm lượt mới. Em chưa commit file này vì lệnh chỉ nêu report_plan; sẽ gộp vào commit sau.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C11 | 17:37 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Hiện tại có thể làm thêm task gì tiếp nữa không. Có thể phác skill sau không
+```
+
+**Output:**
+````
+Được, có 2 việc làm được ngay vì không phụ thuộc vào thiết kế skill:
+
+1. **Khung Postman**: collection gốc với pre-request script gắn `X-Student-Id`, environment local/ci, các request đăng nhập user/admin để lấy token. Phần này API nào cũng dùng.
+2. **Khung CI**: GitHub Actions dựng SUT rồi chạy Newman. Đây là phần nhiều rủi ro nhất (môi trường Ubuntu, sqlite, khởi động backend), nên làm sớm để còn thời gian sửa.
+
+Phác skill để sau được, nhưng nó nằm trên đường găng: thứ Sáu phải có skill v1 để chạy Generate cho Login. Em nên phác **trong tối nay hoặc sáng mai**. Anh không sinh TC trước khi có skill, vì kế hoạch D6 dùng chính skill để chạy bước Generate.
+
+Lệnh cho Claude Code (gộp luôn lệnh dọn D7 ở trên nếu chưa chạy):
+
+```
+HW06 – khung Postman + CI (chưa có TC nghiệp vụ). Đọc HW06/CLAUDE.md.
+
+1. HW06/postman/:
+   - HW06_API.postman_collection.json (v2.1). Pre-request cấp collection: gắn header X-Student-Id: {{studentId}}
+     cho mọi request + console.log("X-Student-Id:", ...).
+     Folder "00-setup": login user, login admin (lưu token vào biến), GET /api/products.
+     Test chỉ kiểm status 200 + token tồn tại.
+   - env.local.json và env.ci.json: baseUrl http://localhost:3000, studentId 23120255, tài khoản theo CLAUDE.md §1.
+2. .github/workflows/hw06-newman.yml:
+   - Trigger: workflow_dispatch + push vào HW06/postman/**, HW06/package*.json, chính file workflow.
+   - Checkout repo + tkob-team/eshop-sut @ de0f48f. Node cùng major với máy (v24).
+   - npm ci backend → chạy server nền → chờ :3000 (curl lặp, timeout).
+   - cd HW06 && npm ci && newman run (reporter cli + htmlextra) → upload artifact report HTML.
+   - Không dùng secret: tài khoản seed là công khai.
+3. Chạy local bằng newman với env.local → lưu report vào HW06/newman/_trial/ (thư mục thử,
+   thêm vào .git/info/exclude). Kiểm output CLI có hostname localhost.
+4. Commit: "HW06: khung Postman (X-Student-Id, env, setup) + CI Newman". KHÔNG push.
+
+Báo cáo: số request/assertion pass, đường dẫn report thử, các bước SV cần làm để chạy CI lần đầu.
+```
+
+Trong lúc chờ, em làm phần thao tác tay (phần này AI không làm thay được):
+- Tạo workspace Postman, ví dụ "HW06 – 23120255". Import collection và env.local khi Claude Code xong.
+- Chạy folder `00-setup` trong Postman, mở **Console** và **tự chụp** dòng `X-Student-Id: 23120255`. Đây là bằng chứng chống gian lận, đặt vào `HW06/evidence/`.
+- Push sau khi Claude Code commit, kiểm tab **Actions** có chạy không.
+````
 
 **Xử lý:** [...]
 
@@ -237,6 +906,88 @@ Newman local pass. Không có parser YAML sẵn → bỏ kiểm cú pháp workfl
 
 ---
 
+## C12 | 17:40 03/12/2026 | Claude (không rõ model) | §8 CI/CD
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: dựng khung Postman (header X-Student-Id, 2 env, folder 00-setup) và CI Newman. Chưa có TC nghiệp vụ.
+- File đã tạo:
+  - HW06/postman/HW06_API.postman_collection.json (v2.1). Pre-request cấp collection dùng headers.upsert cho X-Student-Id và console.log. Folder 00-setup gồm 3 request; token lưu vào biến collection userToken / adminToken.
+  - HW06/postman/env.local.json, env.ci.json.
+  - .github/workflows/hw06-newman.yml.
+- Chạy thử local:
+  - 3/3 request pass, 5/5 assertion pass, 0 failed, exit code 0.
+  - CLI in đúng POST http://localhost:3000/api/login và GET http://localhost:3000/api/products, có dòng console 'X-Student-Id:', '23120255'.
+  - Report thử: HW06/newman/_trial/hw06-newman-trial.html (đã thêm vào .git/info/exclude, chưa xoá để SV xem).
+- Chưa kiểm: cú pháp YAML của workflow chưa kiểm ở máy, vì không có parser YAML (Python không có module yaml, node_modules không có js-yaml). Lần chạy CI đầu tiên sẽ là lần kiểm đầu tiên.
+- Ghi chú: Newman 6.2.3 trên Node 24 in cảnh báo DEP0176 fs.F_OK. Không ảnh hưởng kết quả.
+- Commit: 11de99a HW06: khung Postman (X-Student-Id, env, setup) + CI Newman. Không push. A_prompt_log.md do hook ghi vẫn chưa commit.
+- SV cần làm để chạy CI lần đầu:
+  a. git push (workflow chỉ nhận trigger khi file đã nằm trên GitHub).
+  b. Mở repo → Actions; nếu được hỏi thì bật Actions.
+  c. Vì push này có sửa HW06/postman/** và file workflow nên CI tự chạy. Nếu không chạy thì vào Actions → "HW06 Newman" → Run workflow.
+  d. Xem log: có dòng "Backend sẵn sàng", Newman 3/3 request. Tải artifact hw06-newman-report (report HTML + server.log).
+  e. Lấy ảnh và link lượt chạy cho ci/CI_CD_Report.md. Lượt "pass hết / 1 fail" theo D2 làm sau, khi đã có TC.
+- Cần quyết định: không có điểm nào chặn.
+```
+
+**Output:**
+```
+Khung Postman đã chạy được, đủ để em chụp ảnh console bằng chứng.
+
+Có 2 điểm cần lưu ý:
+- **YAML chưa được kiểm.** Sau khi em push, anh sẽ clone repo public về đây để kiểm cú pháp workflow và đọc lại các bước, nên em không phải đợi CI chạy xong mới biết lỗi cú pháp.
+- **`A_prompt_log.md` chưa commit** thì không sao, vì hook tạo lại file này sau mỗi lượt. Chỉ cần commit cùng các commit bước sau, hoặc commit riêng trước khi nộp.
+
+Việc của em bây giờ:
+1. `git push`, rồi mở tab Actions xem workflow "HW06 Newman" chạy thế nào.
+2. Mở report thử ở `HW06/newman/_trial/` xem trước giao diện htmlextra.
+3. Trong Postman: import collection và `env.local`, chạy `00-setup`, mở Console và **tự chụp** dòng `X-Student-Id: 23120255`, lưu vào `HW06/evidence/` (ví dụ `console_x_student_id.png`). Chụp xong xem lại ảnh có lộ email hay token không.
+4. Phác thiết kế skill theo ràng buộc R1–R8 trong tối nay hoặc sáng mai.
+
+Push xong em báo anh. Nếu CI fail, dán dòng lỗi trong log, anh sẽ xem cùng với lần kiểm YAML.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C13 | 17:41 03/12/2026 | Claude (không rõ model) | §8 CI/CD
+**Mục đích:** [...]
+
+**Prompt:**
+```
+push rồi, check giúp mình nhé
+```
+
+**Output:**
+````
+CI **đã fail** sau 42 giây. Anh đọc được trạng thái lượt chạy nhưng **không mở được log chi tiết**: trang run bị GitHub giới hạn lượt truy cập, và phiên này không được cấp quyền GitHub API cho repo của em. Vì vậy chưa xác định được bước nào fail.
+
+Những gì đã kiểm:
+- Cú pháp YAML hợp lệ (parse được, có 1 job `newman`).
+- Nội dung workflow đúng trình tự: checkout → Node → backend → chờ cổng → Newman → upload.
+
+**Nghi vấn lớn nhất (chưa xác nhận):** bước checkout SUT dùng `ref: de0f48f`, tức SHA rút gọn 7 ký tự. `actions/checkout` thường không fetch được SHA rút gọn, và lỗi kiểu này xảy ra ngay đầu job, khớp với thời gian chạy ngắn 42 giây.
+
+Em mở lượt chạy https://github.com/ThachHaoo/software-testing-2627/actions/runs/47088421955, bấm vào job `newman` và dán tên bước bị đỏ cùng khoảng 10 dòng lỗi cuối. Nếu đúng là lỗi checkout, lệnh sửa cho Claude Code:
+
+```
+HW06 – sửa CI: bước checkout SUT fail (dán lỗi vào đây).
+Lấy SHA đầy đủ: git -C ../eshop-sut rev-parse de0f48f → thay SUT_REF trong .github/workflows/hw06-newman.yml
+bằng SHA 40 ký tự (giữ comment de0f48f). Commit: "HW06: CI dùng SHA đầy đủ của SUT". Không push.
+```
+
+Nếu lỗi nằm ở bước khác (`npm ci` backend, chờ cổng, Newman), em cứ dán log, anh xem rồi viết lệnh sửa tương ứng.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #6 | 17:42 03/12/2026 | Claude Opus 5.5 | §8 CI/CD
 **Mục đích:** [...]
 
@@ -259,6 +1010,178 @@ bằng SHA 40 ký tự (giữ comment de0f48f). Commit: "HW06: CI dùng SHA đ�
 - **Commit:** `d3190b5` HW06: CI dùng SHA đầy đủ của SUT. Chưa push.
 - `A_prompt_log.md` do hook ghi vẫn chưa commit.
 - **Cần quyết định:** không có. Nếu sau khi push mà CI vẫn fail, SV dán log bước checkout để em xem nguyên nhân.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C14 | 17:43 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trong lúc chờ prompt chạy, thì trước đó bạn mình có lấy như này rồi, nhưng giờ mới nhắn:
+Ba API đề xuất
+Pool	API	Trọng tâm kiểm thử
+A	POST /api/login	Phân vùng email và password, schema token/user, khóa tài khoản từ lần sai liên tiếp thứ ba và mở khóa sau 30 giây.
+B	POST /api/checkout	Xác thực, giỏ hàng, địa chỉ giao hàng, tổng tiền do backend tính, đơn mới ở trạng thái pending và giỏ được xóa sau checkout.
+C	PUT /api/admin/orders/:id/status
+===
+Bạn xem có trùng không nhé. Trùng thì giúp tôi chọn lại feature khác nhé
+```
+
+**Output:**
+```
+**Không trùng theo luật của đề.** Đề chỉ cấm hai người có **cùng cả bộ 3 API**:
+
+| Pool | Bạn em | Em |
+|---|
+```
+
+**Xử lý:** [...]
+
+---
+
+## C15 | 17:43 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trong lúc chờ prompt chạy, thì trước đó bạn mình có lấy như này rồi, nhưng giờ mới nhắn:
+Ba API đề xuất
+Pool	API	Trọng tâm kiểm thử
+A	POST /api/login	Phân vùng email và password, schema token/user, khóa tài khoản từ lần sai liên tiếp thứ ba và mở khóa sau 30 giây.
+B	POST /api/checkout	Xác thực, giỏ hàng, địa chỉ giao hàng, tổng tiền do backend tính, đơn mới ở trạng thái pending và giỏ được xóa sau checkout.
+C	PUT /api/admin/orders/:id/status
+===
+Bạn xem có trùng không nhé. Trùng thì giúp tôi chọn lại feature khác nhé
+===
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: sửa bước checkout SUT đang fail trong CI. SUT_REF giờ dùng SHA đầy đủ 40 ký tự.
+- File đã sửa: .github/workflows/hw06-newman.yml
+  - SUT_REF: de0f48f5b40939692e7029943295d44788f617ea.
+  - Vẫn giữ comment de0f48f bên cạnh.
+- Lỗi CI: tin nhắn chưa có lỗi được dán. Em sửa theo phỏng đoán trong lệnh là checkout không nhận SHA rút gọn, chưa đối chiếu với log thật.
+- Kiểm tra: chưa chạy CI, cần SV push.
+- Commit: d3190b5 HW06: CI dùng SHA đầy đủ của SUT. Chưa push.
+- A_prompt_log.md do hook ghi vẫn chưa commit.
+- Cần quyết định: không có. Nếu sau khi push mà CI vẫn fail, SV dán log bước checkout để em xem nguyên nhân.
+```
+
+**Output:**
+```
+## Bộ API của bạn em có trùng không
+**Không trùng theo luật của đề.** Đề chỉ cấm hai người chọn **giống nhau cả bộ 3 API**:
+
+| Pool | Bạn em | Em |
+|---|---|---|
+| A | `POST /api/login` | `POST /api/login` |
+| B | `POST /api/checkout` | `POST /api/apply-coupon` |
+| C | `PUT /api/admin/orders/:id/status` | `PUT /api/admin/orders/:id/status` |
+
+Hai bộ khác nhau ở Pool B, nên hợp lệ.
+
+Tuy vậy hai bộ trùng 2/3. Bộ của bạn em cũng giống hệt bộ anh đề xuất cho em lúc đầu, nhiều khả năng bạn ấy cũng hỏi AI. Có 2 hướng:
+- **Giữ nguyên (anh khuyên).** Luật đã thoả. Chỉ cần làm hoàn toàn độc lập: không trao đổi prompt, skill, collection hay TC với bạn ấy. Quy định chép prompt giữa sinh viên bị 0 điểm cả hai, nên chỗ này phải tuyệt đối tránh.
+- **Muốn giảm trùng xuống 1/3:** đổi Pool A sang `PUT /api/users/me` (FR-04). Luật cũng rõ: số điện thoại bắt đầu bằng 0, dài 10–11 chữ số; có SEC-06 cấm đổi `role`; không phải chờ 30 giây như Login. Độ dễ tương đương Login, nhưng phần chuyển trạng thái mỏng hơn.
+
+Em chọn hướng nào? Nếu đổi thì em báo lại nhóm, và anh cập nhật D1.
+
+## CI
+Commit `d3190b5` sửa theo phỏng đoán, chưa đối chiếu log thật. Em push rồi xem tab Actions:
+- **Xanh:** phỏng đoán đúng. Chụp ảnh lượt chạy này, sau này dùng cho CI/CD report.
+- **Vẫn đỏ:** dán tên bước đỏ và vài dòng lỗi cuối.
+
+Nhớ commit luôn `A_prompt_log.md` để log không bị tồn quá nhiều lượt chưa commit.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C16 | 17:45 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Giả sử đổi cả 2 bộ còn lại. Theo bạn có tốt không?
+```
+
+**Output:**
+```
+Không nên. Đổi cả A và C để không trùng API nào thì em mất nhiều hơn được:
+
+**Lợi:** không trùng API nào với bạn. Về luật thì không thêm gì, vì bộ hiện tại đã hợp lệ.
+
+**Hại:**
+- **C là chỗ duy nhất có trọn state machine FR-10.** Đề §6.1 nêu đích danh FR-10 (pending → confirmed → shipping → delivered, cộng luật huỷ) trong yêu cầu phủ chuyển trạng thái. Các API Pool C còn lại đều mỏng ở phần này:
+
+| Thay C bằng | Phân hoạch miền | Chuyển trạng thái | Ghi chú |
+|---|---|---|---|
+| `POST /api/admin/coupons` (FR-17) | Tốt (6 trường có ràng buộc rõ) | Gần như không có | Dễ nhưng trượt tiêu chí trạng thái |
+| `POST /api/admin/import-products` (FR-16) | Tốt | Yếu (chỉ có rollback all-or-nothing) | Body là mảng nên dựng dữ liệu tốn công |
+| `DELETE /api/admin/users/:id` (FR-19) | Ít | Không | Khó đạt 35 TC |
+| Product CRUD (FR-15) | Tốt | Không | Trùng phạm vi HW02 của em |
+
+- Phần chuyển trạng thái của cả bài sẽ chỉ còn dựa vào bộ đếm khoá của Login (mà A cũng bị đổi) và lượt dùng coupon. Rủi ro mất điểm ở tiêu chí này cao.
+- Không còn luồng nối Login → Coupon → Admin status để dùng chung token và dữ liệu trong Postman.
+
+**Anh khuyên:** giữ C. Nếu muốn giảm trùng thì chỉ đổi A sang `PUT /api/users/me`, còn trùng 1/3. Hoặc giữ nguyên cả bộ và làm độc lập. Cả hai cách đều ổn, em chọn một để anh chốt D1.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C17 | 17:46 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Vậy giúp tôi giữ C, đổi A là được. Xong giúp tôi viết lại tin nhắn để tôi báo bạn còn lại nhé
+```
+
+**Output:**
+````
+Tin nhắn báo nhóm đã soạn ở trên. Khi Claude Code chạy xong lệnh sửa CI và em đã push, dán thêm lệnh sau để cập nhật D1:
+
+```
+HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06).
+1. git mv HW06/api1-login HW06/api1-profile.
+2. Sửa report_plan.md: §2 rubric dòng 1, §4/§5 nếu có nhắc login, §7 D1 (ghi "đổi A từ login sang users/me ngày 03/12
+   để giảm trùng với bạn cùng nhóm – trùng 1/3, hợp lệ"), §11 cây thư mục.
+   Sửa HW06/CLAUDE.md tương ứng.
+3. Giữ folder 00-setup (login vẫn cần để lấy token), không đổi collection.
+4. Commit: "HW06: đổi API A sang PUT /api/users/me (D1)". Không push.
+```
+
+Phần chuyển trạng thái của API A giờ mỏng hơn Login, vì không còn bộ đếm khoá tài khoản. Bù lại, bảo mật dày hơn với SEC-06 và việc chỉ được sửa hồ sơ của chính mình (FR-04). Pool C vẫn gánh phần state machine chính của bài. Khi em phác skill, cần tính tới việc mỗi API có độ đậm của 4 nhóm khác nhau.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C18 | 17:46 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+em rồi, check thử nha. Rồi tui sẽ dùng prompt
+```
+
+**Output:**
+```
+Commit `d3190b5` đã có trên GitHub, `SUT_REF` giờ là SHA đầy đủ 40 ký tự. Nhưng anh **chưa xác nhận được kết quả CI**. Trang Actions anh đọc được vẫn chỉ hiện 1 lượt chạy là "HW06 Newman" #1, từ commit 11de99a, trạng thái Failed sau 42 giây. Lượt mới cho `d3190b5` có thể chưa hiện vì trang anh đọc qua bộ nhớ đệm (cache) tới 15 phút, hoặc GitHub chưa xếp lượt chạy.
+
+Em mở tab Actions trên trình duyệt (dữ liệu trực tiếp):
+- **Có lượt #2 màu xanh:** CI ổn. Em chạy tiếp lệnh đổi API A.
+- **Lượt #2 đỏ:** bấm vào job `newman`, dán tên bước đỏ và vài dòng lỗi cuối.
+- **Không có lượt #2:** vào "HW06 Newman" → **Run workflow** để chạy tay.
+
+Lệnh đổi API A không phụ thuộc vào kết quả CI, nên em dán cho Claude Code ngay bây giờ cũng được.
 ```
 
 **Xử lý:** [...]
@@ -306,6 +1229,83 @@ HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06
 
 ---
 
+## C19 | 17:47 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+**Mục đích:** [...]
+
+**Prompt:**
+```
+này hả
+```
+*Đính kèm:* `1796294875588_image.png`
+
+**Output:**
+```
+Đúng rồi, CI đã xanh: "HW06 Newman / newman (push)" thành công trong 30 giây ở commit `d3190b5`. Lỗi lượt #1 vì vậy gần như chắc chắn là do SHA rút gọn, vì commit sửa chỉ đổi đúng chỗ đó.
+
+Nếu muốn có bằng chứng, em bấm **Details**, mở bước "Chạy Newman" xem có 3 request pass và URL `localhost:3000`, rồi tải artifact `hw06-newman-report`. Ảnh chụp lúc này chưa phải 2 lượt mẫu của đề (pass hết / 1 fail), vì 2 lượt đó làm sau khi có TC. Lượt #1 fail do cấu hình pipeline có thể ghi một dòng trong CI/CD report làm ví dụ "lỗi hạ tầng, không phải lỗi test".
+
+Giờ em dán lệnh đổi API A cho Claude Code. Sau đó việc chính còn lại của tối nay là phác thiết kế skill.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C20 | 17:50 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: đổi API A từ POST /api/login sang PUT /api/users/me (FR-04, SEC-06), theo D1.
+- Kiểm căn cứ: FR-04 có ở README:62, SEC-06 có ở README:283. PUT /api/users/me có ở api_specification.md:65.
+- File đã tạo/sửa:
+  - Đổi tên thư mục HW06/api1-login thành HW06/api1-profile.
+  - HW06/report_plan.md: §2 rubric dòng 1; §7 D1, có ghi lý do đổi; §11 cây thư mục.
+    - Sửa thêm ngoài lệnh cho nhất quán: §7 D6 và §8 lịch đổi "Login" thành "Profile".
+    - §4/§5: không có chỗ nào nhắc login nên không sửa.
+  - HW06/CLAUDE.md: bảng §2, D1, D6, ví dụ mẫu commit.
+    - Giữ dòng về lockout ở §5, vì folder 00-setup vẫn đăng nhập để lấy token.
+  - Collection không đổi.
+- Commit: 2 commit, không push:
+  - 09a8a96 HW06: đổi API A sang PUT /api/users/me (D1): chỉ có lệnh đổi tên thư mục.
+  - 66e612c HW06: đổi API A sang PUT /api/users/me (D1) – report_plan, CLAUDE.md.
+  - Thành 2 commit là lỗi của em: lệnh git add có đường dẫn cũ api1-login đã không còn, nên báo pathspec lỗi và không stage 2 file .md. Em không amend mà tạo commit thứ hai.
+- A_prompt_log.md (do hook ghi) vẫn chưa commit.
+- Cần quyết định: không có.
+```
+
+**Output:**
+````
+Báo cáo ổn, không có gì cần sửa:
+- Hai commit cho một bước vẫn đúng quy định "không amend". Claude Code đã tự ghi lý do, đủ minh bạch.
+- Phần sửa thêm ngoài lệnh (D6, §8) là sửa cho nhất quán và đúng. Theo quy tắc khai báo, đây là "việc AI làm ngoài lệnh", nên ghi một dòng vào §9 "Khai cho Audit" ở lệnh sau.
+- `A_prompt_log.md` đã tồn nhiều lượt chưa commit. Lệnh sau nên commit kèm.
+
+Phần chuẩn bị đã xong:
+- harness đã cập nhật;
+- khung HW06;
+- Postman có `X-Student-Id`;
+- CI xanh;
+- bộ 3 API đã chốt: Profile / Coupon / Admin status.
+
+Còn 2 việc của em tối nay:
+1. **Chụp ảnh console** `X-Student-Id: 23120255` trong Postman, lưu vào `HW06/evidence/`.
+2. **Phác thiết kế skill** theo R1–R8. Gửi anh danh sách các bước (mỗi bước: đầu vào, đầu ra, ai làm) và chỗ người duyệt. Ảnh phác tay cũng được. Bản sơ đồ đẹp vẽ sau, khi skill đã chạy ổn.
+
+Lệnh ngắn em dán cho Claude Code khi tiện:
+
+```
+HW06: report_plan §9 thêm "AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – 66e612c".
+on_stop.py --manual, commit kèm A_prompt_log.md: "HW06: khai Audit, cập nhật prompt log". Không push.
+```
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #8 | 17:50 03/12/2026 | Claude Opus 5.5 | §1 Tổng quan và phạm vi
 **Mục đích:** [...]
 
@@ -329,6 +1329,304 @@ on_stop.py --manual, commit kèm A_prompt_log.md: "HW06: khai Audit, cập nhậ
 - **Cần quyết định:** không có.
 
 No response requested.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C21 | 17:51 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: ghi thêm một dòng khai Audit vào report_plan §9 và cập nhật prompt log HW06.
+- File đã sửa:
+  - HW06/report_plan.md: §9 thêm dòng "AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profile) – 66e612c".
+  - HW06/appendix/A_prompt_log.md: hook trích lại, hiện có 8 lượt.
+- Kết quả:
+  - on_stop.py --manual chạy xong, working tree sạch.
+  - Log chưa có lượt đang chạy này. Hook sẽ ghi nó khi lượt kết thúc, nên file log sẽ lại báo thay đổi chưa commit.
+- Commit: ec5d86b HW06: khai Audit, cập nhật prompt log. Không push.
+- Cần quyết định: không có.
+```
+
+**Output:**
+```
+Log luôn trễ một lượt là bình thường: hook ghi lượt hiện tại khi lượt đó kết thúc, nên file log luôn hiện thay đổi chưa commit. Cứ commit kèm theo commit của bước kế tiếp là được.
+
+Anh đã ghi `claude/HW06_handoff.md` vào Project, gồm các quyết định D1–D7, việc đã xong, việc tiếp theo và các mâu thuẫn M1–M6. Nếu phiên này bị nén ngữ cảnh hoặc em mở phiên mới thì vẫn đọc lại được.
+
+Còn 2 việc của em:
+- Chụp ảnh console Postman có dòng `X-Student-Id`.
+- Phác các bước của skill. Xong thì gửi anh.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C22 | 17:53 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Bạn có thể gợi ý mình để thiết kế skill không
+```
+
+**Output:**
+```
+Được, nhưng anh sẽ gợi ý theo kiểu **đưa các điểm cần quyết định kèm vài phương án và ưu nhược điểm**, không đưa sẵn một thiết kế hoàn chỉnh. Đề định nghĩa "self-drawn" là em ra quyết định thiết kế. Em chọn phương án và tự nêu lý do, phần lý do đó dùng luôn cho mục thiết kế trong report và khi vấn đáp. Việc anh đưa các phương án này sẽ được khai trong Audit.
+
+## 10 điểm cần quyết định
+
+| # | Câu hỏi | Phương án | Ưu / nhược |
+|---|---|---|---|
+| Q1 | Skill chia như thế nào? | (a) Một skill, gọi theo bước, giống `domain-bva-testing` của em ở HW02 · (b) Nhiều skill nhỏ, mỗi nhóm phủ một skill · (c) Chạy một lần có điểm dừng bên trong | (a) em đã quen, prompt log tách bạch từng bước · (b) linh hoạt nhưng khó điều phối · (c) gọn nhưng dễ bị coi là "một prompt chung chung" |
+| Q2 | Tách bước theo tiêu chí gì? | (a) Theo kỹ thuật: miền → trạng thái → bảo mật → schema · (b) Theo artifact: phân tích → thiết kế → dữ liệu → script · (c) Kết hợp | (a) khớp 4 nhóm phủ của đề · (b) khớp vòng đời kiểm thử · (c) đầy đủ nhưng nhiều bước |
+| Q3 | Dữ liệu TC ở trung gian để dạng gì? | (a) Một file JSON mỗi API, có schema kiểm · (b) Bảng Markdown · (c) Sinh thẳng collection Postman | (a) kiểm bằng script được, từ đó render ra mọi thứ khác · (b) dễ đọc nhưng khó kiểm tự động · (c) nhanh nhưng audit khó và khó sinh Excel |
+| Q4 | Spec im lặng thì sao? | (a) Có file giả định `A-xx`, SV duyệt từng giả định · (b) Đánh dấu TC "chưa có oracle" · (c) Bỏ TC đó | (a) minh bạch, giải quyết luôn M2 (schema) · (b) giữ được TC nhưng không chạy được · (c) mất độ phủ |
+| Q5 | Người duyệt ở đâu? | Sau bước phân tích (danh sách tham số, trạng thái, giả định)? Sau khi sinh TC (audit)? Cả hai? | Duyệt sớm thì sửa rẻ hơn. Bước 🔒 (TC tự viết, bug) bắt buộc là điểm dừng (R7) |
+| Q6 | Kiểm output bằng gì? | (a) Script: đếm TC theo nhóm, mỗi TC có nguồn, field có trong spec · (b) Cho AI tự review · (c) Cả hai | (a) không phụ thuộc AI, đúng tinh thần "harness" của slide · (b) bắt được lỗi ngữ nghĩa nhưng có thể tự tin mà sai |
+| Q7 | Collection Postman sinh thế nào? | (a) Script đọc JSON → collection, chạy lại cho cùng kết quả · (b) AI viết collection trực tiếp | (a) tái lập được, chỉ cần audit dữ liệu · (b) dễ sinh lỗi kiểu HW04 (assert lỏng, nuốt lỗi) |
+| Q8 | Có dùng data-driven không? | (a) Mỗi API một CSV, chạy bằng Collection Runner · (b) Mỗi TC một request riêng · (c) Kết hợp | (a) đạt tính năng data-driven mà đề nêu · (b) report Newman dễ đọc từng TC |
+| Q9 | Có vòng lặp chạy → sửa không? | (a) Không, skill chỉ sinh test · (b) Có: chạy Newman, AI chỉ sửa **lỗi script**, không đụng Expected | (b) đúng khung "Loop" của slide nhưng phải chặn việc sửa Expected sau khi có Actual |
+| Q10 | Dùng lại cho API khác bằng cách nào? | Tham số đầu vào: tên endpoint + mục FR/SEC liên quan? Hay một file cấu hình cho mỗi API? | Ảnh hưởng tới phần demo video (R6) |
+
+## Bài học cũ cần đưa vào thiết kế
+- **HW04:** skill chạy được khi người dặn từng lệnh, nhưng chạy độc lập thì lộ lỗi. Thiết kế cần có bước tự kiểm và phải chạy E2E trong session mới trước khi quay video.
+- **HW04:** bản đóng băng không được nằm ở chỗ công cụ tự nạp (Newman, Playwright).
+- **HW05:** script sinh bảng hoặc form không được ghi đè ô của SV.
+
+## Cách trả lời
+Em chỉ cần gõ dạng `Q1: a – vì …`, mỗi câu một dòng, lý do ngắn. Từ đó em tự xếp thành danh sách bước (bước, đầu vào, đầu ra, ai làm). Anh chỉ kiểm đối chiếu R1–R8 và chỉ ra chỗ hở.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C23 | 17:55 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+à không, ý mình là khi thiết kế skill. Họ thường bắt đầu như thế nào. Làm những gì, cần có gì,...
+```
+
+**Output:**
+````
+Hiểu rồi. Đây là quy trình chung để thiết kế một Agent Skill, không gắn với thiết kế cụ thể nào.
+
+## 1. Bắt đầu từ việc thật, không bắt đầu từ file
+- **Làm tay một lần trước** (hoặc nhớ lại lần đã làm): ghi ra mình đã làm những bước nào, bước nào lặp lại, bước nào hay sai. Skill tốt thường là "đóng gói lại quy trình đã chạy được", ít khi được nghĩ ra từ đầu.
+- Viết **2–3 tình huống dùng cụ thể**, ví dụ "Cho spec + README, sinh bộ TC cho `PUT /api/users/me`". Các tình huống này về sau dùng làm bài kiểm tra cho skill.
+- Xác định rõ **đầu vào, đầu ra, tiêu chí "xong"**. Với HW06 thì R1–R8 chính là phần này.
+
+## 2. Cấu trúc một skill
+```
+<ten-skill>/
+├── SKILL.md        # bắt buộc: frontmatter (name, description) + hướng dẫn
+├── references/     # tài liệu chỉ đọc khi cần (schema, checklist, mẫu)
+├── scripts/        # việc tất định: kiểm, đếm, render, chuyển đổi
+└── assets/         # template đầu ra (vd khung collection)
+```
+- **`description` quan trọng nhất**: agent dựa vào nó để quyết định có nạp skill hay không. Phải nói rõ *khi nào dùng* và *từ khoá kích hoạt*.
+- **SKILL.md ngắn gọn** (vài trăm dòng): chỉ ghi quy trình và quy tắc. Chi tiết dài để vào `references/`, agent đọc khi tới bước cần. Cách này gọi là progressive disclosure, giúp tiết kiệm context.
+- **Việc nào tất định thì viết script**, không để AI làm bằng lời: đếm TC, kiểm trường bắt buộc, render JSON ra collection/Excel. AI dành cho việc cần suy luận: phân tích spec, chọn partition, viết Expected.
+
+## 3. Viết hướng dẫn trong SKILL.md
+- Viết theo **từng bước đánh số**, mỗi bước ghi: đọc gì, làm gì, ghi ra file nào, kiểm bằng gì.
+- Nêu **điều cấm và điểm dừng** rõ ràng (ví dụ: tới bước của người thì dừng, không tự điền).
+- Đưa **một ví dụ nhỏ** về đầu ra đúng mẫu, vì AI bắt chước ví dụ tốt hơn mô tả.
+- Giải thích **lý do** của quy tắc quan trọng. AI tuân thủ tốt hơn khi hiểu vì sao.
+
+## 4. Kiểm và lặp
+- Chạy skill trên các tình huống ở bước 1, **trong session mới, không dặn thêm** (bài học HW04).
+- Ghi lại lỗi, sửa SKILL.md hoặc script, chạy lại. Thường mất 2–3 vòng.
+- Mỗi lần review phát hiện lỗi ở đầu ra thì **đưa bài học vào skill ngay**.
+
+## 5. Thứ tự làm thực tế cho em
+1. Mở lại skill `domain-bva-testing` (HW02) của em để xem lại cách em đã chia bước, dùng JSON và script kiểm. Đó là thiết kế của chính em, dùng lại được.
+2. Viết tình huống dùng + đầu vào/đầu ra (vài dòng).
+3. Phác các bước (danh sách hoặc sơ đồ tay). Lúc này mới dùng tới 10 câu hỏi Q1–Q10 ở tin trước để chốt từng lựa chọn.
+4. Gửi anh bản phác. Sau đó Claude Code viết SKILL.md + script, rồi chạy thử trên Profile.
+
+Nếu muốn đọc thêm, Claude Code có sẵn skill `skill-creator` hướng dẫn viết và đánh giá skill. Em có thể bảo Claude Code dùng nó ở bước viết SKILL.md, sau khi em đã có bản thiết kế.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C24 | 17:56 03/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+oke cảm ơn nhé. Đề mình thử, viết xong có gì review giúp mình nhé
+```
+
+**Output:**
+```
+Ok, em viết xong gửi anh. Anh sẽ review theo 3 tiêu chí:
+- đối chiếu từng ràng buộc R1–R8;
+- chỉ ra chỗ hở (thiếu điểm dừng, thiếu bước kiểm, chỗ AI có thể tự bịa Expected);
+- nhắc các bài học HW04/HW05 nếu thiết kế dễ gặp lại lỗi cũ.
+
+Anh sẽ không viết lại thiết kế thay em.
+
+Nhớ chụp ảnh console `X-Student-Id` trước khi quên.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C25 | 14:40 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Hmm, tôi thiết kế như này. Bạn xem review giúp tôi nhé.
+```
+*Đính kèm:* `1796629202181_image.png`, `1796629227548_image.png`
+
+**Output:**
+````
+Thiết kế tốt, có thể dùng làm khung. Nhưng trước khi review, có một việc gấp hơn.
+
+## ⚠️ Thời gian
+Bây giờ là **14:40 thứ Hai 07/12**, hạn nộp **09:00 thứ Tư**, tức còn khoảng **42 giờ**. Theo lịch trong report_plan, đến hôm nay lẽ ra đã xong Generate, Audit, Extend và chạy Newman cho cả 3 API. Hiện ta mới có khung bài. Từ giờ phải làm dồn và cắt bớt phần tuỳ chọn (lịch ở cuối).
+
+## Review thiết kế
+
+**Đạt:**
+- Bước 0 có ghi giả định A-xx (đúng R3). Bước 1 có người duyệt trước khi sinh TC, sửa sớm nên rẻ.
+- Tách bước sinh TC theo kỹ thuật, có script kiểm và đóng băng output (R4).
+- Bước 4 là điểm dừng 🔒 (R7). Bước 5 render bằng script nên tái lập được.
+- Vòng lặp sửa lỗi "chỉ sửa script, không sửa Expected" đúng nguyên tắc oracle.
+- Bước 7 có quy tắc không ghi đè ô SV (bài học HW05). Bug do SV viết.
+
+**Chỗ hở (theo mức quan trọng):**
+
+1. **Thiếu bước "vì sao AI bỏ sót".** Đề §6.3 bắt buộc giải thích phần này. Nên chèn sau Bước 4: SV đưa danh sách TC tự viết cho AI → AI trả lời trung thực "đã nghĩ tới / không nghĩ tới" → SV viết gap analysis 🔒.
+2. **Bước 4 chưa có đường quay lại để kiểm.** SV sửa TC và thêm TC mới vào JSON, nhưng sau đó không có bước nào chạy lại `check_api_tc.py` trước khi render. Cần thêm "check lại" ở đầu Bước 5, kiểm cả ID và nguồn của TC do SV thêm.
+3. **Bước 6 chưa định nghĩa thế nào là "lỗi script".** Không có ranh giới rõ thì AI có thể coi một assertion fail thật là lỗi script và "sửa" mất bug. Đề xuất tiêu chí:
+   - lỗi script = request chuẩn bị (setup) trả về không phải 2xx, lỗi JavaScript, hoặc TC chạy 0 assertion;
+   - assertion so với Expected mà fail = kết quả thật, không được đụng.
+   
+   Ngoài ra nên giới hạn số vòng sửa (ví dụ 2), và mỗi lần sửa là một commit để audit được.
+4. **Bước 5 thiếu 2 thứ phục vụ CI và report:**
+   - tên request phải chứa mã TC để report Newman truy vết được;
+   - cờ `known_bug` để CI chạy được 2 lượt mẫu theo D2.
+   
+   Setup fail thì TC phải là **Blocked**, không tính là Fail.
+5. **Bước 0 cần ghi rõ 2 điều:**
+   - giả định schema response (M2) cũng là A-xx, vì Bước 3 cần nó để viết TC schema;
+   - quy tắc hộp đen D5: không đọc logic trong `server.js`.
+6. **Vị trí bản đóng băng** không được nằm trong thư mục Newman hay Postman sẽ nạp (bài học HW04).
+
+**Về sơ đồ:** nên vẽ mũi tên vòng ở Bước 6 (sửa rồi chạy lại) và mũi tên từ Bước 4 về "check lại" để thể hiện các vòng lặp. Bản vẽ draw.io của em là đúng tinh thần "tự vẽ".
+
+## Lịch dồn (đề xuất)
+| Khi nào | Việc |
+|---|---|
+| Chiều nay | Skill v1 → Profile: Bước 0–3, SV làm Bước 1 nhanh |
+| Tối nay | Coupon + Admin status: Bước 0–3; SV audit + extend cả 3 API (🔒, phần nặng nhất) |
+| Sáng T3 | Render, chạy Newman, SV viết bug + tạo issue, 2 commit CI |
+| Chiều T3 | Excel, danh sách Postman features, report, Critique, forms |
+| Tối T3 | **Nộp bản an toàn**. Còn giờ thì quay video skill |
+
+Cắt: Schemathesis, OpenAPI (tuỳ chọn). Monitor và mock server chỉ làm minh hoạ hoặc ghi giới hạn.
+
+## Lệnh cho Claude Code: viết skill v1
+Tên skill anh đặt tạm là `api-spec-testgen`, em đổi tuỳ ý. Mục "SỬA" bên dưới là 6 chỗ hở ở trên. Chỗ nào em không đồng ý thì xoá trước khi dán.
+
+```
+HW06 – viết Agent Skill v1 "api-spec-testgen" theo thiết kế của SV (ảnh sơ đồ: HW06/skill/design_draft.png – SV đặt vào).
+Dùng skill skill-creator làm hướng dẫn cấu trúc. CHƯA sinh TC cho API nào.
+
+Các bước (thiết kế SV): 0 AI khảo sát spec+README → biến/trạng thái/A-xx · 1 SV🔒 duyệt · 2 AI TC miền (EP/BVA) + state
+→ check + freeze · 3 AI TC SEC + schema (đủ ≥35, 4 nhóm) → check + freeze · 4 SV🔒 audit + ≥5 TC tự viết · 5 script render
+collection · 6 chạy Newman + AI sửa lỗi script (không sửa Expected) · 7 script Excel (không đè ô SV) + gom dữ kiện TC Fail → SV viết bug.
+
+SỬA (SV duyệt):
+ a) Thêm bước 4b: AI trả lời "đã nghĩ/không nghĩ tới" cho TC của SV → SV viết gap_analysis_sv.md 🔒.
+ b) Đầu bước 5 chạy lại check (kể cả TC SV thêm: id, nguồn/A-xx).
+ c) Bước 6: "lỗi script" = setup non-2xx / lỗi JS / 0 assertion; assertion so Expected fail = kết quả thật, không đụng.
+    Tối đa 2 vòng, mỗi vòng 1 commit. Setup fail → Blocked.
+ d) Render: tên request chứa mã TC; cờ known_bug → biến SKIP_KNOWN_BUGS (D2); pre-request X-Student-Id kế thừa collection.
+ e) Bước 0: giả định schema response là A-xx; hộp đen (D5).
+ f) Bản đóng băng ở HW06/appendix/ai-outputs/, ngoài thư mục Newman nạp.
+
+Cấu trúc: SKILL.md (≤300 dòng) · references/ (tc_schema.json, assumptions_template.md, checklist 7 thuộc tính từ
+context/HW06_slide_notes.md §4) · scripts/ check_api_tc.py, freeze.py, render_postman.py, export_excel.py.
+Gọi: /api-spec-testgen HW06/api1-profile <bước>; mỗi API có api.toml (method, endpoint, FR, SEC liên quan).
+Kiểm script bằng 1 fixture nhỏ tự tạo trong thư mục chưa track (.git/info/exclude), dọn xong mới commit.
+Commit: "HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết)". Không push. Báo cáo ngắn.
+```
+
+Trước khi dán, em đặt ảnh sơ đồ vào `HW06/skill/design_draft.png`. Skill viết xong, lệnh tiếp theo là chạy Bước 0 cho Profile. Em có chụp ảnh console `X-Student-Id` chưa?
+````
+
+**Xử lý:** [...]
+
+---
+
+## C26 | 14:41 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trước khi dùng lệnh. Mình có cần vẽ lại/cải thiện gì không?
+```
+
+**Output:**
+```
+Có, nhưng chỉ sửa nhanh khoảng 5–10 phút để bản phác khớp với những gì em đồng ý trong mục "SỬA". Claude Code viết skill theo ảnh này, nên ảnh và lệnh phải nói cùng một điều. Bản đẹp để nộp em vẽ lại vào thứ Ba, sau khi skill đã chạy ổn trên 3 API, vì kiểu gì cũng sẽ phát sinh chỉnh sửa.
+
+Sửa bây giờ (chỉ những điểm em chấp nhận):
+1. **Thêm ô Bước 4b (AI + SV🔒)** giữa Bước 4 và Bước 5: "AI trả lời đã nghĩ/không nghĩ tới → SV viết gap analysis".
+2. **Ở Bước 5, ghi thêm** "check lại (gồm TC SV thêm)" trước khi render. Nếu tiện, vẽ mũi tên quay lại Bước 4 khi check fail.
+3. **Bước 6: vẽ mũi tên vòng** về chính nó, ghi "lỗi script (setup non-2xx / lỗi JS / 0 assertion), tối đa 2 vòng". Thêm một nhánh ra "assertion fail → kết quả thật → Bước 7".
+4. **Bước 0:** thêm "giả định schema = A-xx" và "hộp đen: không đọc server.js".
+5. Sửa lỗi chính tả "tự viết tự viết thêm" ở Bước 4.
+
+Để thứ Ba mới làm:
+- Ghi đầu vào/đầu ra (tên file) cho từng ô.
+- Thêm chú thích màu hoặc ký hiệu: AI / SV🔒 / Script.
+- Vẽ CI (render → push → GitHub Actions) như một nhánh phụ, nếu em muốn sơ đồ thể hiện D2.
+- Pseudocode viết kèm sơ đồ.
+
+Xuất ảnh ra `HW06/skill/design_draft.png`, giữ file `.drawio` gốc cạnh đó để thứ Ba sửa tiếp. Xong là dán lệnh được.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C27 | 14:49 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Xem thử đã oke chưa trước khi tôi sử dụng prompt nhé
+```
+*Đính kèm:* `design_draft.drawio.png`
+
+**Output:**
+```
+Đã ổn để dùng làm đầu vào cho Claude Code. Còn 2 lỗi nhỏ, sửa trong 1 phút:
+
+1. **Bỏ chữ "Text"** thừa trên vòng lặp của Bước 6 (nhãn mặc định của draw.io chưa xoá).
+2. **Mũi tên "Nếu check fail" nên trỏ về Bước 4, không phải 4b.** TC sai hoặc thiếu nguồn được sửa ở Bước 4, nơi SV chỉnh JSON. Bước 4b chỉ là phần gap analysis.
+
+Mọi điểm đã chấp nhận ở mục "SỬA" đều có mặt trong sơ đồ: 4b, check lại trước khi render, vòng sửa có tiêu chí và giới hạn 2 vòng, nhánh "assertion fail là kết quả thật", A-xx schema và quy tắc hộp đen ở Bước 0.
+
+Sửa xong thì xuất lại ảnh vào `HW06/skill/design_draft.png` (giữ file `.drawio` gốc) rồi dán lệnh.
 ```
 
 **Xử lý:** [...]
@@ -430,6 +1728,148 @@ Shell lại nuốt `\\`. Ghi bản vá bằng Write để giữ nguyên ký tự
 
 ---
 
+## C28 | 14:52 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Bước chụp ảnh console X-Student-Id kia mình đã làm chưa nhỉ. Chưa thì hướng dẫn mình làm nhé
+```
+
+**Output:**
+```
+Anh không thấy em báo đã chụp. Nếu `HW06/evidence/` chưa có ảnh thì làm như sau:
+
+1. **Mở Postman** (bản desktop), vào workspace của em, hoặc tạo workspace "HW06 – 23120255".
+2. **Import:** nút **Import**, chọn 2 file:
+   - `HW06/postman/HW06_API.postman_collection.json`
+   - `HW06/postman/env.local.json`
+3. **Chọn environment:** góc trên bên phải, chọn `env.local` (thay cho "No environment").
+4. **Bật backend** nếu chưa chạy: `node server.js` trong `eshop-sut/backend`, cổng 3000.
+5. **Mở Console:** menu **View → Show Postman Console** (`Ctrl+Alt+C`), hoặc nút **Console** ở góc dưới bên trái.
+6. **Chạy request:** mở folder `00-setup`, bấm **Send** ở request login user (hoặc chạy cả folder bằng **Run folder**).
+7. **Trong Console:**
+   - thấy dòng log `X-Student-Id: 23120255`;
+   - bấm vào request trong Console để mở phần **Request Headers**, thấy header `X-Student-Id: 23120255` và URL `localhost:3000`.
+8. **Chụp màn hình** sao cho có cả dòng log, phần Request Headers và URL. Lưu thành `HW06/evidence/console_x_student_id.png`.
+9. **Xem lại ảnh trước khi commit:** nếu thấy token JWT đầy đủ hoặc mật khẩu thì che đi, vì repo đang public. Email tài khoản seed (`test@eshop.com`) là công khai nên không cần che.
+
+Ảnh này phải do em tự chụp; AI không được tạo thay vì đây là bằng chứng chống gian lận. Sau đó bảo Claude Code commit kèm lệnh skill: thêm một dòng `git add HW06/evidence/console_x_student_id.png` vào lệnh là được.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C29 | 14:53 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Tôi chưa tải Postman bản desktop. Hướng dẫn tôi tải nhé
+```
+
+**Output:**
+```
+Em dùng Windows, nên làm theo các bước sau:
+
+1. Vào **https://www.postman.com/downloads/**, bấm **Windows 64-bit** để tải file `Postman-win64-Setup.exe` (khoảng 150 MB).
+2. Chạy file vừa tải. Postman tự cài vào thư mục người dùng, không hỏi đường dẫn hay quyền admin, và tự mở sau khi cài xong.
+3. **Đăng nhập hoặc tạo tài khoản miễn phí.** Đăng nhập Google bằng email cá nhân hoặc email trường đều được. Nên đăng nhập vì phần Postman features (workspace, monitor, mock server) cần tài khoản.
+4. Tạo workspace: **Workspaces → Create Workspace**, đặt tên "HW06 – 23120255", chọn loại **Personal** hoặc **Internal**, không chọn **Public**.
+5. Làm tiếp từ bước 2 (Import) trong hướng dẫn chụp console ở tin trước.
+
+Lưu ý:
+- **Đừng dùng bản web** (postman.com trên trình duyệt). Bản web không gọi thẳng được `localhost:3000` nếu không cài thêm Desktop Agent, dùng bản desktop đỡ rắc rối hơn.
+- Nếu Windows SmartScreen chặn file cài, bấm **More info → Run anyway**. File phải tải từ trang chính thức postman.com.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C30 | 15:03 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+ảnh đạt chưa
+```
+*Đính kèm:* `1796630581291_image.png`
+
+**Output:**
+````
+Ảnh đạt, có đủ 3 thứ TA cần xác minh:
+- dòng log `"X-Student-Id:" "23120255"` từ pre-request script;
+- header `X-Student-Id: "23120255"` trong Request Headers;
+- `Host: localhost:3000`, request `POST /api/login` trả 200.
+
+Không lộ thông tin nhạy cảm: Request Body và Response Body đang thu gọn nên không thấy mật khẩu hay token JWT. `Postman-Token` chỉ là mã định danh request của Postman, không phải bí mật.
+
+Gợi ý thêm: nếu muốn bằng chứng có mốc giờ, tick **Show timestamps** ở góc dưới rồi chụp lại. Ảnh hiện tại đã có `Date: Mon, 07 Dec 2026 08:02:10 GMT` trong Response Headers nên không bắt buộc.
+
+Lưu ảnh thành `HW06/evidence/console_x_student_id.png`. Khi dán lệnh viết skill, thêm vào cuối lệnh:
+
+```
+Commit kèm: HW06/evidence/console_x_student_id.png và HW06/skill/design_draft.png (+ file .drawio).
+```
+````
+
+**Xử lý:** [...]
+
+---
+
+## C31 | 15:11 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: viết Agent Skill v1 api-spec-testgen theo sơ đồ của SV, kèm các sửa đổi a–f. Chưa sinh TC cho API nào.
+- File đã tạo:
+  - .claude/skills/api-spec-testgen/: SKILL.md (195 dòng), 3 file references, 4 script theo lệnh và _common.py (hàm dùng chung, thêm ngoài danh sách).
+  - api.toml cho 3 API, mã TC PRO / CPN / ORD. Bước 0 sẽ xếp SEC-01..07 vào trong hoặc ngoài phạm vi.
+  - Commit kèm HW06/skill/design_draft.png của SV.
+- Kiểm tra: chạy fixture 10 TC với mock server và Newman thật, đã dọn.
+  - Check chặn đúng khi: SV chưa duyệt, TC dẫn A-xx đã bỏ, TC SV lệch extend_sv.md, đổi Expected sau khi khoá, xoá TC AI.
+  - Triage tách đúng Passed, Failed, Blocked, ScriptError, Skipped. Không request nào thiếu X-Student-Id.
+  - Excel: 0 ô HW03 bị đổi, giữ ô SV đã sửa, chạy lại cùng lượt không đổi file.
+  - Chưa kiểm: chạy trên EShop thật, mở Excel xem công thức. Giới hạn 2 vòng sửa chỉ là quy tắc trong SKILL.md, script không chặn.
+- Điểm cần biết:
+  - Report Newman chỉ giữ request cuối của mỗi item. Vì vậy đọc lại và dọn dữ liệu là request riêng (tên có mã TC), setup vẫn ở pre-request như sơ đồ. Số request nhiều hơn số TC, nên report phải đếm theo mã TC.
+  - Excel nối dòng vào sheet Test Cases và Test Summary Report, thêm 5 cột cuối. Sheet Checklist chưa đụng.
+  - SV muốn đổi Expected sau khi khoá thì dùng freeze.py --step 5 --rebase "<lý do>", lý do được ghi vào INDEX.md.
+- Commit: a6ddd2c HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết). Không push.
+- Chưa commit, không do em tạo: .postman/, postman/ ở gốc repo và HW06/evidence/console_x_student_id.png.
+- Cần quyết định: không có điểm chặn. Bước kế: /api-spec-testgen HW06/api1-profile 0. Hạn nộp 09:00 09/12, đang chậm khoảng 3 ngày so với lịch §8.
+```
+
+**Output:**
+````
+Skill v1 đạt, và Claude Code đã tự chạy thử đầy đủ: script kiểm đã chặn đúng các trường hợp vi phạm, phân loại kết quả có tách riêng ScriptError, Excel không ghi đè ô SV. Có 3 điểm cần lưu ý:
+
+1. **`.postman/` và `postman/` ở gốc repo** gần như chắc chắn do Postman desktop tạo ra khi em liên kết workspace với thư mục repo. Không commit 2 thư mục này ở gốc (repo đang public, lại trùng tên với `HW06/postman/`). Cho Claude Code xem nội dung rồi thêm vào `.gitignore`. Không xoá, vì Postman có thể đang dùng chúng.
+2. **`freeze.py --rebase`** chỉ dùng ở Bước 4, khi em sửa Expected sai của AI **trước khi chạy test**. Sau khi đã có Actual thì không dùng, theo nguyên tắc oracle. Lý do ghi trong INDEX.md cũng là bằng chứng cho Audit.
+3. **Giới hạn 2 vòng sửa** hiện chỉ là quy tắc trong SKILL.md, script không chặn. Tạm chấp nhận vì không đủ thời gian. Khi viết Critique hoặc phần thiết kế, em có thể nêu đây là giới hạn của v1.
+
+Lệnh tiếp theo:
+
+```
+1. Xem nội dung .postman/ và postman/ ở gốc repo (chỉ liệt kê). Nếu là metadata của Postman desktop thì thêm 2 thư mục vào .gitignore,
+   không xoá. Commit HW06/evidence/console_x_student_id.png + .gitignore + prompt log:
+   "HW06: ảnh console X-Student-Id (SV chụp), bỏ qua thư mục Postman desktop".
+2. /api-spec-testgen HW06/api1-profile 0 → commit theo quy ước của skill.
+Báo cáo: đường dẫn file bước 0, số biến/trạng thái/A-xx, SEC nào trong/ngoài phạm vi (kèm lý do 1 dòng).
+```
+
+Khi có báo cáo, em mở file Bước 0 để làm **Bước 1 (🔒)**: duyệt phạm vi và từng giả định A-xx. Phần này em quyết. Anh chỉ góp ý nếu có A-xx nào trái với README hoặc spec, không chọn thay em.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #11 | 15:12 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
@@ -478,6 +1918,238 @@ Hai tài liệu không nêu mã lỗi HTTP nào, nên toàn bộ mã 4xx là gi�
 
 ---
 
+## C32 | 15:15 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: (1) bỏ qua thư mục Postman desktop, commit ảnh console; (2) /api-spec-testgen HW06/api1-profile 0.
+- Thư mục Postman: đúng là metadata của Postman desktop: .postman/resources.yaml (id workspace, đường dẫn collection) và postman/ (6 thư mục con rỗng, globals rỗng). Đã thêm /.postman/ và /postman/ vào .gitignore, không xoá; HW06/postman/ không bị chặn. Ảnh console đã xem trước khi commit, không có email hay token.
+- File bước 0: HW06/api1-profile/assumptions.md, HW06/api1-profile/api.toml. Bản đóng băng: HW06/appendix/ai-outputs/api1-profile_step0_20261207-151435_assumptions.md.
+- Số lượng: 8 biến, 4 trạng thái, 7 chuyển trạng thái (3 hợp lệ, 4 không), 26 A-xx (6 schema, 6 status, 10 miền, 2 trạng thái, 2 mâu thuẫn). FR-04 không có máy trạng thái nghiệp vụ nên dùng trạng thái phiên và dữ liệu hồ sơ.
+- SEC trong phạm vi:
+  - SEC-02: API cần token.
+  - SEC-05: name và shipping_address là chuỗi tự do ghi vào CSDL.
+  - SEC-06: nêu đích danh API cập nhật hồ sơ.
+- SEC ngoài phạm vi:
+  - SEC-01: không quan sát được cách lưu mật khẩu qua API này (việc không lộ mật khẩu kiểm theo A-04).
+  - SEC-03: không phải API Admin.
+  - SEC-04: yêu cầu về hiển thị trên UI.
+  - SEC-07: không xử lý OTP.
+- Kiểm tra: check stage 0 PASS (0 lỗi, 0 cảnh báo). Chưa gọi API, không đọc server.js.
+- Commit: ffadb99 (ảnh, .gitignore, prompt log) · 67ed8a3 HW06: Profile bước 0 – khảo sát đặc tả, biến/trạng thái/giả định. Không push.
+- Cần quyết định (bước 1 🔒, chặn bước 2): SV điền OK/BỎ cho 26 A-xx và dòng duyệt ở §7. Đặc tả không nêu mã lỗi HTTP nào, nên mọi mã 4xx là giả định. Các điểm ảnh hưởng nhiều Expected nhất:
+  - A-09 – dữ liệu sai: 400 và không trường nào được cập nhật?
+  - A-07/A-08 – thiếu token hoặc token sai: đều 401?
+  - A-18 – thiếu trường: giữ giá trị cũ + 200 / trả 400?
+  - A-16 – phone rỗng: không hợp lệ / coi là xoá số?
+  - A-11 – token của tài khoản đã xoá: 401 / 404?
+  - A-21 – body có role: nhận 200, 400 hoặc 403, miễn role không đổi?
+```
+
+**Output:**
+````
+Bước 1 là phần em tự quyết. Anh chỉ đưa căn cứ có sẵn và hệ quả của từng lựa chọn để em chốt nhanh, khoảng 15–20 phút cho 26 A-xx.
+
+## Căn cứ chung
+- README (FR-04, SEC-06) và api_spec **không nêu mã HTTP nào** cho lỗi. Mọi mã 4xx đều là giả định, Claude Code báo đúng.
+- Căn cứ gần nhất là **slide API Testing (bảng status code và mục Error Handling)**:
+  - 400: input sai hoặc không hợp lệ;
+  - 401: thiếu hoặc sai xác thực;
+  - 403: đã xác thực nhưng không có quyền;
+  - 404: không tồn tại.
+- Khi chọn mã theo slide, ghi căn cứ trong A-xx là "slide API Testing – bảng status code". Đây là cách dẫn nguồn an toàn hơn "các API thường làm vậy".
+
+## Hệ quả của từng điểm
+| A-xx | Ghi chú để em chốt |
+|---|---|
+| A-09 (dữ liệu sai → 400 + không trường nào đổi) | FR-04 có luật số điện thoại (bắt đầu bằng 0, 10–11 chữ số). Vế "không trường nào đổi" kiểm được bằng cách gọi `GET /api/users/me` sau đó (side-effect, đúng slide). Nếu bỏ vế này thì sót được trường hợp ghi một phần |
+| A-07/A-08 (thiếu/sai token → 401) | Khớp bảng của slide. SEC-02 chỉ nói "phải yêu cầu JWT hợp lệ", không nêu mã |
+| A-18 (thiếu trường → giữ cũ / 400) | Spec im lặng hoàn toàn. Chọn "giữ cũ + 200" thì oracle = trường thiếu không đổi. Chọn "400" thì mọi request cập nhật một phần sẽ thành Fail. Lựa chọn này ảnh hưởng nhiều TC miền |
+| A-16 (phone rỗng) | FR-04 chỉ định nghĩa thế nào là số **hợp lệ**. Câu hỏi là chuỗi rỗng có tính là một giá trị phải hợp lệ hay không. Không có căn cứ ở cả hai phía, em chọn và ghi lý do |
+| A-11 (token của user đã xoá → 401/404) | 401 nghĩa là "danh tính không còn hợp lệ", 404 nghĩa là "tài nguyên không tồn tại". Bảng của slide cho phép hiểu theo cả hai |
+| A-21 (body có `role` → 200/400/403, miễn role không đổi) | SEC-06 và FR-04 chỉ yêu cầu **role không đổi**, không nêu mã. Oracle rộng (chấp nhận nhiều mã, chỉ kiểm role) bám sát đặc tả nhất. Chốt một mã cụ thể thì là thêm giả định riêng |
+
+## Hai điểm anh soát thêm từ báo cáo
+- **SEC-01 ngoài phạm vi** là hợp lý. Phần quan sát được qua API (response không trả mật khẩu) đã nằm ở A-04.
+- **"Trạng thái" của FR-04** là trạng thái phiên và dữ liệu hồ sơ, không phải máy trạng thái nghiệp vụ, nên phần chuyển trạng thái của API này mỏng như dự đoán. Báo cáo không cần cố thổi phồng. Em cứ ghi rõ trong report rằng phần state machine chính nằm ở Admin status.
+
+Điền OK/BỎ cho cả 26 dòng và dòng duyệt ở §7, sửa câu chữ A-xx nào em muốn, rồi commit. Lệnh cho Claude Code:
+
+```
+SV đã duyệt HW06/api1-profile/assumptions.md (bước 1). Commit "HW06: Profile bước 1 – SV duyệt giả định".
+Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: số TC theo nhóm, kết quả check.
+```
+
+Muốn tiết kiệm thời gian thì trong lúc Claude Code chạy Bước 2 của Profile, em mở một lượt khác chạy Bước 0 cho Coupon. Hai việc này không phụ thuộc nhau.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C33 | 15:16 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+ủa mà duyệt xong viết vào file nào và format như nào đây nhỉ
+```
+
+**Output:**
+```
+Em ghi thẳng vào file `HW06/api1-profile/assumptions.md`. Theo báo cáo của Claude Code, mỗi A-xx có một ô để em điền **OK / BỎ**, và cuối file có **§7 là dòng duyệt** của SV. Nhưng anh chưa thấy đúng định dạng file vì commit `67ed8a3` chưa được push.
+
+Có 2 cách:
+- **Nhanh nhất:** em `git push` rồi báo anh. Anh đọc file trên repo public và chỉ đúng từng ô cần điền.
+- Hoặc em dán vào đây một dòng A-xx (ví dụ A-09) và phần §7.
+
+Lưu ý: chỉ sửa đúng các ô dành cho SV. Không sửa các cột khác của Claude Code, vì `check_api_tc.py` có kiểm định dạng. Câu chữ của A-xx nào em muốn đổi thì cứ sửa, nhưng giữ nguyên mã A-xx.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C34 | 15:24 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Hiện tại có một số vì sao tôi muốn xoá ở chỗ Slide. Vì kiểu tôi muốn là theo knowledge, còn slide kiểu để tham khảo có knowledge ban đầu thôi. Xem vậy đã oke để dùng commit của bạn chưa
+
+# Khảo sát – Update profile (`PUT /api/users/me`)
+
+<!-- Script đọc các bảng theo mã ở cột đầu (V-, S-, T-, A-xx). Giữ nguyên số cột; dấu | trong ô viết \|.
+     Ô "<SV duyệt>" do SV điền ở bước 1; AI không điền. -->
+
+## 1. Nguồn đã đọc
+
+Chỉ đặc tả (hộp đen), không đọc mã route. `README` = `../eshop-sut/README.md`, `API` = `../eshop-sut/api_specification.md`.
+
+- `README:62-67` – FR-04 Quản lý hồ sơ cá nhân (căn cứ chính)
+- `README:276-284` – SEC-01..07
+- `README:30-35` – FR-01 (Họ Tên khi đăng ký; tạo tài khoản riêng cho TC)
+- `README:43` – FR-02 (header `Authorization: Bearer <token>`)
+- `README:226-227` – FR-19 (không lộ mật khẩu; admin xoá người dùng)
+- `API:57-74` – API-2 Người dùng: 2.1 `GET /api/users/me`, 2.2 `PUT /api/users/me`
+- `API:11-32`, `API:175-177` – API-1.1, API-1.2, API-6.1 (setup, đọc lại, dọn)
+
+Hai tài liệu **không nêu mã HTTP lỗi nào** và không mô tả response của `GET`/`PUT /api/users/me`. Vì vậy mọi mã 4xx và mọi schema bên dưới là giả định.
+Điều đã biết ngoài đặc tả: smoke test ngày 03/12 cho thấy `POST /api/login` trả `message`, `token`, `user` (có `user.role`); không có giả định nào dựa vào hành vi của `PUT /api/users/me`.
+
+## 2. Biến đầu vào
+
+| Mã | Biến | Vị trí | Ràng buộc đặc tả nêu | Trích từ |
+|---|---|---|---|---|
+| V-01 | `name` (Họ Tên) | body | "có thể cập nhật: Họ Tên"; độ dài, rỗng, kiểu: không nêu, xem A-12, A-13, A-19 | README:64; API:70 |
+| V-02 | `phone` (Số điện thoại) | body | "bắt đầu bằng số `0`, từ 10–11 chữ số"; rỗng, kiểu số: không nêu, xem A-14, A-15, A-16 | README:65; API:72 |
+| V-03 | `shipping_address` (Địa chỉ giao hàng mặc định) | body | "có thể cập nhật"; độ dài, rỗng, kiểu: không nêu, xem A-13, A-17, A-19 | README:64; API:71 |
+| V-04 | Token | header `Authorization` | "yêu cầu truyền Token ở Header: `Authorization: Bearer <token>`"; "JWT Token hợp lệ" | API:59; README:279 |
+| V-05 | `role` (trường cấm) | body | "không thể tự thay đổi thuộc tính `role`"; "không được cho phép thay đổi trường `role` từ client" | README:67; README:283 |
+| V-06 | `email` (trường không được sửa) | body | "Email không được phép thay đổi qua giao diện"; qua API: xem A-22 | README:66; API:66 |
+| V-07 | Trường định danh hoặc trường khác (`id`, `password`) | body | "chỉ có thể cập nhật hồ sơ của chính mình"; "Chỉ cho phép cập nhật thông tin cá nhân cơ bản" | README:67; API:66 |
+| V-08 | Cấu trúc body | body | "Body (JSON)"; thiếu trường, body rỗng, JSON hỏng: không nêu, xem A-10, A-18 | API:67-74 |
+
+API không có path param và query string.
+
+## 3. Trạng thái
+
+FR-04 không có máy trạng thái nghiệp vụ như FR-10. Trạng thái dưới đây là trạng thái **phiên** và **dữ liệu hồ sơ**, chỉ lấy những gì đặc tả có nhắc tới.
+
+| Mã | Trạng thái | Cách quan sát (API đọc lại) | Trích từ |
+|---|---|---|---|
+| S-01 | Chưa xác thực: không có token hợp lệ | `GET /api/users/me` bằng token của chủ tài khoản để xem dữ liệu có đổi không | README:279; API:59 |
+| S-02 | Đã đăng nhập, hồ sơ mới: vừa đăng ký, chưa đặt số điện thoại và địa chỉ | `GET /api/users/me` | README:32; README:64 |
+| S-03 | Đã đăng nhập, hồ sơ đã cập nhật đủ 3 trường | `GET /api/users/me` | README:64 |
+| S-04 | Tài khoản đã bị admin xoá, client còn giữ token cũ | `GET /api/admin/users` bằng token admin | README:227 |
+
+## 4. Chuyển trạng thái
+
+| Mã | Từ | Sự kiện | Đến | Hợp lệ? | Trích từ |
+|---|---|---|---|---|---|
+| T-01 | S-02 | PUT đủ 3 trường hợp lệ | S-03 | có | README:64 |
+| T-02 | S-03 | PUT giá trị hợp lệ khác | S-03 (giá trị mới) | có | README:64 |
+| T-03 | S-03 | Đăng nhập lại rồi đọc hồ sơ | S-03 (giữ nguyên) | có | README:64 ("mặc định"); A-25 |
+| T-04 | S-02 | PUT có trường không hợp lệ | S-02 (không đổi) | không | README:65; A-09 |
+| T-05 | S-03 | PUT có trường không hợp lệ | S-03 (giữ giá trị cũ) | không | README:65; A-09 |
+| T-06 | S-01 | PUT dữ liệu hợp lệ, không có token hợp lệ | S-01, hồ sơ không đổi | không | README:279; A-07 |
+| T-07 | S-04 | PUT dữ liệu hợp lệ bằng token cũ | S-04, tài khoản không xuất hiện lại | không | README:227; A-11 |
+
+## 5. API phụ cho setup / đọc lại / dọn
+
+- `POST /api/register` – tạo tài khoản riêng cho từng TC, lấy `id` (API:12-21)
+- `POST /api/login` – lấy `token` của tài khoản vừa tạo; kiểm mật khẩu cũ còn dùng được (API:24-32)
+- `GET /api/users/me` – đọc lại hồ sơ sau PUT (API:62)
+- `GET /api/admin/users` – xác nhận tài khoản khác không bị đổi, tài khoản đã xoá không còn (API:176)
+- `DELETE /api/admin/users/:id` – dọn tài khoản; đưa tài khoản vào S-04 (API:177)
+
+## 6. Giả định
+
+Loại: `schema` (hình dạng response) · `status` (mã HTTP) · `miền` · `trạng thái` · `mâu thuẫn` (README thắng api_specification).
+SV duyệt: `OK` (có thể thêm ghi chú sau OK) hoặc `BỎ` + lý do. Muốn đổi nội dung thì sửa thẳng cột Giả định rồi ghi `OK`.
+
+| Mã | Loại | Đặc tả nói gì (file:dòng) | Giả định | Vì sao | SV duyệt |
+|---|---|---|---|---|---|
+| A-01 | schema | Im lặng về response của PUT (API:64-74) | PUT thành công trả **200**, body là JSON object có `message` kiểu string không rỗng; được phép có thêm field | Hai API ghi có response mẫu đều trả 200 + `message` (API:21, API:42) | OK |
+| A-02 | schema | Im lặng về response của GET (API:61-62) | `GET /api/users/me` trả 200, JSON object có ở cấp gốc: `id`, `name`, `email`, `role`, `phone`, `shipping_address`; được phép có thêm field | Tên lấy từ API:17-21 và API:70-72; `role` từ README:67. Cần endpoint này để đọc lại | OK |
+| A-03 | schema | Im lặng | Kiểu: `id` integer; `name`, `email`, `role` string; `phone`, `shipping_address` string hoặc null | `id` là số ở API:21; ba trường sửa được là chuỗi ở API:70-72; null cho trường chưa đặt | OK |
+| A-04 | schema | Chỉ nêu cho danh sách admin: "không lộ mật khẩu" (README:226) | Response của GET và PUT `/api/users/me` không có field `password` hay `resetToken`, và không chứa chuỗi mật khẩu của tài khoản | Mở rộng cùng nguyên tắc sang API hồ sơ; client không cần các field này | OK |
+| A-05 | schema | Im lặng về body lỗi | Response 4xx là JSON object có ít nhất một trong hai field `message` hoặc `error`, kiểu string không rỗng | Đặc tả không đặt tên field lỗi nên không ép một tên | OK |
+| A-06 | schema | Im lặng | Response lỗi không lộ chi tiết nội bộ: không chứa `SQLITE`, `node_modules`, đường dẫn file hay stack trace | Thông báo lỗi chỉ giải thích cho client mà không làm lộ chi tiết hạ tầng/CSDL nội bộ (tương tự nguyên tắc không lộ thông tin nhạy cảm ở README:226) | OK |
+| A-07 | status | "phải yêu cầu JWT Token hợp lệ" (README:279), không nêu mã | Không có header `Authorization` → **401**, hồ sơ không đổi | Theo chuẩn mã trạng thái HTTP REST (401 Unauthorized) cho yêu cầu thiếu thông tin xác thực bắt buộc ở README:279 (SEC-02) | OK |
+| A-08 | status | Như trên | Token không hợp lệ (chuỗi rác, sai chữ ký, bị sửa payload, hết hạn, thiếu tiền tố `Bearer`) → **401**, hồ sơ không đổi | 403 dành cho người đã xác thực nhưng không đủ quyền; token không hợp lệ nghĩa là chưa xác thực | OK |
+| A-09 | status | "Số điện thoại hợp lệ: …" (README:65), không nêu cách từ chối | Dữ liệu không hợp lệ → **400**, và **không trường nào** được cập nhật, kể cả trường hợp lệ gửi cùng | Theo chuẩn mã trạng thái HTTP REST (400 Bad Request) cho payload vi phạm ràng buộc dữ liệu ở README:65; cập nhật một nửa khiến client không biết dữ liệu nào đã lưu | OK |
+| A-10 | status | "Body (JSON)" (API:67) | Body không phân tích được thành JSON, hoặc JSON không phải object (vd mảng) → **400** | Sai định dạng là lỗi phía client, không phải 500 | OK |
+| A-11 | status | Admin xoá được người dùng (README:227); im lặng về token còn lại | Token của tài khoản đã bị xoá → **401** | Token không còn ứng với tài khoản nào. Phương án khác: 404 | OK |
+| A-12 | miền | Đăng ký phải có Họ Tên (README:32); khi cập nhật: im lặng | `name` rỗng hoặc chỉ có khoảng trắng → không hợp lệ (A-09) | Cho xoá tên khi cập nhật sẽ phá điều kiện bắt buộc lúc đăng ký | OK |
+| A-13 | miền | Im lặng về độ dài | `name` và `shipping_address` dài từ 1 đến 255 ký tự, gồm tiếng Việt có dấu, được chấp nhận và lưu đúng từng ký tự. Trên 255: không kết luận, không viết TC | Không có biên trên nên không bịa biên để báo lỗi; 255 là độ dài thông dụng | OK |
+| A-14 | miền | "từ 10–11 chữ số" (README:65) | `phone` chỉ gồm chữ số `0-9`: có khoảng trắng, dấu `-`, `.`, `+84` hay chữ cái → không hợp lệ (A-09) | Đọc sát chữ "chữ số" | OK |
+| A-15 | miền | Ví dụ `phone` là chuỗi (API:72) | `phone` gửi dạng số JSON → không hợp lệ (A-09) | Số JSON không giữ được số `0` đầu | OK |
+| A-16 | miền | README:65 không nói có được xoá số | `phone` là chuỗi rỗng → không hợp lệ (A-09) | Chuỗi rỗng không thoả "bắt đầu bằng 0". Phương án khác: coi rỗng là xoá số, trả 200 | OK |
+| A-17 | miền | Im lặng | `shipping_address` là chuỗi rỗng → hợp lệ, 200, đọc lại ra rỗng hoặc null | Không có luật định dạng và không bắt buộc khi đăng ký (README:32) | OK |
+| A-18 | miền | Body mẫu có đủ 3 trường (API:68-74); thiếu trường: im lặng | Trường không gửi thì **giữ giá trị cũ**, trả 200; body `{}` → 200, không đổi gì | "có thể cập nhật" không bắt gửi đủ; xoá dữ liệu người dùng không gửi là mất dữ liệu ngoài ý muốn. Phương án khác: thiếu trường → 400 | OK |
+| A-19 | miền | Cả ba trường mẫu là chuỗi (API:70-72) | `name`, `shipping_address` sai kiểu (số, boolean, mảng, object) và `null` ở cả ba trường → không hợp lệ (A-09) | Muốn giữ giá trị cũ thì không gửi trường (A-18); null là giá trị sai kiểu | OK |
+| A-20 | miền | SEC-05 Parameterized Query (README:282); SEC-04 escape khi hiển thị (README:281) | Chuỗi có `'`, `"`, `;`, `--`, thẻ HTML trong `name`/`shipping_address` → 200, lưu **nguyên văn**, hồ sơ tài khoản khác không đổi | Query tham số coi payload là dữ liệu; escape là việc của UI nên API không cần biến đổi chuỗi | OK |
+| A-21 | status | Cấm đổi `role` (README:67, README:283), không nêu mã trả về | Body có `role`: chấp nhận **200** (bỏ qua trường) hoặc **400** hoặc **403**; điều bắt buộc là đọc lại `role` không đổi | Yêu cầu nằm ở kết quả dữ liệu, không ở mã. Đây là chỗ duy nhất cùng A-22, A-23 cho nhiều mã | OK |
+| A-22 | mâu thuẫn | README:66 chỉ cấm đổi email "qua giao diện"; API:66 "Chỉ cho phép cập nhật thông tin cá nhân cơ bản", body mẫu không có email | API cũng không được đổi `email`; mã trả về như A-21, đọc lại `email` không đổi | Email là định danh đăng nhập và không nằm trong 3 trường README:64 cho phép | OK |
+| A-23 | miền | "chỉ có thể cập nhật hồ sơ của chính mình" (README:67); API:66 | Body có `id` hoặc `password`: tài khoản bị sửa luôn là chủ của token; `id` và mật khẩu không đổi; tài khoản mang `id` đó không đổi; mã trả về như A-21 | Danh tính lấy từ token vì endpoint là `/me`; chỉ 3 trường được sửa | OK |
+| A-24 | trạng thái | Im lặng | Ngay sau đăng ký, `phone` và `shipping_address` là null hoặc chuỗi rỗng; `role` là `user` | Đăng ký không nhận hai trường này (API:15-19); README:24 phân biệt user với admin | OK |
+| A-25 | trạng thái | "Địa chỉ giao hàng mặc định" (README:64) | Hồ sơ lưu bền: đăng nhập lại vẫn đọc ra giá trị đã cập nhật; token đang dùng vẫn hợp lệ sau khi cập nhật | "Mặc định" chỉ có nghĩa khi còn giữ ở phiên sau; FR-04 không yêu cầu đăng nhập lại | OK |
+| A-26 | mâu thuẫn | FR-01 bắt buộc xác nhận mật khẩu (README:35); body API-1.1 không có trường này (API:14-20) | Setup đăng ký gửi đúng body API-1.1 (`name`, `email`, `password`). Chỉ dùng để dựng dữ liệu, không kết luận gì về FR-01 | README không cho tên trường xác nhận nên không thể gửi theo README; đăng ký bị từ chối thì TC là Blocked | OK |
+
+## 7. Duyệt phạm vi
+
+- Biến, trạng thái, chuyển trạng thái và SEC trong `api.toml`: OK
+```
+*Đính kèm:* `assumptions.md`
+
+**Output:**
+````
+Đã ổn để duyệt. Cả 26 A-xx đều có `OK`, §7 có `OK`, bố cục bảng giữ nguyên. Em đổi căn cứ từ slide sang kiến thức chuẩn HTTP là hợp lệ, vì đây là quyết định của em.
+
+Có một góp ý về độ chính xác, em chọn có sửa hay không:
+- **"Chuẩn mã trạng thái HTTP REST" chưa phải một chuẩn cụ thể.** REST là một phong cách kiến trúc, không định nghĩa mã lỗi. Chuẩn định nghĩa mã HTTP là **RFC 9110 (HTTP Semantics)**: §15.5.1 cho 400 Bad Request, §15.5.2 cho 401 Unauthorized, §15.5.4 cho 403 Forbidden. Ở A-07, A-09 có thể ghi "RFC 9110 §15.5.2 (401)" và "RFC 9110 §15.5.1 (400)". Viết như vậy chắc hơn khi vấn đáp, vì TA hỏi "chuẩn nào?" thì em có câu trả lời cụ thể.
+
+Một lưu ý kỹ thuật: em sửa cột **"Vì sao"**, trong khi hướng dẫn ở dòng 70 chỉ nói tới cột "Giả định". Nếu `check_api_tc.py` báo lệch so với bản đóng băng của Bước 0, lý do là chỗ này. Bảo Claude Code ghi nhận đây là phần SV sửa, không đổi lại. Diff giữa bản đóng băng và bản đã duyệt chính là bằng chứng SV đã review, có ích cho Audit.
+
+Commit được. Dùng lệnh đã gửi, thêm một dòng ở đầu:
+
+```
+SV đã duyệt HW06/api1-profile/assumptions.md (bước 1; SV sửa cột "Vì sao" của A-06, A-07, A-09 – giữ nguyên, nếu check báo lệch với bản đóng băng thì ghi là SV sửa).
+Commit "HW06: Profile bước 1 – SV duyệt giả định".
+Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: số TC theo nhóm, kết quả check.
+```
+
+Nếu muốn chạy song song, mở thêm một terminal Claude Code thứ hai với lệnh `/api-spec-testgen HW06/api2-coupon 0`. Hai phiên cùng commit vào một repo có thể đụng nhau, nên an toàn hơn là đợi phiên Profile xong rồi mới chạy Coupon.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #12 | 15:26 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
@@ -508,6 +2180,92 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 - **Cần quyết định:** không có. Bước kế: `/api-spec-testgen HW06/api1-profile 3`.
 ```
 *File AI ghi/gửi trong lượt này:* `build_pro2.py`
+
+**Xử lý:** [...]
+
+---
+
+## C35 | 15:27 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Cùng commit vào một repo có thể đụng nhau, vậy có thể bảo nó tạo worktree không? Nếu được thì có nên cung cấp đầy đủ context như session này rồi mới thực hiện không?
+```
+
+**Output:**
+```
+Làm được, nhưng anh **không khuyên dùng worktree** ở bài này. Lợi ít mà rủi ro nhiều:
+
+**Lợi:** Bước 0–3 của mỗi API chỉ mất khoảng 5–10 phút AI chạy. Chạy song song tiết kiệm được ít thời gian.
+
+**Rủi ro:**
+1. **Prompt log bị tách.** Claude Code lưu transcript theo đường dẫn thư mục, nên session ở worktree nằm ở chỗ khác. Hook ở worktree sẽ ghi một bản `A_prompt_log.md` riêng, khi merge sẽ conflict trên một file sinh tự động. Script trích log có thể bỏ sót các lượt ở worktree nếu không sửa đường dẫn. Đây là file bắt buộc nộp, hỏng là mất điểm.
+2. **File dùng chung bị conflict:** `ai-outputs/INDEX.md` (nhật ký đóng băng), `report_plan.md`, collection Postman và Excel do script render.
+3. **Đường dẫn tương đối `../eshop-sut`** trong harness sẽ sai nếu worktree nằm ở thư mục khác.
+4. Từ Bước 6 cả hai cùng dùng backend :3000, mà mỗi lần khởi động lại backend thì CSDL bị xoá và seed lại.
+
+**Điểm nghẽn thật sự là phần em duyệt**, không phải tốc độ AI. Cách song song hiệu quả hơn là xếp xen kẽ trong **một** session:
+
+| Claude Code | Em (cùng lúc) |
+|---|---|
+| Profile bước 2 → 3 | (chờ, hoặc đọc trước spec FR-09) |
+| Coupon bước 0 | **Audit Profile + viết ≥ 5 TC (bước 4 🔒)** |
+| Admin status bước 0 | Duyệt A-xx Coupon (bước 1) |
+| Coupon bước 2 → 3 | Duyệt A-xx Admin status |
+| … | … |
+
+**Về context:** nếu sau này có mở session mới thì cũng **không cần dán context của phiên này**. Harness đã lo phần đó: session mới tự đọc `CLAUDE.md` gốc, `HW06/CLAUDE.md` (D1–D7), `report_plan.md` và SKILL.md. Lệnh cho session mới chỉ cần tự đủ định nghĩa (bài học HW05), ví dụ ghi rõ đường dẫn API và số bước. Dán cả hội thoại dài vào chỉ làm tốn context.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C36 | 15:29 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Oke. Vậy thực hiện tiếp cho profile nhé:
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: commit bước 1 (SV duyệt) và chạy /api-spec-testgen HW06/api1-profile 2.
+- Bước 1: SV điền OK cho 26/26 A-xx và dòng phạm vi §7. So với bản đóng băng bước 0, ngoài các ô duyệt chỉ khác cột "Vì sao" của A-06, A-07, A-09: SV sửa, em giữ nguyên.
+- Bước 2, số TC theo nhóm: tổng 38 TC, đều do AI sinh.
+  - Miền: 31 TC (24 EP, 7 BVA), phủ 34 lớp tương đương của 8 biến (lớp "không gửi token" do TC trạng thái STA-06 phủ).
+  - Trạng thái: 7 TC, mỗi chuyển T-01..T-07 một TC.
+  - Bảo mật và schema: 0, thuộc bước 3.
+- Kết quả check stage 2: PASS, 0 lỗi, 1 cảnh báo. PRO-STA-03 dùng GET thay vì PUT là có chủ đích, vì sự kiện được kiểm là đăng nhập lại. Chưa chạy TC nào trên SUT.
+- File: HW06/api1-profile/tc.json. Bản đóng băng: HW06/appendix/ai-outputs/api1-profile_step2_20261207-152903_tc.json.
+- Sửa skill ngoài lệnh (cần khai Audit): check đếm nhầm chuỗi <SV duyệt> trong dòng chú thích của template thành ô chưa duyệt nên sẽ chặn bước 2. Đã sửa 1 dòng trong check_api_tc.py, commit riêng.
+- Commit (không push):
+  - e6ab0d9 HW06: Profile bước 1 – SV duyệt giả định (kèm prompt log)
+  - b9d1ebb HW06: skill api-spec-testgen – check bỏ qua chú thích HTML khi đếm ô SV chưa duyệt
+  - 94ec57e HW06: Profile bước 2 – sinh 38 TC (31 miền, 7 trạng thái)
+- Lưu ý cho lúc audit: PRO-DOM-24..27 (gửi thêm role, email, id, password) nhận 200, 400 hoặc 403 theo A-21..A-23. Kết luận dựa vào bước đọc lại, không dựa vào mã HTTP.
+- Cần quyết định: không có. Bước kế: /api-spec-testgen HW06/api1-profile 3.
+```
+
+**Output:**
+````
+Tiếp tục được. Có 2 điểm cần ghi lại:
+
+1. **Commit `b9d1ebb` là AI sửa skill ngoài lệnh.** Sửa đúng, nhưng phải khai trong Audit. Đây cũng là ví dụ thật cho phần Critique hoặc thiết kế: script kiểm của v1 lần đầu chạy trên dữ liệu thật thì báo lỗi nhầm.
+2. **PRO-DOM-24..27** (gửi thêm `role`, `email`, `id`, `password`) đang nằm ở nhóm **miền**, trong khi nội dung là SEC-06 (cấm đổi `role`, nhóm bảo mật). Khi chạy Bước 3, xem AI có sinh lại các TC bảo mật trùng ý không. Nếu trùng thì lúc audit em xử lý (gộp hoặc chuyển nhóm), vì slide coi trùng lặp là dấu hiệu TC kém.
+
+Lệnh:
+
+```
+report_plan §9 thêm: "AI sửa skill ngoài lệnh: check bỏ qua chú thích HTML – b9d1ebb".
+/api-spec-testgen HW06/api1-profile 3 → commit theo skill.
+Sau đó /api-spec-testgen HW06/api2-coupon 0 → commit.
+Báo cáo: Profile – số TC theo 4 nhóm + tổng, check; TC bước 3 nào trùng ý với PRO-DOM-24..27 (chỉ liệt kê).
+Coupon – số biến/trạng thái/A-xx, SEC trong/ngoài phạm vi.
+```
+
+Khi báo cáo về, em bắt đầu **Bước 4 cho Profile** (audit + ≥ 5 TC tự viết) trong lúc Claude Code chạy tiếp Coupon. Để em tự tìm TC bổ sung, anh sẽ không gợi ý ca nào ở bước này. Sau khi em viết xong, AI mới được hỏi "đã nghĩ tới chưa" ở Bước 4b.
+````
 
 **Xử lý:** [...]
 
@@ -561,6 +2319,95 @@ Không mở nội dung HW03 về coupon, để Expected chỉ lấy từ đặc 
 
 ---
 
+## C37 | 15:30 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trong lúc chạy bước 3, cho mình hỏi lịch trình thì hôm nay mình phải xong tới đâu nhỉ
+```
+
+**Output:**
+```
+Mốc cho hôm nay: **cả 3 API xong tới Bước 4b** (đã audit, có ≥ 5 TC tự viết và gap analysis). Ngày mai chỉ còn chạy test và viết báo cáo. Lịch cụ thể:
+
+| Giờ (T2 07/12) | Claude Code | Em |
+|---|---|---|
+| 15:30–16:30 | Profile bước 3 → Coupon bước 0 | **Profile bước 4**: audit 38+ TC, viết ≥ 5 TC |
+| 16:30–17:30 | Admin status bước 0 → Coupon bước 2, 3 | Duyệt A-xx Coupon và Admin status (bước 1) |
+| 17:30–19:30 | Admin status bước 2, 3 · Profile bước 4b | **Coupon bước 4** + gap analysis Profile |
+| 20:00–22:30 | Coupon 4b · Admin status 4b | **Admin status bước 4** + gap analysis Coupon, Admin |
+| Nếu còn sức | Render + chạy Newman thử cho Profile (bước 5–6) | Xem kết quả |
+
+**Ngày mai (T3 08/12):**
+- **Sáng:** Bước 5–7 cho 3 API, em viết bug và tạo issue, 2 commit CI (D2).
+- **Chiều:** Excel, danh sách Postman features (workspace, collection, variables, env, data-driven Runner, mock nếu kịp), report, AI Critique, các form AI-02/03/05, xuất transcript phiên này.
+- **Trước 22:00:** đóng gói và **nộp bản an toàn**. Còn thời gian thì vẽ sơ đồ bản đẹp, viết pseudocode, quay video skill, rồi nộp thay trước 09:00 thứ Tư.
+
+**Phần nặng nhất là audit 3 × khoảng 40 TC.** Mẹo để kịp: chấm **theo suite** (TC nào giữ nguyên bản AI thì chung một verdict và lý do) và chỉ viết chi tiết cho TC em sửa hoặc loại. Skill môn học cho phép cách này. Nếu tới 22:30 vẫn chưa xong Admin status bước 4 thì phần còn lại để sáng mai, nhưng **không được bỏ**.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C38 | 15:34 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: khai Audit ở report_plan §9; Profile bước 3; Coupon bước 0.
+- Profile, 57 TC: 31 miền, 7 trạng thái, 11 bảo mật, 8 schema (bước 3 thêm 19, không sửa TC bước 2). Check stage 3: PASS, 0 lỗi, 1 cảnh báo cũ (PRO-STA-03 dùng GET có chủ đích). Chưa chạy trên SUT.
+- TC bước 3 trùng ý với PRO-DOM-24..27:
+  - DOM-24 (role): PRO-SEC-10 (chỉ gửi role, thêm đăng nhập lại) và PRO-SEC-11 (ROLE viết hoa). PRO-SEC-06 trùng một phần: cùng kiểm role không đổi, nhưng qua SQL injection trong name.
+  - DOM-26 (id tài khoản khác): PRO-SEC-07 trùng một phần, cùng kiểm tài khoản B không đổi, nhưng qua SQL injection trong địa chỉ.
+  - DOM-25 (email), DOM-27 (password): không có.
+- Coupon: 10 biến (5 biến là dữ liệu của mã), 6 trạng thái, 9 chuyển (4 hợp lệ, 5 không), 24 A-xx (5 schema, 4 status, 10 miền, 3 trạng thái, 2 mâu thuẫn). Check stage 0: PASS, 0 lỗi, 0 cảnh báo.
+- SEC của Coupon: trong phạm vi: SEC-02 (C4 bắt buộc JWT), SEC-05 (code dùng để tra CSDL). Ngoài phạm vi: SEC-01 (không xử lý mật khẩu), SEC-03 (không phải API Admin), SEC-04 (hiển thị trên UI), SEC-06 (chỉ cho API hồ sơ), SEC-07 (không có OTP).
+- File: HW06/api1-profile/ (tc.json, khung audit.md, extend_sv.md), HW06/api2-coupon/ (assumptions.md, api.toml); bản đóng băng ở HW06/appendix/ai-outputs/.
+- Commit (không push): 56c260d khai Audit + prompt log · ca443f5 Profile bước 3 · db4d43e Coupon bước 0.
+- Khoảng chưa phủ: mã có is_active khác 1 không dựng được qua API trong đặc tả (A-23), nên không có TC.
+- Việc của SV 🔒: Profile bước 4 (chấm 57 dòng audit.md, viết ≥ 5 TC); Coupon bước 1 (duyệt 24 A-xx và §7).
+- Cần quyết định (chặn Coupon bước 2):
+  - A-17 – tính một lần dùng khi nào: áp mã thành công / chỉ khi đặt hàng? (đổi thì phải viết lại T-01..T-04, T-09)
+  - A-07 – mã không tồn tại: 400 / 404?
+  - A-15, A-16 – lượt tính theo token và bỏ qua user_id; thiếu user_id: 200 / 400?
+  - A-18 – giảm nhiều hơn tổng đơn: final_amount = 0 / cho phép âm?
+  - A-10, A-11 – save10 và mã thừa khoảng trắng: 400 / 200?
+```
+
+**Output:**
+````
+Coupon: các điểm cần chốt ở Bước 1. Em quyết, anh chỉ đưa dữ kiện từ đặc tả và hệ quả của từng lựa chọn:
+
+| A-xx | Dữ kiện từ đặc tả | Hệ quả |
+|---|---|---|
+| **A-17** (khi nào tính 1 lượt dùng) | README C5 chỉ ghi "số lần đã dùng mã". api_spec 5.1 mô tả apply-coupon là "**tính toán** tổng tiền sau khi giảm". **Body của checkout (api_spec 4.3) không có trường mã giảm giá.** | Nếu chọn "chỉ tính khi đặt hàng" thì **không có API nào trong đặc tả để dùng mã khi đặt hàng**. Toàn bộ C5 và T-01..T-04, T-09 không dựng được qua API: các TC này sẽ Blocked hoặc phải bỏ. Nếu chọn "tính khi áp mã thành công" thì dựng được ngay bằng cách gọi apply nhiều lần. Ảnh hưởng lớn nhất trong cả bảng |
+| **A-07** (mã không tồn tại: 400/404) | RFC 9110 §15.5.5: 404 là khi **tài nguyên ở URL đích** không tồn tại. Ở đây URL `/api/apply-coupon` vẫn tồn tại, mã chỉ là một giá trị trong body | 400 khớp ngữ nghĩa của RFC hơn. Chọn 404 thì nên ghi lý do riêng |
+| **A-15, A-16** (danh tính lấy từ token hay `user_id` trong body) | C4 bắt buộc JWT. Body mẫu trong spec có `user_id` | Nếu tin `user_id` trong body thì có thể dùng lượt của người khác bằng cách đổi `user_id`. Đó là một lỗ hổng, và quyết định này sẽ biến ca đó thành "đúng thiết kế" hoặc "bug". Nếu lấy danh tính từ token thì việc thiếu `user_id` không ảnh hưởng, 200 là nhất quán |
+| **A-18** (giảm nhiều hơn tổng đơn) | Công thức trong README: `final = total − discount`, không ghi giới hạn dưới | Với 4 mã mẫu thì **trường hợp này không xảy ra được**: ngưỡng tối thiểu của mã luôn lớn hơn mức giảm, mã percent ≤ 100%. Chỉ xảy ra với mã do admin tạo. Ảnh hưởng ít TC |
+| **A-10, A-11** (`save10`, mã thừa khoảng trắng) | C1: "Mã phải có trong CSDL". Không nói gì về chữ hoa/thường hay cắt khoảng trắng | Không có căn cứ ở phía nào. Hiểu sát chữ thì phải khớp chính xác. Em chọn và ghi lý do |
+
+**Thứ tự hợp lý:** duyệt Coupon Bước 1 trước (khoảng 10 phút) để Claude Code chạy tiếp Coupon Bước 2–3 và Admin status Bước 0. Sau đó em mới ngồi audit Profile (57 dòng), vì phần audit lâu hơn.
+
+**Về Profile:** PRO-SEC-10, SEC-11 trùng ý với DOM-24, đúng như đã dự đoán. Lúc audit em quyết giữ hay gộp. Lý do có thể dựa vào tiêu chí "không trùng lặp" và "chọn TC mạnh nhất trong lớp" (slide Test Cases). Ví dụ SEC-10 có thêm bước đăng nhập lại, mạnh hơn DOM-24.
+
+Lệnh khi duyệt Coupon xong:
+
+```
+SV đã duyệt HW06/api2-coupon/assumptions.md (bước 1). Commit "HW06: Coupon bước 1 – SV duyệt giả định".
+/api-spec-testgen HW06/api2-coupon 2, rồi 3 → commit từng bước.
+/api-spec-testgen HW06/api3-order-status 0 → commit.
+Báo cáo: Coupon số TC 4 nhóm + check; Admin status biến/trạng thái/A-xx, SEC, các A-xx cần SV quyết.
+```
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #14 | 15:43 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
@@ -603,6 +2450,67 @@ Bước 3 PASS; A-21 và A-23 là giả định "không viết TC" nên không �
 
 ---
 
+## C39 | 15:48 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: Coupon bước 1 (commit), 2, 3; Admin status bước 0.
+- Coupon bước 1: SV điền OK 24/24 A-xx và §7; SV sửa thêm cột "Vì sao" của A-07 (dẫn RFC 9110).
+- Coupon, 65 TC: 34 miền, 10 trạng thái, 11 bảo mật, 10 schema. Check stage 3: PASS, 0 lỗi, 2 cảnh báo trùng request (STA-01 với DOM-01, STA-05 với DOM-03). Giữ cả hai vì TC trạng thái áp mã thêm lần nữa để kiểm lượt dùng. Chưa chạy trên SUT.
+- Khi chạy Coupon: DOM-20..22 (hạn hôm qua/hôm nay/ngày mai) chỉ chạy từ 07:00 đến 24:00 giờ Việt Nam (A-19).
+- Admin status: 4 biến, 5 trạng thái, 25 chuyển (đủ 5×5: 5 hợp lệ, 20 không), 21 A-xx (5 schema, 8 status, 4 miền, 3 trạng thái, 1 mâu thuẫn). Check stage 0: PASS, 0 lỗi, 0 cảnh báo.
+- SEC của Admin status: trong phạm vi: SEC-02 (cần token), SEC-03 (phải kiểm role), SEC-05 (id, status dùng trong truy vấn). Ngoài phạm vi: SEC-01 (không xử lý mật khẩu), SEC-04 (hiển thị trên UI), SEC-06 (chỉ cho API hồ sơ), SEC-07 (không có OTP).
+- Sửa skill ngoài lệnh (cần khai Audit, chưa ghi §9): ed4e46b thêm biến {{$day±N}} vì Postman không có ngày tương đối. Mới thử riêng hàm bằng Node, chưa chạy qua Newman.
+- File: HW06/api2-coupon/ (tc.json, khung audit.md, extend_sv.md), HW06/api3-order-status/ (assumptions.md, api.toml); bản đóng băng ở HW06/appendix/ai-outputs/.
+- Commit (không push): 0e60769 Coupon bước 1 · ed4e46b skill · 14f7cb7 Coupon bước 2 · 2f59041 Coupon bước 3 · 93270c9 Admin status bước 0.
+- Cần SV quyết (chặn Admin status bước 2; duyệt đủ 21 A-xx và §7):
+  - A-15 – admin huỷ đơn shipping: 400 theo sơ đồ / 200 theo README:161?
+  - A-16 – đặt lại đúng trạng thái hiện tại (5 cặp): 400 / 200?
+  - A-17 – chuyển không hợp lệ: 400 / 409? (ảnh hưởng 20 cặp)
+  - A-07 – user thường gọi: 403?
+  - A-08, A-09 – đơn không tồn tại: 404; id sai dạng: nhận 400 hoặc 404?
+  - A-11 – CONFIRMED hoặc thừa khoảng trắng: 400 / 200?
+  - A-20 – setup lấy mã đơn từ orderId, biết từ HW05 chứ không có trong đặc tả: chấp nhận?
+```
+
+**Output:**
+````
+Admin status: các điểm cần chốt. Em quyết, dưới đây là dữ kiện và hệ quả:
+
+| A-xx | Dữ kiện từ đặc tả | Hệ quả |
+|---|---|---|
+| **A-15** (admin huỷ đơn `shipping`) | **README tự mâu thuẫn.** Sơ đồ FR-10 chỉ có mũi tên huỷ từ `pending` và `confirmed`. Câu chữ README:161 ghi khi đơn ở `shipping` thì user không được tự huỷ, "chỉ Admin mới có thể **thao tác**". FR-18 yêu cầu admin chuyển trạng thái "theo đúng State Machine FR-10" | "Thao tác" không nói rõ là huỷ. Chọn bên nào cũng phải ghi đây là mâu thuẫn trong README, thêm thành M8 trong report_plan. Chỉ ảnh hưởng 1 cặp, nhưng là cặp TA dễ hỏi khi vấn đáp |
+| **A-16** (đặt lại đúng trạng thái hiện tại, 5 cặp) | FR-10: "**mọi** chuyển đổi không hợp lệ phải trả lỗi". Sơ đồ không có vòng tự chuyển (về chính trạng thái cũ). Trạng thái kết thúc "không được chuyển sang trạng thái nào **khác**" | Chữ "khác" không phủ trường hợp đặt lại đúng trạng thái cũ. Ngược lại, sơ đồ không vẽ thì có thể coi là chuyển đổi không hợp lệ. Không có căn cứ dứt khoát |
+| **A-17** (chuyển không hợp lệ: 400/409) | RFC 9110 §15.5.10: 409 Conflict là khi request **xung đột với trạng thái hiện tại** của tài nguyên. 400 là lỗi chung phía client | 409 khớp ngữ nghĩa RFC nhất cho máy trạng thái. Ảnh hưởng 20 TC. Có phương án thứ ba: chấp nhận cả {400, 409} và kiểm trạng thái không đổi bằng cách đọc lại (giống A-21 của Profile). Ít báo lỗi nhầm hơn nhưng oracle lỏng hơn |
+| **A-07** (user thường gọi API) | FR-12 yêu cầu `role = 'admin'`; RFC 9110 §15.5.4: 403 là đã xác thực nhưng không có quyền | Có căn cứ rõ |
+| **A-08, A-09** (đơn không tồn tại / id sai dạng) | Ở đây id nằm **trên URL**, nên 404 khớp RFC §15.5.5 cho đơn không tồn tại | Với id sai dạng (ví dụ `abc`), cả 400 và 404 đều bảo vệ được |
+| **A-11** (`CONFIRMED`, thừa khoảng trắng) | Spec liệt kê giá trị viết thường | Câu hỏi giống A-10/A-11 của Coupon. **Nên chọn nhất quán** với quyết định em đã đưa ra ở Coupon |
+| **A-20** (lấy `orderId` từ kiến thức HW05) | Không có trong đặc tả | Quy tắc là hành vi quan sát được **không được làm căn cứ cho Expected**. Ở đây `orderId` chỉ dùng để **dựng dữ liệu**, giống A-26 của Profile, nên chấp nhận được nếu ghi rõ "chỉ dùng cho setup; sai thì TC là Blocked" |
+
+## Hai việc kỹ thuật cần xử lý
+1. **Múi giờ trong CI.** Runner GitHub Actions chạy theo giờ UTC, nên `{{$day±N}}` sẽ tính ngày theo UTC. DOM-20..22 của Coupon (hạn hôm qua/hôm nay/ngày mai) có thể fail do môi trường chứ không phải do SUT. Cần đặt `TZ: Asia/Ho_Chi_Minh` trong workflow và chạy thử qua Newman.
+2. Khai Audit commit `ed4e46b`.
+
+Lệnh, dán sau khi em duyệt xong Admin status:
+
+```
+SV đã duyệt HW06/api3-order-status/assumptions.md (bước 1). Commit "HW06: Admin status bước 1 – SV duyệt giả định".
+report_plan §9 thêm "AI sửa skill ngoài lệnh: biến {{$day±N}} – ed4e46b"; nếu SV ghi mâu thuẫn A-15 thì thêm M8 vào §6.
+Workflow hw06-newman.yml: env TZ: Asia/Ho_Chi_Minh; chạy Newman local 1 request có {{$day±N}} để kiểm hàm. Commit.
+/api-spec-testgen HW06/api3-order-status 2, rồi 3 → commit từng bước.
+Báo cáo: số TC 4 nhóm + check; kết quả thử {{$day±N}}.
+```
+
+Trong lúc Claude Code chạy Admin status Bước 2–3, em bắt đầu **audit Profile** (57 TC). Theo lịch thì đang đúng tiến độ.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #15 | 15:53 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
@@ -636,6 +2544,69 @@ Hàm ngày chạy đúng cả ở `setup` lẫn request chính, 5/5 assertion. C
 - **Cần quyết định:** không có.
 ```
 *File AI ghi/gửi trong lượt này:* `build_ord.py`
+
+**Xử lý:** [...]
+
+---
+
+## C40 | 15:57 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: Admin status bước 1 (commit), 2, 3; report_plan §6 và §9; TZ cho CI; thử {{$day±N}}.
+- Admin status bước 1: SV điền OK 21/21 A-xx và §7, không sửa nội dung khác.
+- Admin status, 69 TC: 21 miền, 25 trạng thái, 13 bảo mật, 10 schema. Check stage 3: PASS, 0 lỗi, 0 cảnh báo. Em đối chiếu thêm bằng script: 25 TC trạng thái khớp đúng từng dòng T-01..T-25. Chưa chạy trên SUT.
+- Thử {{$day±N}}: đạt, 5/5 assertion, Newman exit 0.
+  - Dùng item do chính script render sinh, gửi tới server echo tạm trên máy (2 request: setup và request chính), không gọi EShop.
+  - Giá trị gửi đi đúng: hôm qua 2026-12-06, hôm nay 2026-12-07, ngày mai 2026-12-08. Chạy lại với TZ=Asia/Ho_Chi_Minh cũng đạt.
+- Giới hạn của TZ: hàm luôn lấy ngày UTC, nên đặt TZ không bỏ được giới hạn A-19. CI cũng phải chạy từ 07:00 đến 24:00 giờ Việt Nam thì CPN-DOM-20..22 mới đáng tin.
+- report_plan: §9 thêm dòng ed4e46b. §6 thêm M8, vì A-15 là dòng loại mâu thuẫn và SV đã duyệt theo sơ đồ (400). Sửa kèm "M1–M7" thành "M1–M8" trong HW06/CLAUDE.md.
+- CI: thêm TZ: Asia/Ho_Chi_Minh ở env của job trong hw06-newman.yml; chưa chạy trên GitHub.
+- File: HW06/api3-order-status/ (tc.json, khung audit.md, extend_sv.md); bản đóng băng bước 2 và 3 ở HW06/appendix/ai-outputs/.
+- Commit (không push): 0db6832 bước 1 (kèm prompt log) · ce3eaf3 CI và report_plan · fde06ea bước 2 · aaa0fdd bước 3.
+- Tổng 3 API: 191 TC do AI sinh (Profile 57, Coupon 65, Admin status 69).
+- Việc của SV 🔒 (bước 4, chặn bước 5 render): chấm đủ audit.md của 3 API và viết ≥ 5 TC mỗi API trong extend_sv.md. Trong lúc đó AI không gợi ý TC còn thiếu.
+- Cần quyết định: không có.
+```
+
+**Output:**
+````
+Cả 3 API đã sinh xong: 191 TC do AI sinh, mỗi API đều vượt 35 TC và check PASS. Phần còn lại hôm nay là việc của em.
+
+**Về múi giờ:** đặt `TZ` không gỡ được giới hạn A-19, vì hàm lấy ngày theo UTC. Không cần sửa thêm. Chỉ cần nhớ: **2 lượt CI mẫu (D2) push trong khoảng 07:00–24:00** và ghi giới hạn này trong CI/CD report. Thời gian nên dành cho audit.
+
+**Nên `git push` ngay** để có bản sao lưu: 4 tiếng làm việc hiện chỉ nằm trên máy.
+
+## Bước 4: audit 3 API (🔒, em làm)
+Cách chấm cho nhanh mà vẫn đúng quy định:
+
+**1. Định nghĩa verdict** (không dùng PASS/FAIL, đó là kết quả chạy):
+- **VALID:** dùng nguyên.
+- **INCOMPLETE:** đúng một phần, em sửa (Expected thiếu ngưỡng, thiếu bước đọc lại, sai nhóm, trùng một phần với TC khác…).
+- **INVALID:** sai và **loại bỏ** (Expected trái với spec/A-xx, TC trùng hoàn toàn, field không tồn tại).
+
+**2. Mỗi TC soát nhanh 4 câu:**
+- Expected có nguồn (FR/SEC/A-xx) và **đúng** với nguồn đó không?
+- Có kiểm side-effect khi cần không (gọi API đọc lại)?
+- Có trùng với TC khác không? Nếu trùng thì giữ TC mạnh hơn.
+- Dữ liệu cụ thể, chạy lại được, có dọn dữ liệu sau khi chạy không? Đây là 3 trong 7 thuộc tính của slide.
+
+**3. Chấm theo suite:** TC nào em giữ nguyên thì chỉ cần verdict VALID kèm lý do ngắn hoặc lý do chung. Lý do chi tiết chỉ cần cho TC INCOMPLETE/INVALID. Ở cuối, tỉ lệ toàn VALID là dấu hiệu chấm chưa kỹ.
+
+**4. Sau khi chấm, mỗi API viết ≥ 5 TC** vào `extend_sv.md`. Ưu tiên bảo mật và chuyển trạng thái (đề §6.3). Em tự tìm, AI không gợi ý ở bước này.
+
+**5. Thứ tự đề xuất:** Profile → Coupon → Admin status. Xong API nào thì báo để Claude Code chạy **4b** cho API đó:
+
+```
+SV đã chấm xong audit.md và viết extend_sv.md của HW06/<api>. Commit "HW06: <API> bước 4 – SV audit + TC bổ sung".
+/api-spec-testgen HW06/<api> 4b → commit. Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID, số TC SV, check.
+```
+
+Viết gap analysis (sau 4b) là phần 🔒 của em. Khi xong em gửi, anh chỉ góp ý chỗ khẳng định quá mức so với dữ liệu.
+````
 
 **Xử lý:** [...]
 
@@ -680,6 +2651,81 @@ Chỉ `api3-order-status` được SV điền xong, hai API kia còn trống. V�
 
 ---
 
+## C41 | 16:29 07/12/2026 | Claude (không rõ model) | §4.2 Audit TC do AI sinh
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: Admin status bước 4 (commit phần SV) và 4b. Lệnh còn <API>/<api>; em hiểu là api3-order-status vì chỉ API này đã điền xong (Profile và Coupon chưa chấm dòng nào).
+- Audit 69 TC: VALID 61 (88,4%), INCOMPLETE 7 (10,1%), INVALID 1 (1,4%).
+  - INCOMPLETE: DOM-01, 06, 18, 19; STA-01; SEC-08, 12. INVALID: SCH-10.
+- TC của SV: 5 (2 trạng thái, 1 bảo mật, 1 miền, 1 schema).
+- 4b: 1 đã nghĩ tới nhưng không đưa vào (SV-01), 4 không nghĩ tới. SV-04 trùng lớp EC-17 với DOM-12 và DOM-13.
+- Check stage 5: FAIL, 13 lỗi, 1 cảnh báo. tc.json chưa đổi theo bước 4:
+  - 8 lỗi: cột "Đã sửa gì" ghi đã sửa, nhưng 8 TC trên trong tc.json vẫn là bản AI.
+  - 5 lỗi: ORD-SV-01..05 chưa có trong tc.json.
+  - Cảnh báo: chưa có gap_analysis_sv.md (SV viết 🔒).
+- File: HW06/api3-order-status/gap_ai_answers.md, bản đóng băng api3-order-status_step4b_20261207-162540_gap_ai_answers.md.
+- Commit (không push): 431e363 bước 4 – SV audit + TC bổ sung (kèm prompt log) · 1b957a2 bước 4b.
+- Cần quyết định (chặn bước 5):
+  - tc.json – SV tự sửa 8 TC và thêm 5 TC / giao AI chép đúng theo audit.md và extend_sv.md?
+  - DOM-19 – user_id equals {{uid}} sẽ so số với chuỗi nên luôn fail: cho dùng matches ^{{uid}}$ (cùng ý)?
+  - SV-02, SV-05 – nhận 400/403 và 400/415, nhưng chưa A-xx nào cho phép nhiều mã ở đây: thêm A-xx / chọn một mã?
+  - SV-03 – nguồn FR-19 ngoài fr của api.toml nên check sẽ báo lỗi: bỏ FR-19 / thêm vào fr?
+  - SV-03 – Expected 401 nhưng A-06 không nhắc tài khoản đã xoá: thêm A-xx? Tài khoản phụ là user hay admin? (token user thường thì A-07 cho 403; đặc tả không có API tạo admin)
+===
+đã viết xong phần order-status. Sao tôi không thấy format của gap_analysis_sv.md để viết nhỉ
+```
+
+**Output:**
+````
+Bỏ quên `<API>` trong lệnh là lỗi của anh: lệnh mẫu còn chỗ giữ chỗ. Claude Code đoán đúng là api3-order-status. Lần sau anh sẽ ghi thẳng tên API.
+
+## Khung `gap_analysis_sv.md`
+Skill không có template cho file này. Đây là khung trống, chỉ có cấu trúc, nội dung em tự viết. Ba nhóm nguyên nhân lấy đúng theo đề §6.3:
+
+```markdown
+# Gap analysis – <API> (SV viết)
+
+Căn cứ: gap_ai_answers.md (bản đóng băng <tên file>), assumptions.md, prompt log #<n>–#<m>.
+
+| TC của SV | AI trả lời (đã nghĩ tới / không nghĩ tới) | Nhóm nguyên nhân: prompt / giới hạn mô hình / đặc điểm API | Giải thích (em viết) | Bằng chứng (A-xx, file, #n) |
+|---|---|---|---|---|
+| ORD-SV-01 | | | | |
+| ORD-SV-02 | | | | |
+| ORD-SV-03 | | | | |
+| ORD-SV-04 | | | | |
+| ORD-SV-05 | | | | |
+
+## Nhận xét chung (2–4 câu)
+```
+
+Lưu ý khi viết:
+- **SV-01** là ca AI "đã nghĩ tới nhưng không đưa vào", khác với 4 ca "không nghĩ tới". Phải tách riêng, vì nguyên nhân thường nằm ở prompt/skill của em (ví dụ skill giới hạn phạm vi), không phải AI không biết.
+- Nguyên nhân thuộc prompt hay skill của em cũng phải nêu thẳng (bài học Critique của HW05).
+- SV-04 bị AI chỉ ra trùng lớp EC-17 với DOM-12/13. Em kiểm lại: nếu đúng là trùng thì đó không phải ca AI bỏ sót. Có thể cần thay SV-04 bằng TC khác để vẫn đủ ≥ 5.
+
+## Các điểm chặn Bước 5 (em quyết)
+
+| Điểm | Dữ kiện | Hệ quả |
+|---|---|---|
+| **Ai sửa `tc.json`** | Nội dung đã nằm trong audit.md và extend_sv.md do em viết. Chép sang JSON là việc cơ học | Giao AI **chép đúng nguyên văn** thì nhanh. Điều kiện: commit ghi "(AI chép từ audit.md/extend_sv.md)", em xem diff, và chỗ nào mơ hồ thì AI phải hỏi lại, không tự diễn giải |
+| **DOM-19** | So số với chuỗi luôn fail là lỗi script, ý nghĩa Expected không đổi | Đổi cách so sánh là sửa kỹ thuật, không phải đổi Expected |
+| **SV-02, SV-05** (nhiều mã) | Profile đã có tiền lệ A-21: chấp nhận nhiều mã khi đặc tả không nêu mã, oracle bắt buộc nằm ở kết quả dữ liệu | Thêm A-xx thì giữ được ý TC nhưng oracle lỏng hơn. Chọn một mã thì chặt hơn nhưng là thêm giả định riêng |
+| **SV-03: nguồn FR-19** | FR-19 đúng là căn cứ của ca này (admin xoá người dùng) | Thêm FR-19 vào `fr` của api.toml là ghi đúng nguồn. Bỏ đi thì TC mất truy vết |
+| **SV-03: 401 với tài khoản đã xoá** | Spec không có API tạo admin, nên tài khoản phụ chỉ có thể là **user**. Token user còn sống bị chặn với 403 (A-07). Profile đã chọn **401** cho token của tài khoản đã xoá (A-11) | Cần một A-xx nói rõ **thứ tự kiểm tra**: danh tính trước (401), quyền sau (403). Nên giữ nhất quán với A-11 của Profile, nếu không TA có thể hỏi vì sao hai API xử lý khác nhau |
+
+Em gõ quyết định theo dạng `tc.json: AI chép · DOM-19: đồng ý · SV-02/05: … · SV-03: …`, anh viết lệnh.
+
+**Tiến độ:** đang chậm khoảng 30 phút. Profile và Coupon chưa chấm dòng nào. Admin status đã chấm xong, mà đó là API có nhiều TC trạng thái nhất. Viết gap analysis cho Admin status xong thì chuyển ngay sang audit Profile.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #17 | 16:41 07/12/2026 | Claude Opus 5.5 | §4.2 Audit TC do AI sinh
 **Mục đích:** [...]
 
@@ -708,6 +2754,73 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Co
   - SV-04 – nhận 400 hoặc 415, nhưng A-10 chỉ cho 400 và chỉ nói JSON hỏng hoặc không phải object: thêm A-xx / chọn một mã? (cùng câu hỏi với ORD-SV-05)
   - SV-02, SV-05 – trùng với TC AI: giữ / thay TC khác? Đề yêu cầu ≥ 5 TC SV và giải thích vì sao AI sót, mà hai ý này AI không sót. AI không gợi ý TC thay thế.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C42 | 16:43 07/12/2026 | Claude (không rõ model) | §4.2 Audit TC do AI sinh
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: Profile bước 4 (commit phần SV) và 4b.
+- Audit 57 TC: VALID 48 (84,2%), INCOMPLETE 7 (12,3%), INVALID 2 (3,5%).
+  - INCOMPLETE: DOM-01, 03, 23, 26; STA-01, 07; SEC-10. INVALID: DOM-24, SCH-04.
+- TC của SV: 5 (2 trạng thái, 1 bảo mật, 1 miền, 1 schema).
+- 4b: 2 không nghĩ tới (SV-01, SV-04); 1 đã nghĩ tới nhưng không đưa vào (SV-03); 2 đã có TC tương đương (SV-02 trùng lớp DOM-28, SV-05 trùng ý STA-05).
+- Check stage 5: FAIL, 14 lỗi, 1 cảnh báo cũ (STA-03 dùng GET). Giống Admin status, tc.json chưa đổi theo bước 4: 9 TC ghi "đã sửa" vẫn là bản AI, 5 TC SV chưa có trong file.
+- File: HW06/api1-profile/gap_ai_answers.md, bản đóng băng api1-profile_step4b_20261207-164233_gap_ai_answers.md.
+- Commit (không push): 59a6d5d bước 4 (kèm prompt log) · e26bc98 bước 4b.
+- Chưa commit: gap_analysis_sv.md của cả 3 API, vì lệnh không nhắc tới. Bản Profile còn là khung trống và ghi nhầm mã ORD-SV-xx (phải là PRO-SV-xx); check không phát hiện được vì khung không dùng ô <SV …>.
+- Cần quyết định (chặn bước 5):
+  - tc.json (Profile và Admin status) – SV tự sửa / giao AI chép đúng theo audit.md và extend_sv.md?
+  - DOM-24 – tắt TC này thì lớp EC-24 (gửi role) không còn TC phủ, check sẽ báo lỗi: cho ghi EC-24 vào covers của SEC-10?
+  - SV-01 – Expected 403 ở GET /api/admin/users chưa có A-xx hay nguồn nào đỡ mã này: thêm A-xx?
+  - SV-04 – nhận 400 hoặc 415, nhưng A-10 chỉ cho 400 và chỉ nói JSON hỏng hoặc không phải object: thêm A-xx / chọn một mã? (cùng câu hỏi với ORD-SV-05)
+  - SV-02, SV-05 – trùng với TC AI: giữ / thay TC khác? Đề yêu cầu ≥ 5 TC SV và giải thích vì sao AI sót, mà hai ý này AI không sót. AI không gợi ý TC thay thế.
+===
+mình bắt đầu viết tiếp bước 4 cho api2-coupon. Xong mình sẽ cho Claude Code review hết cả 3 gap_analysis 1 lần nhé
+```
+
+**Output:**
+````
+Được, làm Coupon trước rồi xử lý một lượt cho cả 3 API. Có 3 lưu ý:
+
+**1. Phạm vi review gap analysis.** Gap analysis là phần 🔒, nên khi giao Claude Code review chỉ được kiểm **dữ kiện**:
+- mã TC, A-xx, số # được nhắc tới có tồn tại không;
+- câu chữ có khớp với `gap_ai_answers.md` không;
+- có chỗ nào khẳng định quá mức so với bằng chứng không.
+
+Claude Code **không được viết lại câu chữ hay đề xuất nội dung**. Lệnh review anh sẽ ghi rõ điều này.
+
+**2. Khung gap analysis của Profile còn ghi `ORD-SV-xx`** vì em chép từ khung anh gửi. Nhớ đổi thành `PRO-SV-xx` (Coupon dùng `CPN-SV-xx`).
+
+**3. Profile chỉ còn 3 TC thật sự "AI bỏ sót".** SV-02 trùng lớp với DOM-28, SV-05 trùng ý với STA-05. Đề yêu cầu ≥ 5 TC **AI bỏ sót**, nên 2 TC trùng không tính. Em cần tìm thêm **2 TC thay thế** cho Profile. Admin status cũng nên kiểm lại SV-04 (trùng lớp EC-17). Phần này em tự tìm.
+
+## Danh sách quyết định, trả lời một lần sau khi xong Coupon
+Gom cả Profile và Admin status. Coupon có thêm điểm nào thì bổ sung vào:
+
+```
+Chung:
+- tc.json: AI chép nguyên văn từ audit.md + extend_sv.md / SV tự sửa
+- Nhiều mã cho TC của SV (PRO-SV-04 400/415, ORD-SV-02 400/403, ORD-SV-05 400/415): thêm A-xx cho phép nhiều mã / chọn 1 mã
+Profile:
+- DOM-24 bị loại → EC-24 chuyển sang covers của SEC-10: đồng ý / không
+- SV-01 (403 ở GET /api/admin/users): thêm A-xx (căn cứ FR-12 + RFC 9110 §15.5.4) / khác
+- SV-02, SV-05: thay bằng 2 TC mới (SV viết) / giữ và ghi "không tính là AI bỏ sót"
+Admin status:
+- DOM-19 đổi cách so sánh (lỗi script): đồng ý / không
+- SV-03: thêm FR-19 vào fr; A-xx "token của tài khoản đã xoá → 401, kiểm danh tính trước quyền" (nhất quán với Profile A-11): đồng ý / khác
+- SV-04 (trùng lớp EC-17): giữ / thay
+```
+
+Về EC-24 → SEC-10: SEC-10 kiểm cùng lớp (gửi `role`) và mạnh hơn vì có bước đăng nhập lại. Ghi lớp này vào covers của SEC-10 là đúng thực tế, không phải lách lỗi check.
+
+Khi có đủ quyết định, anh viết **một lệnh gộp**: chép `tc.json` cho cả 3 API, thêm các A-xx, check stage 5, review dữ kiện gap analysis, rồi render Bước 5.
+````
 
 **Xử lý:** [...]
 
@@ -743,6 +2856,129 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Com
   - CPN-SV-03 – trùng TC AI: giữ / SV thay TC khác? (giống PRO-SV-02, PRO-SV-05)
   - Các điểm riêng của Profile (SV-01) và Admin status (DOM-19, SV-02, tài khoản phụ ở SV-03) trong hai báo cáo trước vẫn chờ trả lời.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C43 | 16:58 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: Coupon bước 4 (commit phần SV) và 4b.
+- Audit 65 TC: VALID 56 (86,2%), INCOMPLETE 7 (10,8%), INVALID 2 (3,1%).
+  - INCOMPLETE: DOM-01, 03, 19, 32; STA-01, 04; SEC-02. INVALID: DOM-23, DOM-33.
+- TC của SV: 5 (2 bảo mật, 1 trạng thái, 1 miền, 1 schema).
+- 4b: 3 không nghĩ tới (SV-01, 02, 05); 1 đã nghĩ tới nhưng không đưa vào (SV-04, trùng lớp DOM-15); 1 đã có TC tương đương (SV-03 trùng DOM-01, chỉ thêm đọc lại giỏ).
+- Check stage 5: FAIL, 14 lỗi, 2 cảnh báo cũ (trùng request). tc.json chưa đổi theo bước 4: 9 TC ghi "đã sửa" vẫn là bản AI, 5 TC SV chưa có trong file.
+- File: HW06/api2-coupon/gap_ai_answers.md, bản đóng băng api2-coupon_step4b_20261207-165225_gap_ai_answers.md.
+- Commit (không push): 4262474 bước 4 (kèm prompt log) · 89e179d bước 4b.
+- Chưa commit: gap_analysis_sv.md của 3 API (lệnh không nhắc tới). Profile và Admin status đã điền bảng; Coupon còn khung trống và ghi nhầm mã ORD-SV-xx (phải là CPN-SV-xx).
+- Tổng 3 API: 191 TC AI: VALID 165 (86,4%), INCOMPLETE 21 (11,0%), INVALID 5 (2,6%); 15 TC SV.
+- Cần quyết định (chặn bước 5 của cả 3 API):
+  - tc.json – SV tự sửa / giao AI chép đúng theo audit.md và extend_sv.md? (26 TC sửa hoặc tắt, 15 TC SV)
+  - CPN-DOM-23, DOM-33 – tắt thì EC-02 và EC-34 không còn TC phủ, check sẽ báo lỗi: ghi hai lớp này vào covers của SCH-03 và SCH-08? (giống PRO-DOM-24 → SEC-10)
+  - Token của tài khoản đã xoá (CPN-SV-01, ORD-SV-03) – A-06 không nhắc trường hợp này: thêm A-xx cho 401? FR-19 ngoài fr: bỏ khỏi Nguồn / thêm vào api.toml?
+  - text/plain (3 API) – chưa A-xx nào cho 415: thêm A-xx nhận 400 hoặc 415 / chọn một mã?
+  - CPN-SV-03 – trùng TC AI: giữ / SV thay TC khác? (giống PRO-SV-02, PRO-SV-05)
+  - Các điểm riêng của Profile (SV-01) và Admin status (DOM-19, SV-02, tài khoản phụ ở SV-03) trong hai báo cáo trước vẫn chờ trả lời.
+===
+đã viết xong bước 4b của cả 3 api. Giờ dùng prompt nào nhỉ
+```
+
+**Output:**
+````
+Trước khi dán lệnh, em cần làm 2 việc:
+
+**1. Sửa mã trong khung gap analysis của Coupon:** `ORD-SV-xx` → `CPN-SV-xx`.
+
+**2. Quyết định về các TC trùng.** Có 4 TC của em trùng với TC của AI:
+- Profile: SV-02, SV-05
+- Coupon: SV-03
+- Admin status: SV-04
+
+Nếu giữ, mỗi API chỉ còn 3–4 TC "AI bỏ sót", dưới mức ≥ 5 mà đề §6.3 yêu cầu. Khuyên em **viết 4 TC thay thế** vào `extend_sv.md` trước khi chạy lệnh (khoảng 15–20 phút), vì sau Bước 5 mà thêm TC thì phải render lại. Nếu thật sự hết giờ thì chọn "giữ" và chấp nhận rủi ro bị trừ điểm.
+
+Sau đó điền các ô `[…]` trong lệnh dưới đây. **Ô nào còn để trống thì Claude Code sẽ dừng lại hỏi**, đúng như quy tắc trong CLAUDE.md:
+
+```
+HW06 – gộp bước 5–6 cho 3 API (api1-profile, api2-coupon, api3-order-status).
+
+0. Commit gap_analysis_sv.md (+ extend_sv.md nếu SV thêm TC thay thế) của 3 API: "HW06: SV viết gap analysis 3 API".
+
+1. Quyết định của SV (ghi vào assumptions.md của API tương ứng, dòng A-xx mới đánh dấu "SV quyết 07/12, sau bước 4"):
+ - Nhiều mã cho text/plain và body sai (PRO-SV-04, ORD-SV-02, ORD-SV-05, tương tự ở Coupon): [thêm A-xx nhận nhiều mã / chọn mã: …]
+ - Token của tài khoản đã xoá (PRO A-11, CPN-SV-01, ORD-SV-03): [thêm A-xx "401, kiểm danh tính trước quyền" cho Coupon và Admin status / khác: …]; FR-19: [thêm vào fr / bỏ khỏi Nguồn]
+ - PRO-SV-01 (403 ở GET /api/admin/users): [thêm A-xx căn cứ FR-12 + RFC 9110 §15.5.4 / khác: …]
+ - TC bị loại → lớp chuyển sang covers: PRO-DOM-24→SEC-10, CPN-DOM-23→SCH-03, CPN-DOM-33→SCH-08: [đồng ý / không]
+ - ORD-DOM-19 đổi cách so sánh (lỗi script, ý Expected giữ nguyên): [đồng ý / không]
+ - TC trùng (PRO-SV-02, PRO-SV-05, CPN-SV-03, ORD-SV-04): [đã thay bằng TC mới trong extend_sv.md / giữ, ghi "không tính là AI bỏ sót"]
+
+2. tc.json của 3 API: AI CHÉP NGUYÊN VĂN theo audit.md (cột "Đã sửa gì", TC INVALID thì tắt) + extend_sv.md. Không diễn giải;
+   chỗ mơ hồ thì liệt kê vào báo cáo, không tự chọn. Commit "HW06: tc.json theo audit + TC SV (AI chép)".
+3. check stage 5 cho từng API tới khi PASS. Chỉ sửa lỗi định dạng; lỗi liên quan nghĩa của Expected thì dừng và báo.
+4. Review DỮ KIỆN của gap_analysis_sv.md (3 API): mã TC/A-xx/#n có tồn tại không, có khớp gap_ai_answers.md không,
+   chỗ nào khẳng định quá mức so với bằng chứng. Ghi vào HW06/<api>/gap_review_ai.md. KHÔNG sửa file của SV, không đề xuất câu chữ.
+5. Render (bước 5) 3 API → chạy Newman (bước 6) trên EShop local, áp quy tắc sửa lỗi script của skill (tối đa 2 vòng, mỗi vòng 1 commit).
+   Chưa kết luận bug.
+
+Báo cáo: các A-xx đã thêm; chỗ mơ hồ khi chép; check của từng API; theo từng API số TC Passed/Failed/Blocked/ScriptError/Skipped;
+đường dẫn report HTML; tóm tắt gap_review_ai.md (số điểm mỗi API).
+```
+
+Lệnh này dài vì gộp nhiều việc cho kịp giờ. Nếu Claude Code dừng giữa chừng ở mục 3 vì lỗi về nghĩa của Expected, em dán báo cáo về đây.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C44 | 17:06 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trước khi dùng prompt trên, vì mình vừa sửa lại extend_sv cho 3 api. Bạn giúp mình viết prompt để nó chạy lại bước 4, rồi mình sẽ sửa lại gap_analysis_sv cho cả 3 api nhé. Sau đó cũng giúp mình viết prompt để check rồi mình sẽ sử dụng prompt gộp bước 5-6 nhé
+```
+
+**Output:**
+````
+Thứ tự làm:
+
+**Prompt A: chạy lại 4b sau khi em sửa `extend_sv.md`**
+
+```
+SV đã sửa extend_sv.md của 3 API (api1-profile, api2-coupon, api3-order-status): thay các TC trùng.
+1. Commit phần SV: "HW06: SV sửa TC bổ sung 3 API (thay TC trùng)".
+2. Chạy lại /api-spec-testgen HW06/<từng API> 4b cho cả 3 API (api1-profile, api2-coupon, api3-order-status).
+   Bản đóng băng 4b cũ giữ nguyên (là bằng chứng), bản mới đóng băng với timestamp mới. Mỗi API 1 commit.
+Báo cáo theo từng API: mỗi TC SV → đã nghĩ tới / không nghĩ tới / đã có TC tương đương (mã TC AI);
+TC nào vẫn trùng thì liệt kê.
+```
+
+Nếu báo cáo cho thấy còn TC trùng thì em quyết định có thay tiếp hay không. Sau đó em sửa `gap_analysis_sv.md` cho 3 API theo `gap_ai_answers.md` mới (nhớ đổi mã `ORD-SV`/`CPN-SV` cho đúng API).
+
+**Prompt B: commit và kiểm dữ kiện gap analysis**
+
+```
+SV đã viết xong gap_analysis_sv.md của 3 API. Commit: "HW06: SV viết gap analysis 3 API".
+Review DỮ KIỆN từng file (không sửa file SV, không đề xuất câu chữ), ghi vào HW06/<api>/gap_review_ai.md:
+ - mã TC, A-xx, #n được nhắc có tồn tại không; mã TC đúng tiền tố API (PRO/CPN/ORD);
+ - cột "AI trả lời" có khớp gap_ai_answers.md MỚI NHẤT không;
+ - chỗ khẳng định quá mức so với bằng chứng (ví dụ "AI luôn…" khi chỉ có 1 ví dụ).
+Commit "HW06: AI review dữ kiện gap analysis". Báo cáo: số điểm mỗi API + đường dẫn.
+```
+
+Đọc `gap_review_ai.md` xong, em tự sửa file của mình nếu đồng ý với điểm nào. Sửa xong thì commit lại bằng một dòng `"HW06: SV sửa gap analysis theo review"` (có thể ghép vào đầu prompt gộp).
+
+**Rồi dùng prompt gộp Bước 5–6, nhưng sửa 2 chỗ:**
+- **Xoá mục 0** (đã commit ở Prompt A và B). Nếu em có sửa gap analysis sau review thì thay mục 0 bằng dòng commit ở trên.
+- **Xoá mục 4** (đã review ở Prompt B).
+- Ở ý cuối của mục 1 (TC trùng), điền: `đã thay bằng TC mới trong extend_sv.md`.
+````
 
 **Xử lý:** [...]
 
@@ -796,6 +3032,76 @@ Bản đóng băng của api3 dài hơn 2 dòng so với dự kiến. Nghi `\r\n
 
 ---
 
+## C45 | 17:08 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: commit TC SV đã sửa; chạy lại 4b cho 3 API (mỗi API nay có 6 TC SV).
+- Profile:
+  - Không nghĩ tới: SV-01 (is_admin), SV-02 (CRLF), SV-04 (text/plain), SV-05 (số full-width), SV-06 (thiếu token + JSON hỏng).
+  - Đã nghĩ tới nhưng không đưa vào: SV-03 (boolean). Vẫn trùng lớp DOM-16, DOM-21.
+- Coupon:
+  - Không nghĩ tới: SV-01 (tài khoản đã xoá), SV-02 (giả mạo số tiền), SV-05 (text/plain), SV-06 (mã bị xoá khi còn lượt; gần STA-08 nhưng khác trạng thái đầu).
+  - Đã có TC tương đương: SV-03 (1e-324, JavaScript đọc thành 0). Vẫn trùng DOM-10.
+  - Đã nghĩ tới nhưng không đưa vào: SV-04 (boolean). Vẫn trùng lớp DOM-15.
+- Admin status:
+  - Không nghĩ tới: SV-02 (user huỷ đơn shipping), SV-03 (tài khoản đã xoá), SV-05 (text/plain), SV-06 (chủ đơn đã xoá).
+  - Đã nghĩ tới nhưng không đưa vào: SV-01 (user huỷ trước; cùng cặp chuyển với STA-22, khác người huỷ).
+  - Đã có TC tương đương: SV-04 (confirmed\r\n). Vẫn trùng lớp DOM-09.
+- TC SV không trùng: Profile 5, Coupon 4 (dưới mức 5), Admin status 5.
+- Commit (không push): 5f12875 SV sửa TC · 19ec5ce Profile · 52bc761 Coupon · 750768f và 3425053 Admin status. Admin status có 2 commit vì bản đóng băng 170717 vỡ bảng ở dòng SV-04 (lỗi của AI); dùng bản 170737. Các bản 4b cũ không đổi.
+- Check stage 5: cả 3 vẫn FAIL (15, 15, 14 lỗi) vì tc.json chưa sửa theo audit và chưa có TC SV. gap_analysis_sv.md chưa commit, chưa có dòng SV-06; dòng của TC vừa thay cần SV xem lại.
+- Cần quyết định (thêm vào các câu còn chờ ở 3 báo cáo trước):
+  - Coupon – SV thay SV-03 hoặc SV-04 để đủ 5 TC không trùng?
+  - PRO-SV-02 – Expected "400 hoặc loại bỏ ký tự" trái A-13 (lưu đúng từng ký tự) và chưa đủ rõ để máy kiểm: SV chốt một kết quả + A-xx?
+  - PRO-SV-06 – Profile chưa có A-xx về thứ tự kiểm: thêm?
+  - ORD-SV-06 – nhận 200 hoặc 404, nhưng A-21 ghi đơn còn lại sau khi xoá user: chốt 200?
+  - ORD-SV-04 – tiêu đề nhắc null byte, request không gửi: sửa tiêu đề?
+  - FR-17 (CPN-SV-06), FR-19 (ORD-SV-06) ngoài fr: bỏ khỏi Nguồn / thêm vào api.toml?
+===
+đã duyệt để viết 4b chưa nhỉ
+```
+
+**Output:**
+````
+Viết được, nhưng mỗi API ở một trạng thái khác nhau:
+
+| API | Số TC không trùng | Viết gap analysis được chưa? |
+|---|---|---|
+| Profile | 5/6 (SV-03 trùng) | **Được.** Viết đủ 6 dòng, SV-03 ghi "đã nghĩ tới nhưng không đưa vào, trùng lớp DOM-16/21, không tính là AI bỏ sót" |
+| Admin status | 5/6 (SV-04 trùng) | **Được**, cách ghi tương tự cho SV-04 |
+| Coupon | **4/6** (SV-03, SV-04 trùng) | **Chưa.** Thêm 1 TC mới (SV-07) trước, chạy lại 4b cho riêng Coupon, rồi mới viết |
+
+Prompt cho Coupon sau khi em thêm SV-07 vào `extend_sv.md`:
+
+```
+SV thêm CPN-SV-07 vào HW06/api2-coupon/extend_sv.md. Commit "HW06: Coupon – SV thêm TC bổ sung SV-07".
+Chạy lại /api-spec-testgen HW06/api2-coupon 4b (giữ bản đóng băng cũ) → commit.
+Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đương).
+```
+
+**Các điểm còn lại là Expected trong TC của chính em**, sửa trong `extend_sv.md` cùng lúc viết gap analysis:
+
+| TC | Vấn đề | Lựa chọn |
+|---|---|---|
+| PRO-SV-02 (CRLF) | Expected "400 **hoặc** loại bỏ ký tự" trái với **A-13 mà em đã duyệt** (lưu đúng từng ký tự), và máy không kiểm được hai kết quả khác nhau | (a) theo A-13: 200 và đọc lại ra đúng chuỗi · (b) coi CRLF là không hợp lệ: 400, kèm A-xx mới ghi rõ là ngoại lệ của A-13 |
+| PRO-SV-06 (thiếu token + JSON hỏng) | Chưa có quy tắc kiểm cái nào trước | Nếu em chọn "kiểm danh tính trước" cho tài khoản đã xoá thì áp dụng cùng quy tắc: 401 |
+| ORD-SV-06 (chủ đơn đã bị xoá) | Expected "200 hoặc 404", trong khi **A-21 em đã duyệt** ghi đơn vẫn còn sau khi xoá user | Nhất quán với A-21 thì Expected là 200 |
+| ORD-SV-04 | Tiêu đề nhắc null byte nhưng request không gửi | Sửa tiêu đề cho khớp nội dung |
+| CPN-SV-06 (FR-17), ORD-SV-06 (FR-19) | Nguồn nằm ngoài `fr` | Thêm vào `fr` của api.toml là ghi đúng nguồn |
+
+Hai điểm "nhất quán với A-xx em đã duyệt" là chỗ dễ bị hỏi khi vấn đáp: TC của em không nên mâu thuẫn với giả định do chính em chốt.
+
+Xong thì dùng **Prompt B** (commit và review dữ kiện gap analysis), rồi tới prompt gộp Bước 5–6. Trong prompt gộp, ở mục 1 thêm các quyết định của bảng trên.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #20 | 17:17 07/12/2026 | Claude Opus 5.5 | §4.3 TC SV tự viết và vì sao AI sót
 **Mục đích:** [...]
 
@@ -831,6 +3137,79 @@ Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đươn
   - TC bị tắt (PRO-DOM-24, CPN-DOM-23, CPN-DOM-33) – chuyển lớp EC sang SEC-10, SCH-03, SCH-08?
   - ORD-DOM-19 – dùng `matches ^{{uid}}$` thay `equals`?
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C46 | 17:22 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: commit TC SV mới của Coupon, kiểm phần SV sửa ở 2 API kia, chạy lại 4b cho Coupon.
+- CPN-SV-07: không nghĩ tới. AI coi max_uses_per_user là dữ liệu của mã, không có TC nào gửi field này trong body áp mã. Gần nhất là SEC-06, 07, 11 (cùng mục tiêu vượt lượt, nhưng qua user_id), không tính là trùng.
+- CPN-SV-08: không nghĩ tới biên số nguyên an toàn. Gần nhất là DOM-02 và DOM-07 (cùng lớp EC-09), không tính là trùng.
+- TC SV không trùng: Profile 5/6, Coupon 6/8 (SV-03, SV-04 vẫn trùng), Admin status 5/6. Cả 3 API đạt mức ≥ 5.
+- Kiểm phần SV sửa, đã ổn:
+  - PRO-SV-02: nay khớp A-13 (200, lưu nguyên văn).
+  - ORD-SV-04: tiêu đề bỏ null byte. ORD-SV-06: chốt 200.
+  - api.toml: Coupon thêm FR-17, Admin status thêm FR-19.
+- Commit (không push): 4bc0934 Coupon SV-07 và SV-08, api.toml, prompt log · 2bf9209 phần SV sửa ở Profile và Admin status (tách riêng) · 7de8e05 Coupon 4b lần 3, bản đóng băng 171828. Các bản cũ giữ nguyên.
+- Check stage 5: cả 3 vẫn FAIL (15, 17, 14 lỗi), chỉ còn lỗi tc.json chưa sửa theo audit và chưa có TC SV.
+- Chưa cập nhật: gap_ai_answers.md của Profile và Admin status còn mô tả PRO-SV-02 và ORD-SV-04 theo bản cũ; kết luận không đổi. gap_analysis_sv.md của 3 API chưa commit.
+- Cần quyết định (chặn bước 5):
+  - tc.json – SV tự sửa / giao AI chép theo audit.md và extend_sv.md? (26 TC sửa hoặc tắt, 20 TC SV)
+  - CPN-SV-08 – nhận 400 hoặc 200 nên TC gần như luôn Pass. Theo công thức FR-09 là 200, final_amount = 9007199254690992: chốt giá trị này / thêm A-xx cho 400?
+  - CPN-SV-01 – Nguồn còn FR-19, ngoài fr của Coupon: bỏ / thêm?
+  - CPN-SV-07 – "đã dùng hết lượt" dựa vào A-17 nhưng Nguồn chưa có: thêm A-17?
+  - A-xx còn thiếu: token tài khoản đã xoá → 401 (CPN-SV-01, ORD-SV-03); text/plain → 400/415 (3 API); ORD-SV-02 → 400/403; PRO-SV-01 → 403; PRO-SV-06 → thứ tự kiểm.
+  - ORD-SV-03 – tài khoản phụ là user hay admin?
+  - TC bị tắt (PRO-DOM-24, CPN-DOM-23, CPN-DOM-33) – chuyển lớp EC sang SEC-10, SCH-03, SCH-08?
+  - ORD-DOM-19 – dùng matches ^{{uid}}$ thay equals?
+```
+
+**Output:**
+````
+Cả 3 API đã đủ ≥ 5 TC không trùng. Còn lại là chốt các quyết định rồi chạy prompt gộp.
+
+Lần này anh đã điền sẵn các quyết định trong prompt theo hướng **nhất quán với các A-xx em đã duyệt và với đặc tả**. Mỗi dòng vẫn là quyết định của em: đọc lại 9 dòng (khoảng 2 phút), dòng nào không đồng ý thì sửa trước khi dán. Claude Code sẽ ghi chúng vào assumptions.md với nhãn "SV quyết".
+
+Lý do cho vài dòng không hiển nhiên:
+- **CPN-SV-08:** oracle "400 hoặc 200" gần như luôn Pass, nên TC không bắt được lỗi gì. Công thức FR-09 cho ra một giá trị cụ thể. 9007199254690992 vẫn nhỏ hơn 2^53 nên JSON biểu diễn chính xác được.
+- **ORD-SV-03:** tài khoản phụ **chỉ có thể là user**. Đặc tả không có API tạo admin, còn xoá admin seed thì làm hỏng mọi TC khác.
+- **Thứ tự kiểm "danh tính trước"** áp dụng chung cho tài khoản đã xoá và cho PRO-SV-06, nhất quán với A-11 của Profile.
+
+**Thứ tự làm:**
+1. Viết `gap_analysis_sv.md` cho 3 API. `gap_ai_answers.md` của PRO-SV-02 và ORD-SV-04 còn mô tả theo bản cũ, nhưng kết luận không đổi, nên không cần chạy lại.
+2. Dán **Prompt B** (commit và review dữ kiện gap analysis). Sửa theo review nếu đồng ý.
+3. Dán prompt gộp dưới đây:
+
+```
+HW06 – gộp bước 5–6 cho api1-profile, api2-coupon, api3-order-status.
+(Nếu SV có sửa gap_analysis_sv.md sau review: commit trước "HW06: SV sửa gap analysis theo review".)
+
+1. Quyết định của SV → ghi A-xx mới vào assumptions.md của API tương ứng, đánh dấu "SV quyết 07/12, sau bước 4":
+ - Token của tài khoản đã xoá → 401; kiểm danh tính trước quyền và trước validate body
+   (Coupon, Admin status; áp cho PRO-SV-06; nhất quán Profile A-11).
+ - Body text/plain (3 API) → chấp nhận 400 hoặc 415, và dữ liệu không đổi (đọc lại).
+ - ORD-SV-02 → chấp nhận 400 hoặc 403, và trạng thái đơn không đổi (đọc lại).
+ - PRO-SV-01: user thường gọi GET /api/admin/users → 403 (FR-12, RFC 9110 §15.5.4).
+ - CPN-SV-08: chốt 200, final_amount = 9007199254690992 theo công thức FR-09.
+ - CPN-SV-01: thêm FR-19 vào fr của Coupon. CPN-SV-07: thêm A-17 vào Nguồn.
+ - ORD-SV-03: tài khoản phụ là user (đặc tả không có API tạo admin).
+ - TC bị tắt → lớp chuyển sang covers: PRO-DOM-24→SEC-10, CPN-DOM-23→SCH-03, CPN-DOM-33→SCH-08.
+ - ORD-DOM-19: so khớp chuỗi ^{{uid}}$ (lỗi script, ý Expected giữ nguyên).
+2. tc.json 3 API: AI CHÉP NGUYÊN VĂN theo audit.md ("Đã sửa gì"; INVALID → tắt) + extend_sv.md. Không diễn giải;
+   chỗ mơ hồ liệt kê vào báo cáo. Commit "HW06: tc.json theo audit + TC SV (AI chép)".
+3. check stage 5 từng API tới khi PASS; chỉ sửa định dạng, lỗi về nghĩa Expected thì dừng và báo.
+4. Render (bước 5) 3 API → Newman (bước 6) trên EShop local, theo quy tắc sửa lỗi script của skill (≤ 2 vòng, mỗi vòng 1 commit).
+   Chưa kết luận bug.
+Báo cáo: A-xx đã thêm; chỗ mơ hồ khi chép; check từng API; Passed/Failed/Blocked/ScriptError/Skipped theo API; đường dẫn report HTML.
+```
+````
 
 **Xử lý:** [...]
 
@@ -877,6 +3256,57 @@ Mọi mã đều tồn tại và cột "AI trả lời" khớp. Phần khẳng �
   - 3 chỗ trong `gap_ai_answers.md` – chạy 4b thêm lần nữa để đính chính / giữ nguyên, chỉ ghi trong review?
   - Các câu chặn bước 5 ở báo cáo trước (`tc.json`, A-xx còn thiếu, lớp EC của TC bị tắt…) vẫn chờ trả lời.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C47 | 17:30 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: commit gap analysis của SV; AI review dữ kiện 3 file (không sửa file SV, không đề xuất câu chữ).
+- Số điểm cần xem lại:
+  - Profile: 8 – HW06/api1-profile/gap_review_ai.md
+  - Coupon: 11 – HW06/api2-coupon/gap_review_ai.md
+  - Admin status: 4 – HW06/api3-order-status/gap_review_ai.md
+- Khớp: mọi mã TC, A-xx, #n, file đóng băng và commit được nhắc đều có thật. Tiền tố đúng; PRO-STA-07 trong Coupon và Admin status là dẫn chiếu có chủ đích. Cột "AI trả lời" khớp bản mới nhất 20/20 dòng.
+- Điểm lặp ở nhiều API:
+  - Dòng Căn cứ chưa dẫn bản 4b mới nhất (3 API).
+  - "Bỏ qua HTTP header": AI có xét Authorization, chỉ thiếu Content-Type (3 API).
+  - "Minimum set"/"mỗi lớp 1 đại diện": skill không có quy tắc này (3 API).
+  - "Không kế thừa giữa các phiên/API độc lập": cả 3 API làm trong cùng phiên, và AI có mang nhiều giả định của Profile sang (Coupon, Admin status).
+- Sai dữ kiện rõ nhất:
+  - CPN-SV-08: MAX_SAFE_INTEGER là 9007199254740991, không phải …992.
+  - Coupon, nhận xét chung: "đầy đủ C1–C5" trái A-23 (is_active chưa phủ).
+  - PRO-SV-06: Profile làm trước, nên chưa có quy tắc thứ tự nào để kế thừa.
+- Sai sót của AI: gap_ai_answers.md có 2 chỗ sai (PRO-SV-06 "mỗi TC chỉ sai một thứ"; CPN-SV-07 thiếu S-06) và 1 chỗ đã cũ (ORD-SV-04). Đã ghi trong file review, chưa sửa bản gốc.
+- Commit (không push): e16f28c SV viết gap analysis 3 API (kèm prompt log) · e164769 AI review dữ kiện gap analysis.
+- Cần quyết định:
+  - 3 chỗ trong gap_ai_answers.md – chạy 4b thêm lần nữa để đính chính / giữ nguyên, chỉ ghi trong review?
+  - Các câu chặn bước 5 ở báo cáo trước (tc.json, A-xx còn thiếu, lớp EC của TC bị tắt…) vẫn chờ trả lời.
+```
+
+**Output:**
+````
+**3 chỗ sai trong `gap_ai_answers.md`: giữ nguyên, không chạy lại 4b.** Đây là bản đóng băng output của AI. Sai sót của nó là bằng chứng, file review đã ghi nhận. Chạy lại vừa tốn thời gian vừa làm mất dấu vết. Để thêm vào §9 "Khai cho Audit", gộp vào đầu prompt gộp:
+
+```
+report_plan §9 thêm: "AI sai trong gap_ai_answers.md: PRO-SV-06 ('mỗi TC chỉ sai một thứ'), CPN-SV-07 (thiếu S-06),
+ORD-SV-04 (mô tả bản cũ) – ghi ở gap_review_ai.md, giữ nguyên bản đóng băng".
+```
+
+Mấy điểm trong review có thể **dùng được cho AI Critique** sau này. Riêng điểm "AI mang giả định của Profile sang Coupon và Admin status vì cùng một phiên" là ví dụ thật về thiên lệch (bias) do ngữ cảnh. Critique phải có cả ý "sai / thiên lệch", không chỉ "thiếu".
+
+**Việc của em bây giờ:** đọc 3 file `gap_review_ai.md` và tự sửa `gap_analysis_sv.md` nếu đồng ý (23 điểm, phần lớn sửa một câu). Hai điểm nên kiểm kỹ:
+- **CPN-SV-08:** review chỉ ra MAX_SAFE_INTEGER là 9007199254740991, không phải …992. Ngoài câu chữ trong gap analysis, **xem lại dữ liệu của TC CPN-SV-08 trong `extend_sv.md`**. Nếu em dựng giá trị biên dựa trên con số sai thì TC đang lệch 1 đơn vị so với biên em định kiểm.
+- **Nhận xét chung của Coupon** ghi "đầy đủ C1–C5", trong khi A-23 nói `is_active` chưa phủ. Câu này khẳng định quá mức so với dữ liệu.
+
+Sửa xong thì dán **prompt gộp Bước 5–6** ở tin trước. Dòng đầu đã có sẵn lệnh commit "SV sửa gap analysis theo review". Thêm dòng §9 ở trên ngay sau dòng đó. Nếu em sửa dữ liệu của CPN-SV-08 thì Expected `final_amount` trong mục 1 cũng phải tính lại theo giá trị mới: ghi rõ con số, hoặc để Claude Code tính theo công thức FR-09 và báo lại.
+````
 
 **Xử lý:** [...]
 
@@ -953,6 +3383,133 @@ Harness sạch, không cần vòng sửa nào. Kiểm nốt số dòng đặc t�
 
 ---
 
+## C48 | 17:45 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: bước 5–6 cho 3 API đã xong. Đây là lượt thử trên EShop local, chưa phải lượt chính thức, chưa kết luận bug.
+- A-xx đã thêm ("SV quyết 07/12, sau bước 4"): Profile A-27, A-28, A-29 · Coupon A-25, A-26, A-27 · Admin status A-22, A-23, A-24.
+- Check stage 5: PASS cả 3, 0 lỗi (cảnh báo: Profile 1, Coupon 2, Admin status 0).
+- Newman (17:41–17:42, restart backend trước mỗi API):
+  - Profile: 61 TC bật · Passed 26 · Failed 35
+  - Coupon: 71 TC bật · Passed 25 · Failed 46
+  - Admin status: 74 TC bật · Passed 58 · Failed 16
+  - Cả 3: Blocked, ScriptError, Skipped đều 0, nên không dùng vòng sửa script nào. 5 TC tắt không chạy (Profile 2, Coupon 2, Admin status 1). Mọi request trong report có X-Student-Id.
+- Report HTML (không commit): HW06/newman/_trial/api1-profile.html, api2-coupon.html, api3-order-status.html.
+- Chỗ mơ hồ khi chép, SV xem lại:
+  - AI đã sửa extend_sv.md theo quyết định: Nguồn của 10 TC, Expected của CPN-SV-05 và CPN-SV-08.
+  - Audit chỉ ghi "thêm kiểm tra X": AI nối thêm vế tương ứng vào lời Expected, và thêm A-xx audit nhắc vào Nguồn của 4 TC (PRO-DOM-03, CPN-SEC-02, ORD-DOM-01, ORD-SEC-12).
+  - CPN-SV-05 "dữ liệu không đổi": dựng bằng áp lại mã với JSON, chờ 200 và đúng số tiền. Bước này đang fail ở số tiền, không phải ở lượt dùng.
+  - Tiêu đề CPN-SV-08 ("rejects or calculates…") và ORD-SV-03 ("admin/user") giữ nguyên văn, rộng hơn Expected đã chốt.
+  - 20 TC SV không ghi priority: AI đặt Medium; technique đặt theo nhóm.
+- Commit (không push): 8bb5621 SV sửa gap · 97ba23f A-xx + §9 · 6b29f7e skill · 312484d tc.json · cf8781b khoá + render.
+- Bất thường: report JSON của Newman nặng 54–158 MB mỗi API; GitHub chặn file > 100 MB, nên lượt chính thức không commit JSON thô.
+- Cần quyết định:
+  - 6b29f7e – AI sửa skill ngoài lệnh (kiểm header không được có, tìm phần tử theo id; cần cho PRO-SV-02, ORD-SV-06), chưa khai ở §9: thêm vào?
+  - Lượt chính thức – SV tự chạy / ra lệnh cho AI chạy? Expected đã khoá; muốn sửa chỗ mơ hồ nào thì phải --rebase kèm lý do trước lượt này.
+```
+
+**Output:**
+````
+Tỉ lệ fail cao: Profile 35/61, Coupon 46/71. **Chưa nên kết luận có nhiều bug như vậy.** Phần lớn Expected của 3 API dựa trên **giả định A-xx**, vì đặc tả không nêu mã HTTP hay schema. Các fail cần chia thành 3 loại trước khi em viết bug:
+
+1. **Trái đặc tả rõ ràng** (FR/SEC có câu chữ cụ thể, ví dụ role bị đổi, số tiền sai công thức FR-09, chuyển trạng thái cấm mà vẫn thành công). Đây là **bug thật**, nặng.
+2. **Chỉ trái giả định A-xx** (ví dụ SUT trả 403 trong khi em giả định 401, hoặc tên field lỗi khác). Verdict vẫn là Fail theo oracle đã chốt. Khi lập bug thì ghi rõ "căn cứ là giả định A-xx, đặc tả im lặng" và để severity thấp hơn, hoặc gom lại thành một bug về việc spec thiếu error contract.
+3. **Fail dây chuyền**: một nguyên nhân gốc làm nhiều TC cùng fail. Mỗi nhóm chỉ lập **một** bug.
+
+Bước 7 của skill cho phép AI **gom dữ kiện** fail (không viết mô tả bug), nên giao việc phân nhóm này cho Claude Code.
+
+**Hai quyết định đang chờ:**
+- **Commit `6b29f7e`:** thêm vào §9, cũng là AI sửa skill ngoài lệnh.
+- **Lượt chạy chính thức:** anh khuyên **em tự chạy trong terminal** bằng lệnh Claude Code chuẩn bị sẵn, rồi tự chụp phần tổng kết CLI. Chạy qua Claude Code vẫn là chạy thật, nhưng TA kiểm output Newman có phải do em chạy không, và ảnh terminal của chính em là bằng chứng chắc nhất. Lượt chính thức chạy **sau** khi đã sửa 2 tiêu đề và đã phân nhóm fail xong.
+
+**Cần soát lại:** Claude Code đã **sửa `extend_sv.md` của em** (Nguồn của 10 TC, Expected của CPN-SV-05 và CPN-SV-08) theo quyết định trong prompt gộp. Em xem diff ở commit `312484d` để chắc các sửa đổi đúng ý em, vì TC của em phải do em chịu trách nhiệm.
+
+```
+HW06 – sau lượt thử bước 6.
+1. report_plan §9 thêm "AI sửa skill ngoài lệnh: kiểm header không được có, tìm phần tử theo id – 6b29f7e";
+   ghi thêm "AI sửa extend_sv.md theo quyết định SV (Nguồn 10 TC, Expected CPN-SV-05/08) – 312484d".
+2. Tiêu đề CPN-SV-08, ORD-SV-03: sửa cho khớp Expected đã chốt (freeze.py --step 5 --rebase "sửa tiêu đề cho khớp Expected, không đổi oracle").
+3. Bước 7 – GOM DỮ KIỆN, không viết mô tả bug: chạy lại lượt thử thêm 1 lần mỗi API (kiểm ổn định; TC đổi kết quả → liệt kê).
+   Ghi HW06/bugs/fail_groups.md: gom TC Failed theo dấu hiệu (endpoint, Expected vs Actual: status/field/giá trị).
+   Mỗi nhóm: danh sách TC, Expected/Actual nguyên văn, căn cứ của Expected → "trái FR/SEC (file:dòng)" / "chỉ trái A-xx" / "dây chuyền từ nhóm …".
+4. Đo dung lượng report HTML từng API; nếu > 5 MB thì đề xuất tuỳ chọn htmlextra giảm cỡ (chưa áp dụng).
+5. Viết lệnh chạy chính thức cho SV tự chạy (npm script trong HW06/package.json): mỗi API 1 lệnh, restart backend trước,
+   output vào HW06/newman/official/ (HTML, không JSON thô), tee log CLI ra file. Chưa chạy.
+Commit từng phần. Báo cáo: số nhóm theo 3 loại mỗi API, TC không ổn định, dung lượng HTML, lệnh SV cần chạy.
+```
+
+Em nhớ `git push` để sao lưu. Đã gần 20 commit chưa push.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C49 | 17:48 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+giờ tôi bận rồi, chắc tối mới về, tiến độ hiện tại như thế nào rồi nhỉ
+```
+
+**Output:**
+```
+## Tiến độ lúc 17:48 thứ Hai
+**Đã xong (khoảng 60% khối lượng):**
+- Harness, khung HW06, Postman có `X-Student-Id`, CI xanh, ảnh console.
+- Skill `api-spec-testgen` v1, chạy theo thiết kế của em.
+- Cả 3 API đã xong Bước 0 → 6 (lượt thử):
+  - 191 TC do AI sinh, đã audit: 165 VALID / 21 INCOMPLETE / 5 INVALID;
+  - 20 TC em tự viết (mỗi API ≥ 5 TC không trùng);
+  - gap analysis đã viết và đã được AI review dữ kiện.
+- Newman lượt thử: Profile 26 pass / 35 fail · Coupon 25/46 · Admin status 58/16. Chưa kết luận bug.
+
+**Còn lại:**
+1. Gom và phân loại fail (AI) → lượt chạy chính thức (em chạy) → **em viết bug + tạo issue có ảnh**.
+2. CI: 2 commit mẫu (pass hết / 1 fail).
+3. Excel, danh sách Postman features, README có bảng tự chấm và test summary.
+4. Report chính, **AI Critique** (em viết), AI-02/03/05, commit log, xuất transcript phiên này, đóng gói.
+5. Sơ đồ bản đẹp + pseudocode (bắt buộc cho phần skill 10 điểm). Video nếu còn giờ.
+
+**Tận dụng lúc em đi vắng:** dán ngay **prompt "sau lượt thử bước 6"** (tin 17:45) cho Claude Code trước khi đi. Prompt đó toàn việc của AI, không cần em quyết định giữa chừng: khai §9, sửa 2 tiêu đề, gom fail, đo dung lượng report, soạn lệnh chạy chính thức. Tối về em có sẵn `fail_groups.md` để viết bug ngay. Nhớ **push** trước khi đi.
+
+**Lịch tối nay khi về:** xem diff `312484d` → chạy lượt chính thức → viết bug và tạo issue. Đó là phần 🔒 nặng nhất còn lại. Còn sức thì làm tiếp 2 commit CI. Ngày mai làm Excel, report, Critique, forms, đóng gói, nộp trước 22:00.
+
+Anh đã cập nhật `claude/HW06_handoff.md` trong Project với toàn bộ trạng thái này. Tối về, nếu phiên này bị nén ngữ cảnh thì vẫn đọc lại được.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C50 | 17:49 07/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+úi lỡ ra ngoài rồi. Khuya về dán sau được nhé
+```
+
+**Output:**
+```
+Được, khuya về dán cũng không sao. Lịch tối nay chỉ cần đổi thứ tự một chút:
+
+1. **Về là dán ngay prompt "sau lượt thử bước 6"** (tin 17:45). Claude Code chạy khoảng 10–15 phút, trong lúc đó em xem diff `312484d`.
+2. Chạy lượt chính thức bằng lệnh Claude Code soạn sẵn, rồi chụp phần tổng kết CLI.
+3. **Viết bug + tạo issue:** khuya còn sức thì bắt đầu, không thì để **sáng mai làm đầu tiên**.
+
+Mốc an toàn vẫn giữ: **nộp bản an toàn trước 22:00 thứ Ba**. Trạng thái đã lưu trong `claude/HW06_handoff.md`, nên về mở lại phiên này hay phiên mới đều tiếp tục được.
+```
+
+**Xử lý:** [...]
+
+---
+
 ## #23 | 01:06 08/12/2026 | Claude Opus 5.5 | §6.1 Nhóm TC Failed theo dấu hiệu
 **Mục đích:** [...]
 
@@ -1012,6 +3569,134 @@ Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thu
 
 ---
 
+## C51 | 01:12 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: xong 5 phần. Chưa chạy lượt chính thức, chưa viết mô tả bug.
+- Số nhóm Failed (HW06/bugs/fail_groups.md, gom theo từng assertion nên một TC có thể ở nhiều nhóm):
+  - Profile (35 TC): trái FR/SEC 3 (P01, P09, P14) · chỉ trái A-xx 11 · dây chuyền 0
+  - Coupon (46 TC): trái FR/SEC 3 (C01, C03, C05) · chỉ trái A-xx 6 · dây chuyền 3
+  - Admin status (16 TC): trái FR/SEC 3 (O01, O03, O05) · chỉ trái A-xx 3 · dây chuyền 1
+- TC không ổn định: không có. Hai lượt (17:41 07/12 và 01:07 08/12) giống nhau về trạng thái, mã HTTP và danh sách assertion fail. Lượt Coupon thứ hai chạy ngoài khung giờ của A-19, nên CPN-DOM-20..22 chưa được kiểm ổn định đúng điều kiện.
+- Dung lượng HTML: Profile 3,8 MB · Coupon 3,7 MB · Admin status 4,3 MB. Đều dưới 5 MB, không cần giảm cỡ.
+- Lệnh SV chạy (trong HW06/, tự restart backend):
+  - npm run official:profile
+  - npm run official:coupon (chỉ chạy được 07:00–24:00 giờ VN, theo A-19)
+  - npm run official:order
+  - Kết quả: newman/official/<api>.html và .log. Exit 1 là do có TC Failed, bình thường. Muốn chạy đè: thêm -- --force.
+  - JSON thô vẫn được ghi, nhưng ở newman/_trial/official/ (không commit), vì bước xuất Excel cần nó.
+- Khác với lệnh: §9 ghi 97ba23f cho việc sửa extend_sv.md, không phải 312484d (commit đó chỉ chép sang tc.json).
+- Lưu ý: HTML chính thức sẽ có đường dẫn D:\HK7\… từ stack trace của SUT; quét hai lượt thử không thấy username.
+- Commit (không push): 7f0f60d §9 · c54089d tiêu đề + rebase · cf8d48e lệnh npm · f45b3ff nhóm Failed.
+- Cần quyết định:
+  - C06 (áp mã quá số lượt, 10 TC) – README:120 không nói lúc nào tính là "đã dùng", Expected dựa vào A-17: lập bug / chỉ ghi câu hỏi về đặc tả / kiểm thêm trường hợp có đặt hàng?
+  - Các nhóm "chỉ trái A-xx" còn lại (19 nhóm) – SV chọn nhóm nào lập issue?
+```
+
+**Output:**
+````
+Phân loại fail đã xong, không có TC chạy lúc pass lúc fail. Report HTML đều dưới 5 MB nên đóng gói không lo vượt dung lượng.
+
+## 2 quyết định (em quyết)
+
+**1. C06: áp mã quá số lượt (10 TC)**
+- Dữ kiện: README:120 (C5) chỉ ghi "số lần đã dùng". Body của checkout trong spec **không có trường mã giảm giá**, nên đặc tả không có cách nào "dùng mã khi đặt hàng". Phương án (c) "kiểm thêm trường hợp có đặt hàng" vì vậy **không làm được** theo hộp đen.
+- Còn (a) và (b):
+  - (a) Lập bug: căn cứ là A-17 em đã chốt, kèm lập luận "nếu apply không tính lượt thì C5 không bao giờ kiểm được qua API". Severity nên ghi theo mức độ chắc chắn.
+  - (b) Ghi thành câu hỏi về đặc tả trong report: an toàn hơn, nhưng không tính là một bug.
+- Dù chọn (a) hay (b), 10 TC này chỉ là **một** vấn đề, không phải 10.
+
+**2. Chọn nhóm "chỉ trái A-xx" nào để lập issue (19 nhóm)**
+
+Tiêu chí lọc nhanh:
+- **Nên lập:** giả định có căn cứ mạnh hoặc có tác động bảo mật. Ví dụ: lộ stack trace hoặc đường dẫn nội bộ (A-06; OWASP API8 Security Misconfiguration). Report HTML có đường dẫn `D:\HK7\…` từ stack trace của SUT chính là dấu hiệu của nhóm này. Hoặc mã lỗi trái ngữ nghĩa RFC 9110 rõ ràng (ví dụ 500 cho input sai).
+- **Gom lại:** nhiều nhóm lệch mã 4xx hoặc tên field lỗi trong cùng một API → gom thành **một** issue kiểu "error contract không nhất quán", kèm danh sách TC.
+- **Không lập:** lệch ở chỗ giả định tuỳ ý, không có căn cứ phía nào. Chỉ ghi Fail trong report, kèm ghi chú "căn cứ là giả định, đặc tả im lặng".
+
+Số bug giúp phân hoá điểm, nhưng TA kiểm căn cứ của từng bug, nên 9 bug trái FR/SEC cộng một vài bug A-xx có căn cứ mạnh là con số chắc chắn.
+
+## Lịch đêm nay và sáng mai
+Bây giờ là **1:12**. Chưa chạy được lượt chính thức của Coupon vì giới hạn 07:00–24:00 của A-19.
+- **Ngay bây giờ (khoảng 5 phút, nếu còn tỉnh):** `npm run official:profile` và `npm run official:order`, rồi chụp phần tổng kết CLI của mỗi lệnh. Sau đó **đi ngủ**.
+- **Sáng mai, từ 7:00:** `npm run official:coupon` + chụp CLI → chọn nhóm cho bug → viết bug và tạo issue.
+
+Lệnh dựng **khung bug chỉ có dữ kiện**, dùng sau khi em đã chọn nhóm. Khung không có câu mô tả, phần mô tả em tự viết:
+
+```
+HW06 – khung bug (KHÔNG viết mô tả). SV chọn các nhóm: [liệt kê mã nhóm, vd P01, P09, P14, C01, C03, C05, O01, O03, O05, …].
+Mỗi nhóm 1 file HW06/bugs/BUG-<nhóm>.md, chỉ có dữ kiện chép nguyên văn từ fail_groups.md + report chính thức:
+API, TC liên quan, request (method/URL/body), Expected (nguồn FR/SEC/A-xx), Actual (status + body rút gọn), đường dẫn report.
+Các trường SV viết để trống dạng <SV viết>: Tiêu đề, Steps, Mô tả, Nhận định, Severity, Priority. Chừa chỗ ảnh: evidence/bug_<nhóm>.png (SV chụp).
+Commit "HW06: khung bug (dữ kiện, AI chép)". Không tạo issue.
+```
+
+Ảnh đính kèm mỗi issue thì **em tự chụp** (trang report htmlextra hoặc Postman). Ảnh có hostname/đường dẫn nằm trong danh mục AI không được tạo thay.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C52 | 01:30 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+1. a
+2. Nên lập:
+P10: lỗi bảo mật lộ password
+P06+P05: cập nhật hồ sơ gây mất dữ liệu người dùng
+P08: Token của tài khoản bị admin xoá vẫn dùng được
+P12+C09+O07: Crash server lộ stack trace. Lỗ hổng security
+P11+C08+O06: lộ stack trace khi JSON lỗi cú pháp.
+C11: TÍnh tiền âm.
+Không lập BUG:
+P07, O04: do đặc tả không quy định mã trả evef
+C07: cảm thấy 404 Not Found đúng hơn so với 400 Bad Request
+P17: Do đặc tả chưa quy định
+P02, P03, P04, C10: Ép kiểu
+```
+
+**Output:**
+````
+Danh sách hợp lý: các bug chọn lập đều có tác động thật (lộ mật khẩu, mất dữ liệu, token còn dùng được sau khi tài khoản bị xoá, lộ stack trace). Còn 2 điểm cần sửa trước khi chốt:
+
+**1. C07: lý do "404 đúng hơn 400" mâu thuẫn với A-07 em đã duyệt.** Ở A-07 của Coupon em chọn **400** và tự thêm căn cứ RFC 9110. Bây giờ nói 404 đúng hơn thì TA sẽ hỏi: vậy Expected sai, hay SUT sai? Hai cách ghi nhất quán:
+- Giữ A-07: **"Không lập bug vì đặc tả không quy định mã; TC vẫn Fail theo giả định A-07."** Đây là cách giống P07/O04.
+- Đổi ý thật sự: khi đó Expected 400 là lỗi thiết kế TC. Verdict ghi là **"Fail do lỗi thiết kế TC, không lập bug"**, và nêu điều này trong Critique hoặc Audit.
+
+**2. Còn 9 nhóm "trái FR/SEC"** (P01, P09, P14, C01, C03, C05, O01, O03, O05) em chưa nhắc. Anh hiểu là **lập tất cả**, vì đây là nhóm bug chắc chắn nhất. Nếu em định bỏ nhóm nào thì báo anh.
+
+Tổng cộng khoảng **16 issue**: 9 trái FR/SEC + C06 + P10 + P05/P06 + P08 + 2 issue stack trace + C11.
+
+**Lưu ý khi viết bug:**
+- Với các bug dựa trên A-xx (P10, P05/06, P08, C06, C11), phần Nhận định nên ghi rõ "căn cứ: A-xx (đặc tả im lặng)", và để severity phản ánh tác động.
+- Hai issue stack trace tách theo nguyên nhân (server crash / JSON sai cú pháp), mỗi issue gộp cả 3 API là hợp lý.
+
+Lệnh dựng khung bug (đã điền theo lựa chọn của em):
+
+```
+HW06 – khung bug (KHÔNG viết mô tả). SV chọn lập:
+P01, P09, P14, C01, C03, C05, O01, O03, O05 (trái FR/SEC); C06; P10; P05+P06 (gộp); P08;
+P12+C09+O07 (gộp: crash lộ stack trace); P11+C08+O06 (gộp: JSON sai cú pháp lộ stack trace); C11.
+Không lập: P07, O04, C07, P17, P02, P03, P04, C10 → ghi vào fail_groups.md cột "Quyết định SV: không lập" (lý do SV ghi sau).
+Mỗi bug 1 file HW06/bugs/BUG-<mã nhóm>.md: chỉ dữ kiện chép nguyên văn từ fail_groups.md + report thử
+(API, TC, request, Expected + nguồn FR/SEC/A-xx, Actual: status + body rút gọn, đường dẫn report).
+Trường SV để <SV viết>: Tiêu đề, Steps, Mô tả, Nhận định, Severity, Priority. Ảnh: evidence/bug_<mã>.png (SV chụp).
+Commit "HW06: khung bug 16 issue (dữ kiện, AI chép)". Không tạo issue.
+```
+
+Đang 1:30. Còn tỉnh thì dán lệnh này, chạy `official:profile` + `official:order` và chụp CLI, rồi đi ngủ. Sáng mai từ 7:00: `official:coupon` → viết 16 bug. Đó là việc đầu tiên của ngày mai.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #24 | 01:31 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
@@ -1060,6 +3745,151 @@ SV đang tự chạy lượt chính thức, em không đụng `official/`. Phép
 
 ---
 
+## C53 | 01:34 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Trong lúc chờ lệnh dựng khung bug chạy. Bạn xem 2 CLI của official:profile + official:order đã oke chưa nhé
+```
+*Đính kèm:* `1796668393121_image.png`, `1796668444046_image.png`
+
+**Output:**
+```
+Cả hai lượt đã chạy thật trên máy em. Exit 1 là do có assertion fail, đúng như Claude Code đã báo, và report HTML đã ghi vào `newman\official\`. Nhưng **2 ảnh này chưa dùng làm bằng chứng được**, vì chỉ chụp phần cuối danh sách lỗi. TA cần thấy:
+
+1. **Bảng tổng kết của Newman**: bảng có các dòng `iterations / requests / test-scripts / assertions`, cột `executed` và `failed`, kèm `total run duration`. Bảng này nằm **ngay phía trên** mục `# failure detail`, kéo lên một chút là thấy.
+2. **Hostname**: vài dòng request ở đầu output, dạng `PUT http://localhost:3000/api/users/me [200 OK, …]`. Đề §11 yêu cầu hostname trong output Newman khớp nơi chạy.
+
+Với mỗi API, chụp lại 2 ảnh: (1) đầu output có dòng `localhost:3000`, (2) bảng tổng kết. Lưu vào `HW06/evidence/`, ví dụ `newman_official_profile_summary.png`, `newman_official_profile_host.png`. Nếu terminal đã trôi mất phần đầu thì mở file `newman\official\api1-profile.log` (lệnh có ghi log CLI ra file) và chụp từ đó cũng được.
+
+Hai lượt chính thức này chạy lúc 1:30 nên vẫn ổn: giới hạn 07:00–24:00 chỉ ảnh hưởng Coupon.
+
+Chụp xong thì đi ngủ được. Sáng mai: `official:coupon` (sau 7:00) + chụp 2 ảnh tương tự → viết 16 bug.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C54 | 01:36 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Này oke cho Order chưa.
+PS D:\HK7\Testing\Exercise\HW\software-testing-2627\HW06> npm run official:profile
+
+> hw06-api-testing@1.0.0 official:profile
+> node scripts/run_newman.mjs api1-profile
+
+DỪNG: đã có D:\HK7\Testing\Exercise\HW\software-testing-2627\HW06\newman\official\api1-profile.html; muốn chạy đè thì thêm -- --force
+===
+Vì không kéo lên được chỗ profile. Mà chạy lại cũng không được. Nên chưa lấy được
+```
+*Đính kèm:* `1796668585600_image.png`
+
+**Output:**
+```
+**Order: đạt.** Một ảnh này có đủ cả 3 thứ:
+- dòng log `'X-Student-Id:', '23120255'`;
+- request `GET http://localhost:3000/api/admin/orders`, tức hostname khớp nơi chạy;
+- bảng tổng kết: 575 request, 695 assertion (29 failed), 21 giây.
+
+Lưu thành `HW06/evidence/newman_official_order.png`.
+
+**Profile: không cần chạy lại.** Lệnh có ghi toàn bộ output CLI ra file, nên làm như sau:
+1. Mở `HW06\newman\official\api1-profile.log` bằng VS Code hoặc Notepad.
+2. `Ctrl+F` tìm `iterations` để tới bảng tổng kết. Phía trên bảng là các request cuối có `localhost:3000` và dòng `X-Student-Id`, giống ảnh Order.
+3. Chụp vùng đó, lưu thành `HW06/evidence/newman_official_profile.png`.
+
+Ảnh chụp từ file log vẫn là bằng chứng thật, vì đó là output nguyên bản của chính lượt chạy. Chỉ dùng `-- --force` khi file log bị thiếu hoặc hỏng: chạy đè sẽ thay report chính thức và phải chụp lại từ đầu.
+
+Xong 2 ảnh này là có thể đi ngủ.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C55 | 01:38 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+ảnh này cũng được sao
+```
+*Đính kèm:* `1796668685752_image.png`
+
+**Output:**
+```
+Được, ảnh này đạt. Có đủ dòng `X-Student-Id: 23120255`, request `DELETE http://localhost:3000/api/admin/users/65`, và bảng tổng kết: 322 request, 528 assertion (106 failed), 16,3 giây. Tab `api1-profile.log` và đường dẫn `HW06 > newman > official` hiện ngay trên ảnh, cho thấy đây là log của lượt chính thức, nên còn chắc hơn ảnh terminal.
+
+Ký tự `ESC[` là mã màu ANSI của terminal được ghi vào file log, không ảnh hưởng gì.
+
+Lưu thành `HW06/evidence/newman_official_profile.png`. Xong phần của đêm nay, em đi ngủ được rồi. Sáng mai: `official:coupon` sau 7:00 + chụp ảnh, rồi viết 16 bug.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C56 | 01:39 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: đã tạo khung 16 bug, chỉ có dữ kiện. Chưa tạo issue.
+- File: HW06/bugs/BUG-<mã>.md, gồm P01, P09, P14, C01, C03, C05, O01, O03, O05, C06, P10, P05-P06, P08, P12-C09-O07, P11-C08-O06, C11.
+- Nội dung mỗi file:
+  - Dữ kiện: API, TC, nguồn, tiền điều kiện, request đã gửi, Expected đã khoá, assertion fail, Actual (status + body rút gọn), đường dẫn report.
+  - <SV viết>: Tiêu đề, Severity, Priority, Mô tả, Steps, Nhận định.
+  - Ảnh SV chụp: HW06/evidence/bug_<mã>.png, mã gộp dùng nguyên tên, ví dụ bug_P05-P06.png.
+- Quyết định SV: fail_groups.md có bảng "Quyết định SV (08/12)". 7 nhóm "không lập" (P02, P03, P04, P07, C07, C10, O04) chờ SV ghi lý do. 4 nhóm dây chuyền (C02, C04, C12, O02) ghi "lệnh của SV không nêu".
+- Chạy lại script (scripts/fail_groups.py): giữ ô lý do của SV, không ghi đè file BUG đã có.
+- Lưu ý khi viết bug:
+  - Dữ kiện lấy từ lượt thử 01:07 08/12. Email, id trong lượt chính thức sẽ khác.
+  - Trong P12-C09-O07 và P11-C08-O06, Actual có đường dẫn máy D:\HK7\…, không có username. Muốn che thì sửa trước khi đăng issue.
+- Lượt chính thức: newman/official/ đã có report Profile lúc 01:32 (không phải em chạy). Em không đụng và chưa commit. Coupon phải chạy từ 07:00.
+- Commit (không push): db43e98 khung bug 16 issue · 7565d62 sửa script để giữ trọn ô lý do của SV.
+- Cần quyết định:
+  - P17 trong danh sách "không lập" không tồn tại (Profile chỉ có P01–P14), còn P13 (không token + JSON hỏng: chờ 401, nhận 400) chưa có trong danh sách nào. Có phải ý là P13 không lập? Hiện ghi "chưa có quyết định".
+  - Report chính thức Profile: commit ngay / đợi đủ 3 API?
+===
+Xem lệnh dựng khung bug này đã oke chưa nhé
+```
+
+**Output:**
+````
+Khung bug đạt: chỉ có dữ kiện, mọi trường mô tả để `<SV viết>`, script chạy lại không ghi đè ô của em. Còn 4 việc nhỏ:
+
+1. **P17 thật ra là P13.** Profile chỉ có P01–P14. P13 (không token + JSON hỏng, chờ 401 nhận 400) thuộc loại "chỉ trái A-xx", căn cứ là quy tắc thứ tự kiểm em vừa chốt. Nếu em định ghi "không lập" thì xác nhận trong lệnh dưới.
+2. **4 nhóm dây chuyền (C02, C04, C12, O02)** không cần quyết định riêng: ghi "dây chuyền từ nhóm …, không lập riêng".
+3. **Dữ kiện trong khung lấy từ lượt thử**, còn bug phải khớp **lượt chính thức** (email, id, ảnh). Sáng mai, sau khi chạy Coupon chính thức, cho script làm mới phần dữ kiện của 16 file theo report chính thức **trước khi em viết**, lúc các ô `<SV viết>` còn trống.
+4. **Đường dẫn `D:\HK7\…`** không có username nên không cần che.
+
+**Report chính thức của Profile và Order nên commit ngay**, không đợi đủ 3 API. Đây là bằng chứng không làm lại được, lưu sớm cho an toàn. Lượt chạy lúc 01:32 là do em chạy, Claude Code không biết nên ghi "không phải em chạy" là đúng.
+
+Lệnh dán trước khi ngủ:
+
+```
+1. fail_groups.md – Quyết định SV: P13 "không lập" (P17 là gõ nhầm, thay bằng P13); C02, C04, C12, O02 "dây chuyền từ nhóm gốc, không lập riêng".
+2. Commit report chính thức + ảnh SV chụp: HW06/newman/official/api1-profile.(html|log), api3-order-status.(html|log),
+   HW06/evidence/newman_official_profile.png, newman_official_order.png: "HW06: lượt Newman chính thức Profile + Admin status (SV chạy 01:32–01:35)".
+3. Ghi việc cho sáng mai vào report_plan §8: sau khi chạy official:coupon → chạy lại fail_groups.py với JSON của lượt CHÍNH THỨC,
+   chỉ làm mới phần "Dữ kiện" của 16 file BUG khi các ô <SV viết> còn trống.
+Không push.
+```
+
+Sau đó em `git push` (rất nhiều commit đang chỉ nằm trên máy) rồi đi ngủ.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #25 | 01:40 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
@@ -1099,6 +3929,70 @@ Repo public, nên xem từng ảnh trước khi commit.
 
 ---
 
+## C57 | 01:41 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Push rồi nhé. Xem đã oke chưa:
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: xong 3 việc, chưa push.
+- Quyết định SV (HW06/bugs/fail_groups.md): P13 "không lập"; C02, C04, C12, O02 "dây chuyền từ nhóm gốc, không lập riêng". Còn 8 ô lý do chờ SV ghi: P02, P03, P04, P07, P13, C07, C10, O04.
+- Lượt chính thức (SV chạy), số TC khớp hai lượt thử:
+  - Profile, 01:32: Passed 26 · Failed 35 · 106/528 assertion fail
+  - Admin status, 01:33: Passed 58 · Failed 16 · 29/695 assertion fail
+  - Cả hai: Blocked 0, ScriptError 0.
+- Kiểm trước khi commit: đã xem 2 ảnh, không có username hay email. HTML và log cũng không có username.
+- Lịch (report_plan.md §8): đã thêm dòng sáng 08/12 từ 07:00, sau official:coupon. fail_groups.py hiện bỏ qua mọi file BUG đã có, nên sáng mai phải thêm chế độ làm mới phần "Dữ kiện"; việc này đã ghi trong lịch.
+- Lưu ý:
+  - Log chính thức có vài chỗ lẫn ký tự màu 39m cạnh dòng X-Student-Id (thấy trong cả 2 ảnh). Đây là lỗi hiển thị, không ảnh hưởng kết quả.
+  - Nếu SV viết bug trước khi có lượt Coupon chính thức, phần dữ kiện của file đó sẽ giữ theo lượt thử 01:07.
+- Commit: 5ca7502 quyết định SV · a18825d lượt chính thức + ảnh · 952ac50 lịch.
+- Cần quyết định: không có. Việc kế tiếp của SV: từ 07:00 chạy npm run official:coupon trong HW06/ và chụp ảnh.
+===
+Nếu oke rồi, thì sáng mai sau khi dậy, mình sẽ làm những gì nhỉ
+```
+
+**Output:**
+````
+Đã ổn. Lượt chính thức khớp với 2 lượt thử, không có TC nào chạy lúc pass lúc fail, và đã push. Đây là lịch cho ngày mai (thứ Ba 08/12, **nộp bản an toàn trước 22:00**):
+
+| Giờ | Việc | Ai làm |
+|---|---|---|
+| **07:00–07:30** | `npm run official:coupon` + chụp ảnh (log có bảng tổng kết + `localhost` + `X-Student-Id`). Dán lệnh ① | Em → Claude Code |
+| **07:30–10:30** | Ghi lý do cho 8 nhóm "không lập" · **viết 16 bug** · chụp ảnh cho từng bug | **Em 🔒** (phần nặng nhất) |
+| 10:30–11:00 | Dán lệnh ②: tạo 16 issue bằng file em viết · em chụp ảnh trang Issues | Claude Code → em |
+| 11:00–12:00 | Dán lệnh ③: CI 2 commit mẫu (D2) · Excel. Em push 2 lần, chụp ảnh và lấy link 2 lượt chạy | Claude Code + em |
+| 13:00–14:00 | Postman features: Collection Runner với file dữ liệu, mock server, monitor (ghi giới hạn localhost), chụp ảnh từng tính năng | Em (thao tác trong Postman) |
+| 14:00–16:00 | Dán lệnh ④: report chính, README, CI report, forms AI-02/03/05 (phần dữ kiện) · em ghi notes cho prompt log | Claude Code + em |
+| 16:00–18:00 | **Em viết AI Critique** (200–300 từ) · chấm verdict AI-02 · vẽ sơ đồ bản đẹp · pseudocode | **Em 🔒** |
+| 18:00–19:00 | Xuất transcript phiên này · trích log lần cuối · PDF · ký form | Em + Claude Code |
+| **19:00–21:30** | Rà soát (`hw-submission-audit`) → zip → **nộp** → tag → tải lại kiểm sha256 | Claude Code + em |
+| Còn giờ | Video skill → nộp thay trước 09:00 thứ Tư | Em |
+
+**Lệnh ①** (dán ngay sau khi chạy Coupon chính thức):
+
+```
+SV đã chạy official:coupon (ảnh: HW06/evidence/newman_official_coupon.png).
+1. Commit report + log + ảnh Coupon chính thức.
+2. fail_groups.py: thêm chế độ làm mới phần "Dữ kiện" của 16 file BUG từ JSON lượt CHÍNH THỨC (chỉ khi ô <SV viết> còn trống); chạy; commit.
+Báo cáo: Coupon Passed/Failed/Blocked; nhóm fail có khác lượt thử không.
+```
+
+Lệnh ②, ③, ④ anh sẽ viết khi tới bước đó, vì nội dung phụ thuộc kết quả của bước trước.
+
+**Có 2 điểm ngày mai cần biết trước:**
+- **Ảnh trong issue:** `gh issue create` không tải ảnh lên được. Cách làm: commit ảnh vào repo trước (repo public), body issue chèn ảnh bằng link raw GitHub. Ảnh hiển thị ngay trong issue. Lệnh ② sẽ làm theo cách này.
+- **Data-driven trong Postman:** skill hiện chưa xuất file CSV cho Collection Runner (Q8 chưa chốt khi thiết kế). Ngày mai cho Claude Code xuất CSV cho một nhóm TC (ví dụ các TC miền của Coupon) để em chạy Runner và chụp ảnh. Đủ để liệt kê "data-driven runs" là tính năng đã dùng.
+
+Giờ đi ngủ đi. Trạng thái đã lưu trong repo và handoff.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #26 | 10:43 08/12/2026 | Claude Opus 5.5 | §5 Kết quả chạy
 **Mục đích:** [...]
 
@@ -1132,6 +4026,76 @@ Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng fil
 - **Cần quyết định:** không có.
 ```
 *File AI ghi/gửi trong lượt này:* `patch_refresh.py`
+
+**Xử lý:** [...]
+
+---
+
+## C58 | 10:46 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Đã chạy xong, do log dài quá nên phải vào file log chụp, chứ không xem Terminal được. Cùng với báo cáo sau khi chạy lệnh 1:
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: đã commit report và log Coupon, đã làm mới dữ kiện 16 file BUG. Còn thiếu ảnh Coupon: HW06/evidence/newman_official_coupon.png không có trong repo, nên chưa commit được.
+- Coupon chính thức (SV chạy 10:42 08/12): 71 TC · Passed 25 · Failed 46 · Blocked 0 · ScriptError 0 · Skipped 0.
+- Nhóm fail so với lượt thử: không khác. Cả 3 API giống hai lượt thử về trạng thái, mã HTTP và danh sách assertion fail; số nhóm giữ nguyên (Profile 14, Coupon 12, Admin status 7).
+- CPN-DOM-20..22: lượt 10:42 nằm trong khung giờ của A-19, cả ba Passed như lượt 17:41 07/12. Điểm còn treo ở báo cáo trước đã xong.
+- fail_groups.py --bugs --refresh:
+  - Chỉ thay phần "Dữ kiện", và chỉ khi cả 6 ô <SV viết> của file còn trống. Đã thử với một ô có chữ: file giữ nguyên.
+  - Cả 16 file đã làm mới từ JSON chính thức và trỏ tới HW06/newman/official/. fail_groups.md cũng lấy số liệu từ lượt chính thức.
+- Kiểm trước khi commit: HTML và log Coupon không có username.
+- Commit (không push): fb19b8b lượt Coupon chính thức (report + log) · (commit mới nhất) "HW06: fail_groups.py làm mới dữ kiện 16 file BUG từ lượt Newman chính thức".
+- SV cần làm:
+  - Lưu ảnh Coupon vào HW06/evidence/newman_official_coupon.png; em xem ảnh rồi commit.
+  - Viết 6 ô trong 16 file BUG và 8 ô lý do "không lập" trong fail_groups.md.
+- Cần quyết định: không có.
+```
+*Đính kèm:* `newman_official_coupon.png`
+
+**Output:**
+````
+Ảnh Coupon đạt: có `X-Student-Id`, `localhost:3000`, và bảng tổng kết (345 request, 580 assertion, 138 failed). Em lưu thành `HW06/evidence/newman_official_coupon.png`.
+
+## ⚠️ Đang chậm khoảng 3,5 tiếng
+Theo lịch thì 10:30 lẽ ra đã viết xong 16 bug. Muốn kịp nộp bản an toàn trước 22:00 thì **phải chạy song song**: em viết bug, Claude Code cùng lúc làm toàn bộ phần không cần em quyết định.
+
+**Lịch mới:**
+| Giờ | Em | Claude Code |
+|---|---|---|
+| 10:50–13:30 | **Viết 16 bug** + 8 lý do "không lập" + chụp ảnh cho từng bug | Lệnh ③ (CI commit A, Excel, CSV, khung report) |
+| 13:30–14:00 | Push → xem CI commit A · dán lệnh tạo issue | Tạo 16 issue · chuẩn bị CI commit B |
+| 14:00–15:00 | Push commit B · Postman features (Runner + CSV, mock nếu kịp) · chụp ảnh | Điền dữ kiện report, README, CI report, forms |
+| 15:00–17:30 | **AI Critique** · verdict AI-02 · ghi notes cho prompt log · sơ đồ bản đẹp | Pseudocode bản nháp (khai Audit) |
+| 17:30–19:00 | Xuất transcript · ký form | Trích log, PDF, rà soát |
+| 19:00–21:00 | **Zip → nộp → tag** | |
+
+Cắt bỏ: video skill. Monitor chỉ ghi giới hạn. Mock server làm nếu kịp.
+
+**Lệnh ③** (dán ngay, rồi em bắt đầu viết bug):
+
+```
+HW06 – chạy song song trong lúc SV viết bug. KHÔNG đụng 6 ô <SV viết> trong HW06/bugs/ và ô lý do trong fail_groups.md.
+0. Commit HW06/evidence/newman_official_coupon.png (SV chụp; xem ảnh trước khi commit).
+1. CI commit A (D2): workflow chạy 3 collection đã render với SKIP_KNOWN_BUGS=true; gắn known_bug cho các TC Failed
+   ở lượt chính thức (ghi danh sách vào HW06/ci/known_bugs.md, cột issue để trống – điền sau khi tạo issue).
+   Chạy local cùng cấu hình → phải 0 assertion fail. Commit "HW06: CI commit A – bộ ổn định (bỏ qua TC đã biết lỗi)". DỪNG, chờ SV push.
+   Soạn sẵn (chưa commit) thay đổi cho commit B: bật lại đúng 1 TC known_bug → CI có đúng 1 TC fail.
+2. Excel: export_excel.py từ JSON chính thức, nối vào file Excel incremental (bản HW03) → HW06/excel/23120255_HW06_TestCases.xlsx,
+   kiểm công thức tính lại không lỗi (skill xlsx). Commit.
+3. Data-driven: xuất HW06/postman/data/coupon_dom.csv cho một nhóm TC miền của Coupon + 1 request dùng {{biến}} từ CSV
+   để SV chạy bằng Collection Runner; ghi hướng dẫn 5 dòng vào HW06/postman/RUNNER.md. Commit.
+4. Khung HW06/23120255_HW06_Report.md + README.md theo report_plan: bảng số liệu sinh bằng script giữa marker
+   (TC AI/SV theo nhóm, audit VALID/INCOMPLETE/INVALID, kết quả 3 lượt chính thức, danh sách nhóm fail); bảng bug để
+   "(AI chép từ BUG-*.md sau khi SV viết)"; mục 🔒 (AI Critique, tự chấm, gap analysis – chép nguyên văn file SV) để trống.
+   Khung HW06/ci/CI_CD_Report.md. Commit.
+Báo cáo: số TC known_bug, kết quả chạy local commit A, file Excel (số dòng HW06, công thức OK?), đường dẫn các khung.
+```
+
+Viết bug theo thứ tự **9 bug trái FR/SEC trước** (chắc chắn nhất), rồi tới 7 bug dựa trên A-xx. Ảnh cho mỗi bug chụp từ report htmlextra chính thức (trang chi tiết của TC fail), mỗi bug một ảnh là đủ.
+````
 
 **Xử lý:** [...]
 
@@ -1206,6 +4170,76 @@ Mục 0–4 xong, đã commit, chưa push. Không đụng file nào trong `HW06/
 
 ---
 
+## C59 | 12:38 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 #27 – CI commit A, Excel, data-driven, khung report.
+- Ảnh Coupon: đã xem, không có thông tin cá nhân – b049995.
+- known_bug: 97 TC (Profile 35, Coupon 46, Admin status 16): 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập. Danh sách: HW06/ci/known_bugs.md, cột Issue để trống.
+- Chạy local cấu hình commit A: 708 request, 1042 assertion, 0 fail, bỏ qua 97 TC, còn 109 TC chạy thật. Chạy trên bản SUT de0f48f riêng ở cổng 3100, không đụng backend :3000. Chưa chạy trên GitHub.
+- Commit B (chưa commit): python HW06/scripts/known_bugs.py --enable ORD-SCH-08, rồi python HW06/scripts/render_report.py. Chạy thử: đúng 1 TC, 1 assertion fail, exit 1; đã hoàn nguyên.
+- Excel: HW06/excel/23120255_HW06_TestCases.xlsx, 211 dòng HW06 (Passed 109, Failed 97, N/A 5), 74 dòng HW03 không đổi. 45 công thức tính lại bằng Excel, 0 lỗi. Giữ file .state.json cạnh nó.
+- Data-driven: HW06/postman/data/coupon_dom.csv (9 dòng), folder 04-data-driven-coupon, HW06/postman/RUNNER.md. Thử bằng Newman: 5 dòng pass, 4 fail (CPN-DOM-01, 04, 06, 08), trùng lượt chính thức. Chưa thử trong Postman.
+- Khung: HW06/23120255_HW06_Report.md, HW06/README.md, HW06/ci/CI_CD_Report.md. Số liệu sinh bằng scripts/render_report.py, chạy 2 lần không đổi. Ô 🔒 để trống; §1–§3, §7 và CI report §1–§2 do AI nháp, SV cần duyệt.
+- Ngoài lệnh: nới schema known_bug của skill để nhận chờ issue: … và không lập bug: …; đã khai ở report_plan §9.
+- Commit: A 6b09901; Excel 7072fe6, c9f7f48 (sửa đường dẫn script); data-driven a859332; khung d437e31.
+- SV làm tiếp, theo thứ tự:
+  a. git push origin 6b09901:main để CI chạy đúng commit A, chờ xanh, chụp ảnh và lưu link.
+  b. git push origin main. CI chạy thêm một lượt vì collection có folder mới, dự kiến xanh.
+  c. Chạy Collection Runner theo RUNNER.md, chụp ảnh.
+- Cần quyết định: B1 – dùng ORD-SCH-08 (token user thường đổi được trạng thái đơn, BUG-O01) cho commit B? OK / chọn TC khác.
+===
+Tôi cũng viết xong các bug luôn rồi. Làm gì tiếp nhỉ
+```
+
+**Output:**
+````
+Đúng tiến độ của lịch mới. Bước tiếp theo, theo thứ tự:
+
+**1. Push commit A ngay (em làm):**
+```
+git push origin 6b09901:main
+```
+Mở tab Actions, chờ lượt chạy xanh. Chụp ảnh lượt chạy (tên commit + dấu xanh + thời gian), copy link, lưu ảnh thành `HW06/ci/ci_run_A.png`. Trong lúc chờ CI (khoảng 1 phút), dán lệnh ④a.
+
+**2. Quyết định B1:** ORD-SCH-08 là ví dụ tốt cho commit B. Nó thuộc BUG-O01: user thường đổi được trạng thái đơn, trái SEC-03, là bug chắc chắn nhất. CI/CD report sẽ dễ giải thích. Nếu em đồng ý thì trả lời "B1: OK".
+
+**Lệnh ④a** (kiểm và commit bug của em):
+```
+SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md, và chụp ảnh evidence/bug_<mã>.png.
+1. Chỉ KIỂM (không sửa nội dung SV): file nào còn <SV viết>, thiếu ảnh, thiếu Severity/Priority, Steps có tham chiếu TC/request không khớp dữ kiện.
+   Báo danh sách; nếu có thiếu thì DỪNG, không commit.
+2. Đủ thì xem từng ảnh (không có token/email cá nhân) rồi commit: "HW06: SV viết 16 bug + lý do không lập + ảnh bug". Không push.
+```
+
+**3. Em `git push origin main`** (sau khi ④a commit xong). Lần push này gồm luôn bug, Excel và data-driven. CI chạy lại, dự kiến vẫn xanh. Ảnh trong bug cần có trên GitHub thì issue mới hiển thị được.
+
+**Lệnh ④b** (sau khi push xong):
+```
+B1: OK (commit B bật lại ORD-SCH-08).
+1. Tạo 16 issue ở tkob-team/eshop-sut: gh issue create --label bug --title "<Tiêu đề SV viết>" --body-file <file tạm>,
+   body = nguyên văn các mục SV viết + phần Dữ kiện + ảnh bằng link raw GitHub (https://raw.githubusercontent.com/ThachHaoo/software-testing-2627/main/HW06/evidence/bug_<mã>.png).
+   Không sửa câu chữ của SV. Ghi số issue vào HW06/bugs/ISSUES.md và cột Issue của HW06/ci/known_bugs.md.
+2. Report: bảng bug "(AI chép từ BUG-*.md)", chạy render_report.py. Commit.
+3. Commit B: known_bugs.py --enable ORD-SCH-08 + render_report.py; message "HW06: CI commit B – bật lại ORD-SCH-08 (BUG-O01, issue #<số>) → 1 TC fail". Không push.
+Báo cáo: 16 số issue + link, commit hash của B.
+```
+
+**4. Em push commit B** → CI đỏ với đúng 1 TC fail → chụp ảnh và link, lưu `HW06/ci/ci_run_B.png`. Sau đó chụp **trang Issues** của tkob-team/eshop-sut (danh sách 16 issue), lưu `HW06/evidence/github_issues.png`.
+
+**5. Chạy Collection Runner trong Postman** theo `RUNNER.md`, chụp ảnh.
+
+Xong 5 bước này thì sang phần report, forms và Critique.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #28 | 12:40 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
@@ -1244,6 +4278,159 @@ Thiếu 16 ảnh và 8 ô lý do, nên sẽ không commit. Vẫn kiểm hết n�
 - **Commit:** không có. Không push.
 - **SV làm tiếp:** lưu `fail_groups.md`, chép 16 ảnh vào `HW06/evidence/`, thêm lại tiêu đề BUG-C05, rồi gửi lại lệnh này. Khi chụp, che token và email cá nhân.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C60 | 12:41 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B1:OK 
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 – kiểm 16 file bug, 8 ô lý do, ảnh. Kết quả: chưa đủ, không commit.
+- Thiếu, chặn commit:
+  - Ảnh: thiếu cả 16. HW06/evidence/ chưa có file bug_*.png nào. Tên cần đặt: bug_<mã>.png, mã = P01, P05-P06, P08, P09, P10, P14, P11-C08-O06, P12-C09-O07, C01, C03, C05, C06, C11, O01, O03, O05.
+  - fail_groups.md: 8 ô vẫn là <SV viết>: P02 (dòng 32), P03 (33), P04 (34), P07 (37), P13 (43), C07 (51), C10 (54), O04 (60).
+  - BUG-C05.md: mất dòng tiêu đề # BUG-C05 ở đầu file.
+- Đạt: 16 file không còn <SV viết>, đủ Tiêu đề, Severity, Priority, Mô tả, Steps, Nhận định. Phần dữ kiện còn nguyên.
+- Steps so với dữ kiện: không thấy mã TC, endpoint, body, id hay Actual nào lệch.
+- Trích dẫn cần chỉnh số dòng:
+  - BUG-O05: câu "Mọi chuyển đổi không hợp lệ…" ở README:162, đang ghi 161.
+  - BUG-P14, BUG-O01: câu "Phân hệ Admin chỉ dành cho…" ở README:176, đang ghi 177-179.
+- Khẳng định vượt dữ kiện, SV cân nhắc (không chặn):
+  - BUG-P11-C08-O06: ghi lộ "phiên bản thư viện body-parser"; response chỉ có đường dẫn, không có số phiên bản.
+  - BUG-O01: ghi user thường chuyển được sang shipping, delivered; các TC của nhóm chỉ thử confirmed và canceled.
+  - BUG-O05: ghi endpoint "chỉ kiểm tra quyền sở hữu đơn hàng"; ORD-SV-02 chỉ thử bằng token chủ đơn.
+  - BUG-P09: ghi JWT mới "mang quyền quản trị"; dữ kiện chỉ cho thấy user.role là admin, chưa dùng token đó gọi API admin.
+- Commit: không có. Không push.
+- SV làm tiếp: lưu fail_groups.md, chép 16 ảnh vào HW06/evidence/, thêm lại tiêu đề BUG-C05, rồi gửi lại lệnh này. Khi chụp, che token và email cá nhân.
+```
+*Đính kèm:* `1796708428609_image.png`, `1796708436568_image.png`
+
+**Output:**
+```
+**CI commit A: đạt.** Lấy ảnh thứ hai (Success, 40 giây, commit `6b09901`, đúng message "CI commit A"), lưu thành `HW06/ci/ci_run_A.png`. Link lượt chạy: `https://github.com/ThachHaoo/software-testing-2627/actions/runs/47995982024`. Cảnh báo "Node.js 20 is deprecated" chỉ là thông báo của GitHub về các action, không ảnh hưởng kết quả. Có thể ghi một dòng trong CI/CD report.
+
+## Việc của em trước khi chạy lại ④a
+
+**1. Chụp 16 ảnh bug (khoảng 20–30 phút).** Cách nhanh:
+- Mở `HW06/newman/official/<api>.html` bằng trình duyệt → tab **Failed Tests** (hoặc lọc Failed).
+- Mở TC đại diện của nhóm, chụp sao cho thấy request (method/URL/body), response (status/body) và assertion fail.
+- Bug gộp (P05-P06, P11-C08-O06, P12-C09-O07): chụp **một** TC đại diện là đủ.
+- Đặt tên đúng mã: `bug_P01.png`, `bug_P05-P06.png`… vào `HW06/evidence/`.
+
+**2. Ghi 8 ô lý do** trong `fail_groups.md` (P02, P03, P04, P07, P13, C07, C10, O04), mỗi ô 1 câu. C07 ghi theo cách nhất quán với A-07 như đã bàn.
+
+**3. Sửa nhanh:** thêm lại dòng `# BUG-C05` ở đầu file; sửa số dòng README trong BUG-O05 (161 → 162), BUG-P14 và BUG-O01 (177-179 → 176).
+
+**4. Bốn chỗ khẳng định vượt dữ kiện:** em cân nhắc và sửa câu chữ. Đây là phần em viết, nhưng các chỗ này dễ bị bắt khi vấn đáp:
+- **P11-C08-O06:** response chỉ có đường dẫn, không có số phiên bản. Bỏ ý "lộ phiên bản thư viện", hoặc đổi thành "lộ đường dẫn thư viện trong node_modules".
+- **O01:** chỉ ghi đúng những trạng thái mà TC đã thử.
+- **O05:** "chỉ kiểm tra quyền sở hữu" là phỏng đoán về code. Ghi thành điều quan sát được, hoặc ghi rõ là giả thuyết.
+- **P09:** chưa dùng token đó gọi API admin, nên chỉ ghi "response trả `user.role = admin`".
+
+Xong thì dán lại **lệnh ④a** (giữ nguyên). Đạt rồi thì `git push origin main`, sau đó dán **④b** (đã có "B1: OK"). Giờ là 12:41; nếu ảnh xong trước 13:30 thì vẫn theo kịp lịch mới.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C61 | 12:49 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Không thể chứa hết những gì bạn yêu cầu khi chụp ảnh bug luôn ấy
+```
+*Đính kèm:* `1796708987001_image.png`
+
+**Output:**
+```
+Không cần nhét hết vào một ảnh. Ở mức zoom như ảnh này chữ quá nhỏ, TA không đọc được. Request (method/URL/body) đã có trong phần Dữ kiện của issue, nên **ảnh chỉ cần chứng minh kết quả sai**.
+
+**Mỗi ảnh chụp 2 phần, zoom trình duyệt khoảng 90–100%:**
+1. **Response Information + Response Body**: status code và nội dung trả về.
+2. **Test Failures**: các assertion fail kèm `expected … to …`.
+
+Hai khối này nằm gần nhau ở cuối trang của mỗi request. Kéo tới đó rồi chụp vùng từ "RESPONSE BODY" xuống hết "TEST FAILURES" (Win + Shift + S, chọn vùng).
+
+**Bỏ qua khối Request Headers**, vì 2 lý do:
+- Không cần cho bằng chứng: header `X-Student-Id` đã có ảnh console riêng.
+- Khối này chứa **token JWT đầy đủ** (dòng Authorization). Repo và issue đều công khai, nên không đưa token vào ảnh, dù đó chỉ là token của tài khoản test.
+
+Nếu bug nào mà Response Body quá dài (ví dụ stack trace), chỉ chụp đoạn đầu đủ thấy `<!DOCTYPE html>` hoặc đường dẫn `node_modules` cùng Test Failures là đủ.
+
+Mỗi bug **một ảnh**, theo cách này khoảng 1–2 phút một ảnh.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C62 | 12:51 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+vậy 2 ảnh này đã ổn chưa
+```
+*Đính kèm:* `1796709055372_image.png`, `1796709069482_image.png`
+
+**Output:**
+```
+Hai ảnh đạt: chữ đọc rõ, có Response Body và Test Failures với dòng `expected … to …`, không có token.
+
+Để mỗi bug chỉ có **một file ảnh** đúng tên đã quy ước, em có 2 cách:
+- **Nhanh nhất:** lưu 2 ảnh thành `bug_<mã>_1.png` và `bug_<mã>_2.png`. Trong lệnh ④a, thêm dòng *"ghép dọc bug_<mã>_1.png + _2.png thành bug_<mã>.png (chỉ ghép, không chỉnh nội dung), giữ bản gốc"*. Ghép ảnh không làm đổi bằng chứng.
+- Hoặc zoom trình duyệt xuống khoảng 80% và chụp một lần từ **RESPONSE BODY** xuống hết **TEST FAILURES**. Khối **Response Headers** ở ảnh 1 không cần, bỏ đi thì vừa một khung hình.
+
+Một dữ kiện em nên biết: Response Body trả về `"password": "Test1234!"` ở **dạng chữ rõ**. Ở Bước 0, SEC-01 (mật khẩu không lưu dạng plaintext) bị xếp **ngoài phạm vi** với lý do "không quan sát được qua API này". Ảnh này cho thấy thực tế lại quan sát được. Nếu bug P10 hoặc report có nhắc tới SEC-01, nên ghi rõ quan sát này mâu thuẫn với lý do loại SEC-01 ở Bước 0. Có thể dùng làm một ý cho Critique hoặc Audit (điểm AI khoanh phạm vi sai). Viết thế nào là quyết định của em.
+
+Mật khẩu `Test1234!` và email `@example.com` là dữ liệu của tài khoản test do script tạo, công khai trong ảnh không sao.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C63 | 12:52 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Không cần chụp mấy cái như này sao?
+Vậy xíu nữa tôi sẽ yêu cầu nó ghép lại ảnh nhé
+```
+*Đính kèm:* `1796709146370_image.png`
+
+**Output:**
+````
+Nên chụp thêm khối này. Nó có 3 thứ mà 2 ảnh trước chưa có:
+- **Tên TC** trên thanh đỏ (`[PRO-DOM-03] đọc lại 1 – hồ sơ`), gắn ảnh với đúng TC trong bug;
+- **Method + URL** (`GET http://localhost:3000/api/users/me`), có luôn hostname;
+- **Response Code** (`200 - OK`). Nhiều bug của em xoay quanh status code (500 lộ stack trace, 200 khi lẽ ra phải từ chối), nên ô này quan trọng.
+
+Khối này không chứa token nên chụp an toàn.
+
+Mỗi bug sẽ có tối đa 3 phần, ghép dọc theo thứ tự:
+1. `bug_<mã>_1.png`: khối này (thanh tên TC → Request/Response Information)
+2. `bug_<mã>_2.png`: Response Body
+3. `bug_<mã>_3.png`: Test Failures
+
+Với các bug Response Body ngắn, em có thể chụp phần 2 và 3 chung một ảnh, chỉ cần 2 file.
+
+Dòng thêm vào lệnh ④a:
+
+```
+Ghép dọc các ảnh bug_<mã>_1.png, _2.png, _3.png (theo thứ tự số, có bao nhiêu ghép bấy nhiêu) thành bug_<mã>.png cho 16 mã;
+chỉ ghép, không cắt/chỉnh nội dung; giữ ảnh gốc trong HW06/evidence/bug_parts/.
+```
+````
 
 **Xử lý:** [...]
 
@@ -1326,6 +4513,62 @@ SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md
 
 ---
 
+## C64 | 13:28 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 – kiểm lại và commit 16 bug, 8 lý do không lập, ảnh bug.
+- Kiểm file: 16/16 file đủ trường, đủ ảnh, không còn <SV viết>; phần dữ kiện còn nguyên. Steps khớp dữ kiện. Mã A-xx trong các lý do khớp assumptions.md.
+- Riêng tư: đã xem cả 16 ảnh, không có token. Email chỉ là tài khoản seed và địa chỉ @example.com.
+- Ảnh cần chụp lại (từ newman/official/*.html):
+  - bug_C05.png: đang là "[CPN-STA-06] đọc lại 1 – áp lại có token", request có token và chờ 200. Cần request chính [CPN-STA-06] Verify request without a token… (chờ 401, nhận 200).
+  - bug_C06.png: đang là lần áp đầu của CPN-STA-01, vốn chờ 200; phần đỏ là lỗi của C01. Cần "[CPN-STA-01] đọc lại 1 – áp mã thêm một lần" (chờ 400, nhận 200).
+- Ảnh nên bổ sung: bug_P05-P06.png chỉ có phần P05. Phần P06 (trường không gửi thành null) ở "[PRO-DOM-28] đọc lại 1 – hồ sơ".
+- Chữ nên sửa, không chặn:
+  - BUG-O05, Tác động: đang ghi README:162; quy định user không được huỷ đơn shipping ở README:161.
+  - P03 trong fail_groups.md: yêu cầu họ tên khi đăng ký ở README:32, không thuộc FR-04.
+- Commit: 4d67758 "HW06: SV viết 16 bug + lý do không lập + ảnh bug".
+- Chưa commit: evidence/bug_parts/, ci/ci_run_A.png, và việc xoá evidence/.gitkeep.
+- Cần quyết định:
+  - B2 – thay ảnh C05, C06 trước khi tạo issue? Đề xuất: có. SV chụp lại các phần vào bug_parts/, em ghép và commit mới.
+  - G1 – bug_parts/: chỉ giữ trên máy (đề xuất) / commit.
+```
+
+**Output:**
+````
+**B2: có**, thay ảnh trước khi tạo issue. Ảnh sai TC sẽ làm bug yếu đi ngay khi TA mở issue. Bổ sung luôn phần P06 cho `bug_P05-P06.png`, vì bug gộp phải có bằng chứng cho cả hai.
+
+**G1: chỉ giữ trên máy.** Đúng quy tắc của harness: ảnh gốc để ở thư mục không commit, chỉ commit bản đã kiểm và ghép.
+
+**Chữ cần sửa (khoảng 2 phút):**
+- **BUG-O05:** README:161 là câu "user không được huỷ đơn `shipping`", README:162 là câu "mọi chuyển đổi không hợp lệ phải trả lỗi". Lúc trước anh nhắn đổi 161 → 162 là dựa trên báo cáo trước của Claude Code, nhưng câu đó trích cho câu "Mọi chuyển đổi không hợp lệ…". Em xem bug đang trích câu nào: câu nói về huỷ đơn `shipping` thì ghi 161, câu nói về mọi chuyển đổi không hợp lệ thì ghi 162. Trích cả hai thì ghi 161–162.
+- **P03 (`fail_groups.md`):** yêu cầu Họ Tên khi đăng ký ở README:32 thuộc **FR-01**, không phải FR-04.
+
+**Chụp lại 3 phần**, đặt vào `HW06/evidence/bug_parts/`:
+- C05: request chính `[CPN-STA-06] Verify request without a token…` (chờ 401, nhận 200);
+- C06: `[CPN-STA-01] đọc lại 1 – áp mã thêm một lần` (chờ 400, nhận 200);
+- P06: `[PRO-DOM-28] đọc lại 1 – hồ sơ`.
+
+Sau đó dán lệnh:
+
+```
+B2: SV đã chụp lại ảnh C05, C06 và thêm phần P06 vào HW06/evidence/bug_parts/; SV sửa chữ BUG-O05 (số dòng README) và lý do P03.
+G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
+1. Ghép lại bug_C05.png, bug_C06.png, bug_P05-P06.png (ghép dọc, không chỉnh nội dung); xem ảnh trước khi commit.
+2. Commit: ảnh ghép mới + BUG-O05.md + fail_groups.md + ci/ci_run_A.png + xoá evidence/.gitkeep:
+   "HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A". Không push.
+```
+
+Xong thì em **push main**, rồi dán **④b** (tạo 16 issue + commit B). Giờ là 13:28, chậm hơn lịch mới khoảng 30 phút, vẫn còn kịp.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #31 | 13:35 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
@@ -1358,6 +4601,67 @@ G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
   - B1 (còn treo) – TC bật lại cho commit B: ORD-SCH-08 (đề xuất) / TC khác.
   - B3 – tạo 16 issue từ `BUG-*.md` bằng `gh issue create`? Ảnh trong file là đường dẫn repo nên không hiện trên issue: chèn link GitHub tới ảnh sau khi push (đề xuất) / SV tự kéo ảnh vào.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C65 | 13:36 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 – B2 (thay ảnh bug, sửa trích dẫn), G1 (bug_parts/ chỉ giữ trên máy).
+- Ảnh ghép (pixel giống ảnh gốc; đã xem, không có token hay email cá nhân):
+  - bug_C05.png: CPN-STA-06, gửi không có token, chờ 401, nhận 200.
+  - bug_C06.png: CPN-STA-01, áp mã thêm một lần, chờ 400, nhận 200.
+  - bug_P05-P06.png: PRO-DOM-31 (P05), rồi PRO-DOM-28 (P06, phone và shipping_address thành null).
+- Xử lý thêm ở P05-P06: ba phần P06 SV mới chụp trùng tên nên đã đè ba phần P05 cũ. Em lấy lại ảnh P05 của SV từ commit 4d67758, lưu thành bug_parts/bug_P05-P06_0.png, rồi ghép trước P06.
+- Chữ SV sửa: BUG-O05 (README:161–162 và 161) và lý do P03 (README:32) đã đúng dòng.
+- CI commit A: ci_run_A.png cho thấy run #6, commit 6b09901, Success, 40 giây. Link trên ảnh: https://github.com/ThachHaoo/software-testing-2627/actions/runs/47995982024. Có 1 cảnh báo action dùng Node 20, không ảnh hưởng kết quả.
+- G1: đã thêm HW06/evidence/bug_parts/ vào .git/info/exclude.
+- Commit: f577c3e "HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A" (kèm prompt log). Working tree sạch; main hơn origin/main 6 commit.
+- Chưa làm: điền link và ảnh commit A vào ci/CI_CD_Report.md; tạo 16 issue.
+- Cần quyết định:
+  - B1 (còn treo) – TC bật lại cho commit B: ORD-SCH-08 (đề xuất) / TC khác.
+  - B3 – tạo 16 issue từ BUG-*.md bằng gh issue create? Ảnh trong file là đường dẫn repo nên không hiện trên issue: chèn link GitHub tới ảnh sau khi push (đề xuất) / SV tự kéo ảnh vào.
+```
+
+**Output:**
+````
+Ảnh và trích dẫn đã xong, sang tạo issue. Claude Code tự lấy lại ảnh P05 bị đè từ commit cũ là xử lý đúng.
+
+**B1:** em đã trả lời "OK" lúc 12:41, có thể Claude Code chưa nhận vì nằm ở lệnh khác. Lệnh dưới ghi lại.
+**B3:** chèn link raw GitHub sau khi push, như anh đã đề xuất. Repo public nên ảnh hiển thị ngay trong issue, không phải kéo tay 16 lần.
+
+**Bước 1: em push:**
+```
+git push origin main
+```
+Chờ CI của lần push này xanh (vẫn chạy cấu hình commit A).
+
+**Bước 2: dán ④b:**
+```
+B1: OK – commit B bật lại ORD-SCH-08. B3: chèn link raw GitHub (main đã push).
+1. Tạo 16 issue ở tkob-team/eshop-sut: gh issue create --label bug --title "<Tiêu đề SV viết>" --body-file <file tạm>;
+   body = nguyên văn các mục SV viết + phần Dữ kiện + ảnh ![bug](https://raw.githubusercontent.com/ThachHaoo/software-testing-2627/main/HW06/evidence/bug_<mã>.png).
+   Không sửa câu chữ của SV. Kiểm 1 issue đầu tiên hiển thị được ảnh rồi mới tạo 15 issue còn lại.
+2. Ghi số + link issue vào HW06/bugs/ISSUES.md, cột Issue của HW06/ci/known_bugs.md, và dòng "Issue:" trong từng BUG-*.md.
+3. Report: bảng bug "(AI chép từ BUG-*.md)"; điền link + ảnh commit A vào ci/CI_CD_Report.md; render_report.py. Commit.
+4. Commit B: known_bugs.py --enable ORD-SCH-08 + render_report.py;
+   "HW06: CI commit B – bật lại ORD-SCH-08 (BUG-O01, issue #<số>) → 1 TC fail". Không push.
+Báo cáo: 16 số issue + link, ảnh issue đầu hiện được không, hash commit B.
+```
+
+**Bước 3: em làm sau ④b:**
+- Push commit B → CI đỏ với đúng 1 TC fail → chụp ảnh + link → `HW06/ci/ci_run_B.png`.
+- Chụp **trang danh sách Issues** của tkob-team/eshop-sut (thấy 16 issue) → `HW06/evidence/github_issues.png`.
+- Chạy **Collection Runner** theo `RUNNER.md` → chụp ảnh.
+
+Ba việc này xong khoảng 14:30, rồi chuyển sang report, Critique và forms.
+````
 
 **Xử lý:** [...]
 
@@ -1414,6 +4718,430 @@ Commit B: bật ORD-SCH-08, chạy thử local cùng cấu hình CI trước khi
 - **Cần quyết định:**
   - B4 – sau khi có ảnh B, trả CI về xanh bằng một commit mới (`known_bugs.py` không tham số) hay để đỏ khi nộp? Đề xuất: trả về xanh; link và ảnh của lượt B vẫn dùng được.
 ```
+
+**Xử lý:** [...]
+
+---
+
+## C66 | 13:48 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 – 16 issue, bảng bug trong report, CI commit A và B.
+- Issue: https://github.com/tkob-team/eshop-sut/issues/`<số>, nhãn bug`, tài khoản ThachHaoo:
+  - P01 #319 · P09 #320 · P14 #321 · C01 #322 · C03 #323 · C05 #324 · O01 #325 · O03 #326
+  - O05 #327 · C06 #328 · P10 #329 · P05-P06 #330 · P08 #331 · P12-C09-O07 #332 · P11-C08-O06 #333 · C11 #334
+- Ảnh issue đầu (#319): GitHub nhúng đúng thẻ ảnh; link ảnh trả 200, giống hệt ảnh trong repo. Em kiểm qua API, chưa mở bằng trình duyệt. Link raw của 15 ảnh còn lại cũng trả 200.
+- Nội dung issue: đọc lại cả 16, tiêu đề và body khớp nguyên văn file SV, chỉ thêm mục Ảnh.
+- Link đã ghi vào: HW06/bugs/ISSUES.md, HW06/ci/known_bugs.md, dòng "Issue:" trong 16 file BUG-*.md, known_bug trong tc.json, bảng bug của report.
+- Ngoài lệnh: xuất lại Excel vì 63 ô còn ghi "chờ issue", nay là link; 45 công thức, 0 lỗi.
+- CI commit A (6b09901): run #6 Success, 1042 assertion, 0 fail. Link và ảnh đã vào ci/CI_CD_Report.md.
+- CI commit B: chạy thử local ra đúng 1 assertion fail ([ORD-SCH-08] status 403), exit 1, bỏ qua 96 TC. Chưa chạy trên GitHub.
+- Commit: 2f9e9b5 (issue, report, CI report A, Excel); 30257e8 (commit B).
+- SV làm tiếp:
+  a. git push origin main. CI chạy ở commit B và phải đỏ với 1 TC fail.
+  b. Chụp trang lượt chạy, lưu HW06/ci/ci_run_B.png, gửi link để em điền CI report.
+  c. Chụp trang Issues cho report §6.2.
+- Cần quyết định:
+  - B4 – sau khi có ảnh B, trả CI về xanh bằng một commit mới (known_bugs.py không tham số) hay để đỏ khi nộp? Đề xuất: trả về xanh; link và ảnh của lượt B vẫn dùng được.
+===
+chụp ci_run_B và github_issues_1 và github_issues_2 rồi.
+Giờ chạy Collection Runner theo RUNNER.md ở folder postman nhỉ
+```
+
+**Output:**
+````
+**B4: trả về xanh.** Link và ảnh của lượt B vẫn dùng được làm bằng chứng. Repo nộp ở trạng thái pipeline xanh thì gọn hơn, và CI/CD report ghi rõ thứ tự: A xanh → B đỏ → khôi phục.
+
+## Chạy Collection Runner trong Postman
+1. **Import lại collection**, vì collection đã có thêm folder `04-data-driven-coupon` sau lần import trước. Bấm **Import**, chọn file collection trong `HW06/postman/` (theo tên ghi trong RUNNER.md), chọn **Replace** nếu Postman hỏi.
+2. Chọn environment **env.local**. Kiểm backend đang chạy ở :3000.
+3. Mở collection, chọn folder **`04-data-driven-coupon`** → **Run folder** (hoặc menu ⋯ → Run).
+4. Trong Runner: **Data → Select File** → chọn `HW06/postman/data/coupon_dom.csv`. Bấm **Preview** để thấy 9 dòng dữ liệu. Iterations tự thành 9.
+5. Bấm **Run**. Kết quả dự kiến khớp với lượt thử bằng Newman: 5 dòng pass, 4 dòng fail (CPN-DOM-01, 04, 06, 08).
+6. Chụp 2 ảnh:
+   - màn hình cấu hình Runner, có file CSV và Preview (chứng minh data-driven);
+   - màn hình kết quả có 9 iteration.
+   
+   Lưu thành `HW06/evidence/postman_runner_config.png` và `postman_runner_result.png`.
+
+Nếu RUNNER.md ghi khác các bước trên (tên folder, tên file) thì làm theo RUNNER.md.
+
+**Mock server (nếu còn 5 phút, để có thêm một tính năng trong danh sách):** menu ⋯ của collection → **Mock collection** → đặt tên → **Create**. Chụp trang mock vừa tạo, có URL mock. Gửi thử 1 request tới URL mock rồi chụp kết quả. Monitor thì **không làm**, chỉ ghi giới hạn: monitor chạy trên cloud nên không gọi được localhost.
+
+## Lệnh sau khi chụp xong
+```
+B4: trả CI về xanh bằng commit mới (known_bugs.py không tham số) sau khi đã có ảnh B.
+SV đã chụp: HW06/ci/ci_run_B.png (link: <dán link lượt B>), HW06/evidence/github_issues_1.png, github_issues_2.png,
+postman_runner_config.png, postman_runner_result.png [, ảnh mock server nếu có].
+1. Xem từng ảnh (không có token/email cá nhân) → commit.
+2. ci/CI_CD_Report.md: điền link + ảnh lượt B; ghi thứ tự A xanh → B đỏ (1 TC, BUG-O01 #325) → khôi phục; ghi cảnh báo Node 20 và giới hạn A-19.
+3. Report: mục Postman features (workspace, collection, variables, environments, pre-request/test scripts, Console,
+   data-driven Runner, [mock server], monitor = không dùng vì không gọi được localhost) kèm ảnh tương ứng; mục Issues chèn 2 ảnh.
+4. Commit khôi phục CI: "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi". Không push.
+Báo cáo ngắn.
+```
+
+Điền link lượt B vào chỗ `<dán link lượt B>` trước khi dán lệnh. Ô đó còn trống thì Claude Code sẽ dừng lại hỏi.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C67 | 13:52 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+select file đâu nhỉ
+```
+*Đính kèm:* `1796712750471_image.png`
+
+**Output:**
+```
+Bản Postman mới đổi giao diện: chỗ chọn file nằm ở ô **Iteration data** (đang ghi "None").
+
+1. Bấm vào ô **Iteration data → None ▾**.
+2. Trong danh sách thả xuống, chọn dòng kiểu **"Select file"** / **"Upload file"** / **"Import CSV"** rồi chọn `HW06/postman/data/coupon_dom.csv`.
+   - Nếu danh sách chỉ có các **dataset**, không có lựa chọn file: mở mục **DATASETS** ở thanh bên trái (dưới MOCKS) → **Import** hoặc **+** → chọn file CSV để tạo dataset → quay lại Runner, chọn dataset đó ở ô Iteration data.
+3. Sau khi chọn, ô **Iterations** phải tự thành **9**. Nếu vẫn là 1 thì gõ 9. Thường có nút **Preview** để xem 9 dòng: mở ra và **chụp ảnh cấu hình** lúc này.
+4. Bấm **Start run**.
+
+Nếu Runner dừng ngay sau dòng fail đầu tiên thì bỏ tick **"Stop run if an error occurs"** rồi chạy lại. Thường tuỳ chọn này chỉ dừng khi có lỗi script, assertion fail thì không dừng.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C68 | 13:53 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+(chỉ gửi tệp đính kèm, không có chữ)
+```
+*Đính kèm:* `1796712796242_image.png`
+
+**Output:**
+````
+Bản Postman hiện tại khoá tính năng **data file trong Collection Runner** sau gói trả phí. **Không cần trả tiền hay bật dùng thử** cho bài này. Làm như sau:
+
+1. **Chụp ảnh hộp thoại này** trước khi đóng, lưu thành `HW06/evidence/postman_runner_paywall.png`. Đây là bằng chứng cho giới hạn của gói miễn phí khi ghi vào report.
+2. Bấm **×** để đóng. Không bấm "Start Solo Trial", vì bản dùng thử thường đòi thẻ thanh toán và tự gia hạn.
+3. **Chạy data-driven bằng Newman với cờ `-d`**. Newman là bản dòng lệnh chính thức của Collection Runner, đọc file dữ liệu miễn phí. Cùng một collection, cùng file CSV, mỗi dòng là một iteration, nên vẫn đạt yêu cầu "data-driven runs" của đề.
+
+Trong report ghi: *"Collection Runner bản desktop yêu cầu gói trả phí cho data file (ảnh); em chạy data-driven bằng Newman `-d coupon_dom.csv`, 9 iteration (ảnh)."* Đề cũng chỉ yêu cầu "dùng được càng nhiều tính năng càng tốt", nên ghi rõ giới hạn là đủ.
+
+Thêm vào đầu lệnh ở tin trước:
+```
+Postman desktop khoá data file sau gói trả phí (ảnh: HW06/evidence/postman_runner_paywall.png).
+0. Thêm npm script "official:datadriven" trong HW06/package.json: newman chạy folder 04-data-driven-coupon với env.local
+   và -d postman/data/coupon_dom.csv, reporter cli + htmlextra → HW06/newman/official/datadriven.(html|log). Chưa chạy.
+   Report mục Postman features: "data-driven = Newman -d (Runner desktop cần gói trả phí)".
+```
+
+Sau khi Claude Code thêm script, em tự chạy `npm run official:datadriven` và chụp phần output có 9 iteration cùng bảng tổng kết. Lưu thành `postman_runner_result.png` (hoặc `newman_datadriven.png`, nhớ sửa tên ảnh trong lệnh cho khớp).
+
+**Mock server:** gói miễn phí thường vẫn cho tạo một số mock. Thử ⋯ → Mock collection: nếu cũng bị khoá thì bỏ qua, ghi giới hạn như monitor.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C69 | 13:55 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+````
+Là giờ chạy newman chứ không chạy postman nhỉ? Chạy như thế nào? Chỉ dùng lệnh: "
+
+```markdown
+
+Lệnh Newman tương đương, chạy trong `HW06/`: `npx newman run postman/HW06_API.postman_collection.json -e postman/env.local.json --folder 04-data-driven-coupon -d postman/data/coupon_dom.csv`
+```
+
+" này thôi sao?
+````
+
+**Output:**
+````
+Đúng, lệnh đó chạy được ngay, không cần chờ Claude Code thêm npm script. Anh khuyên thêm reporter để có cả file HTML và log làm bằng chứng. Chạy trong PowerShell, đứng ở `HW06/`, backend đang chạy ở :3000:
+
+```powershell
+npx newman run postman/HW06_API.postman_collection.json -e postman/env.local.json --folder 04-data-driven-coupon -d postman/data/coupon_dom.csv -r cli,htmlextra --reporter-htmlextra-export newman/official/datadriven.html | Tee-Object -FilePath newman/official/datadriven.log
+```
+
+Phần thêm vào so với lệnh trong RUNNER.md:
+- `-r cli,htmlextra --reporter-htmlextra-export …`: ngoài output trên terminal, xuất thêm report HTML giống các lượt chính thức;
+- `| Tee-Object …`: vừa hiện trên terminal vừa ghi log ra file, để chụp lại được nếu terminal trôi.
+
+Kết quả dự kiến: **9 iteration**, mỗi iteration có tiêu đề `Iteration n/9`. 5 dòng pass, 4 dòng fail (CPN-DOM-01, 04, 06, 08). Exit code 1 vì có fail, đó là bình thường.
+
+Chụp ảnh phần có vài dòng `Iteration …/9` kèm bảng tổng kết (dòng `iterations` phải là **9**). Mở `datadriven.log` để chụp nếu terminal trôi. Lưu thành `HW06/evidence/newman_datadriven.png`.
+
+Vì không dùng npm script nữa, khi dán lệnh ở tin trước, **thay mục 0** bằng dòng:
+```
+0. SV đã chạy data-driven bằng Newman -d (lệnh ghi ở RUNNER.md, thêm htmlextra): commit newman/official/datadriven.(html|log) + evidence/newman_datadriven.png + postman_runner_paywall.png.
+   Report mục Postman features: "data-driven = Newman -d coupon_dom.csv, 9 iteration (Runner desktop cần gói trả phí – ảnh)".
+```
+và đổi tên ảnh `postman_runner_config.png`, `postman_runner_result.png` trong lệnh thành `postman_runner_paywall.png`, `newman_datadriven.png`.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C70 | 13:57 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+sao lạ vậy nhỉ
+```
+*Đính kèm:* `1796713022342_image.png`, `1796713033810_image.png`
+
+**Output:**
+````
+Lượt chạy **vẫn đúng**, chỉ có phần **hiển thị bị lỗi bảng mã**. Bảng tổng kết vẫn đọc được: `iterations 9`, `requests 27`, `assertions 45`, failed 11. Ảnh 1 có `Iteration 1/9`, `X-Student-Id: 23120255` và `localhost:3000`.
+
+**Nguyên nhân:** Windows PowerShell 5.1 dùng bảng mã cũ của console. Khi đẩy output qua `| Tee-Object`, các ký tự UTF-8 (khung bảng `┌─┐`, ký hiệu `✓`, tiếng Việt) bị đổi mã thành `ΓöÇ`, `dß╗»`… Các lượt chính thức trước không bị vì chạy qua npm script, script đó tự ghi log bằng UTF-8.
+
+**Sửa:** đặt UTF-8 cho console rồi chạy lại (khoảng 1 phút, file HTML cũ bị ghi đè cũng không sao):
+
+```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8; $OutputEncoding = [Text.Encoding]::UTF8
+npx newman run postman/HW06_API.postman_collection.json -e postman/env.local.json --folder 04-data-driven-coupon -d postman/data/coupon_dom.csv -r cli,htmlextra --reporter-htmlextra-export newman/official/datadriven.html | Tee-Object -FilePath newman/official/datadriven.log
+```
+
+Nếu vẫn lỗi chữ thì bỏ phần `| Tee-Object …`, chụp thẳng từ terminal. Report `datadriven.html` vẫn đủ làm bằng chứng phụ.
+
+Có một chỗ cần để ý: lượt này có **11 assertion fail**. Claude Code từng báo trước 4 TC fail (CPN-DOM-01, 04, 06, 08), mỗi TC có thể fail nhiều assertion, nên 11 có thể vẫn khớp. Khi Claude Code commit, nhắc nó đối chiếu số TC fail với lượt thử trước để chắc kết quả nhất quán.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C71 | 13:58 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+2 ảnh này oke rồi nhỉ
+```
+*Đính kèm:* `1796713084196_image.png`, `1796713090567_image.png`
+
+**Output:**
+```
+Ổn rồi, chữ đã hiển thị đúng. Hai ảnh có đủ bằng chứng data-driven:
+- Ảnh 1: `Iteration 1/9`, `X-Student-Id: 23120255`, các request tới `localhost:3000`, TC CPN-DOM-01 lấy dữ liệu `SAVE10 / 500000` từ CSV.
+- Ảnh 2: bảng tổng kết với **iterations 9**, 27 request, 45 assertion (11 fail).
+
+Ghép 2 ảnh thành một file hoặc lưu riêng đều được, ví dụ `newman_datadriven_1.png` và `newman_datadriven_2.png`. Nếu lưu 2 file thì sửa tên trong lệnh cho khớp.
+
+Bước tiếp theo:
+1. Thử **Mock server** (⋯ của collection → Mock collection). Bị khoá thì chụp màn hình thông báo khoá rồi bỏ qua.
+2. Dán lệnh tổng hợp (lệnh ở tin 13:52, mục 0 đã thay theo tin 13:55). Điền link lượt CI B, sửa tên ảnh cho đúng, thêm dòng: *"đối chiếu số TC fail của lượt data-driven với lượt thử (dự kiến CPN-DOM-01, 04, 06, 08)"*.
+
+Sau lệnh đó là phần report và Critique. Giờ là 13:58, đang khớp lịch mới.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C72 | 14:00 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+này á hả
+```
+*Đính kèm:* `1796713207722_image.png`
+
+**Output:**
+```
+Đúng chỗ đó. Điền như sau:
+
+- **Name:** `HW06 EShop mock (23120255)`
+- **Collection:** giữ `HW06_API – EShop (23120255)`
+- **Environment:** giữ `HW06 local`
+- **Network delay:** `No delay`
+- **Save the mock server URL as an environment variable:** không tick (sẽ tạo thêm một environment không cần thiết)
+- **Make mock server private:** không tick, để gọi được mà không cần API key
+
+Bấm **Deploy**. Chụp trang mock vừa tạo, có tên và URL `https://….mock.pstmn.io`.
+
+**Mock trả dữ liệu từ "example" đã lưu trong request.** Collection hiện tại nhiều khả năng chưa có example nào, nên gọi tới mock sẽ báo lỗi kiểu "no matching example". Để demo có kết quả (khoảng 3 phút):
+1. Mở request **Apply coupon – dữ liệu từ CSV**. Body đang dùng biến CSV, nên tạm thay bằng giá trị thật (ví dụ `SAVE10`, `500000`) rồi **Send** tới localhost.
+2. Ở khung response, bấm **Save Response → Save as example**.
+3. Mở tab request mới: `POST <URL mock>/api/apply-coupon`, body giống bước 1 → **Send** → nhận lại đúng response của example.
+4. Chụp kết quả. Lưu 2 ảnh `postman_mock_server.png` (trang mock) và `postman_mock_call.png` (request tới mock).
+
+Không lưu thay đổi body ở bước 1 vào collection (hoặc hoàn tác sau khi lưu example), để collection chính thức vẫn dùng biến CSV. Nếu thấy rắc rối hoặc quá 10 phút thì chỉ cần ảnh trang mock đã tạo là đủ để liệt kê tính năng.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C73 | 14:01 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+(chỉ gửi tệp đính kèm, không có chữ)
+```
+*Đính kèm:* `1796713268483_image.png`
+
+**Output:**
+```
+Mock server đã tạo xong: tên `HW06 EShop mock (23120255)`, dạng Public, gắn với collection và environment `HW06 local`, có URL `https://ccd9b165-….mock.pstmn.io`. Chụp ngay màn hình này, lưu thành `HW06/evidence/postman_mock_server.png`. Riêng ảnh này đã đủ để liệt kê "mock server" là tính năng đã dùng.
+
+Muốn có thêm ảnh mock trả kết quả thì làm 3 bước như tin trước (khoảng 3–5 phút):
+1. Mở request **Apply coupon – dữ liệu từ CSV**. Tạm thay biến bằng giá trị thật (`SAVE10`, `500000`), bấm **Send** tới localhost, rồi **Save Response → Save as example**.
+2. Mở tab mới: `POST https://ccd9b165-15bf-4086-9224-a14a98d7beaf.mock.pstmn.io/api/apply-coupon`, body như trên, bấm **Send**.
+3. Chụp response trả về, lưu thành `postman_mock_call.png`. Trang mock lúc này cũng sẽ hiện log của lần gọi.
+
+Sau đó hoàn tác body ở bước 1 về dạng biến CSV (đóng tab mà không Save), rồi dán lệnh tổng hợp kèm tên các ảnh mock. Nếu không kịp làm 3 bước này thì bỏ qua, chỉ cần ảnh hiện tại.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C74 | 14:02 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+có 3 biến mà bạn thay có 2 biến thôi nhỉ
+```
+*Đính kèm:* `1796713370211_image.png`
+
+**Output:**
+````
+Đúng là có 3 biến, nhưng **`{{uid}}` giữ nguyên**, không cần thay:
+- `{{code}}` và `{{total_amount}}` lấy từ **file CSV**, nên chạy tay không có CSV thì phải thay bằng giá trị thật.
+- `{{uid}}` do **pre-request script** của request này tự đặt. Tab **Scripts** có chấm xanh, script đó đăng ký user mới, đăng nhập và lưu `uid` cùng token. Khi bấm Send trong Postman, script vẫn chạy nên biến này có giá trị.
+
+Sửa body thành:
+
+```json
+{"code": "SAVE10", "total_amount": 500000, "user_id": {{uid}}}
+```
+
+Bấm **Send**, kiểm response 200 có `discount_amount` / `final_amount` → **Save Response → Save as example** → gọi tới URL mock như hướng dẫn trước.
+
+Nếu Send báo lỗi vì `uid` trống (script không chạy được ngoài Runner), thay tạm `{{uid}}` bằng `1`. Request này chỉ dùng để tạo example cho mock, không phải TC chính thức.
+
+Xong thì **không bấm Save** cho request, để body trong collection vẫn giữ biến CSV.
+````
+
+**Xử lý:** [...]
+
+---
+
+## C75 | 14:03 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+(chỉ gửi tệp đính kèm, không có chữ)
+```
+*Đính kèm:* `1796713430140_image.png`
+
+**Output:**
+```
+Pre-request script của request này **cố ý chặn** khi không có file CSV (báo "Chưa chọn file dữ liệu… xem RUNNER.md"), nên không gửi tay được. Không nên sửa script này.
+
+**Cách nhanh hơn:** dùng một request thường của Coupon để tạo example.
+1. **Hoàn tác request hiện tại:** đóng tab, chọn **Don't save**, để body vẫn giữ biến CSV.
+2. Mở folder **api2-coupon**, chọn request của **CPN-DOM-01** (SAVE10 / 500000, request chính `/api/apply-coupon`). Request này có setup riêng, không cần CSV. Bấm **Send**.
+3. Response 200 → **Save Response → Save as example**.
+4. Gọi `POST https://ccd9b165-15bf-4086-9224-a14a98d7beaf.mock.pstmn.io/api/apply-coupon` (body bất kỳ hợp lệ) → mock trả về example vừa lưu → chụp ảnh `postman_mock_call.png`.
+
+Mock khớp theo **method + path**, nên example lưu ở request nào có cùng `POST /api/apply-coupon` cũng dùng được.
+
+Nếu bước 2 lại vướng lỗi (ví dụ request đó cũng phụ thuộc biến của các TC trước), **dừng ở đây**: ảnh trang mock đã tạo là đủ để liệt kê tính năng. Đã 14:03, phần report và Critique quan trọng hơn.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C76 | 14:05 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Save as example ở đâu vậy?
+```
+*Đính kèm:* `1796713534094_image.png`
+
+**Output:**
+```
+Example **đã được lưu rồi**. Trên cây bên trái, dưới request `[CPN-DOM-01] Verify apply coupon…` có một mục con có biểu tượng **e.g.**, và tab đang mở chính là example đó (có nút **Try** thay cho Send, kèm Status Code 200 OK). Bước lưu đã xong.
+
+Bước cuối:
+1. Bấm **+** để mở tab mới. Chọn **POST**, URL: `https://ccd9b165-15bf-4086-9224-a14a98d7beaf.mock.pstmn.io/api/apply-coupon`
+2. **Body → raw → JSON**: `{"code": "SAVE10", "total_amount": 500000, "user_id": 1}`
+3. Bấm **Send**. Response sẽ giống hệt example: `discount_amount: -4500000`, `final_amount: 5000000`. Chụp ảnh có URL mock và response, lưu `postman_mock_call.png`.
+4. Mở lại tab **HW06 EShop mock**, bấm **Refresh Logs** để thấy log của lần gọi. Chụp lại ảnh `postman_mock_server.png` (có log thì tốt hơn ảnh trống lúc nãy).
+
+Response trong example là kết quả thật của SUT. `discount_amount` âm chính là bug C01 em đã lập. Mock chỉ phát lại response đã lưu, nên trong report ghi rõ: *"mock trả về example lưu từ lượt gọi SUT thật; dùng để minh hoạ tính năng, không phải kết quả test"*.
+
+Xong thì dán lệnh tổng hợp, kèm tên 2 ảnh mock.
+```
+
+**Xử lý:** [...]
+
+---
+
+## C77 | 14:08 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+oke rồi nhỉ. Mà 2 ảnh newman nãy mình đặt trong newman chứ không phải trong evidence. Đúng không nhỉ
+```
+*Đính kèm:* `postman_mock_call.png`, `postman_mock_server.png`
+
+**Output:**
+````
+Mock server đã xong, cả 2 ảnh đều đạt:
+- `postman_mock_call.png`: request tới URL `…mock.pstmn.io/api/apply-coupon`, 200 OK, trả đúng example.
+- `postman_mock_server.png`: log của mock có thời gian 2:06:57 PM, kèm request body và response body.
+
+**Vị trí ảnh Newman:** theo quy ước từ đầu bài, mọi ảnh chụp đều nằm trong `HW06/evidence/`, kể cả `newman_official_profile.png`, `newman_official_order.png`, `newman_official_coupon.png`. Còn `HW06/newman/` chỉ chứa report HTML và log. Để thống nhất, nên chuyển 2 ảnh data-driven sang `evidence/`. Lệnh dưới để Claude Code chuyển giúp.
+
+Đây là **lệnh tổng hợp bản đầy đủ**, đã gộp mọi chỉnh sửa từ 13:52 tới giờ. Em chỉ cần điền **link lượt CI B** vào chỗ `<…>` và sửa tên 2 ảnh data-driven nếu khác:
+
+```
+B4: trả CI về xanh bằng commit mới sau khi đã có ảnh B. Postman desktop khoá data file sau gói trả phí.
+0. Chuyển 2 ảnh data-driven SV đặt nhầm trong HW06/newman/ sang HW06/evidence/ (tên: newman_datadriven_1.png, newman_datadriven_2.png).
+1. Xem từng ảnh (không token/email cá nhân) rồi commit cùng newman/official/datadriven.(html|log):
+   ci/ci_run_B.png · evidence/github_issues_1.png, github_issues_2.png · evidence/postman_runner_paywall.png ·
+   evidence/newman_datadriven_1.png, _2.png · evidence/postman_mock_server.png, postman_mock_call.png.
+   Đối chiếu TC fail của lượt data-driven (11 assertion) với lượt thử trước (dự kiến CPN-DOM-01, 04, 06, 08) → báo khớp/không.
+2. ci/CI_CD_Report.md: link lượt B = <dán link lượt B> + ảnh; thứ tự A xanh → B đỏ (1 TC, ORD-SCH-08, BUG-O01 #325) → khôi phục;
+   ghi cảnh báo Node 20 và giới hạn A-19 (Coupon chỉ chạy 07:00–24:00 giờ VN).
+3. Report – mục Postman features kèm ảnh: workspace, collection, collection/environment variables, environments,
+   pre-request + test scripts, Console (ảnh X-Student-Id), data-driven = Newman -d coupon_dom.csv 9 iteration
+   (Runner desktop cần gói trả phí – ảnh paywall), mock server (example lưu từ lượt gọi SUT thật; minh hoạ, không phải kết quả test),
+   monitor = không dùng (chạy trên cloud, không gọi được localhost). Mục Issues chèn 2 ảnh trang Issues.
+4. Commit khôi phục CI: known_bugs.py không tham số + render_report.py: "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi". Không push.
+Báo cáo ngắn, kèm danh sách mục report còn trống cho SV (🔒).
+```
+
+Sau lệnh này em **push**: CI chạy commit khôi phục và phải xanh. Bước tiếp theo là phần quan trọng của chiều nay: **AI Critique** và chấm verdict AI-02.
+````
 
 **Xử lý:** [...]
 
@@ -1476,6 +5204,77 @@ CI đã khôi phục bằng commit `3eef0e6`; chạy local cùng cấu hình ra 
 
 ---
 
+## C78 | 14:12 08/12/2026 | Claude (không rõ model) | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Báo cáo cho phiên thảo luận
+
+- Nhiệm vụ: HW06 – ảnh, CI report lượt B, Postman features, khôi phục CI.
+- Ảnh: đã xem cả 8, không có token hay email cá nhân. Hai ảnh data-driven đã nằm sẵn ở evidence/, không phải chuyển.
+- Data-driven: khớp. 9 iteration, 45 assertion, 11 fail ở CPN-DOM-01 (2), 04 (3), 06 (3), 08 (3). Trùng lượt thử và kết quả pass/fail của lượt chính thức.
+- CI report: lượt B là run #8, commit 30257e8, 1052 assertion, đúng 1 fail ([ORD-SCH-08] status 403). Đã ghi thứ tự A → B → khôi phục, cảnh báo Node 20, giới hạn A-19.
+- Report: §7 Postman features có hình 7.1–7.5; §6.2 có 2 ảnh trang Issues.
+- Ngoài lệnh: viết lại postman/RUNNER.md và sửa 2 dòng README, vì Runner desktop cần gói trả phí.
+- Commit: 136f1ab (ảnh, report, CI report); 3eef0e6 "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi".
+- Còn trống, SV làm 🔒:
+  - Report §9: sơ đồ thiết kế skill, video demo (link ghi cả ở đầu report).
+  - Report §10: AI Critique, 200–300 từ.
+  - Report §13 và README: tự chấm 4 tiêu chí, lý do, tổng; ngày nộp.
+  - ci/CI_CD_Report.md §5: nhận xét.
+- Còn trống, AI làm khi có lệnh:
+  - Report §4.3: chép nguyên văn 3 file gap analysis của SV.
+  - Report §9: pseudocode, bản skill nộp HW06/skills/.
+  - Report §11–§12 và form AI-02, AI-03, AI-05 (verdict và cam kết do SV).
+  - PDF, commit log, zip.
+- SV làm tiếp: git push origin main, chờ CI xanh, gửi link lượt khôi phục để điền CI report.
+- Cần quyết định: không có điểm chặn.
+```
+
+**Output:**
+````
+Phần kỹ thuật đã xong: 3 API chạy chính thức, 16 issue, CI A → B → khôi phục, đủ Postman features. Còn khoảng 7 tiếng tới mốc nộp an toàn. Từ giờ là phần giấy tờ.
+
+## Việc gấp nhất: yêu cầu xuất dữ liệu claude.ai ngay
+Prompt log phải có các lượt của **phiên thảo luận này**. Cách lấy là xuất dữ liệu tài khoản: **claude.ai → Settings → Privacy → Export data**. File gửi qua email, thường mất **khoảng 25 phút trở lên**. Yêu cầu ngay bây giờ để có bản dùng tạm. Trước khi đóng gói tối nay sẽ **xuất lại lần cuối**, để log có đủ các lượt tới lúc chốt (bài học HW05). Khi có file `conversations.json`, đặt vào `.transcripts/`, Claude Code sẽ lọc đúng hội thoại này theo uuid.
+
+## Em làm ngay
+1. `git push origin main` → chờ CI xanh → dán link lượt khôi phục vào lệnh dưới.
+2. Yêu cầu xuất dữ liệu như trên.
+
+## Lệnh cho Claude Code (chạy song song lúc em viết Critique)
+```
+HW06 – phần AI của report (không đụng ô 🔒 của SV).
+Link lượt CI khôi phục: <dán link> → điền ci/CI_CD_Report.md.
+1. Report §4.3: chép NGUYÊN VĂN 3 file gap_analysis_sv.md (kiểm diff từng ký tự), nhãn "(SV viết)".
+2. Chép skill sang HW06/skills/api-spec-testgen/. Report §9: pseudocode bản nháp từ SKILL.md + scripts,
+   gắn "📝 AI nháp – SV duyệt"; chừa chỗ ảnh sơ đồ HW06/skill/design.png (SV vẽ).
+3. Chốt mốc cắt AI-02 = commit hiện tại (commit sau mốc chỉ gom 1 dòng). Sinh AI-02 (bảng artifact từ git, 5 mục; verdict để <SV chấm>),
+   AI-03 (công cụ, model, số lượt, dải #n – số liệu từ log hiện tại, ghi "chờ xuất transcript claude.ai lần cuối"), AI-05 (mục cam kết để trống).
+   Report §11 Audit (tỉ lệ verdict do script đếm) + §12 Mandatory Disclosure (danh sách từ report_plan §9–§10), dán giống hệt ở report và AI-02.
+4. prompt log: chạy --list --commits → HW06/appendix/prompt_log_turns.txt kèm gợi ý khoảng; tạo khung prompt_log_notes.toml theo khoảng
+   (section = tên mục report), các trường Mục đích/Xử lý để trống cho SV.
+Commit từng phần. Báo cáo: các ô SV còn phải điền (file + số lượng).
+```
+
+## Em làm trong lúc Claude Code chạy
+1. **AI Critique (§10, 200–300 từ, 🔒).** Đề hỏi 3 ý: AI sai, thiên lệch hoặc thiếu ở đâu; vì sao AI không bắt được; em rút ra nguyên tắc gì khi làm việc với AI. Ví dụ thật từ bài này mà em có thể dùng:
+   - AI mang giả định của Profile sang 2 API sau (thiên lệch do cùng ngữ cảnh);
+   - Bước 0 xếp SEC-01 "không quan sát được" nhưng response trả password dạng chữ rõ;
+   - check v1 báo lỗi nhầm;
+   - gap_ai_answers có 3 chỗ sai;
+   - chính prompt và skill của em cũng có phần nguyên nhân.
+   
+   Viết xong gửi anh, anh chỉ góp ý chỗ khẳng định quá mức và đếm từ.
+2. **Sơ đồ bản đẹp** → `HW06/skill/design.png`, giữ file `.drawio`.
+3. Sau khi Claude Code xong: chấm verdict AI-02, ghi Mục đích/Xử lý cho prompt log notes, tự chấm (§13 + README), nhận xét CI §5.
+````
+
+**Xử lý:** [...]
+
+---
+
 ## #34 | 14:15 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure
 **Mục đích:** [...]
 
@@ -1507,10 +5306,58 @@ Chuẩn hoá xuống dòng về LF (chỉ khác ký tự CR), thêm số liệu 
 Đọc lại kết quả và thử: điền giả một verdict rồi sinh lại xem có giữ không.
 
 Sửa 2 chỗ nhỏ (output hiện `.gitkeep`, chữ "report_plan này"), commit, rồi làm phần prompt log.
+
+Xong phần AI của report, bộ form và khung ghi chú log. 4 commit, chưa push. Có một điểm chặn bước ghép transcript claude.ai (B5).
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – §4.3, §9, §11, §12, AI-02/03/05, khung ghi chú prompt log.
+- **CI khôi phục:** run #9, commit `3eef0e6`, Success, 1042 assertion, 0 fail; link đã vào `ci/CI_CD_Report.md`.
+- **§4.3:** 3 file gap analysis khớp từng ký tự với bản trong git. Giữ cả tiêu đề `#`, `##` của file gốc nên mục lục report có thêm các tiêu đề này.
+- **§9:** pseudocode gắn "📝 AI nháp – SV duyệt", có chỗ cho `skill/design.png`. Bản nộp ở `skills/api-spec-testgen/`, 9 file, giống bản đang dùng.
+- **AI-02:** mốc `3eef0e6`, 69 commit (53 AI, 16 SV), 5 mục mỗi artifact. Verdict TC: 165 VALID, 21 INCOMPLETE, 5 INVALID / 191. Khối tỉ lệ và Disclosure giống hệt report.
+- **AI-03:** log có 34 lượt (Opus 5.5: 32; không rõ model: #2, #9); claude.ai ghi "chờ xuất transcript".
+- **Script `tools/forms_hw06.py`:** đã thử, sinh lại vẫn giữ ô SV điền. Em có bổ sung `report_plan` §9–§10 từ git để làm nguồn cho §12.
+- **Commit:** `9688953`, `79d2463`, `e6d90e7`, `bba9542`.
+- **Ô SV còn phải điền 🔒:**
+  - `AI-02`: 56 verdict + 56 lý do (53 commit, 3 việc không commit), 1 kết luận, ngày làm bài, ngày ký, chữ ký.
+  - `AI-03`: 4 ô `<SV …>`, 2 ngày, 1 cam đoan, chữ ký.
+  - `AI-05`: 9 mục cam kết, 1 xác nhận, ngày, chữ ký. Hai mục chờ: prompt log, AI Critique.
+  - Report: 15 ô (2 link video, ngày nộp, sơ đồ, AI Critique, 10 ô tự chấm) và duyệt pseudocode.
+  - `README.md`: 5 ô tự chấm. `ci/CI_CD_Report.md` §5: 1 nhận xét.
+  - `prompt_log_notes.toml`: 16 khoảng × (Mục đích, Xử lý) = 32 ô, 2 ghi chú model.
+  - `report_plan.md` §10: 1 dòng "SV xem xét và sửa". Điền ở đây rồi chạy script, không sửa thẳng §12.
+- **Cần quyết định:**
+  - B5 – ghép lượt claude.ai sẽ làm #n dồn số, nên các #n SV trích trong gap analysis (và `ai-outputs/INDEX.md`) trỏ sai. (a) Đánh số claude.ai riêng (C1, C2…), giữ nguyên #n hiện tại – em đề xuất; (b) đánh lại chung, SV sửa #n trong gap analysis.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 34 lượt; Claude Opus 5.5 32 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34); Claude (không rõ model) 2 lượt (#2, #9).
+## #35 | 14:24 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B5: (a) – lượt claude.ai đánh số riêng C1, C2… theo thời gian; giữ nguyên #n của Claude Code.
+1. Sửa script trích log cho (a); ghi 1 dòng giải thích ở đầu A_prompt_log.md và trong AI-03.
+2. Transcript claude.ai: đọc D:\HK7\Testing\Exercise\HW\conversations-000\conversations.json, tìm hội thoại phiên thảo luận HW06
+   (bắt đầu ~17:06 03/12/2026, tin đầu có "2026.HW06.API_Testing_En.pdf"; nếu nhiều ứng viên thì DỪNG, liệt kê uuid + tiêu đề),
+   ghi đúng hội thoại đó vào .transcripts/claude-ai_session_HW06_p1.json (không push, không commit).
+3. Trích lại log: on_stop.py --manual. Kiểm: số lượt C…, lượt claude.ai cuối cùng lúc mấy giờ, #n của Claude Code không đổi.
+   Cập nhật AI-03 (bỏ "chờ xuất transcript", ghi mốc lượt cuối của bản xuất). Commit log + script + AI-03.
+Báo cáo: uuid đã dùng, số lượt C, giờ lượt cuối, tổng lượt theo model.
+```
+
+**Output:**
+```
+Đúng 1 ứng viên: `9171250a…` "Bài tập HW06 API testing", tin đầu có PDF đề. Vì log sẽ lên repo public, rà nội dung nhạy cảm trước khi ghép.
+
+Không có token, email hay SĐT cá nhân. Hai chỗ cần xem: 78 tin của SV nhưng script chỉ ra 75 lượt, và C14–C17 có nhắc tin nhắn của bạn cùng nhóm.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 113 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 33 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35).

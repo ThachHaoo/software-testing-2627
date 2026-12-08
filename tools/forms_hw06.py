@@ -27,7 +27,7 @@ AI05 = FORMS / "AI-05_Privacy_Checklist_23120255.md"
 REPORT = HW / "23120255_HW06_Report.md"
 F.SINCE = "2026-12-03 17:00"
 F.OFF_CC = set()
-WAIT = "chờ xuất transcript claude.ai lần cuối"
+CLAUDE_AI = []  # lượt phiên thảo luận (C1, C2…); F.TURNS chỉ giữ lượt #n
 git, nref, esc, blk = F.git, F.nref, F.esc, F.blk
 
 PHASE = {
@@ -108,6 +108,26 @@ SV = {
     "4d67758": "Viết 16 bug, lý do không lập, chụp ảnh (AI ghép dọc ảnh)", "f577c3e": "Chụp lại ảnh, sửa trích dẫn (AI ghép dọc ảnh)",
 }
 F.AI, F.SV = AI, SV  # cho các hàm dùng chung
+
+
+def load_turns():
+    """Đọc lượt đúng như hook (tools/hw.toml), kiểm khớp log đã ghi; #n vào F.TURNS, C<n> vào CLAUDE_AI."""
+    import tomllib
+    import extract_prompt_log as E
+    cfg = tomllib.loads((REPO / "tools/hw.toml").read_text(encoding="utf-8"))
+    d = REPO / cfg["transcripts"]
+    turns = E.collect(sorted([*d.glob("*.jsonl"), *d.glob("claude-ai_*.json")]), str(REPO / cfg["extra"]),
+                      cfg.get("since"), cfg.get("until"), cfg.get("exclude", []), sep=cfg["separate_claude_ai"])
+    want = [(x, f"{t['time']:%H:%M %d/%m/%Y}", t["tool"]) for x, t in zip(E.labels(turns, True), turns)]
+    log = (HW / "appendix/A_prompt_log.md").read_text(encoding="utf-8")
+    if re.findall(r"^## ([#C]\d+) \| (\d\d:\d\d \d\d/\d\d/\d{4}) \| ([^|]+?) \|", log, re.M) != want:
+        raise SystemExit("Lượt đọc lại không khớp A_prompt_log.md – chạy on_stop.py --manual trước.")
+    CLAUDE_AI[:] = [t for t in turns if t.get("origin") == "claude.ai"]
+    F.TURNS = [t for t in turns if t.get("origin") != "claude.ai"]
+
+
+def claude_ai_span():
+    return f"C1–C{len(CLAUDE_AI)}, bản xuất tới lượt {CLAUDE_AI[-1]['time']:%H:%M %d/%m/%Y}"
 
 
 def build_rows(until):
@@ -195,7 +215,7 @@ def phase_lines(rows):
     for p, desc in PHASE.items():
         rs = [r["h"] for r in rows if r["phase"] == p]
         out.append(f"| {desc} | {nref(*rs)} | {len(rs)} | " + ", ".join(f"`{h}`" for h in rs[:4]) + (f" … (+{len(rs) - 4})" if len(rs) > 4 else "") + " |")
-    return out + ["", "Công cụ: Claude Code. Phần của phiên thảo luận claude.ai: " + WAIT + "."]
+    return out + ["", f"Công cụ: Claude Code (#n). Phiên thảo luận claude.ai: {claude_ai_span()}."]
 
 
 def ranges(ns):
@@ -212,13 +232,13 @@ def tool_rows():
     by = {}
     for i, x in enumerate(F.TURNS, 1):
         by.setdefault((x.get("origin"), x["tool"]), []).append(i)
-    name = {"claude-code": "Claude Code", "claude.ai": "claude.ai (phiên thảo luận)", "extra": "công cụ khác"}
+    name = {"claude-code": "Claude Code", "extra": "công cụ khác"}
     out = ["| Kênh | Model ghi trong log | Số lượt | Dải #n |", "|---|---|---|---|"]
     out += [f"| {name.get(o, o)} | {t} | {len(ns)} | {ranges(ns)} |" for (o, t), ns in sorted(by.items(), key=lambda kv: kv[1][0])]
-    if not any(o == "claude.ai" for o, _ in by):
-        out.append(f"| claude.ai (phiên thảo luận) | {WAIT} | {WAIT} | {WAIT} |")
-    return out + [f"| **Tổng trong log hiện tại** | | **{len(F.TURNS)}** | #1–#{len(F.TURNS)} |", "",
-                  f"Số liệu theo `appendix/A_prompt_log.md`; số lượt và #n sẽ đổi sau khi thêm transcript claude.ai ({WAIT})."]
+    out.append(f"| claude.ai (phiên thảo luận) | {' + '.join(sorted({t['tool'] for t in CLAUDE_AI}))} | {len(CLAUDE_AI)} | C1–C{len(CLAUDE_AI)} |")
+    return out + [f"| **Tổng** | | **{len(F.TURNS) + len(CLAUDE_AI)}** | |", "",
+                  "Cách đánh số: `#n` là lượt Claude Code, `C<n>` là lượt của phiên thảo luận claude.ai; hai dãy đánh số riêng theo thời gian.",
+                  f"Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, {CLAUDE_AI[0]['time']:%H:%M %d/%m/%Y} đến {CLAUDE_AI[-1]['time']:%H:%M %d/%m/%Y}; bản xuất không ghi model. Số liệu theo `appendix/A_prompt_log.md`."]
 
 
 def main_prompts():
@@ -283,7 +303,7 @@ def skel05():
         f"- [ ] Hiểu rõ artifact nào KHÔNG được sinh bằng AI. {me}", "",
         "## 2. Trong khi dùng AI", "", f"- [ ] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân. {me}", f"- [ ] Không paste nguyên si tài liệu có bản quyền lên AI. {me}",
         f"- [ ] Không paste code công ty / code open-source giới hạn license. {me}",
-        f"- [ ] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md`; {WAIT}, chưa tick*", "",
+        f"- [ ] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md`; chờ bản xuất claude.ai cuối trước khi nộp, chưa tick*", "",
         "## 3. Trước khi nộp bài", "", "- [x] Mọi artifact AI sinh đã được gắn tag trong AI Audit Report. — *AI-02 mục 3.1, 3.3, 3.4; `audit.md` của 3 API*",
         f"- [ ] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại). {me}",
         "- [x] Mọi code AI sinh đã được thực thi và test. — *3 lượt Newman chính thức, lượt data-driven (`newman/official/`), CI run #6, #8, #9 (`ci/CI_CD_Report.md`)*",
@@ -313,7 +333,7 @@ def main():
     until = F.until_hash()
     if not until:
         raise SystemExit("chưa có mốc cắt: chạy với --until <hash>")
-    F.TURNS = F.load_turns()
+    load_turns()
     rows = build_rows(until)
     ratio, disc = ratio_lines(rows), disclosure_lines()
     plan = {
@@ -337,7 +357,7 @@ def main():
     FORMS.mkdir(exist_ok=True)
     for f, t in out.items():
         f.write_text(t, encoding="utf-8", newline="\n")
-    print(f"AI-02: {len(rows)} commit tới mốc {until} ({sum(r['k'] == 'AI' for r in rows)} AI, {sum(r['k'] == 'SV' for r in rows)} SV); log {len(F.TURNS)} lượt")
+    print(f"AI-02: {len(rows)} commit tới mốc {until} ({sum(r['k'] == 'AI' for r in rows)} AI, {sum(r['k'] == 'SV' for r in rows)} SV); log {len(F.TURNS)} lượt #, {len(CLAUDE_AI)} lượt C")
 
 
 if __name__ == "__main__":

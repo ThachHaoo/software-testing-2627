@@ -16,8 +16,8 @@
 # ---------------------------------------------------------------------------
 # Khung do AI dựng theo prompt_log_turns.txt: khoá khoảng và section (tên mục report).
 # SV điền muc_dich, xu_ly (thay "[...]"); sửa section nếu thấy chưa đúng.
-# Số #n là theo log hiện tại, sẽ đổi sau khi thêm transcript claude.ai; khoá theo giờ thì không đổi.
-# Lượt claude.ai rơi vào giữa các khoảng sẽ cần khoá riêng (nguon_luot = "claude.ai").
+# #n là lượt Claude Code, C<n> là lượt claude.ai (đánh số riêng). Khoá khoảng áp cho cả hai; chỉ áp cho một bên thì thêm nguon_luot = "claude-code" hoặc "claude.ai".
+# Khoá đơn của lượt claude.ai có tiền tố C: ["C 2026-12-03 17:06"].
 
 # 1. #1–#4 · Khung bài, harness, môi trường (c1ea116, 14b7c6d)
 ["2026-12-03 17:25 .. 2026-12-03 17:37"]
