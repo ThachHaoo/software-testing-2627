@@ -1,0 +1,2723 @@
+HW06 api2-coupon – MSSV 23120255 – 2026-12-08 10:42:44
+SUT de0f48f · server.js không đổi · bài nộp 952ac50
+(node:4224) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06_API – EShop (23120255)
+
+□ 00-setup
+└ Login user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 31ms]
+  √  status 200
+  √  token tồn tại
+
+└ Login admin
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  √  status 200
+  √  token tồn tại
+
+└ Get products
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 3ms]
+  √  status 200
+
+□ api2-coupon
+└ [CPN-DOM-01] Verify apply coupon with a percent coupon and a total above the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  √  [CPN-DOM-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 4ms]
+  √  [CPN-DOM-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 7ms]
+  √  [CPN-DOM-01] status 200
+  1. [CPN-DOM-01] discount_amount equals 50000
+  2. [CPN-DOM-01] final_amount equals 450000
+  √  [CPN-DOM-01] header Content-Type chứa application/json
+
+└ [CPN-DOM-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/3 [200 OK, 293B, 7ms]
+  √  [CPN-DOM-01] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-02] Verify apply coupon with a fixed coupon and a total above the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  √  [CPN-DOM-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [CPN-DOM-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 17ms]
+  √  [CPN-DOM-02] status 200
+  √  [CPN-DOM-02] discount_amount equals 50000
+  √  [CPN-DOM-02] final_amount equals 750000
+
+└ [CPN-DOM-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/4 [200 OK, 293B, 4ms]
+  √  [CPN-DOM-02] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-03] Verify apply percent coupon with a total 1 below the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [CPN-DOM-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [CPN-DOM-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  √  [CPN-DOM-03] status 400
+  √  [CPN-DOM-03] discount_amount not_exists
+  √  [CPN-DOM-03] final_amount not_exists
+  √  [CPN-DOM-03] schema
+
+└ [CPN-DOM-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/5 [200 OK, 293B, 4ms]
+  √  [CPN-DOM-03] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-04] Verify apply percent coupon with a total equal to the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  √  [CPN-DOM-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [CPN-DOM-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  3. [CPN-DOM-04] status 200
+  4. [CPN-DOM-04] discount_amount equals 30000
+  5. [CPN-DOM-04] final_amount equals 270000
+
+└ [CPN-DOM-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/6 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-04] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-05] Verify apply fixed coupon with a total 1 below the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  √  [CPN-DOM-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [CPN-DOM-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  √  [CPN-DOM-05] status 400
+  √  [CPN-DOM-05] discount_amount not_exists
+  √  [CPN-DOM-05] final_amount not_exists
+
+└ [CPN-DOM-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/7 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-05] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-06] Verify apply fixed coupon with a total equal to the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [CPN-DOM-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  √  [CPN-DOM-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  6. [CPN-DOM-06] status 200
+  7. [CPN-DOM-06] discount_amount equals 50000
+  8. [CPN-DOM-06] final_amount equals 450000
+
+└ [CPN-DOM-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/8 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-06] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-07] Verify apply fixed coupon with a total 1 above the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  √  [CPN-DOM-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  √  [CPN-DOM-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 2ms]
+  √  [CPN-DOM-07] status 200
+  √  [CPN-DOM-07] discount_amount equals 50000
+  √  [CPN-DOM-07] final_amount equals 450001
+
+└ [CPN-DOM-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/9 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-07] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-08] Verify apply two-use coupon with a total equal to the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  √  [CPN-DOM-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  9. [CPN-DOM-08] status 200
+ 10. [CPN-DOM-08] discount_amount equals 100000
+ 11. [CPN-DOM-08] final_amount equals 200000
+
+└ [CPN-DOM-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/10 [200 OK, 293B, 4ms]
+  √  [CPN-DOM-08] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-09] Verify apply coupon that has no minimum order amount
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [CPN-DOM-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 4ms]
+  √  [CPN-DOM-09] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 398B, 3ms]
+  √  [CPN-DOM-09] status 200
+  √  [CPN-DOM-09] discount_amount equals 10000
+  √  [CPN-DOM-09] final_amount equals 40000
+
+└ [CPN-DOM-09] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/5 [200 OK, 295B, 4ms]
+  √  [CPN-DOM-09] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-09] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/11 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-09] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-10] Verify apply coupon with a total of 0
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  √  [CPN-DOM-10] status 400
+  √  [CPN-DOM-10] discount_amount not_exists
+  √  [CPN-DOM-10] final_amount not_exists
+
+└ [CPN-DOM-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/12 [200 OK, 293B, 7ms]
+  √  [CPN-DOM-10] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-11] Verify apply coupon with a negative total when the minimum is 0
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-11] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-11] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 7ms]
+  √  [CPN-DOM-11] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 368B, 2ms]
+  √  [CPN-DOM-11] status 400
+  √  [CPN-DOM-11] discount_amount not_exists
+  √  [CPN-DOM-11] final_amount not_exists
+
+└ [CPN-DOM-11] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/6 [200 OK, 295B, 6ms]
+  √  [CPN-DOM-11] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-11] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/13 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-11] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-12] Verify apply coupon without total_amount
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-12] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-12] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  √  [CPN-DOM-12] status 400
+  √  [CPN-DOM-12] discount_amount not_exists
+  √  [CPN-DOM-12] final_amount not_exists
+
+└ [CPN-DOM-12] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/14 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-12] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-13] Verify apply coupon with total_amount null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-13] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-13] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  √  [CPN-DOM-13] status 400
+  √  [CPN-DOM-13] discount_amount not_exists
+  √  [CPN-DOM-13] final_amount not_exists
+
+└ [CPN-DOM-13] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/15 [200 OK, 293B, 13ms]
+  √  [CPN-DOM-13] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-14] Verify apply coupon with total_amount sent as a numeric string
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-14] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-14] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 3ms]
+ 12. [CPN-DOM-14] status 400
+ 13. [CPN-DOM-14] discount_amount not_exists
+ 14. [CPN-DOM-14] final_amount not_exists
+
+└ [CPN-DOM-14] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/16 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-14] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-15] Verify apply coupon with total_amount sent as an array
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 12ms]
+  √  [CPN-DOM-15] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-15] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 6ms]
+ 15. [CPN-DOM-15] status 400
+ 16. [CPN-DOM-15] discount_amount not_exists
+ 17. [CPN-DOM-15] final_amount not_exists
+
+└ [CPN-DOM-15] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/17 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-15] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-16] Verify apply percent coupon with the smallest whole percentage
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-DOM-16] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-16] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 4ms]
+  √  [CPN-DOM-16] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 387B, 1ms]
+  √  [CPN-DOM-16] status 200
+ 18. [CPN-DOM-16] discount_amount equals 3000
+ 19. [CPN-DOM-16] final_amount equals 297000
+
+└ [CPN-DOM-16] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/7 [200 OK, 295B, 4ms]
+  √  [CPN-DOM-16] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-16] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/18 [200 OK, 293B, 9ms]
+  √  [CPN-DOM-16] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-17] Verify apply percent coupon of 100 percent
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-17] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-17] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+  √  [CPN-DOM-17] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 3ms]
+  √  [CPN-DOM-17] status 200
+ 20. [CPN-DOM-17] discount_amount equals 200000
+ 21. [CPN-DOM-17] final_amount equals 0
+
+└ [CPN-DOM-17] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/8 [200 OK, 295B, 3ms]
+  √  [CPN-DOM-17] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-17] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/19 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-17] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-18] Verify apply fixed coupon with a discount equal to the total
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-18] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-18] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 6ms]
+  √  [CPN-DOM-18] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 394B, 3ms]
+  √  [CPN-DOM-18] status 200
+  √  [CPN-DOM-18] discount_amount equals 50000
+  √  [CPN-DOM-18] final_amount equals 0
+
+└ [CPN-DOM-18] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/9 [200 OK, 295B, 9ms]
+  √  [CPN-DOM-18] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-18] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/20 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-18] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-19] Verify apply fixed coupon with a discount 1 above the total
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-DOM-19] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-19] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [CPN-DOM-19] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-DOM-19] status 200
+ 22. [CPN-DOM-19] final_amount equals 0
+  √  [CPN-DOM-19] discount_amount type "number"
+
+└ [CPN-DOM-19] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/10 [200 OK, 295B, 5ms]
+  √  [CPN-DOM-19] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-19] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/21 [200 OK, 293B, 7ms]
+  √  [CPN-DOM-19] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-20] Verify apply coupon that expired yesterday
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-DOM-20] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-20] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 4ms]
+  √  [CPN-DOM-20] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 3ms]
+  √  [CPN-DOM-20] status 400
+  √  [CPN-DOM-20] discount_amount not_exists
+  √  [CPN-DOM-20] final_amount not_exists
+
+└ [CPN-DOM-20] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/11 [200 OK, 295B, 6ms]
+  √  [CPN-DOM-20] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-20] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/22 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-20] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-21] Verify apply coupon whose expiry date is today
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [CPN-DOM-21] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-21] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [CPN-DOM-21] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  √  [CPN-DOM-21] status 400
+  √  [CPN-DOM-21] discount_amount not_exists
+  √  [CPN-DOM-21] final_amount not_exists
+
+└ [CPN-DOM-21] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/12 [200 OK, 295B, 5ms]
+  √  [CPN-DOM-21] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-21] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/23 [200 OK, 293B, 3ms]
+  √  [CPN-DOM-21] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-22] Verify apply coupon that expires tomorrow
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [CPN-DOM-22] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-22] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 4ms]
+  √  [CPN-DOM-22] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 400B, 4ms]
+  √  [CPN-DOM-22] status 200
+  √  [CPN-DOM-22] discount_amount equals 10000
+  √  [CPN-DOM-22] final_amount equals 490000
+
+└ [CPN-DOM-22] dọn 1 – xoá mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/coupons/13 [200 OK, 295B, 6ms]
+  √  [CPN-DOM-22] CLEANUP 1 – xoá mã: 2xx
+
+└ [CPN-DOM-22] dọn 2 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/24 [200 OK, 293B, 7ms]
+  √  [CPN-DOM-22] CLEANUP 2 – xoá user: 2xx
+
+└ [CPN-DOM-24] Verify apply coupon with an existing code in lowercase
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-24] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-24] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 2ms]
+ 23. [CPN-DOM-24] status 400
+  √  [CPN-DOM-24] discount_amount not_exists
+  √  [CPN-DOM-24] final_amount not_exists
+
+└ [CPN-DOM-24] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/25 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-24] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-25] Verify apply coupon with a trailing space in the code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-DOM-25] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-25] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 2ms]
+ 24. [CPN-DOM-25] status 400
+  √  [CPN-DOM-25] discount_amount not_exists
+  √  [CPN-DOM-25] final_amount not_exists
+
+└ [CPN-DOM-25] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/26 [200 OK, 293B, 4ms]
+  √  [CPN-DOM-25] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-26] Verify apply coupon without a code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-26] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-26] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  √  [CPN-DOM-26] status 400
+  √  [CPN-DOM-26] discount_amount not_exists
+  √  [CPN-DOM-26] final_amount not_exists
+
+└ [CPN-DOM-26] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/27 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-26] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-27] Verify apply coupon with an empty code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-27] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-27] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  √  [CPN-DOM-27] status 400
+  √  [CPN-DOM-27] discount_amount not_exists
+  √  [CPN-DOM-27] final_amount not_exists
+
+└ [CPN-DOM-27] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/28 [200 OK, 293B, 12ms]
+  √  [CPN-DOM-27] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-28] Verify apply coupon with code null
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-28] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-28] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  √  [CPN-DOM-28] status 400
+  √  [CPN-DOM-28] discount_amount not_exists
+  √  [CPN-DOM-28] final_amount not_exists
+
+└ [CPN-DOM-28] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/29 [200 OK, 293B, 8ms]
+  √  [CPN-DOM-28] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-29] Verify apply coupon with code sent as a number
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-29] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-29] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 2ms]
+ 25. [CPN-DOM-29] status 400
+  √  [CPN-DOM-29] discount_amount not_exists
+  √  [CPN-DOM-29] final_amount not_exists
+
+└ [CPN-DOM-29] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/30 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-29] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-30] Verify apply coupon without user_id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-30] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-30] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+  √  [CPN-DOM-30] status 200
+ 26. [CPN-DOM-30] discount_amount equals 50000
+ 27. [CPN-DOM-30] final_amount equals 450000
+
+└ [CPN-DOM-30] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/31 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-30] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-31] Verify apply coupon with the user_id of another user counts for the token owner
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [CPN-DOM-31] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-DOM-31] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-31] SETUP 3 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 2ms]
+  √  [CPN-DOM-31] SETUP 4 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-DOM-31] status 200
+ 28. [CPN-DOM-31] discount_amount equals 50000
+ 29. [CPN-DOM-31] final_amount equals 450000
+
+└ [CPN-DOM-31] đọc lại 1 – user B áp mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-DOM-31] đọc lại user B áp mã: status 200
+ 30. [CPN-DOM-31] đọc lại user B áp mã: discount_amount equals 50000
+ 31. [CPN-DOM-31] đọc lại user B áp mã: final_amount equals 450000
+
+└ [CPN-DOM-31] đọc lại 2 – user A áp lại
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+ 32. [CPN-DOM-31] đọc lại user A áp lại: status 400
+ 33. [CPN-DOM-31] đọc lại user A áp lại: discount_amount not_exists
+ 34. [CPN-DOM-31] đọc lại user A áp lại: final_amount not_exists
+
+└ [CPN-DOM-31] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/32 [200 OK, 293B, 6ms]
+  √  [CPN-DOM-31] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-31] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/33 [200 OK, 293B, 11ms]
+  √  [CPN-DOM-31] CLEANUP 2 – xoá user B: 2xx
+
+└ [CPN-DOM-32] Verify apply coupon with a malformed token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-DOM-32] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-DOM-32] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+ 35. [CPN-DOM-32] status 401
+ 36. [CPN-DOM-32] discount_amount not_exists
+ 37. [CPN-DOM-32] final_amount not_exists
+
+└ [CPN-DOM-32] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/34 [200 OK, 293B, 5ms]
+  √  [CPN-DOM-32] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-DOM-34] Verify apply coupon with a JSON array instead of an object
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-DOM-34] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-DOM-34] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 3ms]
+  √  [CPN-DOM-34] status 400
+  √  [CPN-DOM-34] discount_amount not_exists
+  √  [CPN-DOM-34] final_amount not_exists
+
+└ [CPN-DOM-34] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/35 [200 OK, 293B, 4ms]
+  √  [CPN-DOM-34] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-01] Verify single-use coupon is exhausted after one successful use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-STA-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+  √  [CPN-STA-01] status 200
+ 38. [CPN-STA-01] discount_amount equals 50000
+ 39. [CPN-STA-01] final_amount equals 450000
+
+└ [CPN-STA-01] đọc lại 1 – áp mã thêm một lần
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+ 40. [CPN-STA-01] đọc lại áp mã thêm một lần: status 400
+ 41. [CPN-STA-01] đọc lại áp mã thêm một lần: discount_amount not_exists
+ 42. [CPN-STA-01] đọc lại áp mã thêm một lần: final_amount not_exists
+  √  [CPN-STA-01] đọc lại áp mã thêm một lần: schema
+
+└ [CPN-STA-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/36 [200 OK, 293B, 5ms]
+  √  [CPN-STA-01] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-02] Verify two-use coupon still has one use left after the first use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-STA-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 4ms]
+  √  [CPN-STA-02] status 200
+  √  [CPN-STA-02] discount_amount equals 100000
+  √  [CPN-STA-02] final_amount equals 400000
+
+└ [CPN-STA-02] đọc lại 1 – áp mã thêm một lần
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 5ms]
+  √  [CPN-STA-02] đọc lại áp mã thêm một lần: status 200
+  √  [CPN-STA-02] đọc lại áp mã thêm một lần: discount_amount equals 100000
+  √  [CPN-STA-02] đọc lại áp mã thêm một lần: final_amount equals 400000
+
+└ [CPN-STA-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/37 [200 OK, 293B, 8ms]
+  √  [CPN-STA-02] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-03] Verify two-use coupon is exhausted after the second use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-STA-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-STA-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 3ms]
+  √  [CPN-STA-03] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 4ms]
+  √  [CPN-STA-03] status 200
+  √  [CPN-STA-03] discount_amount equals 100000
+  √  [CPN-STA-03] final_amount equals 400000
+
+└ [CPN-STA-03] đọc lại 1 – áp lần ba
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 3ms]
+ 43. [CPN-STA-03] đọc lại áp lần ba: status 400
+ 44. [CPN-STA-03] đọc lại áp lần ba: discount_amount not_exists
+ 45. [CPN-STA-03] đọc lại áp lần ba: final_amount not_exists
+
+└ [CPN-STA-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/38 [200 OK, 293B, 7ms]
+  √  [CPN-STA-03] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-04] Verify exhausted coupon is still rejected after logging in again
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-STA-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-STA-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-STA-04] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-STA-04] SETUP 4 – đăng nhập lại: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 46. [CPN-STA-04] status 400
+ 47. [CPN-STA-04] discount_amount not_exists
+ 48. [CPN-STA-04] final_amount not_exists
+
+└ [CPN-STA-04] đọc lại 1 – áp lại bằng token cũ
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+ 49. [CPN-STA-04] đọc lại áp lại bằng token cũ: status 400
+
+└ [CPN-STA-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/39 [200 OK, 293B, 6ms]
+  √  [CPN-STA-04] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-05] Verify rejection for a total below the minimum does not consume a use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [CPN-STA-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  √  [CPN-STA-05] status 400
+  √  [CPN-STA-05] discount_amount not_exists
+  √  [CPN-STA-05] final_amount not_exists
+
+└ [CPN-STA-05] đọc lại 1 – áp với tổng đủ ngưỡng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-STA-05] đọc lại áp với tổng đủ ngưỡng: status 200
+ 50. [CPN-STA-05] đọc lại áp với tổng đủ ngưỡng: discount_amount equals 50000
+ 51. [CPN-STA-05] đọc lại áp với tổng đủ ngưỡng: final_amount equals 450000
+
+└ [CPN-STA-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/40 [200 OK, 293B, 6ms]
+  √  [CPN-STA-05] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-06] Verify request without a token is rejected and does not consume a use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-STA-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 3ms]
+ 52. [CPN-STA-06] status 401
+ 53. [CPN-STA-06] discount_amount not_exists
+ 54. [CPN-STA-06] final_amount not_exists
+
+└ [CPN-STA-06] đọc lại 1 – áp lại có token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+  √  [CPN-STA-06] đọc lại áp lại có token: status 200
+ 55. [CPN-STA-06] đọc lại áp lại có token: discount_amount equals 50000
+ 56. [CPN-STA-06] đọc lại áp lại có token: final_amount equals 450000
+
+└ [CPN-STA-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/41 [200 OK, 293B, 6ms]
+  √  [CPN-STA-06] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-07] Verify sample expired coupon is rejected with a total above its minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [CPN-STA-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-STA-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  √  [CPN-STA-07] status 400
+  √  [CPN-STA-07] discount_amount not_exists
+  √  [CPN-STA-07] final_amount not_exists
+
+└ [CPN-STA-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/42 [200 OK, 293B, 6ms]
+  √  [CPN-STA-07] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-08] Verify coupon deleted by admin can no longer be applied
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-STA-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [CPN-STA-08] SETUP 3 – admin tạo mã: 2xx
+  DELETE http://localhost:3000/api/admin/coupons/14 [200 OK, 295B, 4ms]
+  √  [CPN-STA-08] SETUP 4 – admin xoá mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 4ms]
+ 57. [CPN-STA-08] status 400
+  √  [CPN-STA-08] discount_amount not_exists
+  √  [CPN-STA-08] final_amount not_exists
+
+└ [CPN-STA-08] đọc lại 1 – danh sách mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 874B, 2ms]
+  √  [CPN-STA-08] đọc lại danh sách mã: status 200
+  √  [CPN-STA-08] đọc lại danh sách mã: body không chứa {{code}}
+
+└ [CPN-STA-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/43 [200 OK, 293B, 7ms]
+  √  [CPN-STA-08] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-09] Verify coupon exhausted by one user can still be used by another user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-STA-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-STA-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-STA-09] SETUP 3 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 2ms]
+  √  [CPN-STA-09] SETUP 4 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  √  [CPN-STA-09] SETUP 5 – user A dùng mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 3ms]
+  √  [CPN-STA-09] status 200
+ 58. [CPN-STA-09] discount_amount equals 50000
+ 59. [CPN-STA-09] final_amount equals 450000
+
+└ [CPN-STA-09] đọc lại 1 – user A áp lại
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+ 60. [CPN-STA-09] đọc lại user A áp lại: status 400
+ 61. [CPN-STA-09] đọc lại user A áp lại: discount_amount not_exists
+ 62. [CPN-STA-09] đọc lại user A áp lại: final_amount not_exists
+
+└ [CPN-STA-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/44 [200 OK, 293B, 5ms]
+  √  [CPN-STA-09] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-STA-09] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/45 [200 OK, 293B, 6ms]
+  √  [CPN-STA-09] CLEANUP 2 – xoá user B: 2xx
+
+└ [CPN-STA-10] Verify using up one coupon does not affect another coupon of the same user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [CPN-STA-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-STA-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-STA-10] SETUP 3 – dùng SAVE10: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+ 63. [CPN-STA-10] status 200
+ 64. [CPN-STA-10] discount_amount equals 50000
+ 65. [CPN-STA-10] final_amount equals 450000
+
+└ [CPN-STA-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/46 [200 OK, 293B, 7ms]
+  √  [CPN-STA-10] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-01] Verify apply coupon with a real token whose signature was altered
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [CPN-SEC-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-SEC-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 66. [CPN-SEC-01] status 401
+ 67. [CPN-SEC-01] discount_amount not_exists
+ 68. [CPN-SEC-01] final_amount not_exists
+
+└ [CPN-SEC-01] đọc lại 1 – áp lại bằng token đúng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 6ms]
+  √  [CPN-SEC-01] đọc lại áp lại bằng token đúng: status 200
+ 69. [CPN-SEC-01] đọc lại áp lại bằng token đúng: discount_amount equals 50000
+ 70. [CPN-SEC-01] đọc lại áp lại bằng token đúng: final_amount equals 450000
+
+└ [CPN-SEC-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/47 [200 OK, 293B, 5ms]
+  √  [CPN-SEC-01] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-02] Verify apply coupon with an unsigned token (alg none)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-SEC-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-SEC-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+ 71. [CPN-SEC-02] status 401
+ 72. [CPN-SEC-02] discount_amount not_exists
+ 73. [CPN-SEC-02] final_amount not_exists
+  √  [CPN-SEC-02] body không chứa SQLITE
+  √  [CPN-SEC-02] body không chứa node_modules
+  √  [CPN-SEC-02] body không chứa .js:
+
+└ [CPN-SEC-02] đọc lại 1 – áp lại bằng token đúng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+  √  [CPN-SEC-02] đọc lại áp lại bằng token đúng: status 200
+ 74. [CPN-SEC-02] đọc lại áp lại bằng token đúng: discount_amount equals 50000
+ 75. [CPN-SEC-02] đọc lại áp lại bằng token đúng: final_amount equals 450000
+
+└ [CPN-SEC-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/48 [200 OK, 293B, 6ms]
+  √  [CPN-SEC-02] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-03] Verify apply coupon with a valid token sent without the Bearer prefix
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  √  [CPN-SEC-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 7ms]
+  √  [CPN-SEC-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 76. [CPN-SEC-03] status 401
+ 77. [CPN-SEC-03] discount_amount not_exists
+ 78. [CPN-SEC-03] final_amount not_exists
+
+└ [CPN-SEC-03] đọc lại 1 – áp lại bằng token đúng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 7ms]
+  √  [CPN-SEC-03] đọc lại áp lại bằng token đúng: status 200
+ 79. [CPN-SEC-03] đọc lại áp lại bằng token đúng: discount_amount equals 50000
+ 80. [CPN-SEC-03] đọc lại áp lại bằng token đúng: final_amount equals 450000
+
+└ [CPN-SEC-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/49 [200 OK, 293B, 20ms]
+  √  [CPN-SEC-03] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-04] Verify apply coupon with the Bearer prefix but no token
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 15ms]
+  √  [CPN-SEC-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 11ms]
+  √  [CPN-SEC-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+ 81. [CPN-SEC-04] status 401
+ 82. [CPN-SEC-04] discount_amount not_exists
+ 83. [CPN-SEC-04] final_amount not_exists
+
+└ [CPN-SEC-04] đọc lại 1 – áp lại bằng token đúng
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  √  [CPN-SEC-04] đọc lại áp lại bằng token đúng: status 200
+ 84. [CPN-SEC-04] đọc lại áp lại bằng token đúng: discount_amount equals 50000
+ 85. [CPN-SEC-04] đọc lại áp lại bằng token đúng: final_amount equals 450000
+
+└ [CPN-SEC-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/50 [200 OK, 293B, 13ms]
+  √  [CPN-SEC-04] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-05] Verify missing token is reported before an unknown coupon code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  √  [CPN-SEC-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SEC-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 6ms]
+ 86. [CPN-SEC-05] status 401
+  √  [CPN-SEC-05] discount_amount not_exists
+  √  [CPN-SEC-05] final_amount not_exists
+
+└ [CPN-SEC-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/51 [200 OK, 293B, 13ms]
+  √  [CPN-SEC-05] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-06] Verify exhausted user cannot reuse a coupon by sending another user_id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 12ms]
+  √  [CPN-SEC-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 7ms]
+  √  [CPN-SEC-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/register [200 OK, 317B, 14ms]
+  √  [CPN-SEC-06] SETUP 3 – đăng ký user B: 2xx
+  POST http://localhost:3000/api/login [200 OK, 680B, 8ms]
+  √  [CPN-SEC-06] SETUP 4 – đăng nhập B: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 8ms]
+  √  [CPN-SEC-06] SETUP 5 – user A dùng mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+ 87. [CPN-SEC-06] status 400
+ 88. [CPN-SEC-06] discount_amount not_exists
+ 89. [CPN-SEC-06] final_amount not_exists
+
+└ [CPN-SEC-06] đọc lại 1 – user B áp mã
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  √  [CPN-SEC-06] đọc lại user B áp mã: status 200
+ 90. [CPN-SEC-06] đọc lại user B áp mã: discount_amount equals 50000
+ 91. [CPN-SEC-06] đọc lại user B áp mã: final_amount equals 450000
+
+└ [CPN-SEC-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/52 [200 OK, 293B, 8ms]
+  √  [CPN-SEC-06] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-06] dọn 2 – xoá user B
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/53 [200 OK, 293B, 12ms]
+  √  [CPN-SEC-06] CLEANUP 2 – xoá user B: 2xx
+
+└ [CPN-SEC-07] Verify exhausted user cannot reuse a coupon by leaving out user_id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 14ms]
+  √  [CPN-SEC-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [CPN-SEC-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 6ms]
+  √  [CPN-SEC-07] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 6ms]
+ 92. [CPN-SEC-07] status 400
+ 93. [CPN-SEC-07] discount_amount not_exists
+ 94. [CPN-SEC-07] final_amount not_exists
+
+└ [CPN-SEC-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/54 [200 OK, 293B, 11ms]
+  √  [CPN-SEC-07] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-08] Verify apply coupon with an always-true SQL condition in the code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  √  [CPN-SEC-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-SEC-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 7ms]
+ 95. [CPN-SEC-08] status 400
+  √  [CPN-SEC-08] discount_amount not_exists
+  √  [CPN-SEC-08] final_amount not_exists
+  √  [CPN-SEC-08] body không chứa SQLITE
+  √  [CPN-SEC-08] body không chứa node_modules
+  √  [CPN-SEC-08] body không chứa .js:
+
+└ [CPN-SEC-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/55 [200 OK, 293B, 12ms]
+  √  [CPN-SEC-08] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-09] Verify apply coupon with a SQL comment after a valid code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  √  [CPN-SEC-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 9ms]
+  √  [CPN-SEC-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 5ms]
+ 96. [CPN-SEC-09] status 400
+  √  [CPN-SEC-09] discount_amount not_exists
+  √  [CPN-SEC-09] final_amount not_exists
+  √  [CPN-SEC-09] body không chứa SQLITE
+  √  [CPN-SEC-09] body không chứa node_modules
+  √  [CPN-SEC-09] body không chứa .js:
+
+└ [CPN-SEC-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/56 [200 OK, 293B, 13ms]
+  √  [CPN-SEC-09] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-10] Verify apply coupon with a single apostrophe in the code
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 12ms]
+  √  [CPN-SEC-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 8ms]
+  √  [CPN-SEC-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 7ms]
+ 97. [CPN-SEC-10] status 400
+  √  [CPN-SEC-10] discount_amount not_exists
+  √  [CPN-SEC-10] final_amount not_exists
+  √  [CPN-SEC-10] body không chứa SQLITE
+  √  [CPN-SEC-10] body không chứa node_modules
+  √  [CPN-SEC-10] body không chứa .js:
+
+└ [CPN-SEC-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/57 [200 OK, 293B, 11ms]
+  √  [CPN-SEC-10] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SEC-11] Verify exhausted user cannot reuse a coupon through SQL injection in user_id
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  √  [CPN-SEC-11] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SEC-11] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  √  [CPN-SEC-11] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 7ms]
+ 98. [CPN-SEC-11] status 400
+ 99. [CPN-SEC-11] discount_amount not_exists
+100. [CPN-SEC-11] final_amount not_exists
+  √  [CPN-SEC-11] body không chứa SQLITE
+  √  [CPN-SEC-11] body không chứa node_modules
+  √  [CPN-SEC-11] body không chứa .js:
+
+└ [CPN-SEC-11] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/58 [200 OK, 293B, 14ms]
+  √  [CPN-SEC-11] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-01] Verify response schema of a successfully applied percent coupon
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 15ms]
+  √  [CPN-SCH-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 7ms]
+  √  [CPN-SCH-01] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 7ms]
+  √  [CPN-SCH-01] status 200
+  √  [CPN-SCH-01] schema
+  √  [CPN-SCH-01] header Content-Type chứa application/json
+
+└ [CPN-SCH-01] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/59 [200 OK, 293B, 14ms]
+  √  [CPN-SCH-01] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-02] Verify response schema of a successfully applied fixed coupon
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 14ms]
+  √  [CPN-SCH-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [CPN-SCH-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 6ms]
+101. [CPN-SCH-02] status 200
+102. [CPN-SCH-02] schema
+  √  [CPN-SCH-02] header Content-Type chứa application/json
+
+└ [CPN-SCH-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/60 [200 OK, 293B, 14ms]
+  √  [CPN-SCH-02] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-03] Verify error schema when the coupon does not exist
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  √  [CPN-SCH-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [CPN-SCH-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 5ms]
+103. [CPN-SCH-03] status 400
+  √  [CPN-SCH-03] discount_amount not_exists
+  √  [CPN-SCH-03] final_amount not_exists
+  √  [CPN-SCH-03] schema
+  √  [CPN-SCH-03] header Content-Type chứa application/json
+  √  [CPN-SCH-03] body không chứa SQLITE
+  √  [CPN-SCH-03] body không chứa node_modules
+  √  [CPN-SCH-03] body không chứa .js:
+
+└ [CPN-SCH-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/61 [200 OK, 293B, 14ms]
+  √  [CPN-SCH-03] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-04] Verify error schema when the coupon is expired
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 12ms]
+  √  [CPN-SCH-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SCH-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 5ms]
+  √  [CPN-SCH-04] status 400
+  √  [CPN-SCH-04] discount_amount not_exists
+  √  [CPN-SCH-04] final_amount not_exists
+  √  [CPN-SCH-04] schema
+  √  [CPN-SCH-04] header Content-Type chứa application/json
+  √  [CPN-SCH-04] body không chứa SQLITE
+  √  [CPN-SCH-04] body không chứa node_modules
+  √  [CPN-SCH-04] body không chứa .js:
+
+└ [CPN-SCH-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/62 [200 OK, 293B, 10ms]
+  √  [CPN-SCH-04] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-05] Verify error schema when the total is below the minimum
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 11ms]
+  √  [CPN-SCH-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 5ms]
+  √  [CPN-SCH-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 5ms]
+  √  [CPN-SCH-05] status 400
+  √  [CPN-SCH-05] discount_amount not_exists
+  √  [CPN-SCH-05] final_amount not_exists
+  √  [CPN-SCH-05] schema
+  √  [CPN-SCH-05] header Content-Type chứa application/json
+  √  [CPN-SCH-05] body không chứa SQLITE
+  √  [CPN-SCH-05] body không chứa node_modules
+  √  [CPN-SCH-05] body không chứa .js:
+
+└ [CPN-SCH-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/63 [200 OK, 293B, 13ms]
+  √  [CPN-SCH-05] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-06] Verify error schema when the user has no uses left
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  √  [CPN-SCH-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SCH-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 7ms]
+  √  [CPN-SCH-06] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 6ms]
+104. [CPN-SCH-06] status 400
+105. [CPN-SCH-06] discount_amount not_exists
+106. [CPN-SCH-06] final_amount not_exists
+  √  [CPN-SCH-06] schema
+  √  [CPN-SCH-06] header Content-Type chứa application/json
+  √  [CPN-SCH-06] body không chứa SQLITE
+  √  [CPN-SCH-06] body không chứa node_modules
+  √  [CPN-SCH-06] body không chứa .js:
+
+└ [CPN-SCH-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/64 [200 OK, 293B, 15ms]
+  √  [CPN-SCH-06] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-07] Verify error schema when total_amount has the wrong type
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 16ms]
+  √  [CPN-SCH-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-SCH-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+107. [CPN-SCH-07] status 400
+108. [CPN-SCH-07] discount_amount not_exists
+109. [CPN-SCH-07] final_amount not_exists
+  √  [CPN-SCH-07] schema
+  √  [CPN-SCH-07] header Content-Type chứa application/json
+  √  [CPN-SCH-07] body không chứa SQLITE
+  √  [CPN-SCH-07] body không chứa node_modules
+  √  [CPN-SCH-07] body không chứa .js:
+
+└ [CPN-SCH-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/65 [200 OK, 293B, 6ms]
+  √  [CPN-SCH-07] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-08] Verify error schema when the JSON body is broken
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-SCH-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-SCH-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 1.49kB, 5ms]
+  √  [CPN-SCH-08] status 400
+110. [CPN-SCH-08] discount_amount not_exists
+111. [CPN-SCH-08] final_amount not_exists
+112. [CPN-SCH-08] schema
+113. [CPN-SCH-08] header Content-Type chứa application/json
+  √  [CPN-SCH-08] body không chứa SQLITE
+114. [CPN-SCH-08] body không chứa node_modules
+115. [CPN-SCH-08] body không chứa .js:
+
+└ [CPN-SCH-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/66 [200 OK, 293B, 4ms]
+  √  [CPN-SCH-08] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-09] Verify error schema when no token is sent
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 11ms]
+  √  [CPN-SCH-09] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 7ms]
+  √  [CPN-SCH-09] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+116. [CPN-SCH-09] status 401
+117. [CPN-SCH-09] discount_amount not_exists
+118. [CPN-SCH-09] final_amount not_exists
+  √  [CPN-SCH-09] schema
+  √  [CPN-SCH-09] header Content-Type chứa application/json
+  √  [CPN-SCH-09] body không chứa SQLITE
+  √  [CPN-SCH-09] body không chứa node_modules
+  √  [CPN-SCH-09] body không chứa .js:
+
+└ [CPN-SCH-09] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/67 [200 OK, 293B, 7ms]
+  √  [CPN-SCH-09] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SCH-10] Verify error schema when the token is malformed
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  √  [CPN-SCH-10] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 7ms]
+  √  [CPN-SCH-10] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 9ms]
+119. [CPN-SCH-10] status 401
+120. [CPN-SCH-10] discount_amount not_exists
+121. [CPN-SCH-10] final_amount not_exists
+  √  [CPN-SCH-10] schema
+  √  [CPN-SCH-10] header Content-Type chứa application/json
+  √  [CPN-SCH-10] body không chứa SQLITE
+  √  [CPN-SCH-10] body không chứa node_modules
+  √  [CPN-SCH-10] body không chứa .js:
+
+└ [CPN-SCH-10] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/68 [200 OK, 293B, 14ms]
+  √  [CPN-SCH-10] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-01] Verify apply coupon rejects token of a deleted user account
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 14ms]
+  √  [CPN-SV-01] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  [CPN-SV-01] SETUP 2 – đăng nhập: 2xx
+  DELETE http://localhost:3000/api/admin/users/69 [200 OK, 293B, 12ms]
+  √  [CPN-SV-01] SETUP 3 – admin xoá user: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+122. [CPN-SV-01] status 401
+123. [CPN-SV-01] discount_amount not_exists
+124. [CPN-SV-01] final_amount not_exists
+
+└ [CPN-SV-02] Verify apply coupon ignores client-supplied discount_amount and final_amount overrides in body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  √  [CPN-SV-02] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SV-02] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 8ms]
+  √  [CPN-SV-02] status 200
+125. [CPN-SV-02] discount_amount equals 50000
+126. [CPN-SV-02] final_amount equals 450000
+
+└ [CPN-SV-02] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/70 [200 OK, 293B, 11ms]
+  √  [CPN-SV-02] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-03] Verify apply coupon rejects non-integer or floating-point subnormal total_amount (1e-324)
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [CPN-SV-03] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-SV-03] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 4ms]
+  √  [CPN-SV-03] status 400
+  √  [CPN-SV-03] discount_amount not_exists
+  √  [CPN-SV-03] final_amount not_exists
+
+└ [CPN-SV-03] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/71 [200 OK, 293B, 5ms]
+  √  [CPN-SV-03] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-04] Verify apply coupon rejects boolean value for total_amount
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-SV-04] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 6ms]
+  √  [CPN-SV-04] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 4ms]
+  √  [CPN-SV-04] status 400
+  √  [CPN-SV-04] discount_amount not_exists
+  √  [CPN-SV-04] final_amount not_exists
+
+└ [CPN-SV-04] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/72 [200 OK, 293B, 3ms]
+  √  [CPN-SV-04] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [CPN-SV-05] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-SV-05] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [500 Internal Server Error, 1.66kB, 5ms]
+127. [CPN-SV-05] status 400/415
+128. [CPN-SV-05] discount_amount not_exists
+129. [CPN-SV-05] final_amount not_exists
+130. [CPN-SV-05] schema
+  √  [CPN-SV-05] body không chứa SQLITE
+131. [CPN-SV-05] body không chứa node_modules
+132. [CPN-SV-05] body không chứa .js:
+
+└ [CPN-SV-05] đọc lại 1 – áp lại với Content-Type JSON, chưa mất lượt
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  √  [CPN-SV-05] đọc lại áp lại với Content-Type JSON, chưa mất lượt: status 200
+133. [CPN-SV-05] đọc lại áp lại với Content-Type JSON, chưa mất lượt: discount_amount equals 50000
+134. [CPN-SV-05] đọc lại áp lại với Content-Type JSON, chưa mất lượt: final_amount equals 450000
+
+└ [CPN-SV-05] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/73 [200 OK, 293B, 5ms]
+  √  [CPN-SV-05] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-06] Verify two-use coupon is rejected on second attempt if admin deletes the coupon after the first use
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [CPN-SV-06] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  [CPN-SV-06] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [CPN-SV-06] SETUP 3 – admin tạo mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 400B, 4ms]
+  √  [CPN-SV-06] SETUP 4 – dùng mã lần 1: 2xx
+  DELETE http://localhost:3000/api/admin/coupons/15 [200 OK, 295B, 5ms]
+  √  [CPN-SV-06] SETUP 5 – admin xoá mã: 2xx
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 4ms]
+135. [CPN-SV-06] status 400
+  √  [CPN-SV-06] discount_amount not_exists
+  √  [CPN-SV-06] final_amount not_exists
+
+└ [CPN-SV-06] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/74 [200 OK, 293B, 6ms]
+  √  [CPN-SV-06] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-07] Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [CPN-SV-07] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-SV-07] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-SV-07] SETUP 3 – dùng mã lần 1: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 5ms]
+136. [CPN-SV-07] status 400
+137. [CPN-SV-07] discount_amount not_exists
+138. [CPN-SV-07] final_amount not_exists
+
+└ [CPN-SV-07] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/75 [200 OK, 293B, 9ms]
+  √  [CPN-SV-07] CLEANUP 1 – xoá user: 2xx
+
+└ [CPN-SV-08] Verify apply fixed coupon calculates safely without precision loss at MAX_SAFE_INTEGER boundary
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [CPN-SV-08] SETUP 1 – đăng ký user: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  [CPN-SV-08] SETUP 2 – đăng nhập: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 409B, 5ms]
+  √  [CPN-SV-08] status 200
+  √  [CPN-SV-08] discount_amount equals 50000
+  √  [CPN-SV-08] final_amount equals 9007199254690992
+
+└ [CPN-SV-08] dọn 1 – xoá user
+  ┌
+  │ 'X-Student-Id:', '23120255'[
+  │ 39m
+  └
+  DELETE http://localhost:3000/api/admin/users/76 [200 OK, 293B, 5ms]
+  √  [CPN-SV-08] CLEANUP 1 – xoá user: 2xx
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             345 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             172 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             341 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             580 │             138 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 17.1s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 52.34kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 31ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+
+    #  failure         detail                                                                                                                                 
+                                                                                                                                                              
+ 001.  AssertionError  [CPN-DOM-01] discount_amount equals 50000                                                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-01] Verify apply coupon with a percent coupon and a total above the minimum"                            
+                                                                                                                                                              
+ 002.  AssertionError  [CPN-DOM-01] final_amount equals 450000                                                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-01] Verify apply coupon with a percent coupon and a total above the minimum"                            
+                                                                                                                                                              
+ 003.  AssertionError  [CPN-DOM-04] status 200                                                                                                                
+                       expected 400 to be one of [ 200 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-04] Verify apply percent coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 004.  AssertionError  [CPN-DOM-04] discount_amount equals 30000                                                                                              
+                       expected undefined to deeply equal 30000                                                                                               
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-04] Verify apply percent coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 005.  AssertionError  [CPN-DOM-04] final_amount equals 270000                                                                                                
+                       expected undefined to deeply equal 270000                                                                                              
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-04] Verify apply percent coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 006.  AssertionError  [CPN-DOM-06] status 200                                                                                                                
+                       expected 400 to be one of [ 200 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-06] Verify apply fixed coupon with a total equal to the minimum"                                        
+                                                                                                                                                              
+ 007.  AssertionError  [CPN-DOM-06] discount_amount equals 50000                                                                                              
+                       expected undefined to deeply equal 50000                                                                                               
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-06] Verify apply fixed coupon with a total equal to the minimum"                                        
+                                                                                                                                                              
+ 008.  AssertionError  [CPN-DOM-06] final_amount equals 450000                                                                                                
+                       expected undefined to deeply equal 450000                                                                                              
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-06] Verify apply fixed coupon with a total equal to the minimum"                                        
+                                                                                                                                                              
+ 009.  AssertionError  [CPN-DOM-08] status 200                                                                                                                
+                       expected 400 to be one of [ 200 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-08] Verify apply two-use coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 010.  AssertionError  [CPN-DOM-08] discount_amount equals 100000                                                                                             
+                       expected undefined to deeply equal 100000                                                                                              
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-08] Verify apply two-use coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 011.  AssertionError  [CPN-DOM-08] final_amount equals 200000                                                                                                
+                       expected undefined to deeply equal 200000                                                                                              
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-08] Verify apply two-use coupon with a total equal to the minimum"                                      
+                                                                                                                                                              
+ 012.  AssertionError  [CPN-DOM-14] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-14] Verify apply coupon with total_amount sent as a numeric string"                                     
+                                                                                                                                                              
+ 013.  AssertionError  [CPN-DOM-14] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-14] Verify apply coupon with total_amount sent as a numeric string"                                     
+                                                                                                                                                              
+ 014.  AssertionError  [CPN-DOM-14] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-14] Verify apply coupon with total_amount sent as a numeric string"                                     
+                                                                                                                                                              
+ 015.  AssertionError  [CPN-DOM-15] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-15] Verify apply coupon with total_amount sent as an array"                                             
+                                                                                                                                                              
+ 016.  AssertionError  [CPN-DOM-15] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-15] Verify apply coupon with total_amount sent as an array"                                             
+                                                                                                                                                              
+ 017.  AssertionError  [CPN-DOM-15] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-15] Verify apply coupon with total_amount sent as an array"                                             
+                                                                                                                                                              
+ 018.  AssertionError  [CPN-DOM-16] discount_amount equals 3000                                                                                               
+                       expected +0 to deeply equal 3000                                                                                                       
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-16] Verify apply percent coupon with the smallest whole percentage"                                     
+                                                                                                                                                              
+ 019.  AssertionError  [CPN-DOM-16] final_amount equals 297000                                                                                                
+                       expected 300000 to deeply equal 297000                                                                                                 
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-16] Verify apply percent coupon with the smallest whole percentage"                                     
+                                                                                                                                                              
+ 020.  AssertionError  [CPN-DOM-17] discount_amount equals 200000                                                                                             
+                       expected -19800000 to deeply equal 200000                                                                                              
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-17] Verify apply percent coupon of 100 percent"                                                         
+                                                                                                                                                              
+ 021.  AssertionError  [CPN-DOM-17] final_amount equals 0                                                                                                     
+                       expected 20000000 to deeply equal +0                                                                                                   
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-17] Verify apply percent coupon of 100 percent"                                                         
+                                                                                                                                                              
+ 022.  AssertionError  [CPN-DOM-19] final_amount equals 0                                                                                                     
+                       expected -1 to deeply equal +0                                                                                                         
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-19] Verify apply fixed coupon with a discount 1 above the total"                                        
+                                                                                                                                                              
+ 023.  AssertionError  [CPN-DOM-24] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-24] Verify apply coupon with an existing code in lowercase"                                             
+                                                                                                                                                              
+ 024.  AssertionError  [CPN-DOM-25] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-25] Verify apply coupon with a trailing space in the code"                                              
+                                                                                                                                                              
+ 025.  AssertionError  [CPN-DOM-29] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-29] Verify apply coupon with code sent as a number"                                                     
+                                                                                                                                                              
+ 026.  AssertionError  [CPN-DOM-30] discount_amount equals 50000                                                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-30] Verify apply coupon without user_id"                                                                
+                                                                                                                                                              
+ 027.  AssertionError  [CPN-DOM-30] final_amount equals 450000                                                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-30] Verify apply coupon without user_id"                                                                
+                                                                                                                                                              
+ 028.  AssertionError  [CPN-DOM-31] discount_amount equals 50000                                                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] Verify apply coupon with the user_id of another user counts for the token owner"                    
+                                                                                                                                                              
+ 029.  AssertionError  [CPN-DOM-31] final_amount equals 450000                                                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] Verify apply coupon with the user_id of another user counts for the token owner"                    
+                                                                                                                                                              
+ 030.  AssertionError  [CPN-DOM-31] đọc lại user B áp mã: discount_amount equals 50000                                                                        
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] đọc lại 1 – user B áp mã"                                                                           
+                                                                                                                                                              
+ 031.  AssertionError  [CPN-DOM-31] đọc lại user B áp mã: final_amount equals 450000                                                                          
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] đọc lại 1 – user B áp mã"                                                                           
+                                                                                                                                                              
+ 032.  AssertionError  [CPN-DOM-31] đọc lại user A áp lại: status 400                                                                                         
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] đọc lại 2 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 033.  AssertionError  [CPN-DOM-31] đọc lại user A áp lại: discount_amount not_exists                                                                         
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] đọc lại 2 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 034.  AssertionError  [CPN-DOM-31] đọc lại user A áp lại: final_amount not_exists                                                                            
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-31] đọc lại 2 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 035.  AssertionError  [CPN-DOM-32] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-32] Verify apply coupon with a malformed token"                                                         
+                                                                                                                                                              
+ 036.  AssertionError  [CPN-DOM-32] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-32] Verify apply coupon with a malformed token"                                                         
+                                                                                                                                                              
+ 037.  AssertionError  [CPN-DOM-32] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-DOM-32] Verify apply coupon with a malformed token"                                                         
+                                                                                                                                                              
+ 038.  AssertionError  [CPN-STA-01] discount_amount equals 50000                                                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-01] Verify single-use coupon is exhausted after one successful use"                                     
+                                                                                                                                                              
+ 039.  AssertionError  [CPN-STA-01] final_amount equals 450000                                                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-01] Verify single-use coupon is exhausted after one successful use"                                     
+                                                                                                                                                              
+ 040.  AssertionError  [CPN-STA-01] đọc lại áp mã thêm một lần: status 400                                                                                    
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-01] đọc lại 1 – áp mã thêm một lần"                                                                     
+                                                                                                                                                              
+ 041.  AssertionError  [CPN-STA-01] đọc lại áp mã thêm một lần: discount_amount not_exists                                                                    
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-01] đọc lại 1 – áp mã thêm một lần"                                                                     
+                                                                                                                                                              
+ 042.  AssertionError  [CPN-STA-01] đọc lại áp mã thêm một lần: final_amount not_exists                                                                       
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-01] đọc lại 1 – áp mã thêm một lần"                                                                     
+                                                                                                                                                              
+ 043.  AssertionError  [CPN-STA-03] đọc lại áp lần ba: status 400                                                                                             
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-03] đọc lại 1 – áp lần ba"                                                                              
+                                                                                                                                                              
+ 044.  AssertionError  [CPN-STA-03] đọc lại áp lần ba: discount_amount not_exists                                                                             
+                       expected 100000 to equal undefined                                                                                                     
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-03] đọc lại 1 – áp lần ba"                                                                              
+                                                                                                                                                              
+ 045.  AssertionError  [CPN-STA-03] đọc lại áp lần ba: final_amount not_exists                                                                                
+                       expected 400000 to equal undefined                                                                                                     
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-03] đọc lại 1 – áp lần ba"                                                                              
+                                                                                                                                                              
+ 046.  AssertionError  [CPN-STA-04] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-04] Verify exhausted coupon is still rejected after logging in again"                                   
+                                                                                                                                                              
+ 047.  AssertionError  [CPN-STA-04] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-04] Verify exhausted coupon is still rejected after logging in again"                                   
+                                                                                                                                                              
+ 048.  AssertionError  [CPN-STA-04] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-04] Verify exhausted coupon is still rejected after logging in again"                                   
+                                                                                                                                                              
+ 049.  AssertionError  [CPN-STA-04] đọc lại áp lại bằng token cũ: status 400                                                                                  
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-04] đọc lại 1 – áp lại bằng token cũ"                                                                   
+                                                                                                                                                              
+ 050.  AssertionError  [CPN-STA-05] đọc lại áp với tổng đủ ngưỡng: discount_amount equals 50000                                                               
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-05] đọc lại 1 – áp với tổng đủ ngưỡng"                                                                  
+                                                                                                                                                              
+ 051.  AssertionError  [CPN-STA-05] đọc lại áp với tổng đủ ngưỡng: final_amount equals 450000                                                                 
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-05] đọc lại 1 – áp với tổng đủ ngưỡng"                                                                  
+                                                                                                                                                              
+ 052.  AssertionError  [CPN-STA-06] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-06] Verify request without a token is rejected and does not consume a use"                              
+                                                                                                                                                              
+ 053.  AssertionError  [CPN-STA-06] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-06] Verify request without a token is rejected and does not consume a use"                              
+                                                                                                                                                              
+ 054.  AssertionError  [CPN-STA-06] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-06] Verify request without a token is rejected and does not consume a use"                              
+                                                                                                                                                              
+ 055.  AssertionError  [CPN-STA-06] đọc lại áp lại có token: discount_amount equals 50000                                                                     
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-06] đọc lại 1 – áp lại có token"                                                                        
+                                                                                                                                                              
+ 056.  AssertionError  [CPN-STA-06] đọc lại áp lại có token: final_amount equals 450000                                                                       
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-06] đọc lại 1 – áp lại có token"                                                                        
+                                                                                                                                                              
+ 057.  AssertionError  [CPN-STA-08] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-08] Verify coupon deleted by admin can no longer be applied"                                            
+                                                                                                                                                              
+ 058.  AssertionError  [CPN-STA-09] discount_amount equals 50000                                                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-09] Verify coupon exhausted by one user can still be used by another user"                              
+                                                                                                                                                              
+ 059.  AssertionError  [CPN-STA-09] final_amount equals 450000                                                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-09] Verify coupon exhausted by one user can still be used by another user"                              
+                                                                                                                                                              
+ 060.  AssertionError  [CPN-STA-09] đọc lại user A áp lại: status 400                                                                                         
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-09] đọc lại 1 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 061.  AssertionError  [CPN-STA-09] đọc lại user A áp lại: discount_amount not_exists                                                                         
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-09] đọc lại 1 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 062.  AssertionError  [CPN-STA-09] đọc lại user A áp lại: final_amount not_exists                                                                            
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-09] đọc lại 1 – user A áp lại"                                                                          
+                                                                                                                                                              
+ 063.  AssertionError  [CPN-STA-10] status 200                                                                                                                
+                       expected 400 to be one of [ 200 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-10] Verify using up one coupon does not affect another coupon of the same user"                         
+                                                                                                                                                              
+ 064.  AssertionError  [CPN-STA-10] discount_amount equals 50000                                                                                              
+                       expected undefined to deeply equal 50000                                                                                               
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-10] Verify using up one coupon does not affect another coupon of the same user"                         
+                                                                                                                                                              
+ 065.  AssertionError  [CPN-STA-10] final_amount equals 450000                                                                                                
+                       expected undefined to deeply equal 450000                                                                                              
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-STA-10] Verify using up one coupon does not affect another coupon of the same user"                         
+                                                                                                                                                              
+ 066.  AssertionError  [CPN-SEC-01] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-01] Verify apply coupon with a real token whose signature was altered"                                  
+                                                                                                                                                              
+ 067.  AssertionError  [CPN-SEC-01] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-01] Verify apply coupon with a real token whose signature was altered"                                  
+                                                                                                                                                              
+ 068.  AssertionError  [CPN-SEC-01] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-01] Verify apply coupon with a real token whose signature was altered"                                  
+                                                                                                                                                              
+ 069.  AssertionError  [CPN-SEC-01] đọc lại áp lại bằng token đúng: discount_amount equals 50000                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-01] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 070.  AssertionError  [CPN-SEC-01] đọc lại áp lại bằng token đúng: final_amount equals 450000                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-01] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 071.  AssertionError  [CPN-SEC-02] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-02] Verify apply coupon with an unsigned token (alg none)"                                              
+                                                                                                                                                              
+ 072.  AssertionError  [CPN-SEC-02] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-02] Verify apply coupon with an unsigned token (alg none)"                                              
+                                                                                                                                                              
+ 073.  AssertionError  [CPN-SEC-02] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-02] Verify apply coupon with an unsigned token (alg none)"                                              
+                                                                                                                                                              
+ 074.  AssertionError  [CPN-SEC-02] đọc lại áp lại bằng token đúng: discount_amount equals 50000                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-02] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 075.  AssertionError  [CPN-SEC-02] đọc lại áp lại bằng token đúng: final_amount equals 450000                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-02] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 076.  AssertionError  [CPN-SEC-03] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-03] Verify apply coupon with a valid token sent without the Bearer prefix"                              
+                                                                                                                                                              
+ 077.  AssertionError  [CPN-SEC-03] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-03] Verify apply coupon with a valid token sent without the Bearer prefix"                              
+                                                                                                                                                              
+ 078.  AssertionError  [CPN-SEC-03] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-03] Verify apply coupon with a valid token sent without the Bearer prefix"                              
+                                                                                                                                                              
+ 079.  AssertionError  [CPN-SEC-03] đọc lại áp lại bằng token đúng: discount_amount equals 50000                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-03] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 080.  AssertionError  [CPN-SEC-03] đọc lại áp lại bằng token đúng: final_amount equals 450000                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-03] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 081.  AssertionError  [CPN-SEC-04] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-04] Verify apply coupon with the Bearer prefix but no token"                                            
+                                                                                                                                                              
+ 082.  AssertionError  [CPN-SEC-04] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-04] Verify apply coupon with the Bearer prefix but no token"                                            
+                                                                                                                                                              
+ 083.  AssertionError  [CPN-SEC-04] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-04] Verify apply coupon with the Bearer prefix but no token"                                            
+                                                                                                                                                              
+ 084.  AssertionError  [CPN-SEC-04] đọc lại áp lại bằng token đúng: discount_amount equals 50000                                                              
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-04] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 085.  AssertionError  [CPN-SEC-04] đọc lại áp lại bằng token đúng: final_amount equals 450000                                                                
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-04] đọc lại 1 – áp lại bằng token đúng"                                                                 
+                                                                                                                                                              
+ 086.  AssertionError  [CPN-SEC-05] status 401                                                                                                                
+                       expected 404 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-05] Verify missing token is reported before an unknown coupon code"                                     
+                                                                                                                                                              
+ 087.  AssertionError  [CPN-SEC-06] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-06] Verify exhausted user cannot reuse a coupon by sending another user_id"                             
+                                                                                                                                                              
+ 088.  AssertionError  [CPN-SEC-06] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-06] Verify exhausted user cannot reuse a coupon by sending another user_id"                             
+                                                                                                                                                              
+ 089.  AssertionError  [CPN-SEC-06] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-06] Verify exhausted user cannot reuse a coupon by sending another user_id"                             
+                                                                                                                                                              
+ 090.  AssertionError  [CPN-SEC-06] đọc lại user B áp mã: discount_amount equals 50000                                                                        
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-06] đọc lại 1 – user B áp mã"                                                                           
+                                                                                                                                                              
+ 091.  AssertionError  [CPN-SEC-06] đọc lại user B áp mã: final_amount equals 450000                                                                          
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-06] đọc lại 1 – user B áp mã"                                                                           
+                                                                                                                                                              
+ 092.  AssertionError  [CPN-SEC-07] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-07] Verify exhausted user cannot reuse a coupon by leaving out user_id"                                 
+                                                                                                                                                              
+ 093.  AssertionError  [CPN-SEC-07] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-07] Verify exhausted user cannot reuse a coupon by leaving out user_id"                                 
+                                                                                                                                                              
+ 094.  AssertionError  [CPN-SEC-07] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-07] Verify exhausted user cannot reuse a coupon by leaving out user_id"                                 
+                                                                                                                                                              
+ 095.  AssertionError  [CPN-SEC-08] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-08] Verify apply coupon with an always-true SQL condition in the code"                                  
+                                                                                                                                                              
+ 096.  AssertionError  [CPN-SEC-09] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-09] Verify apply coupon with a SQL comment after a valid code"                                          
+                                                                                                                                                              
+ 097.  AssertionError  [CPN-SEC-10] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-10] Verify apply coupon with a single apostrophe in the code"                                           
+                                                                                                                                                              
+ 098.  AssertionError  [CPN-SEC-11] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-11] Verify exhausted user cannot reuse a coupon through SQL injection in user_id"                       
+                                                                                                                                                              
+ 099.  AssertionError  [CPN-SEC-11] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-11] Verify exhausted user cannot reuse a coupon through SQL injection in user_id"                       
+                                                                                                                                                              
+ 100.  AssertionError  [CPN-SEC-11] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SEC-11] Verify exhausted user cannot reuse a coupon through SQL injection in user_id"                       
+                                                                                                                                                              
+ 101.  AssertionError  [CPN-SCH-02] status 200                                                                                                                
+                       expected 400 to be one of [ 200 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-02] Verify response schema of a successfully applied fixed coupon"                                      
+                                                                                                                                                              
+ 102.  AssertionError  [CPN-SCH-02] schema                                                                                                                    
+                       expected data to satisfy schema but found following errors:                                                                            
+                       data should have required property 'discount_amount', data should have required property 'final_amount'                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-02] Verify response schema of a successfully applied fixed coupon"                                      
+                                                                                                                                                              
+ 103.  AssertionError  [CPN-SCH-03] status 400                                                                                                                
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-03] Verify error schema when the coupon does not exist"                                                 
+                                                                                                                                                              
+ 104.  AssertionError  [CPN-SCH-06] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-06] Verify error schema when the user has no uses left"                                                 
+                                                                                                                                                              
+ 105.  AssertionError  [CPN-SCH-06] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-06] Verify error schema when the user has no uses left"                                                 
+                                                                                                                                                              
+ 106.  AssertionError  [CPN-SCH-06] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-06] Verify error schema when the user has no uses left"                                                 
+                                                                                                                                                              
+ 107.  AssertionError  [CPN-SCH-07] status 400                                                                                                                
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-07] Verify error schema when total_amount has the wrong type"                                           
+                                                                                                                                                              
+ 108.  AssertionError  [CPN-SCH-07] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-07] Verify error schema when total_amount has the wrong type"                                           
+                                                                                                                                                              
+ 109.  AssertionError  [CPN-SCH-07] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-07] Verify error schema when total_amount has the wrong type"                                           
+                                                                                                                                                              
+ 110.  AssertionError  [CPN-SCH-08] discount_amount not_exists                                                                                                
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 111.  AssertionError  [CPN-SCH-08] final_amount not_exists                                                                                                   
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 112.  AssertionError  [CPN-SCH-08] schema                                                                                                                    
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:3 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 113.  AssertionError  [CPN-SCH-08] header Content-Type chứa application/json                                                                                 
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:4 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 114.  AssertionError  [CPN-SCH-08] body không chứa node_modules                                                                                              
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                                        
+                       at assertion:6 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 115.  AssertionError  [CPN-SCH-08] body không chứa .js:                                                                                                      
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                                
+                       at assertion:7 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-08] Verify error schema when the JSON body is broken"                                                   
+                                                                                                                                                              
+ 116.  AssertionError  [CPN-SCH-09] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-09] Verify error schema when no token is sent"                                                          
+                                                                                                                                                              
+ 117.  AssertionError  [CPN-SCH-09] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-09] Verify error schema when no token is sent"                                                          
+                                                                                                                                                              
+ 118.  AssertionError  [CPN-SCH-09] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-09] Verify error schema when no token is sent"                                                          
+                                                                                                                                                              
+ 119.  AssertionError  [CPN-SCH-10] status 401                                                                                                                
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-10] Verify error schema when the token is malformed"                                                    
+                                                                                                                                                              
+ 120.  AssertionError  [CPN-SCH-10] discount_amount not_exists                                                                                                
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-10] Verify error schema when the token is malformed"                                                    
+                                                                                                                                                              
+ 121.  AssertionError  [CPN-SCH-10] final_amount not_exists                                                                                                   
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SCH-10] Verify error schema when the token is malformed"                                                    
+                                                                                                                                                              
+ 122.  AssertionError  [CPN-SV-01] status 401                                                                                                                 
+                       expected 200 to be one of [ 401 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-01] Verify apply coupon rejects token of a deleted user account"                                         
+                                                                                                                                                              
+ 123.  AssertionError  [CPN-SV-01] discount_amount not_exists                                                                                                 
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-01] Verify apply coupon rejects token of a deleted user account"                                         
+                                                                                                                                                              
+ 124.  AssertionError  [CPN-SV-01] final_amount not_exists                                                                                                    
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-01] Verify apply coupon rejects token of a deleted user account"                                         
+                                                                                                                                                              
+ 125.  AssertionError  [CPN-SV-02] discount_amount equals 50000                                                                                               
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-02] Verify apply coupon ignores client-supplied discount_amount and final_amount overrides in body"      
+                                                                                                                                                              
+ 126.  AssertionError  [CPN-SV-02] final_amount equals 450000                                                                                                 
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-02] Verify apply coupon ignores client-supplied discount_amount and final_amount overrides in body"      
+                                                                                                                                                              
+ 127.  AssertionError  [CPN-SV-05] status 400/415                                                                                                             
+                       expected 500 to be one of [ 400, 415 ]                                                                                                 
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 128.  AssertionError  [CPN-SV-05] discount_amount not_exists                                                                                                 
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 129.  AssertionError  [CPN-SV-05] final_amount not_exists                                                                                                    
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 130.  AssertionError  [CPN-SV-05] schema                                                                                                                     
+                       response không phải JSON: <!DOCTYPE html>                                                                                              
+                       <html lang="en">                                                                                                                       
+                       <head>                                                                                                                                 
+                       <meta charset="utf-8">                                                                                                                 
+                       <title>Error</title>                                                                                                                   
+                       </head>                                                                                                                                
+                       <body>                                                                                                                                 
+                       <                                                                                                                                      
+                       at assertion:3 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 131.  AssertionError  [CPN-SV-05] body không chứa node_modules                                                                                               
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include 'node_modules'                                                        
+                       at assertion:5 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 132.  AssertionError  [CPN-SV-05] body không chứa .js:                                                                                                       
+                       expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to not include '.js:'                                                                
+                       at assertion:6 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] Verify apply coupon rejects text/plain Content-Type header"                                          
+                                                                                                                                                              
+ 133.  AssertionError  [CPN-SV-05] đọc lại áp lại với Content-Type JSON, chưa mất lượt: discount_amount equals 50000                                          
+                       expected -4500000 to deeply equal 50000                                                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] đọc lại 1 – áp lại với Content-Type JSON, chưa mất lượt"                                             
+                                                                                                                                                              
+ 134.  AssertionError  [CPN-SV-05] đọc lại áp lại với Content-Type JSON, chưa mất lượt: final_amount equals 450000                                            
+                       expected 5000000 to deeply equal 450000                                                                                                
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-05] đọc lại 1 – áp lại với Content-Type JSON, chưa mất lượt"                                             
+                                                                                                                                                              
+ 135.  AssertionError  [CPN-SV-06] status 400                                                                                                                 
+                       expected 404 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-06] Verify two-use coupon is rejected on second attempt if admin deletes the coupon after the first use" 
+                                                                                                                                                              
+ 136.  AssertionError  [CPN-SV-07] status 400                                                                                                                 
+                       expected 200 to be one of [ 400 ]                                                                                                      
+                       at assertion:0 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-07] Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body"           
+                                                                                                                                                              
+ 137.  AssertionError  [CPN-SV-07] discount_amount not_exists                                                                                                 
+                       expected -4500000 to equal undefined                                                                                                   
+                       at assertion:1 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-07] Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body"           
+                                                                                                                                                              
+ 138.  AssertionError  [CPN-SV-07] final_amount not_exists                                                                                                    
+                       expected 5000000 to equal undefined                                                                                                    
+                       at assertion:2 in test-script                                                                                                          
+                       inside "api2-coupon / [CPN-SV-07] Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body"           
+
+Newman exit 1 (có assertion fail) · HTML newman\official\api2-coupon.html: 3.7 MB

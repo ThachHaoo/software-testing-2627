@@ -1034,10 +1034,87 @@ Khung còn thiếu request chính ở bug chỉ fail khi đọc lại (P09, P14,
 Hai điểm cần xem: phép thử "chạy lại không đổi byte" không in ra kết quả đạt, và `newman/official/` vừa xuất hiện (em không chạy lệnh nào tạo nó).
 
 SV đang tự chạy lượt chính thức, em không đụng `official/`. Phép thử lộ lỗi thật: SV gõ `|` không escape trong ô lý do thì phần sau bị mất khi chạy lại. Sửa.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** đã tạo khung 16 bug, chỉ có dữ kiện. Chưa tạo issue.
+- **File:** `HW06/bugs/BUG-<mã>.md`, gồm P01, P09, P14, C01, C03, C05, O01, O03, O05, C06, P10, P05-P06, P08, P12-C09-O07, P11-C08-O06, C11.
+- **Nội dung mỗi file:**
+  - Dữ kiện: API, TC, nguồn, tiền điều kiện, request đã gửi, Expected đã khoá, assertion fail, Actual (status + body rút gọn), đường dẫn report.
+  - `<SV viết>`: Tiêu đề, Severity, Priority, Mô tả, Steps, Nhận định.
+  - Ảnh SV chụp: `HW06/evidence/bug_<mã>.png`, mã gộp dùng nguyên tên, ví dụ `bug_P05-P06.png`.
+- **Quyết định SV:** `fail_groups.md` có bảng "Quyết định SV (08/12)". 7 nhóm "không lập" (P02, P03, P04, P07, C07, C10, O04) chờ SV ghi lý do. 4 nhóm dây chuyền (C02, C04, C12, O02) ghi "lệnh của SV không nêu".
+- **Chạy lại script** (`scripts/fail_groups.py`): giữ ô lý do của SV, không ghi đè file BUG đã có.
+- **Lưu ý khi viết bug:**
+  - Dữ kiện lấy từ lượt thử 01:07 08/12. Email, id trong lượt chính thức sẽ khác.
+  - Trong P12-C09-O07 và P11-C08-O06, Actual có đường dẫn máy `D:\HK7\…`, không có username. Muốn che thì sửa trước khi đăng issue.
+- **Lượt chính thức:** `newman/official/` đã có report Profile lúc 01:32 (không phải em chạy). Em không đụng và chưa commit. Coupon phải chạy từ 07:00.
+- **Commit (không push):** `db43e98` khung bug 16 issue · `7565d62` sửa script để giữ trọn ô lý do của SV.
+- **Cần quyết định:**
+  - P17 trong danh sách "không lập" không tồn tại (Profile chỉ có P01–P14), còn P13 (không token + JSON hỏng: chờ 401, nhận 400) chưa có trong danh sách nào. Có phải ý là P13 không lập? Hiện ghi "chưa có quyết định".
+  - Report chính thức Profile: commit ngay / đợi đủ 3 API?
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 24 lượt; Claude Opus 5.5 22 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24); Claude (không rõ model) 2 lượt (#2, #9).
+## #25 | 01:40 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+1. fail_groups.md – Quyết định SV: P13 "không lập" (P17 là gõ nhầm, thay bằng P13); C02, C04, C12, O02 "dây chuyền từ nhóm gốc, không lập riêng".
+2. Commit report chính thức + ảnh SV chụp: HW06/newman/official/api1-profile.(html|log), api3-order-status.(html|log),
+   HW06/evidence/newman_official_profile.png, newman_official_order.png: "HW06: lượt Newman chính thức Profile + Admin status (SV chạy 01:32–01:35)".
+3. Ghi việc cho sáng mai vào report_plan §8: sau khi chạy official:coupon → chạy lại fail_groups.py với JSON của lượt CHÍNH THỨC,
+   chỉ làm mới phần "Dữ kiện" của 16 file BUG khi các ô <SV viết> còn trống.
+Không push.
+```
+
+**Output:**
+```
+Repo public, nên xem từng ảnh trước khi commit.
+
+Ảnh sạch: không có username, email. Cập nhật quyết định, commit, ghi lịch.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** xong 3 việc, chưa push.
+- **Quyết định SV** (`HW06/bugs/fail_groups.md`): P13 "không lập"; C02, C04, C12, O02 "dây chuyền từ nhóm gốc, không lập riêng". Còn 8 ô lý do chờ SV ghi: P02, P03, P04, P07, P13, C07, C10, O04.
+- **Lượt chính thức (SV chạy), số TC khớp hai lượt thử:**
+  - Profile, 01:32: Passed 26 · Failed 35 · 106/528 assertion fail
+  - Admin status, 01:33: Passed 58 · Failed 16 · 29/695 assertion fail
+  - Cả hai: Blocked 0, ScriptError 0.
+- **Kiểm trước khi commit:** đã xem 2 ảnh, không có username hay email. HTML và log cũng không có username.
+- **Lịch** (`report_plan.md` §8): đã thêm dòng sáng 08/12 từ 07:00, sau `official:coupon`. `fail_groups.py` hiện bỏ qua mọi file BUG đã có, nên sáng mai phải thêm chế độ làm mới phần "Dữ kiện"; việc này đã ghi trong lịch.
+- **Lưu ý:**
+  - Log chính thức có vài chỗ lẫn ký tự màu `39m` cạnh dòng `X-Student-Id` (thấy trong cả 2 ảnh). Đây là lỗi hiển thị, không ảnh hưởng kết quả.
+  - Nếu SV viết bug trước khi có lượt Coupon chính thức, phần dữ kiện của file đó sẽ giữ theo lượt thử 01:07.
+- **Commit:** `5ca7502` quyết định SV · `a18825d` lượt chính thức + ảnh · `952ac50` lịch.
+- **Cần quyết định:** không có. Việc kế tiếp của SV: từ 07:00 chạy `npm run official:coupon` trong `HW06/` và chụp ảnh.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #26 | 10:43 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã chạy official:coupon (ảnh: HW06/evidence/newman_official_coupon.png).
+1. Commit report + log + ảnh Coupon chính thức.
+2. fail_groups.py: thêm chế độ làm mới phần "Dữ kiện" của 16 file BUG từ JSON lượt CHÍNH THỨC (chỉ khi ô <SV viết> còn trống); chạy; commit.
+Báo cáo: Coupon Passed/Failed/Blocked; nhóm fail có khác lượt thử không.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 26 lượt; Claude Opus 5.5 24 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26); Claude (không rõ model) 2 lượt (#2, #9).
