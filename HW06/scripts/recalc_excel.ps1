@@ -1,7 +1,7 @@
 ﻿# Tính lại công thức của file Excel HW06 bằng Excel (openpyxl không lưu giá trị công thức). Chạy sau export_excel.py; đóng file trước.
 #   powershell -ExecutionPolicy Bypass -File HW06/scripts/recalc_excel.ps1
 $ErrorActionPreference = 'Stop'
-$file = Join-Path (Split-Path $PSScriptRoot) 'excel20255_HW06_TestCases.xlsx'
+$file = Join-Path (Split-Path $PSScriptRoot) 'excel\23120255_HW06_TestCases.xlsx'
 $tmp = Join-Path $env:TEMP 'hw06_recalc.xlsx'
 Copy-Item -LiteralPath $file $tmp -Force
 # Excel vừa khởi động hay từ chối lệnh COM (RPC_E_CALL_REJECTED) nên phải thử lại.
