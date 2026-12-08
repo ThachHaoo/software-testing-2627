@@ -49,4 +49,6 @@ Khôi phục: sau khi có kết quả B, commit "HW06: CI khôi phục – bỏ 
 
 ## 5. Nhận xét
 
-[...]
+- **Cơ chế lọc `known_bug` đáp ứng đúng yêu cầu 2 commit mẫu:** Việc gắn cờ `known_bug` cho 97 TC đã biết lỗi và điều khiển qua biến `SKIP_KNOWN_BUGS=true` giúp pipeline chạy ổn định 109 TC ở commit A (`6b09901`, `run #6` xanh, 0 fail), bật lại đúng 1 TC `ORD-SCH-08` (BUG-O01, `#325`) ở commit B để bắt đúng 1 fail (`30257e8`, `run #8` đỏ), rồi khôi phục lại trạng thái xanh ở commit `3eef0e6` (`run #9`) mà không làm thay đổi cấu trúc collection.
+- **Tính minh bạch khi SUT có sẵn lỗi:** Thay vì cố tình sửa SUT để ép xanh toàn bộ hoặc giấu số liệu, việc ghi rõ "pass hết trừ các TC đã biết lỗi" kèm danh sách và liên kết GitHub Issues giúp kết quả CI phản ánh trung thực trạng thái thực tế của hệ thống.
+- **Các giới hạn cần lưu ý khi vận hành CI:** Pipeline hiện chưa tự động chặn các lượt chạy ngoài khung giờ `07:00–24:00` giờ Việt Nam cho các TC biên hạn dùng của Coupon (`A-19`), các action trên GitHub Actions phát sinh cảnh báo về Node.js 20 dù thực thi trên Node 24, và các TC bị bỏ qua tạm thời không được kiểm tra hồi quy cho đến khi gỡ cờ `known_bug` để kiểm chứng sau khi sửa lỗi.

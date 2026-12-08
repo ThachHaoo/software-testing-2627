@@ -14,7 +14,7 @@
 | MSSV: | 23120255 |
 | Lớp / Khoá: | Software Testing - 23_3 |
 | Mã bài tập: | HW06-AI – API Testing on EShop |
-| Ngày làm bài: | 03/12/2026 – [...] |
+| Ngày làm bài: | 03/12/2026 – 08/12/2026 |
 | Công cụ AI đã dùng: | Claude (Anthropic) qua Claude Code và claude.ai; model và số lượt ở AI-03 mục 1 |
 | Có sử dụng AI: | [x] Có [ ] Không |
 
@@ -258,8 +258,8 @@ Xem report chính `23120255_HW06_Report.md` §10.
 | Lớp / Khoá: | Software Testing - 23_3 |
 | Môn học: | CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên: | Thầy Lâm Quang Vũ, Thầy Trần Duy Hoàng, Cô Trần Thị Bích Hạnh, Thầy Trương Phước Lộc, Thầy Hồ Tuấn Thanh |
-| Ngày: | [...] |
-| Chữ ký: | [...] |
+| Ngày: | 08/12/2026 |
+| Chữ ký: | ![Chữ ký](signature.png) |
 
 ## Tham khảo
 

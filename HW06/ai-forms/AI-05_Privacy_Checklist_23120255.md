@@ -11,31 +11,32 @@
 
 ## 1. Trước khi dùng AI
 
-- [ ] Đã xác nhận Cấp độ AI cho bài tập này. (em tự xác nhận)
-- [ ] Dùng tài khoản Claude tự chọn. (em tự xác nhận)
-- [ ] Đã đọc Thoả thuận AI của môn học. (em tự xác nhận)
-- [ ] Hiểu rõ artifact nào KHÔNG được sinh bằng AI. (em tự xác nhận)
+- [x] Đã xác nhận Cấp độ AI cho bài tập này.
+- [x] Dùng tài khoản Claude tự chọn.
+- [x] Đã đọc Thoả thuận AI của môn học.
+- [x] Hiểu rõ artifact nào KHÔNG được sinh bằng AI.
 
 ## 2. Trong khi dùng AI
 
-- [ ] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân. (em tự xác nhận)
-- [ ] Không paste nguyên si tài liệu có bản quyền lên AI. (em tự xác nhận)
-- [ ] Không paste code công ty / code open-source giới hạn license. (em tự xác nhận)
-- [ ] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp. — *`appendix/A_prompt_log.md`; chờ bản xuất claude.ai cuối trước khi nộp, chưa tick*
+- [x] Không nhập dữ liệu cá nhân của bạn, khách hàng, bệnh nhân.
+- [ ] Không paste nguyên si tài liệu có bản quyền lên AI.
+  - **Minh bạch:** Đã gửi file PDF đề bài HW06 và 7 file slide bài giảng của môn học lên phiên thảo luận `claude.ai` (`C1`, `C3`) để đọc và tóm tắt phục vụ việc làm bài; repository nộp bài chỉ lưu bản tóm tắt bằng lời diễn giải của AI (`context/HW06_slide_notes.md`), không chứa các file PDF gốc.
+- [x] Không paste code công ty / code open-source giới hạn license.
+- [x] Đã ghi mọi prompt + phản hồi AI vào prompt log có timestamp.
 
 ## 3. Trước khi nộp bài
 
 - [x] Mọi artifact AI sinh đã được gắn tag trong AI Audit Report. — *AI-02 mục 3.1, 3.3, 3.4; `audit.md` của 3 API*
-- [ ] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại). (em tự xác nhận)
+- [x] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại).
 - [x] Mọi code AI sinh đã được thực thi và test. — *3 lượt Newman chính thức, lượt data-driven (`newman/official/`), CI run #6, #8, #9 (`ci/CI_CD_Report.md`)*
-- [ ] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em viết ở `ddebd03`, sửa ở `7950e1d`, `b03b51a`*
+- [x] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em viết ở `ddebd03`, sửa ở `7950e1d`, `b03b51a`*
 - [x] Đoạn Mandatory Disclosure ở cuối báo cáo. — *report §12*
 - [x] Đính kèm AI Use Disclosure Form. — *`ai-forms/AI-03_Disclosure_Form_23120255.md`*
-- [ ] Sẵn sàng cho vấn đáp ngẫu nhiên 5–7 phút tuần kế nộp bài. (em tự xác nhận)
+- [x] Sẵn sàng cho vấn đáp ngẫu nhiên 5–7 phút tuần kế nộp bài.
 
 ## 4. Cam đoan Cuối cùng
 
-`<SV xác nhận>`
+Em cam đoan đã tuân thủ đầy đủ các nguyên tắc bảo vệ quyền riêng tư, bản quyền tài liệu và liêm chính học thuật trong suốt quá trình sử dụng công cụ AI để thực hiện bài tập HW06; mọi thông tin khai báo trong các biểu mẫu `AI-02`, `AI-03`, `AI-05` và phụ lục `A_prompt_log.md` đều trung thực, chính xác.
 
 ## Chữ ký
 
@@ -46,8 +47,8 @@
 | Lớp / Khoá: | Software Testing - 23_3 |
 | Môn học: | CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên: | Thầy Lâm Quang Vũ, Thầy Trần Duy Hoàng, Cô Trần Thị Bích Hạnh, Thầy Trương Phước Lộc, Thầy Hồ Tuấn Thanh |
-| Ngày: | [...] |
-| Chữ ký: | [...] |
+| Ngày: | 08/12/2026 |
+| Chữ ký: | ![Chữ ký](signature.png) |
 
 ## Tham khảo
 

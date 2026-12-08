@@ -14,7 +14,7 @@
 | Mã bài tập: | HW06-AI |
 | Tên bài tập: | API Testing on EShop |
 | Cấp độ AI (1–5): | 4 |
-| Ngày: | [...] |
+| Ngày: | 08/12/2026 |
 | Họ tên sinh viên: | Lê Tấn Hiệp |
 | MSSV: | 23120255 |
 
@@ -34,8 +34,11 @@ Cách đánh số: `#n` là lượt Claude Code, `C<n>` là lượt của phiên
 Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/2026 đến 14:12 08/12/2026; bản xuất không ghi model. Số liệu theo `appendix/A_prompt_log.md`.
 <!-- FORMS:tools:END -->
 
-- Lượt không ghi model: lý do `<SV viết>`
-- Công cụ AI khác (nếu có): `<SV viết>`
+- Lượt không ghi model: lý do
+  - 103 lượt `claude.ai` (`C1–C103`): dữ liệu trích xuất từ bản xuất tài khoản (Export data) của nền tảng web `claude.ai` không đính kèm trường metadata tên model; sinh viên xác nhận sử dụng **Claude Opus 5.5** cho toàn bộ phiên thảo luận này.
+  - Lượt `#2` (`2026-12-03 17:25#2`): người dùng chủ động ngắt ngang tác vụ ngay sau khi gửi lệnh (`[Request interrupted by user]`) nên công cụ không ghi nhận phản hồi AI hay nhãn model.
+  - Lượt `#9` (`2026-12-07 14:51`): thông báo tự động của hệ thống Claude Code (`<task-notification>` báo tiến trình nền của phiên cũ đã dừng), không phải câu trả lời từ mô hình AI.
+- Công cụ AI khác (nếu có): Không.
 - Log được hook của Claude Code trích tự động bằng `tools/extract_prompt_log.py`, chép nguyên văn, giờ Việt Nam.
 
 ### 2. Giai đoạn nào của bài tập có dùng AI:
@@ -83,11 +86,14 @@ Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/
 - Chấm 191 TC do AI sinh; tự viết 20 TC; viết gap analysis.
 - Chạy 3 lượt Newman chính thức và lượt data-driven; chụp ảnh.
 - Chọn nhóm lỗi để lập bug; viết 16 bug và lý do không lập.
-- `<SV bổ sung nếu thiếu>`
+- Thiết kế và vẽ sơ đồ kiến trúc Agent Skill (`skill/design.png`), chạy thử nghiệm và quay video demo skill (`https://youtu.be/S0WWND6SJN8`), tự viết đánh giá AI Critique (§10) và chấm kiểm toán toàn bộ biểu mẫu `AI-02`, `AI-03`, `AI-05`.
 
 ### 5. Cách em rà soát / chỉnh sửa / xác minh đầu ra AI:
 
-`<SV viết>`
+- **Đối chiếu đặc tả và chốt giả định trước khi sinh test (Bước 1):** Rà soát toàn bộ biến đầu vào, trạng thái và các giả định `A-xx` đối với những điểm đặc tả im lặng hoặc mâu thuẫn (`M1–M8`); trực tiếp chỉnh sửa căn cứ theo chuẩn HTTP RFC 9110 (`A-06`, `A-07`, `A-09` của Profile và `A-07` của Coupon) trước khi cho phép AI sinh test case.
+- **Đóng băng đầu ra và kiểm toán độc lập từng test case (Bước 4):** Sử dụng cơ chế đóng băng (`appendix/ai-outputs/`) trước khi chỉnh sửa; trực tiếp chấm từng test case trong 191 TC AI sinh (`165 VALID`, `21 INCOMPLETE`, `5 INVALID`), sửa chữa các assertion còn thiếu hoặc loại bỏ ca trùng lặp, đồng thời tự viết 20 test case mở rộng (`extend_sv.md`) và biên soạn báo cáo phân tích khoảng trống (`gap_analysis_sv.md`) mà không nhận gợi ý trước từ AI.
+- **Thực thi thực tế và thẩm định lỗi (Bước 6–7):** Tự chạy các lượt Newman chính thức và lượt data-driven trên backend cục bộ (`localhost:3000`), tự chụp toàn bộ ảnh bằng chứng (đã kiểm duyệt loại bỏ token JWT và thông tin nhạy cảm), phân loại các nhóm lỗi thất bại (`fail_groups.md`) để tách biệt lỗi trái đặc tả với lỗi lệch giả định, và tự viết nội dung 16 báo cáo lỗi (`BUG-*.md`) trước khi đẩy lên GitHub Issues (`#319–#334`).
+- **Kiểm tra chéo tài liệu và tự động hóa:** Dùng script tất định (`check_api_tc.py`, `forms_hw06.py`, `extract_prompt_log.py`) để kiểm tra tính nhất quán số liệu, đối chiếu lịch sử commit trong `AI-02` (70 commit AI, 21 commit SV) và rà soát lại toàn bộ các đoạn văn bản do AI nháp trước khi đưa vào báo cáo.
 
 ### 6. Trích dẫn tool AI sử dụng:
 
@@ -97,7 +103,7 @@ Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/
 
 ## 3. Cam đoan Trung thực
 
-*Bằng việc ký tên dưới đây, em cam đoan thông tin khai báo ở trên là chính xác và đầy đủ.* [...]
+*Bằng việc ký tên dưới đây, em cam đoan thông tin khai báo ở trên là chính xác và đầy đủ.*
 
 ## Chữ ký
 
@@ -108,8 +114,8 @@ Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/
 | Lớp / Khoá: | Software Testing - 23_3 |
 | Môn học: | CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên: | Thầy Lâm Quang Vũ, Thầy Trần Duy Hoàng, Cô Trần Thị Bích Hạnh, Thầy Trương Phước Lộc, Thầy Hồ Tuấn Thanh |
-| Ngày: | [...] |
-| Chữ ký: | [...] |
+| Ngày: | 08/12/2026 |
+| Chữ ký: | ![Chữ ký](signature.png) |
 
 ## Tham khảo
 

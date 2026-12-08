@@ -181,7 +181,6 @@ section  = "§11 AI Audit Report; §12 Mandatory Disclosure"
 muc_dich = "Dời mốc cắt AI-02 tới commit dfb9092, cập nhật tỉ lệ verdict sau khi sinh viên chấm thêm 17 hàng mới và khai bổ sung các mục vào report_plan §9."
 xu_ly    = "Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log."
 
-
 # ---------------------------------------------------------------------------
 # Lượt claude.ai (phiên thảo luận) – khung do AI dựng, SV điền.
 
@@ -329,3 +328,52 @@ nguon_luot = "claude.ai"
 section  = "§7 Postman features đã dùng; §8 CI/CD"
 muc_dich = "Gửi báo cáo hoàn thiện mục Postman features cùng commit khôi phục pipeline CI về trạng thái xanh."
 xu_ly    = "Push nhánh chính lên GitHub, yêu cầu xuất dữ liệu hội thoại claude.ai và chuyển sang hoàn thiện báo cáo tổng hợp, AI Critique và các biểu mẫu AI."
+
+# C-21. C79–C82 · Báo cáo biểu mẫu AI, ghép transcript, kế thừa skill cũ
+["2026-12-08 14:22 .. 2026-12-08 14:30"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill; §11 AI Audit Report"
+muc_dich = "Rà soát báo cáo dựng khung biểu mẫu AI-02/03/05, chốt phương án đánh số riêng C1..Cn cho transcript claude.ai và thảo luận cách thể hiện tính kế thừa từ các skill HW02/HW04."
+xu_ly    = "Quyết định chỉ ghi nhận tính kế thừa thực tế kèm bảng đối chiếu vào §9.3 và mục Liên quan của SKILL.md thay vì chép trùng skill cũ, đồng thời xuất lệnh ghép transcript claude.ai."
+
+# C-22. C83–C85 · Báo cáo khung ghi chú và skill v1.1, góp ý AI Critique
+["2026-12-08 14:37 .. 2026-12-08 14:41"]
+nguon_luot = "claude.ai"
+section  = "§10 AI Critique; §9 Agent Skill"
+muc_dich = "Gửi bản nháp AI Critique (commit ddebd03) và báo cáo nâng cấp skill v1.1 (chế độ demo) để rà soát độ chính xác dữ kiện và giới hạn 200–300 từ."
+xu_ly    = "Tự chỉnh sửa 4 điểm khẳng định lệch dữ kiện (đổi ví dụ sai sang b9d1ebb, làm rõ header Authorization, chỉnh nguyên nhân chuyển giao giả định và xếp A-11 vào nhóm thiếu) và rút gọn dung lượng dưới 300 từ."
+
+# C-23. C86–C88 · E2E skill v1.1, skill v1.2, dọn demo
+["2026-12-08 14:43 .. 2026-12-08 14:48"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill"
+muc_dich = "Đánh giá kết quả chạy thử E2E skill v1.1 (phát hiện E1–E10), chốt giữ nguyên các điểm dừng xác nhận của con người và nâng cấp hướng dẫn SKILL.md lên v1.2."
+xu_ly    = "Xác nhận việc dọn sạch 7 file nháp trong thư mục demo và kiểm tra hoạt động của script khởi động lại backend tools/restart_backend.ps1 trước khi chấm AI-02."
+
+# C-24. C89–C91 · Chấm AI-02, tỉ lệ verdict
+["2026-12-08 14:49 .. 2026-12-08 15:36"]
+nguon_luot = "claude.ai"
+section  = "§11 AI Audit Report"
+muc_dich = "Đối chiếu dữ kiện lịch sử commit để sinh viên tự chấm 56 dòng trong AI-02 và kiểm tra lại kết quả sau khi hoàn thành."
+xu_ly    = "Tự chỉnh sửa phân bổ số lượng TC giữa dòng 13 và dòng 15 của API Profile cho khớp audit.md, cập nhật thống kê tỉ lệ verdict sang §11 và xem dữ kiện chuẩn bị phần tự chấm."
+
+# C-25. C92–C96 · Cách quay demo, skill v1.3, E2E v1.3, skill v1.3.1
+["2026-12-08 15:41 .. 2026-12-08 16:31"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill"
+muc_dich = "Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3."
+xu_ly    = "Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo."
+
+# C-26. C97–C99 · Đăng video demo skill, dọn demo
+["2026-12-08 17:00 .. 2026-12-08 17:03"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill"
+muc_dich = "Biên tập tiêu đề, mô tả đăng tải video demo Agent Skill lên YouTube (Unlisted) và kiểm tra báo cáo dọn dẹp sau khi quay."
+xu_ly    = "Xác nhận AI đã dừng đúng tại cả hai điểm dừng bước 1 và bước 4 trong transcript lượt quay, lưu liên kết video vào báo cáo chính, README và VideoLinks.md."
+
+# C-27. C100–C103 · Dời mốc cắt AI-02, chấm hàng mới, khai bổ sung, transcript
+["2026-12-08 17:05 .. 2026-12-08 17:17"]
+nguon_luot = "claude.ai"
+section  = "§11 AI Audit Report; §12 Mandatory Disclosure"
+muc_dich = "Dời mốc cắt AI-02 tới commit dfb9092, rà soát dữ kiện để sinh viên chấm bổ sung 17 commit AI mới (#70–#91) và kiểm tra bản xuất transcript claude.ai."
+xu_ly    = "Tự chấm 17 hàng mới trong AI-02, sửa lại 4 lý do lệch dữ kiện (#21, #44, #79, #84), chuẩn bị xuất lại toàn bộ dữ liệu tài khoản claude.ai và điền ghi chú prompt log."
