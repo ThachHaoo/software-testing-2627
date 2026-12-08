@@ -5505,6 +5505,25 @@ Báo cáo ngắn rồi DỪNG (không chạy demo trong phiên này).
 Tạo `profile-mini`, rồi thử chế độ demo bằng bản sao API Profile trong scratchpad (không phải lượt demo thật), và kiểm 3 API thật.
 
 3 API thật PASS mọi mức, file thật không đổi. Giờ ghi khung cho lượt C và commit.
+
+Skill v1.1 có chế độ demo, khung ghi chú cho 78 lượt C đã dựng. Chưa chạy demo, chưa push.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – B6(a) khung ghi chú lượt C; B7(a) chuẩn bị chạy thử E2E skill.
+- **Khung ghi chú:** 20 khoảng riêng cho claude.ai, phủ đủ C1–C78, section theo mục report. SV điền 40 ô Mục đích/Xử lý và 1 ghi chú model chung. Khoảng cũ giờ chỉ áp cho Claude Code; #35–#37 chưa có khoảng.
+- **Chế độ demo** (`demo = true` trong `api.toml`, có mục riêng trong `SKILL.md`):
+  - Đầu ra vào `<api-dir>/_out/`, đổi được bằng `out`. Script chặn nếu thư mục này nằm ngoài api-dir, và từ chối ghi Excel (dùng `--facts`).
+  - Collection demo dựng từ khung và `00-setup` của collection thật; collection thật chỉ được đọc.
+  - `SKILL.md` dặn AI không commit, không đụng CI, không đọc TC của API thật.
+- **`HW06/_demo/profile-mini/api.toml`:** `PUT /api/users/me`, `vars = ["phone"]`, tối thiểu 10 TC AI và 1 TC SV. SEC để trống cho bước 0 xếp. Git đã bỏ qua `HW06/_demo/`.
+- **Kiểm tra:**
+  - 3 API thật: check mức 0, 2, 3, 5 đều PASS; render lại collection không đổi; phân loại kết quả lượt chính thức vẫn 109 Passed, 97 Failed.
+  - Demo: thử freeze, render, `--facts` trên bản sao Profile ngoài repo. Chưa chạy Newman với collection demo.
+- **Lỗi của em:** khi kiểm lại, em chạy nhầm `freeze.py` trên 3 API thật, sinh 3 bản đóng băng thừa và 3 dòng trong `INDEX.md`. Đã xoá, `ai-outputs/` giống commit trước; đã khai ở `report_plan` §9.
+- **Bản nộp `skills/`:** đã chép lại, giống bản đang dùng.
+- **Commit:** `d289003` (khung ghi chú), `b13414f` "HW06: skill v1.1 – chế độ demo".
+- **SV làm tiếp:** mở phiên Claude Code mới ở gốc repo, gõ `/api-spec-testgen HW06/_demo/profile-mini 0`, không dặn thêm; ghi lại chỗ vướng. §9.3 vẫn ghi E2E "chưa làm", cập nhật sau lượt đó.
+- **Cần quyết định:** không có điểm chặn.
 ```
 
 **Xử lý:** [...]
@@ -5527,10 +5546,69 @@ Cuối cùng in khối Báo cáo: các bước chạy được/không chạy đ�
 Bước 2 và 3 xong qua wrapper. Tiếp: ghi "bỏ qua (demo)" cho bước 4, rồi 4b và 5.
 
 Bước 5: 19 TC, 35 request (qua wrapper). Giờ restart backend đúng theo bước 6 (CSDL seed lại) rồi chạy Newman.
+
+Chạy hết bước 0→6, nhưng **script gốc của skill bị chặn ở bước 2, 3 và 5**. Demo không có cách bỏ qua phần SV, nên ba bước này phải chạy qua một wrapper em viết trong `_demo/`. Skill không bị sửa.
+
+- **Bước 0:** PASS, 1 biến, 4 chuyển trạng thái, 10 giả định, đã đóng băng.
+- **Bước 1 🔒:** bỏ qua (demo).
+- **Bước 2:** script gốc FAIL 10 lỗi (ô SV duyệt); qua wrapper PASS, 13 TC.
+- **Bước 3:** script gốc FAIL cùng 10 lỗi; qua wrapper PASS, 19 TC. `--init-sv` gốc chạy được.
+- **Bước 4 🔒:** bỏ qua (demo).
+- **Bước 4b:** lệnh đóng băng chạy được, nhưng bảng trống vì không có TC của SV. Phần SV bỏ qua (demo).
+- **Bước 5:** script gốc FAIL 30 lỗi (phần SV); qua wrapper khoá Expected và render 19 TC, 35 request.
+- **Bước 6:** Newman 5 Passed, 14 Failed, 0 ScriptError, 0 Blocked, không cần vòng sửa.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: E2E skill `api-spec-testgen`, chế độ demo, `HW06/_demo/profile-mini`, bước 0→6.
+- File đã tạo/sửa (đều trong `HW06/_demo/`, git bỏ qua): `E2E_REPORT.md`, `skip_sv_gate.py` (wrapper), `newman_cli.txt`, `profile-mini/*` (gồm `_out/`; `api.toml` đã xếp đủ 7 SEC).
+- Chạy được bằng script gốc: 0, 4b (chỉ lệnh đóng băng), 6. Không chạy được bằng script gốc: 2, 3, 5. Bỏ qua (demo): 1, 4, phần SV của 4b.
+- Kết quả kiểm tra: 14 Failed dựa trên giả định SV chưa duyệt, chưa kết luận bug. sha256 của skill, `postman/`, `api1-profile/`, `excel/` không đổi.
+- Lỗi chặn (dòng trong `.claude/skills/api-spec-testgen/`):
+  - E1: không bỏ qua được bước 1 – `scripts/check_api_tc.py:107-109`
+  - E2: không bỏ qua được bước 4 – `scripts/check_api_tc.py:231-236`, `:252-253`; `scripts/render_postman.py:186-187`
+- Lỗi mơ hồ hoặc nhỏ:
+  - E3: demo không nói cách chạy liền nhiều bước khi vắng SV – `SKILL.md:58`
+  - E4: `<api-dir>` mang 3 nghĩa – `SKILL.md:62`, `:136`
+  - E5: khối lệnh bước 6 trộn 2 thư mục làm việc – `SKILL.md:54`, `:136-142`
+  - E6: thiếu lệnh restart backend – `SKILL.md:136`
+  - E7: đếm vòng sửa bằng commit, trong khi demo cấm commit – `SKILL.md:60`, `:153`
+  - E8: đóng băng 4b không kiểm nội dung – `scripts/freeze.py:30`
+  - E9: không rõ token có phải là biến khi đã đặt `vars` – `SKILL.md:64`, `:70`
+  - E10: không rõ số lượt cho `--note` lấy ở đâu – `SKILL.md:74`
+- Lưu ý: backend :3000 đã restart nên dữ liệu tạo trước đó đã mất; backend đang chạy.
+- Commit: không (demo). HEAD hiện là `7950e1d`, không phải do lượt này tạo.
+- Cần quyết định: E1/E2 – video skill xử lý phần SV thế nào? (a) SV tự điền ô duyệt và viết 1 TC khi quay, không sửa skill; (b) thêm chế độ bỏ qua phần SV cho demo. Em đề xuất (a), vì giữ được điểm dừng 🔒.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 116 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 36 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38).
+## #39 | 14:44 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Kết quả E2E (phiên mới, chế độ demo): xem HW06/_demo/E2E_REPORT.md. E1/E2: (a) – giữ điểm dừng 🔒, không thêm chế độ bỏ qua.
+1. Skill v1.2 – CHỈ sửa SKILL.md cho E3–E7: hướng dẫn demo khi SV có mặt (dừng ở bước 1, 4 chờ SV điền rồi gõ "tiếp");
+   thống nhất nghĩa <api-dir>; tách rõ thư mục làm việc của lệnh bước 6; thêm lệnh restart backend; demo đếm vòng sửa bằng log thay commit.
+   Không đổi script. Chạy lại check trên 3 API thật (phải PASS). Chép lại bản nộp skills/. Commit "HW06: skill v1.2 – sửa hướng dẫn theo E2E".
+2. Chép E2E_REPORT.md thành HW06/skill/E2E_REPORT.md (bằng chứng, commit). Report §9.3: ghi đã chạy E2E ở phiên mới ngày 08/12,
+   kết quả từng bước, lỗi E1–E10 và cách xử lý (E1/E2 là điểm dừng có chủ đích; E3–E7 sửa ở v1.2; E8–E10 là giới hạn đã biết).
+   Khai report_plan §9: wrapper skip_sv_gate.py chỉ dùng trong E2E, không nộp.
+3. Dọn để quay video: xoá HW06/_demo/profile-mini/_out/ và skip_sv_gate.py (thư mục chưa track; kiểm git ls-files rỗng trước khi xoá).
+   Giữ profile-mini/api.toml ở trạng thái ban đầu (SEC để trống). Commit report. Không push.
+```
+
+**Output:**
+```
+Đọc xong báo cáo E2E. Xem tiếp §9.3, `report_plan` §9 và bản `api.toml` ban đầu trước khi sửa.
+
+Sửa `SKILL.md` (chỉ file này), rồi chạy thử khối lệnh bước 6 mới trên collection demo trước khi dọn.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 117 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 37 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39).

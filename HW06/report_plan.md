@@ -123,6 +123,8 @@ Mỗi bước của mỗi API = 1 commit.
 - AI sửa `tools/extract_prompt_log.py`: đánh số riêng lượt claude.ai (C1, C2…) theo quyết định SV; giữ cả tin chỉ gửi ảnh (ngoài lệnh).
 - AI thêm mục "Liên quan" vào `SKILL.md` (`561e7c4`), nháp report §9.3 kế thừa skill cũ (SV duyệt).
 - AI thêm chế độ demo cho skill (v1.1). Khi kiểm lại, AI chạy nhầm `freeze.py` trên 3 API thật, sinh 3 bản đóng băng thừa; đã xoá ngay, `ai-outputs/` giữ nguyên như commit trước.
+- AI chạy E2E skill v1.1 ở phiên mới (08/12), viết `skill/E2E_REPORT.md`. Wrapper `skip_sv_gate.py` do AI viết chỉ dùng trong E2E để bỏ lỗi "SV chưa làm"; không thuộc skill, không nộp, đã xoá sau khi chạy.
+- AI sửa `SKILL.md` lên v1.2 theo E3–E7 (`70e5819`), nháp phần E2E ở report §9.3 (SV duyệt).
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
