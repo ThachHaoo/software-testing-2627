@@ -144,7 +144,7 @@
 
 | VALID | INCOMPLETE | INVALID | Chờ SV chấm | Tổng commit AI |
 |---|---|---|---|---|
-| 32 | 21 | 0 | 17 | 70 |
+| 44 | 26 | 0 | 0 | 70 |
 
 Không tính 21 commit do em làm.
 <!-- FORMS:ratio:END -->

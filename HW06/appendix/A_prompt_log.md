@@ -5966,6 +5966,53 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 
 **Output:**
 ```
+### Báo cáo cho phiên thảo luận
+- **Mốc cắt AI-02:** đã dời từ `3eef0e6` tới `dfb9092`. Thêm 22 hàng (#70–#91): **17 commit AI chờ SV chấm**, 5 commit SV (`ddebd03`, `7950e1d`, `b03b51a`, `893a3b3`, `216aa30`).
+- **Ô SV:** 53 verdict và lý do cũ, X1–X3, mục 4 trở đi giữ nguyên. Cột (5) của hàng cũ có thể dài thêm vì tính cả commit mới. Tỉ lệ hiện tại: 32 VALID, 21 INCOMPLETE, 0 INVALID, 17 chờ chấm, tổng 70.
+- **17 hàng mới (chỉ dữ kiện):**
+  - 70 `9688953`: chép gap analysis vào §4.3, link CI khôi phục.
+  - 71 `79d2463`: bản nộp skill, nháp pseudocode.
+  - 72 `e6d90e7`: `forms_hw06.py`, khung AI-02/03/05.
+  - 73 `bba9542`: danh sách lượt, khung ghi chú; `bfcf3a0`, `3cdfbb7`, `d289003` sửa tiếp.
+  - 74 `bfcf3a0`: thêm C1–C78 vào log; làm hỏng `--list --commits`, sửa ở `3cdfbb7`.
+  - 75 `3cdfbb7`: sửa lỗi trên.
+  - 76 `561e7c4`: mục "Liên quan" trong `SKILL.md`.
+  - 77 `75e0985`: nháp §9.3 kế thừa skill.
+  - 78 `d289003`: khung ghi chú 78 lượt claude.ai.
+  - 79 `b13414f`: skill v1.1; lúc kiểm AI chạy nhầm `freeze.py` trên 3 API thật, sinh 3 bản thừa, đã xoá ngay. E2E tìm ra E1–E10.
+  - 83 `70e5819`: skill v1.2, sửa E3–E7; E8–E10 để lại là giới hạn đã biết.
+  - 84 `adfb227`: kết quả E2E v1.1; dòng E1–E3 được sửa ở `b077deb` khi có v1.3.
+  - 86 `6a95956`: đếm lại tỉ lệ; AI chép câu "SV xem xét và sửa" của SV từ AI-02 sang `report_plan.md` và report §12 (ngoài lệnh).
+  - 88 `b077deb`: skill v1.3, có thêm `--skip-sv` và khoá `real` ngoài lệnh. E2E tìm ra F1–F5.
+  - 89 `987238b`: skill v1.3.1, sửa F1, F2, F5; lượt quay video xác nhận AI dừng đúng.
+  - 90 `8531913`: kết quả E2E v1.3. 91 `dfb9092`: link video, dọn demo.
+- **Sơ đồ và AI-05:** `design.png` giống hệt `design_draft.png`, report §9.1 đã hiện ảnh. AI-05 dòng 31 ghi Critique đã viết (kèm `b03b51a`), ô tick để SV tự đánh dấu.
+- **Kiểm tra:** chạy script lần hai không đổi file, `--check` OK. Thêm nhóm "Biểu mẫu, prompt log" vào report §11.
+- **Commit:** `c09e1ae` HW06: dời mốc cắt AI-02, sơ đồ design.png. Chưa push, hơn origin 2 commit.
+- **Cần quyết định:** không có. SV chấm xong 17 hàng thì chạy lại `python tools/forms_hw06.py` để cập nhật tỉ lệ.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #50 | 17:11 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã chấm 17 hàng mới của AI-02 (#70–#91) và sửa dòng tự chấm Agent Skill thành v1.3.1.
+1. Commit phần SV: "HW06: SV chấm AI-02 hàng mới, sửa tự chấm skill".
+2. python tools/forms_hw06.py → cập nhật tỉ lệ AI-02 §3.2 + report §11; chạy lần 2 không đổi ô SV; --check OK.
+   Kiểm: verdict INCOMPLETE có khớp report_plan §9 "Khai cho Audit" và AI Critique không → liệt kê hàng lệch (không sửa ô SV).
+   Commit "HW06: tỉ lệ verdict AI-02 sau khi dời mốc cắt".
+3. Hỗ trợ SV ghi prompt_log_notes.toml: tạo HW06/appendix/notes_helper.md (không commit, thêm .git/info/exclude) – mỗi khoảng
+   trong notes: khoảng giờ, các #n/Cn, câu đầu của prompt (≤ 20 từ, chép nguyên văn), commit ngay sau. KHÔNG điền Mục đích/Xử lý.
+Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID theo commit, hàng lệch (nếu có), đường dẫn notes_helper.md.
+```
+
+**Output:**
+```
 (không có output dạng văn bản)
 ```
 
@@ -5973,4 +6020,4 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 
 ---
 
-**Tổng:** 127 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 47 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49).
+**Tổng:** 128 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 48 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50).
