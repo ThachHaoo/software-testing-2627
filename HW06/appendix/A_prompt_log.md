@@ -1390,10 +1390,115 @@ Issue #319 hiện được ảnh. Tạo 15 issue còn lại và kiểm cả 16.
 CI commit A xanh trên GitHub, số liệu trùng lượt local. Excel còn 63 ô "chờ issue", xuất lại để ô này có link. Điền CI report, render, commit.
 
 Commit B: bật ORD-SCH-08, chạy thử local cùng cấu hình CI trước khi commit.
+
+Đã tạo 16 issue và commit B là `30257e8`. Chưa push.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – 16 issue, bảng bug trong report, CI commit A và B.
+- **Issue:** https://github.com/tkob-team/eshop-sut/issues/`<số>`, nhãn `bug`, tài khoản ThachHaoo:
+  - P01 #319 · P09 #320 · P14 #321 · C01 #322 · C03 #323 · C05 #324 · O01 #325 · O03 #326
+  - O05 #327 · C06 #328 · P10 #329 · P05-P06 #330 · P08 #331 · P12-C09-O07 #332 · P11-C08-O06 #333 · C11 #334
+- **Ảnh issue đầu (#319):** GitHub nhúng đúng thẻ ảnh; link ảnh trả 200, giống hệt ảnh trong repo. Em kiểm qua API, chưa mở bằng trình duyệt. Link raw của 15 ảnh còn lại cũng trả 200.
+- **Nội dung issue:** đọc lại cả 16, tiêu đề và body khớp nguyên văn file SV, chỉ thêm mục Ảnh.
+- **Link đã ghi vào:** `HW06/bugs/ISSUES.md`, `HW06/ci/known_bugs.md`, dòng "Issue:" trong 16 file `BUG-*.md`, `known_bug` trong `tc.json`, bảng bug của report.
+- **Ngoài lệnh:** xuất lại Excel vì 63 ô còn ghi "chờ issue", nay là link; 45 công thức, 0 lỗi.
+- **CI commit A (`6b09901`):** run #6 Success, 1042 assertion, 0 fail. Link và ảnh đã vào `ci/CI_CD_Report.md`.
+- **CI commit B:** chạy thử local ra đúng 1 assertion fail (`[ORD-SCH-08] status 403`), exit 1, bỏ qua 96 TC. Chưa chạy trên GitHub.
+- **Commit:** `2f9e9b5` (issue, report, CI report A, Excel); **`30257e8`** (commit B).
+- **SV làm tiếp:**
+  1. `git push origin main`. CI chạy ở commit B và **phải đỏ** với 1 TC fail.
+  2. Chụp trang lượt chạy, lưu `HW06/ci/ci_run_B.png`, gửi link để em điền CI report.
+  3. Chụp trang Issues cho report §6.2.
+- **Cần quyết định:**
+  - B4 – sau khi có ảnh B, trả CI về xanh bằng một commit mới (`known_bugs.py` không tham số) hay để đỏ khi nộp? Đề xuất: trả về xanh; link và ảnh của lượt B vẫn dùng được.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 32 lượt; Claude Opus 5.5 30 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32); Claude (không rõ model) 2 lượt (#2, #9).
+## #33 | 14:10 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B4: trả CI về xanh bằng commit mới sau khi đã có ảnh B. Postman desktop khoá data file sau gói trả phí.
+0. Chuyển 2 ảnh data-driven SV đặt nhầm trong HW06/newman/ sang HW06/evidence/ (tên: newman_datadriven_1.png, newman_datadriven_2.png).
+1. Xem từng ảnh (không token/email cá nhân) rồi commit cùng newman/official/datadriven.(html|log):
+   ci/ci_run_B.png · evidence/github_issues_1.png, github_issues_2.png · evidence/postman_runner_paywall.png ·
+   evidence/newman_datadriven_1.png, _2.png · evidence/postman_mock_server.png, postman_mock_call.png.
+   Đối chiếu TC fail của lượt data-driven (11 assertion) với lượt thử trước (dự kiến CPN-DOM-01, 04, 06, 08) → báo khớp/không.
+2. ci/CI_CD_Report.md: link lượt B = https://github.com/ThachHaoo/software-testing-2627/actions/runs/48004851981 + ảnh; thứ tự A xanh → B đỏ (1 TC, ORD-SCH-08, BUG-O01 #325) → khôi phục;
+   ghi cảnh báo Node 20 và giới hạn A-19 (Coupon chỉ chạy 07:00–24:00 giờ VN).
+3. Report – mục Postman features kèm ảnh: workspace, collection, collection/environment variables, environments,
+   pre-request + test scripts, Console (ảnh X-Student-Id), data-driven = Newman -d coupon_dom.csv 9 iteration
+   (Runner desktop cần gói trả phí – ảnh paywall), mock server (example lưu từ lượt gọi SUT thật; minh hoạ, không phải kết quả test),
+   monitor = không dùng (chạy trên cloud, không gọi được localhost). Mục Issues chèn 2 ảnh trang Issues.
+4. Commit khôi phục CI: known_bugs.py không tham số + render_report.py: "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi". Không push.
+Báo cáo ngắn, kèm danh sách mục report còn trống cho SV (🔒).
+```
+
+**Output:**
+```
+Data-driven khớp dự kiến (01, 04, 06, 08), CI lượt B đúng commit `30257e8` và đúng 1 fail. Hai ảnh data-driven đã nằm sẵn ở `evidence/`. Xem từng ảnh.
+
+Ảnh sạch cả. Lấy dữ kiện thật về biến và A-19 trước khi viết report.
+
+Link đủ, kết quả data-driven khớp lượt chính thức. Commit, rồi khôi phục CI và chạy thử local.
+
+CI đã khôi phục bằng commit `3eef0e6`; chạy local cùng cấu hình ra 0 fail. Chưa push.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – ảnh, CI report lượt B, Postman features, khôi phục CI.
+- **Ảnh:** đã xem cả 8, không có token hay email cá nhân. Hai ảnh data-driven đã nằm sẵn ở `evidence/`, không phải chuyển.
+- **Data-driven: khớp.** 9 iteration, 45 assertion, 11 fail ở CPN-DOM-01 (2), 04 (3), 06 (3), 08 (3). Trùng lượt thử và kết quả pass/fail của lượt chính thức.
+- **CI report:** lượt B là run #8, commit `30257e8`, 1052 assertion, đúng 1 fail (`[ORD-SCH-08] status 403`). Đã ghi thứ tự A → B → khôi phục, cảnh báo Node 20, giới hạn A-19.
+- **Report:** §7 Postman features có hình 7.1–7.5; §6.2 có 2 ảnh trang Issues.
+- **Ngoài lệnh:** viết lại `postman/RUNNER.md` và sửa 2 dòng README, vì Runner desktop cần gói trả phí.
+- **Commit:** `136f1ab` (ảnh, report, CI report); `3eef0e6` "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi".
+- **Còn trống, SV làm 🔒:**
+  - Report §9: sơ đồ thiết kế skill, video demo (link ghi cả ở đầu report).
+  - Report §10: AI Critique, 200–300 từ.
+  - Report §13 và README: tự chấm 4 tiêu chí, lý do, tổng; ngày nộp.
+  - `ci/CI_CD_Report.md` §5: nhận xét.
+- **Còn trống, AI làm khi có lệnh:**
+  - Report §4.3: chép nguyên văn 3 file gap analysis của SV.
+  - Report §9: pseudocode, bản skill nộp `HW06/skills/`.
+  - Report §11–§12 và form AI-02, AI-03, AI-05 (verdict và cam kết do SV).
+  - PDF, commit log, zip.
+- **SV làm tiếp:** `git push origin main`, chờ CI xanh, gửi link lượt khôi phục để điền CI report.
+- **Cần quyết định:** không có điểm chặn.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #34 | 14:15 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – phần AI của report (không đụng ô 🔒 của SV).
+Link lượt CI khôi phục: https://github.com/ThachHaoo/software-testing-2627/actions/runs/48008926486 → điền ci/CI_CD_Report.md.
+1. Report §4.3: chép NGUYÊN VĂN 3 file gap_analysis_sv.md (kiểm diff từng ký tự), nhãn "(SV viết)".
+2. Chép skill sang HW06/skills/api-spec-testgen/. Report §9: pseudocode bản nháp từ SKILL.md + scripts,
+   gắn "📝 AI nháp – SV duyệt"; chừa chỗ ảnh sơ đồ HW06/skill/design.png (SV vẽ).
+3. Chốt mốc cắt AI-02 = commit hiện tại (commit sau mốc chỉ gom 1 dòng). Sinh AI-02 (bảng artifact từ git, 5 mục; verdict để <SV chấm>),
+   AI-03 (công cụ, model, số lượt, dải #n – số liệu từ log hiện tại, ghi "chờ xuất transcript claude.ai lần cuối"), AI-05 (mục cam kết để trống).
+   Report §11 Audit (tỉ lệ verdict do script đếm) + §12 Mandatory Disclosure (danh sách từ report_plan §9–§10), dán giống hệt ở report và AI-02.
+4. prompt log: chạy --list --commits → HW06/appendix/prompt_log_turns.txt kèm gợi ý khoảng; tạo khung prompt_log_notes.toml theo khoảng
+   (section = tên mục report), các trường Mục đích/Xử lý để trống cho SV.
+Commit từng phần. Báo cáo: các ô SV còn phải điền (file + số lượng).
+```
+
+**Output:**
+```
+CI khôi phục run #9 success, đúng commit `3eef0e6`. Đọc script form HW05 để làm bản HW06.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 34 lượt; Claude Opus 5.5 32 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34); Claude (không rõ model) 2 lượt (#2, #9).

@@ -39,7 +39,7 @@ Thứ tự: commit A xanh → commit B đỏ (đúng 1 TC fail) → commit khôi
 | Kết quả trên GitHub | Success, 40 giây; 708 request, 1042 assertion, 0 fail | Failure, 35 giây; 714 request, 1052 assertion, **1 fail**: `[ORD-SCH-08] status 403` (nhận 200) |
 | Ảnh | ![CI commit A](ci_run_A.png) | ![CI commit B](ci_run_B.png) |
 
-Khôi phục: sau khi có kết quả B, commit "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi" gắn lại `known_bug` cho `ORD-SCH-08`, trở về bộ TC của commit A. Link lượt chạy: [...]
+Khôi phục: sau khi có kết quả B, commit "HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi" gắn lại `known_bug` cho `ORD-SCH-08`, trở về bộ TC của commit A. Commit [`3eef0e6`](https://github.com/ThachHaoo/software-testing-2627/commit/3eef0e6), [run #9](https://github.com/ThachHaoo/software-testing-2627/actions/runs/48008926486): Success, 36 giây; 708 request, 1042 assertion, 0 fail.
 
 ## 4. Cảnh báo và giới hạn
 
