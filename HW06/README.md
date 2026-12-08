@@ -51,7 +51,8 @@ npm run official:order -- --force
 
 ```
 HW06/
-├── 23120255_HW06_Report.md          báo cáo chính
+├── 23120255_HW06_Report.md / .pdf   báo cáo chính
+├── commit_log.txt                   git commit log
 ├── README.md                        file này
 ├── VideoLinks.md                    link video
 ├── api1-profile/ api2-coupon/ api3-order-status/
@@ -62,7 +63,9 @@ HW06/
 ├── ci/                              CI_CD_Report.md, known_bugs.md
 ├── excel/                           Excel incremental (từ bản HW03)
 ├── evidence/                        ảnh
+├── skill/                           sơ đồ thiết kế (design.png), báo cáo E2E
+├── skills/api-spec-testgen/         Agent Skill (bản nộp)
 ├── scripts/                         script chạy Newman, gom fail, known_bug, data-driven, số liệu report
-├── ai-forms/                        AI-02, AI-03, AI-05
+├── ai-forms/                        AI-02, AI-03, AI-05 (.md + .pdf)
 └── appendix/                        prompt log, ai-outputs/ (output AI đóng băng)
 ```

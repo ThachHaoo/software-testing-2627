@@ -5414,9 +5414,9 @@ Xong phần AI của report, bộ form và khung ghi chú log. 4 commit, chưa p
 
 ---
 
-## C79 | 14:22 08/12/2026 | Claude (không rõ model) | [...]
+## C79 | 14:22 08/12/2026 | Claude (không rõ model) | §9 Agent Skill; §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Rà soát báo cáo dựng khung biểu mẫu AI-02/03/05, chốt phương án đánh số riêng C1..Cn cho transcript claude.ai và thảo luận cách thể hiện tính kế thừa từ các skill HW02/HW04.
 
 **Prompt:**
 ```
@@ -5477,7 +5477,7 @@ B5: (a) – lượt claude.ai đánh số riêng C1, C2… theo thời gian; gi�
 Em đã yêu cầu xuất dữ liệu claude.ai chưa? Nếu chưa thì làm ngay, rồi bắt đầu viết Critique.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Quyết định chỉ ghi nhận tính kế thừa thực tế kèm bảng đối chiếu vào §9.3 và mục Liên quan của SKILL.md thay vì chép trùng skill cũ, đồng thời xuất lệnh ghép transcript claude.ai.
 
 ---
 
@@ -5534,9 +5534,9 @@ Log đã có thêm 78 lượt claude.ai (C1–C78), `#n` của Claude Code giữ
 
 ---
 
-## C80 | 14:24 08/12/2026 | Claude (không rõ model) | [...]
+## C80 | 14:24 08/12/2026 | Claude (không rõ model) | §9 Agent Skill; §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Rà soát báo cáo dựng khung biểu mẫu AI-02/03/05, chốt phương án đánh số riêng C1..Cn cho transcript claude.ai và thảo luận cách thể hiện tính kế thừa từ các skill HW02/HW04.
 
 **Prompt:**
 ```
@@ -5580,13 +5580,13 @@ Báo cáo: uuid đã dùng, số lượt C, giờ lượt cuối, tổng lượt
 Dán lệnh này rồi bắt đầu viết Critique luôn. Tối nay trước khi đóng gói nhớ **xuất lại dữ liệu claude.ai lần cuối**, vì bản hiện tại không có các lượt từ lúc xuất tới giờ.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Quyết định chỉ ghi nhận tính kế thừa thực tế kèm bảng đối chiếu vào §9.3 và mục Liên quan của SKILL.md thay vì chép trùng skill cũ, đồng thời xuất lệnh ghép transcript claude.ai.
 
 ---
 
-## C81 | 14:26 08/12/2026 | Claude (không rõ model) | [...]
+## C81 | 14:26 08/12/2026 | Claude (không rõ model) | §9 Agent Skill; §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Rà soát báo cáo dựng khung biểu mẫu AI-02/03/05, chốt phương án đánh số riêng C1..Cn cho transcript claude.ai và thảo luận cách thể hiện tính kế thừa từ các skill HW02/HW04.
 
 **Prompt:**
 ```
@@ -5629,7 +5629,7 @@ SKILL.md của api-spec-testgen: thêm mục "Liên quan" trỏ tới 2 skill tr
 ```
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Quyết định chỉ ghi nhận tính kế thừa thực tế kèm bảng đối chiếu vào §9.3 và mục Liên quan của SKILL.md thay vì chép trùng skill cũ, đồng thời xuất lệnh ghép transcript claude.ai.
 
 ---
 
@@ -5654,9 +5654,9 @@ Kiểm bằng chứng trong repo trước khi viết.
 
 ---
 
-## C82 | 14:30 08/12/2026 | Claude (không rõ model) | [...]
+## C82 | 14:30 08/12/2026 | Claude (không rõ model) | §9 Agent Skill; §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Rà soát báo cáo dựng khung biểu mẫu AI-02/03/05, chốt phương án đánh số riêng C1..Cn cho transcript claude.ai và thảo luận cách thể hiện tính kế thừa từ các skill HW02/HW04.
 
 **Prompt:**
 ```
@@ -5737,7 +5737,7 @@ Kết quả E2E: nếu sạch thì 16:00 quay video bằng đúng chuỗi lệnh
 **Còn em: bắt đầu viết AI Critique ngay.** Viết xong gửi anh.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Quyết định chỉ ghi nhận tính kế thừa thực tế kèm bảng đối chiếu vào §9.3 và mục Liên quan của SKILL.md thay vì chép trùng skill cũ, đồng thời xuất lệnh ghép transcript claude.ai.
 
 ---
 
@@ -5785,9 +5785,9 @@ Skill v1.1 có chế độ demo, khung ghi chú cho 78 lượt C đã dựng. Ch
 
 ---
 
-## C83 | 14:37 08/12/2026 | Claude (không rõ model) | [...]
+## C83 | 14:37 08/12/2026 | Claude (không rõ model) | §10 AI Critique; §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Gửi bản nháp AI Critique (commit ddebd03) và báo cáo nâng cấp skill v1.1 (chế độ demo) để rà soát độ chính xác dữ kiện và giới hạn 200–300 từ.
 
 **Prompt:**
 ```
@@ -5821,13 +5821,13 @@ Một điểm về báo cáo vừa rồi: Claude Code **chạy nhầm `freeze.py
 **Song song lúc anh review:** mở **terminal mới**, chạy `claude` ở gốc repo, rồi dán prompt E2E (Bước 2 ở tin trước) hoặc chỉ gõ `/api-spec-testgen HW06/_demo/profile-mini 0` như Claude Code đề xuất. Không dặn thêm gì để kiểm đúng tính độc lập của skill. Phiên chính đang rảnh nên không xung đột.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa 4 điểm khẳng định lệch dữ kiện (đổi ví dụ sai sang b9d1ebb, làm rõ header Authorization, chỉnh nguyên nhân chuyển giao giả định và xếp A-11 vào nhóm thiếu) và rút gọn dung lượng dưới 300 từ.
 
 ---
 
-## C84 | 14:38 08/12/2026 | Claude (không rõ model) | [...]
+## C84 | 14:38 08/12/2026 | Claude (không rõ model) | §10 AI Critique; §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Gửi bản nháp AI Critique (commit ddebd03) và báo cáo nâng cấp skill v1.1 (chế độ demo) để rà soát độ chính xác dữ kiện và giới hạn 200–300 từ.
 
 **Prompt:**
 ```
@@ -5852,7 +5852,7 @@ Có 1 lỗi chặn và 4 chỗ khẳng định chưa khớp dữ liệu. Câu ch
 Sửa xong thì commit "HW06: SV sửa AI Critique theo góp ý (đếm từ, dữ kiện)", push, anh xem lại nhanh. Trong lúc đó, nếu chưa chạy thì mở terminal mới chạy E2E skill.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa 4 điểm khẳng định lệch dữ kiện (đổi ví dụ sai sang b9d1ebb, làm rõ header Authorization, chỉnh nguyên nhân chuyển giao giả định và xếp A-11 vào nhóm thiếu) và rút gọn dung lượng dưới 300 từ.
 
 ---
 
@@ -5910,9 +5910,9 @@ Chạy hết bước 0→6, nhưng **script gốc của skill bị chặn ở b�
 
 ---
 
-## C85 | 14:41 08/12/2026 | Claude (không rõ model) | [...]
+## C85 | 14:41 08/12/2026 | Claude (không rõ model) | §10 AI Critique; §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Gửi bản nháp AI Critique (commit ddebd03) và báo cáo nâng cấp skill v1.1 (chế độ demo) để rà soát độ chính xác dữ kiện và giới hạn 200–300 từ.
 
 **Prompt:**
 ```
@@ -5937,13 +5937,13 @@ Bản sửa đạt. Cả 4 điểm đã được xử lý:
 Giờ là 14:41, sớm hơn lịch mới khoảng 20 phút. Kết quả E2E về thì em dán vào đây, anh xem trước khi quay video lúc 16:00.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa 4 điểm khẳng định lệch dữ kiện (đổi ví dụ sai sang b9d1ebb, làm rõ header Authorization, chỉnh nguyên nhân chuyển giao giả định và xếp A-11 vào nhóm thiếu) và rút gọn dung lượng dưới 300 từ.
 
 ---
 
-## C86 | 14:43 08/12/2026 | Claude (không rõ model) | [...]
+## C86 | 14:43 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đánh giá kết quả chạy thử E2E skill v1.1 (phát hiện E1–E10), chốt giữ nguyên các điểm dừng xác nhận của con người và nâng cấp hướng dẫn SKILL.md lên v1.2.
 
 **Prompt:**
 ```
@@ -6022,7 +6022,7 @@ Lưu ý khi quay: không để lộ token, mật khẩu hay đường dẫn có 
 Trong lúc Claude Code sửa v1.2, em **chấm AI-02**. Khoảng 16:00 bắt đầu quay.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận việc dọn sạch 7 file nháp trong thư mục demo và kiểm tra hoạt động của script khởi động lại backend tools/restart_backend.ps1 trước khi chấm AI-02.
 
 ---
 
@@ -6076,9 +6076,9 @@ Chạy thử tools/restart_backend.ps1 một lần (backend :3000 lên lại, GE
 
 ---
 
-## C87 | 14:47 08/12/2026 | Claude (không rõ model) | [...]
+## C87 | 14:47 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đánh giá kết quả chạy thử E2E skill v1.1 (phát hiện E1–E10), chốt giữ nguyên các điểm dừng xác nhận của con người và nâng cấp hướng dẫn SKILL.md lên v1.2.
 
 **Prompt:**
 ```
@@ -6117,13 +6117,13 @@ Hai điểm cần biết:
 Từ giờ tới 16:00: **chấm 56 dòng AI-02**. Danh sách commit chắc chắn không được chấm VALID: `d3190b5`'s cha `11de99a` (CI fail vì SHA rút gọn), skill v1 `a6ddd2c` (sau đó phải vá: b9d1ebb, ed4e46b, 6b29f7e), 3 bản 4b có chỗ sai, bản 4b Admin status bị vỡ bảng (`750768f`), `b13414f` (chạy nhầm freeze trên API thật). Các commit do SV làm thì ghi `— (SV làm…)`.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận việc dọn sạch 7 file nháp trong thư mục demo và kiểm tra hoạt động của script khởi động lại backend tools/restart_backend.ps1 trước khi chấm AI-02.
 
 ---
 
-## C88 | 14:48 08/12/2026 | Claude (không rõ model) | [...]
+## C88 | 14:48 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đánh giá kết quả chạy thử E2E skill v1.1 (phát hiện E1–E10), chốt giữ nguyên các điểm dừng xác nhận của con người và nâng cấp hướng dẫn SKILL.md lên v1.2.
 
 **Prompt:**
 ```
@@ -6147,13 +6147,13 @@ Thứ tự từ giờ:
 Chấm xong AI-02 thì báo anh, anh kiểm verdict có khớp với mục "Khai cho Audit" và Critique không.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận việc dọn sạch 7 file nháp trong thư mục demo và kiểm tra hoạt động của script khởi động lại backend tools/restart_backend.ps1 trước khi chấm AI-02.
 
 ---
 
-## C89 | 14:49 08/12/2026 | Claude (không rõ model) | [...]
+## C89 | 14:49 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đối chiếu dữ kiện lịch sử commit để sinh viên tự chấm 56 dòng trong AI-02 và kiểm tra lại kết quả sau khi hoàn thành.
 
 **Prompt:**
 ```
@@ -6196,13 +6196,13 @@ Bạn có gợi ý cho mình cái gì để mình chấm không
 Kiểm cuối: các verdict INCOMPLETE phải khớp với những gì em đã nêu ở Critique (`b9d1ebb`, PRO-SV-06, CPN-SV-07) và ở §9 "Khai cho Audit".
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa phân bổ số lượng TC giữa dòng 13 và dòng 15 của API Profile cho khớp audit.md, cập nhật thống kê tỉ lệ verdict sang §11 và xem dữ kiện chuẩn bị phần tự chấm.
 
 ---
 
-## C90 | 15:30 08/12/2026 | Claude (không rõ model) | [...]
+## C90 | 15:30 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đối chiếu dữ kiện lịch sử commit để sinh viên tự chấm 56 dòng trong AI-02 và kiểm tra lại kết quả sau khi hoàn thành.
 
 **Prompt:**
 ```
@@ -6233,7 +6233,7 @@ Commit "HW06: tỉ lệ verdict AI-02 theo SV chấm". Báo cáo VALID/INCOMPLET
 Em tự sửa 2 dòng đó trong file rồi mới dán lệnh. Sau đó, trong khoảng 15:40–16:00, điền **tự chấm** (§13 + README). Còn rủi ro trừ điểm ở đâu thì ghi vào phần lý do: ví dụ chưa có video (nếu chưa quay xong), các TC fail chỉ dựa vào giả định A-xx. Tổng điểm đó sẽ là 3 chữ số trong tên zip. 16:00 quay video.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa phân bổ số lượng TC giữa dòng 13 và dòng 15 của API Profile cho khớp audit.md, cập nhật thống kê tỉ lệ verdict sang §11 và xem dữ kiện chuẩn bị phần tự chấm.
 
 ---
 
@@ -6264,9 +6264,9 @@ No response requested.
 
 ---
 
-## C91 | 15:36 08/12/2026 | Claude (không rõ model) | [...]
+## C91 | 15:36 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Đối chiếu dữ kiện lịch sử commit để sinh viên tự chấm 56 dòng trong AI-02 và kiểm tra lại kết quả sau khi hoàn thành.
 
 **Prompt:**
 ```
@@ -6313,13 +6313,13 @@ Bật ghi màn hình kèm micro. Mở **terminal mới**, chạy `claude` ở g�
 Rồi làm theo bảng thời gian ở tin 14:43. Tới bước 1 và bước 4 thì em tự điền trong file, gõ "tiếp". Nếu skill vướng lỗi giữa chừng thì dừng ghi, báo anh.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự chỉnh sửa phân bổ số lượng TC giữa dòng 13 và dòng 15 của API Profile cho khớp audit.md, cập nhật thống kê tỉ lệ verdict sang §11 và xem dữ kiện chuẩn bị phần tự chấm.
 
 ---
 
-## C92 | 15:41 08/12/2026 | Claude (không rõ model) | [...]
+## C92 | 15:41 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3.
 
 **Prompt:**
 ```
@@ -6353,13 +6353,13 @@ Tổng duyệt E2E skill v1.2 ở phiên mới (SV điền bước 1, 4): [SV gh
 Nếu tổng duyệt trơn tru thì 16:15–16:30 quay thật. Trong lúc tổng duyệt, em có thể ghi nhẩm các ý sẽ nói ở mỗi bước, để lúc quay nói tự nhiên hơn.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo.
 
 ---
 
-## C93 | 15:57 08/12/2026 | Claude (không rõ model) | [...]
+## C93 | 15:57 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3.
 
 **Prompt:**
 ```
@@ -6408,7 +6408,7 @@ Nếu sạch: ở phiên chính, cho Claude Code ghi kết quả vào §9.3, ch�
 Khi quay: không lộ token, mật khẩu hay đường dẫn có tên người dùng. Đăng YouTube ở chế độ Unlisted. Trong lúc Claude Code làm v1.3 và chạy E2E, em điền **tự chấm** và ghi nhẩm ý cho từng đoạn.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo.
 
 ---
 
@@ -6455,9 +6455,9 @@ API thật bị chặn đủ 5 chỗ. Giờ thử đường demo, cũng ngoài r
 
 ---
 
-## C94 | 16:02 08/12/2026 | Claude (không rõ model) | [...]
+## C94 | 16:02 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3.
 
 **Prompt:**
 ```
@@ -6507,7 +6507,7 @@ Commit. Không push.
 Nếu E2E còn lỗi thì gửi anh báo cáo trước khi quay. Trong lúc chờ, em hoàn tất tự chấm.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo.
 
 ---
 
@@ -6560,9 +6560,9 @@ Demo chạy hết bước 0 → 6 bằng script gốc, không gặp lỗi chặn
 
 ---
 
-## C95 | 16:27 08/12/2026 | Claude (không rõ model) | [...]
+## C95 | 16:27 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3.
 
 **Prompt:**
 ```
@@ -6638,7 +6638,7 @@ E2E v1.3 (phiên mới, không SV): xem HW06/_demo/E2E_REPORT_v13.md. Lượt n�
 Lệnh này cũng dời các file E2E_REPORT ra khỏi `_demo/`, để lúc quay AI không đọc lại được và lượt quay sẽ độc lập. Sau đó em mở phiên mới, chỉ gõ `/api-spec-testgen HW06/_demo/profile-mini 0`, **không thêm chữ nào**, rồi quay theo kịch bản.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo.
 
 ---
 
@@ -6684,9 +6684,9 @@ Số liệu E2E khớp file Newman. Làm report, rồi chép báo cáo và dọn
 
 ---
 
-## C96 | 16:31 08/12/2026 | Claude (không rõ model) | [...]
+## C96 | 16:31 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Thống nhất cách quay video demo (dừng chờ người dùng xác nhận rồi ghi bỏ qua ở chế độ demo và đối chiếu sang file bài thật), nâng cấp skill lên v1.3 và kiểm thử E2E v1.3.
 
 **Prompt:**
 ```
@@ -6738,7 +6738,7 @@ Phần trong ngoặc theo gợi ý của Claude Code: để AI không đọc k�
 Quay xong: tải lên YouTube ở chế độ **Unlisted**, gửi link cho anh. Sau đó cho Claude Code dọn `_demo/` và ghi link vào README, report và file VideoLinks.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Rà soát các điểm vướng F1–F5 từ E2E v1.3, hoàn thiện bản v1.3.1 bảo đảm AI kết thúc lượt chờ người dùng gõ tiếp tại điểm dừng và dọn sạch thư mục demo.
 
 ---
 
@@ -6872,9 +6872,9 @@ Kết quả dựa trên giả định chưa ai duyệt, nên chỉ cho thấy sk
 
 ---
 
-## C97 | 17:00 08/12/2026 | Claude (không rõ model) | [...]
+## C97 | 17:00 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Biên tập tiêu đề, mô tả đăng tải video demo Agent Skill lên YouTube (Unlisted) và kiểm tra báo cáo dọn dẹp sau khi quay.
 
 **Prompt:**
 ```
@@ -6936,13 +6936,13 @@ Báo cáo: AI có dừng đúng không, số lượt log mới, ô SV còn trố
 Sau lệnh này chỉ còn khâu cuối: ghi notes cho prompt log, xuất lại transcript claude.ai, ký form, xuất PDF, đóng gói và nộp.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận AI đã dừng đúng tại cả hai điểm dừng bước 1 và bước 4 trong transcript lượt quay, lưu liên kết video vào báo cáo chính, README và VideoLinks.md.
 
 ---
 
-## C98 | 17:00 08/12/2026 | Claude (không rõ model) | [...]
+## C98 | 17:00 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Biên tập tiêu đề, mô tả đăng tải video demo Agent Skill lên YouTube (Unlisted) và kiểm tra báo cáo dọn dẹp sau khi quay.
 
 **Prompt:**
 ```
@@ -6954,7 +6954,7 @@ Tôi không làm mốc thời gian nhé
 Ok, em bỏ nguyên khối "Mốc thời gian (chỉnh theo video): …" (từ dòng tiêu đề đó tới dòng "6:15 Kết luận"). Mô tả vẫn đủ ý: tiếp sau đoạn "Lưu ý…" là dòng "Repo: …".
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận AI đã dừng đúng tại cả hai điểm dừng bước 1 và bước 4 trong transcript lượt quay, lưu liên kết video vào báo cáo chính, README và VideoLinks.md.
 
 ---
 
@@ -6985,9 +6985,9 @@ AI dừng thật ở cả hai điểm (lượt kết thúc, `--skip-sv` chỉ ch
 
 ---
 
-## C99 | 17:03 08/12/2026 | Claude (không rõ model) | [...]
+## C99 | 17:03 08/12/2026 | Claude (không rõ model) | §9 Agent Skill
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Biên tập tiêu đề, mô tả đăng tải video demo Agent Skill lên YouTube (Unlisted) và kiểm tra báo cáo dọn dẹp sau khi quay.
 
 **Prompt:**
 ```
@@ -7045,7 +7045,7 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 Sau mục 6 là lệnh đóng gói: trích log lần cuối → PDF → commit log → `hw-submission-audit` → zip → đo dung lượng → nộp → tag → kiểm sha256. Anh sẽ viết khi em xong.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Xác nhận AI đã dừng đúng tại cả hai điểm dừng bước 1 và bước 4 trong transcript lượt quay, lưu liên kết video vào báo cáo chính, README và VideoLinks.md.
 
 ---
 
@@ -7093,9 +7093,9 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 
 ---
 
-## C100 | 17:05 08/12/2026 | Claude (không rõ model) | [...]
+## C100 | 17:05 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report; §12 Mandatory Disclosure
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Dời mốc cắt AI-02 tới commit dfb9092, rà soát dữ kiện để sinh viên chấm bổ sung 17 commit AI mới (#70–#91) và kiểm tra bản xuất transcript claude.ai.
 
 **Prompt:**
 ```
@@ -7152,7 +7152,7 @@ Không sao, sửa luôn bây giờ cũng kịp: dòng tự chấm Agent Skill đ
 Chấm xong: cho Claude Code chạy `python tools/forms_hw06.py` để cập nhật tỉ lệ, commit. Rồi làm tiếp **prompt_log_notes** và nhớ **yêu cầu xuất dữ liệu claude.ai** nếu chưa làm.
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Tự chấm 17 hàng mới trong AI-02, sửa lại 4 lý do lệch dữ kiện (#21, #44, #79, #84), chuẩn bị xuất lại toàn bộ dữ liệu tài khoản claude.ai và điền ghi chú prompt log.
 
 ---
 
@@ -7182,9 +7182,9 @@ Hàng 21 có dấu hiệu lệch: diff `0db6832` không thấy sửa cột "Vì 
 
 ---
 
-## C101 | 17:11 08/12/2026 | Claude (không rõ model) | [...]
+## C101 | 17:11 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report; §12 Mandatory Disclosure
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Dời mốc cắt AI-02 tới commit dfb9092, rà soát dữ kiện để sinh viên chấm bổ sung 17 commit AI mới (#70–#91) và kiểm tra bản xuất transcript claude.ai.
 
 **Prompt:**
 ```
@@ -7209,13 +7209,13 @@ Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID theo commit, hàng lệch (nếu c
 Đã yêu cầu xuất dữ liệu claude.ai chưa? Chưa thì làm ngay để email kịp tới trước khi đóng gói.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự chấm 17 hàng mới trong AI-02, sửa lại 4 lý do lệch dữ kiện (#21, #44, #79, #84), chuẩn bị xuất lại toàn bộ dữ liệu tài khoản claude.ai và điền ghi chú prompt log.
 
 ---
 
-## C102 | 17:13 08/12/2026 | Claude (không rõ model) | [...]
+## C102 | 17:13 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report; §12 Mandatory Disclosure
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Dời mốc cắt AI-02 tới commit dfb9092, rà soát dữ kiện để sinh viên chấm bổ sung 17 commit AI mới (#70–#91) và kiểm tra bản xuất transcript claude.ai.
 
 **Prompt:**
 ```
@@ -7271,7 +7271,7 @@ Báo cáo: số lượt C mới + giờ lượt cuối, tổng lượt, số ô 
 Xong 3 việc trên thì báo anh. Phần còn lại là AI-03/AI-05, ký, rồi lệnh đóng gói. Thời gian đang tốt: 17:13, mục tiêu nộp khoảng 20:00–21:00.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự chấm 17 hàng mới trong AI-02, sửa lại 4 lý do lệch dữ kiện (#21, #44, #79, #84), chuẩn bị xuất lại toàn bộ dữ liệu tài khoản claude.ai và điền ghi chú prompt log.
 
 ---
 
@@ -7300,9 +7300,9 @@ File xuất mới không có uuid này. Xem nó chứa gì (chỉ metadata), và
 
 ---
 
-## C103 | 17:17 08/12/2026 | Claude (không rõ model) | [...]
+## C103 | 17:17 08/12/2026 | Claude (không rõ model) | §11 AI Audit Report; §12 Mandatory Disclosure
 *Ghi chú model:* Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5.
-**Mục đích:** [...]
+**Mục đích:** Dời mốc cắt AI-02 tới commit dfb9092, rà soát dữ kiện để sinh viên chấm bổ sung 17 commit AI mới (#70–#91) và kiểm tra bản xuất transcript claude.ai.
 
 **Prompt:**
 ```
@@ -7349,7 +7349,7 @@ cập nhật AI-03 (mốc lượt cuối của bản xuất). Commit "HW06: tran
 Sau đó là ký form và đóng gói. Em báo anh khi xong notes.
 ````
 
-**Xử lý:** [...]
+**Xử lý:** Tự chấm 17 hàng mới trong AI-02, sửa lại 4 lý do lệch dữ kiện (#21, #44, #79, #84), chuẩn bị xuất lại toàn bộ dữ liệu tài khoản claude.ai và điền ghi chú prompt log.
 
 ---
 
@@ -7438,10 +7438,110 @@ Giữ nguyên #1-#51 vì nó ở chỗ cũ, vì giờ tôi dùng chỗ mới nê
 Cần sửa script: lấy #1–#51 từ log đã commit (`8cc34ba`) làm nền, đánh số tiếp từ #52. Đọc phần gom lượt và render trước.
 
 Làm được: đọc lại #1–#51 từ commit `8cc34ba`, ghép như lượt thường để ghi chú SV vẫn áp vào. Kiểm các script khác có dùng chung hàm gom lượt không.
+
+Log giờ giữ nguyên #1–#51 và đánh số tiếp từ #52. Các lượt sau hook tự nối vào, không ghi đè phần cũ nữa.
+
+- **Nguồn #1–#51:** script đọc lại từ bản log đã commit `8cc34ba`, khai bằng dòng `base_log` trong `tools/hw.toml`. Prompt, output, giờ, model và thứ tự của cả 129 lượt cũ (#1–#51, C1–C78) khớp bản đó. Section, Mục đích và Xử lý lấy từ file notes bạn vừa ghi.
+- **Lượt mới:** #52 (19:32), #53 (19:36), #54 (19:41, lượt này). Tổng 157 lượt: 103 claude.ai và 54 Claude Code.
+- **Đầu log:** em thêm một dòng nói #1–#51 lấy lại từ bản đã commit, để người chấm hiểu đúng nguồn.
+
+**Có thể còn thiếu lượt giữa #51 và #52 (17:14 → 19:32).** Trong khoảng này có commit `0fc6168` và `8e3b0fb` ("SV sửa… theo review của AI"), `7c8a5bf` ("theo yêu cầu SV"). Nếu bạn có dùng Claude Code cho các việc đó ở chỗ cũ, những lượt ấy chưa có trong log. Output của #51 cũng có thể bị cụt, vì bản log được commit khi lượt đó còn đang chạy. AI-05 có mục cam kết "đã ghi mọi prompt", nên hãy kiểm chỗ này trước khi tick.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: giữ #1–#51, đánh số tiếp từ #52 ở nơi làm việc mới
+- File đã sửa: `tools/extract_prompt_log.py` (`--base-log`), `tools/hooks/on_stop.py`, `tools/hw.toml`, `tools/forms_hw06.py`; `HW06/appendix/A_prompt_log.md` (hook sinh lại)
+- Kết quả kiểm tra: chạy thử hook Pass, 0 khoá ghi chú không khớp; `forms_hw06.py` đọc lượt khớp log; chưa sinh lại form
+- Commit: chưa commit
+- Cần quyết định: T2 – 17:14–19:32 có lượt Claude Code ở chỗ cũ không? (a) có → chép `.jsonl` phiên đó vào `.transcripts/`, hook tự chèn lượt từ 17:15 và #52 trở đi sẽ dời số; (b) không → commit luôn
+- Không chặn:
+  - C79–C103 và #52 trở đi cần SV kiểm, bổ sung ghi chú
+  - Phần sửa script hôm nay phải khai trong Audit
+  - Cập nhật số lượt ở report, Audit, AI-03, AI-05 sau lần trích cuối
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 157 lượt; Claude (không rõ model) 105 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78, C79, C80, C81, C82, C83, C84, C85, C86, C87, C88, C89, C90, C91, C92, C93, C94, C95, C96, C97, C98, C99, C100, C101, C102, C103); Claude Opus 5.5 52 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51, #52, #53, #54).
+## #55 | 19:43 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Commit các file mới. Và lên kế hoạch xem tôi còn cần làm tiếp những gì để nộp bài d:\GiaiCuuLTH\software-testing-2627\context\HW06_assignment.md
+```
+
+**Output:**
+```
+Hạn 09:00 mai. Rà trạng thái thật của report, form, README, gói zip.
+
+Đã commit `c5eb8e3` (5 file), chưa push; `main` đang hơn origin 4 commit.
+
+**Hạn nộp là 09:00 sáng mai, 09/12.** Phần kiểm thử không còn việc chặn nộp. Đã có 3 API đủ 5 bước, 206 TC đã chạy, 16 bug có issue và ảnh, CI 2 lượt, Excel, skill, sơ đồ và video. AI Critique dài 295 từ, hợp lệ. Còn lại là form, PDF, commit log và đóng gói.
+
+## Bước 1: bạn tự viết (em không viết hộ)
+1. **Report dòng 6:** ngày nộp, tự chấm (§13 và README đều ghi 97).
+2. **`ci/CI_CD_Report.md` §5 Nhận xét:** đang trống.
+3. **AI-02:** ngày kết thúc làm bài, ngày ký, chữ ký.
+4. **AI-03:**
+   - lý do có lượt không ghi model;
+   - công cụ AI khác, nếu có;
+   - mục 5, cách em rà soát đầu ra AI;
+   - "Phần em tự làm": bổ sung hoặc xoá dòng `<SV bổ sung nếu thiếu>`;
+   - cam đoan, ngày, chữ ký.
+5. **AI-05:** tự tick từng mục đúng sự thật, viết cam đoan, ngày, chữ ký. Trước khi tick "đã ghi mọi prompt", trả lời T2 ở dưới.
+6. **Prompt log:** ghi chú cho C79–C103 và từ #52 trở đi, trong `prompt_log_notes.toml`.
+7. **Report §13, dòng Agent Skill:** đang ghi "chạy thử E2E độc lập", trong khi §9.3 ghi lượt hai "không hoàn toàn độc lập". Nên sửa cho khớp.
+8. **Report §9.2, §9.3:** duyệt xong thì bỏ nhãn "📝 AI nháp – SV duyệt", nhưng vẫn giữ khai báo AI ở §12.
+
+## Bước 2: em làm khi bạn ra lệnh
+1. Dựng khung ghi chú C79–C103 và #52 trở đi. Nên làm trước để bạn chỉ cần điền.
+2. Khai việc sửa script hôm nay vào `report_plan.md` §9, rồi sinh lại form và §11–§12. AI-03 và report vẫn ghi C1–C78; AI-03 còn ghi tổng 129 lượt.
+3. Chốt log bằng `until` trong `hw.toml`, để số lượt không đổi sau khi ký.
+4. Xuất 4 PDF: report, AI-02, AI-03, AI-05; nên thêm CI report. Hiện **chưa có PDF nào**, và ở đây phải cài lại `marked` và Playwright trước.
+5. Xuất `HW06/commit_log.txt`. **Hiện chưa có file này; đề ghi thiếu tài liệu bắt buộc là 0 điểm.**
+6. Rà lần cuối và tạo `23120255_HW06_AI_API_097.zip`. Đo thử hiện khoảng 4,7 MB, chưa có PDF.
+
+## Bước 3: bạn nộp
+1. `git push`, rồi mở repo ở cửa sổ ẩn danh để chắc là public.
+2. Mở thử link video và vài issue.
+3. Nộp Moodle **tối nay**, tải lại file để kiểm. Sáng mai chỉ nộp thay nếu cần.
+
+**Thứ tự:** khung ghi chú → bạn điền → chốt log → sinh lại form → ký → PDF → commit log → zip → nộp. Ký trước khi chốt log thì phải ký lại.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: commit phần prompt log, lập kế hoạch nộp HW06
+- File đã sửa: 4 script/cấu hình trong `tools/`, `HW06/appendix/A_prompt_log.md`
+- Kết quả kiểm tra: rà theo đề §14; thiếu PDF và commit log; form chưa điền xong, chưa ký; lint/test: Not run
+- Commit: `c5eb8e3` HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+- Cần quyết định:
+  - T2 – 17:14–19:32 có lượt Claude Code ở chỗ cũ không? (a) có, chép `.jsonl` sang; (b) không
+  - T3 – em dựng khung ghi chú và cài công cụ xuất PDF ngay? (a) có, **đề xuất**; (b) chưa
+```
+
+**Xử lý:** [...]
+
+---
+
+## #56 | 19:56 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Đã xong bước 1. Kiểm tra xem còn thiếu gì không. Kiểm tra xong hết rồi mới thực hiện bước 2. Mà xem còn file dư nào như .gitkeep không nhé
+```
+
+**Output:**
+```
+Bước 1 gần đủ. Kiểm sâu hơn: hash, số liệu, khẳng định trong form so với log, dữ liệu cá nhân, file thừa.
+
+Rõ: lượt cũ không thiếu, ghi chú đó dành cho phiên này. Xem lại file bạn vừa sửa rồi vào bước 2.
+
+Bạn đã xoá hẳn ghi chú #52 trở đi, hai hash lạ cũng hết. Commit phần bạn viết riêng trước, rồi làm bước 2.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 159 lượt; Claude (không rõ model) 105 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78, C79, C80, C81, C82, C83, C84, C85, C86, C87, C88, C89, C90, C91, C92, C93, C94, C95, C96, C97, C98, C99, C100, C101, C102, C103); Claude Opus 5.5 54 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51, #52, #53, #54, #55, #56).

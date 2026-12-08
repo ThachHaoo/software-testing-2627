@@ -144,7 +144,7 @@
 
 | VALID | INCOMPLETE | INVALID | Chờ SV chấm | Tổng commit AI |
 |---|---|---|---|---|
-| 44 | 26 | 0 | 0 | 70 |
+| 46 | 24 | 0 | 0 | 70 |
 
 Không tính 21 commit do em làm.
 <!-- FORMS:ratio:END -->
@@ -237,6 +237,8 @@ Việc AI làm ngoài lệnh, lỗi của AI và phần hỗ trợ khác (ghi d�
 - AI diễn giải khi chép audit: chỗ audit chỉ ghi "thêm kiểm tra X", AI nối thêm vế tương ứng vào Expected và thêm A-xx vào Nguồn của 4 TC (PRO-DOM-03, CPN-SEC-02, ORD-DOM-01, ORD-SEC-12) – `312484d`.
 - AI sai: `fail_groups.py` bản đầu cắt mất phần sau dấu `|` trong ô lý do của SV khi chạy lại – `f45b3ff`, còn khi dựng khung bug ở `db43e98`, sửa ở `7565d62`.
 - AI sai: đánh số riêng lượt claude.ai làm hỏng `--list --commits` của `extract_prompt_log.py` – `bfcf3a0`, sửa ở `3cdfbb7`.
+- AI sửa `extract_prompt_log.py`, `on_stop.py`, `forms_hw06.py`, `hw.toml` khi đổi nơi làm việc: giữ #1–#51 từ log đã commit `8cc34ba`, đánh số tiếp từ #52, thêm lượt claude.ai C79–C103 – `c5eb8e3`.
+- AI rà soát gói nộp, sinh lại biểu mẫu, xuất PDF, commit log, zip; xoá `.gitkeep` thừa; bỏ các dòng chú thích khung đã hết tác dụng trong report, CI report, AI-05. Prompt log trong gói nộp chốt tới lượt 19:56 08/12/2026.
 <!-- FORMS:disclosure:END -->
 
 ## 4. Kết luận chung

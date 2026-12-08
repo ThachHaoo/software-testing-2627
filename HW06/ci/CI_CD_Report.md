@@ -1,6 +1,6 @@
 # CI/CD Report – HW06 API Testing
 
-Lê Tấn Hiệp – 23120255. `[...]` là ô chưa điền.
+Lê Tấn Hiệp – 23120255.
 
 ## 1. Cấu hình pipeline
 

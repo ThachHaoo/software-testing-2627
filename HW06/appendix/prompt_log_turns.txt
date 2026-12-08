@@ -1,13 +1,14 @@
 # Danh sách lượt (sinh bởi tools/extract_prompt_log.py --list --commits). Dùng để gom khoá khoảng trong prompt_log_notes.toml.
 # Commit kế tiếp = commit đầu tiên có giờ commit sau giờ lượt (git log --all).
 
-# Khoảng gợi ý (5 khoảng; tách khi tiền tố bước của commit kế tiếp đổi hoặc hai lượt cách > 60 phút)
+# Khoảng gợi ý (6 khoảng; tách khi tiền tố bước của commit kế tiếp đổi hoặc hai lượt cách > 60 phút)
 # khoá khoảng | số lượt | #đầu–#cuối | model | commit kế tiếp đầu / cuối
 ["2026-12-03 17:06 .. 2026-12-03 17:56"] | 32 | #1–#8, C1–C24 | Claude (không rõ model), Claude Opus 5.5 | c1ea116 HW06: khung bài, cập nhật harness, môi trường Newm / a6ddd2c HW06: Agent Skill v1 api-spec-testgen (thiết kế SV
 ["2026-12-07 14:40 .. 2026-12-07 17:49"] | 40 | #9–#22, C25–C50 | Claude (không rõ model), Claude Opus 5.5 | a6ddd2c HW06: Agent Skill v1 api-spec-testgen (thiết kế SV / 7f0f60d HW06: khai Audit – AI sửa skill ngoài lệnh, sửa ex
 ["2026-12-08 01:06 .. 2026-12-08 01:41"] | 10 | #23–#25, C51–C57 | Claude (không rõ model), Claude Opus 5.5 | 7f0f60d HW06: khai Audit – AI sửa skill ngoài lệnh, sửa ex / fb19b8b HW06: lượt Newman chính thức Coupon (SV chạy 10:42
 ["2026-12-08 10:43 .. 2026-12-08 10:47"] | 3 | #26–#27, C58–C58 | Claude (không rõ model), Claude Opus 5.5 | fb19b8b HW06: lượt Newman chính thức Coupon (SV chạy 10:42 / b049995 HW06: ảnh lượt Newman chính thức Coupon (SV chụp)
-["2026-12-08 12:38 .. 2026-12-08 14:24"] | 28 | #28–#35, C59–C78 | Claude (không rõ model), Claude Opus 5.5 | 4d67758 HW06: SV viết 16 bug + lý do không lập + ảnh bug / bfcf3a0 HW06: prompt log thêm phiên claude.ai (C1–C78, đán
+["2026-12-08 12:38 .. 2026-12-08 17:17"] | 69 | #28–#51, C59–C103 | Claude (không rõ model), Claude Opus 5.5 | 4d67758 HW06: SV viết 16 bug + lý do không lập + ảnh bug / 7c8a5bf HW06: sửa số phiên bản skill trong tự chấm (theo y
+["2026-12-08 19:32 .. 2026-12-08 19:56"] | 5 | #52–#56 | Claude Opus 5.5 | c5eb8e3 HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ / 34133ef HW06: SV hoàn tất biểu mẫu AI-02/03/05, nhận xét C
 
 C1   ["C 2026-12-03 17:06"]  Claude (không rõ model) Giờ tôi sẽ bắt đầu thực hiện HW06 nhé /cs423-ai-first-homework . Đầu tiên đọc đề
       → commit kế tiếp: c1ea116 (17:35 03/12) HW06: khung bài, cập nhật harness, môi trường Newman
@@ -134,7 +135,7 @@ C43  ["C 2026-12-07 16:58"]  Claude (không rõ model) Báo cáo cho phiên th�
 C44  ["C 2026-12-07 17:06"]  Claude (không rõ model) Trước khi dùng prompt trên, vì mình vừa sửa lại extend_sv cho 3 api. Bạn giúp mì
       → commit kế tiếp: 5f12875 (17:06 07/12) HW06: SV sửa TC bổ sung 3 API (thay TC trùng)
 #19  ["2026-12-07 17:06"]  Claude Opus 5.5  SV đã sửa extend_sv.md của 3 API (api1-profile, api2-coupon, api3-order-status):
-      → commit kế tiếp: 5f12875 (17:06 07/12) HW06: SV sửa TC bổ sung 3 API (thay TC trùng)
+      → commit kế tiếp: 19ec5ce (17:07 07/12) HW06: api1-profile bước 4b lần 2 – AI trả lời theo 6 TC SV đã sửa
 C45  ["C 2026-12-07 17:08"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
       → commit kế tiếp: 2bf9209 (17:18 07/12) HW06: Profile, Admin status – SV sửa Expected/tiêu đề TC bổ sung, thêm FR-19 vào api.toml
 #20  ["2026-12-07 17:17"]  Claude Opus 5.5  SV thêm CPN-SV-07, CPN-SV-08 vào HW06/api2-coupon/extend_sv.md. Commit "HW06: Co
@@ -233,5 +234,97 @@ C78  ["C 2026-12-08 14:12"]  Claude (không rõ model) Báo cáo cho phiên th�
       → commit kế tiếp: 9688953 (14:16 08/12) HW06: report §4.3 gap analysis (SV viết, AI chép nguyên văn), link lượt CI khôi phục
 #34  ["2026-12-08 14:15"]  Claude Opus 5.5  HW06 – phần AI của report (không đụng ô 🔒 của SV).
       → commit kế tiếp: 9688953 (14:16 08/12) HW06: report §4.3 gap analysis (SV viết, AI chép nguyên văn), link lượt CI khôi phục
+C79  ["C 2026-12-08 14:22"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: bfcf3a0 (14:27 08/12) HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
 #35  ["2026-12-08 14:24"]  Claude Opus 5.5  B5: (a) – lượt claude.ai đánh số riêng C1, C2… theo thời gian; giữ nguyên #n của
       → commit kế tiếp: bfcf3a0 (14:27 08/12) HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
+C80  ["C 2026-12-08 14:24"]  Claude (không rõ model) Không phải video là 10 điểm sao, sao lại bỏ nhỉ.
+      → commit kế tiếp: bfcf3a0 (14:27 08/12) HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
+C81  ["C 2026-12-08 14:26"]  Claude (không rõ model) À bạn tôi có nói như này: 
+      → commit kế tiếp: bfcf3a0 (14:27 08/12) HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
+#36  ["2026-12-08 14:27"]  Claude Opus 5.5  Report §9 thêm mục "Kế thừa skill các bài trước" – bảng: skill cũ (đường dẫn) | 
+      → commit kế tiếp: bfcf3a0 (14:27 08/12) HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
+C82  ["C 2026-12-08 14:30"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: d289003 (14:34 08/12) HW06: khung ghi chú 78 lượt claude.ai theo mục report
+#37  ["2026-12-08 14:31"]  Claude Opus 5.5  B6: (a) – dựng khung khoảng riêng cho 78 lượt C trong prompt_log_notes.toml (gom
+      → commit kế tiếp: d289003 (14:34 08/12) HW06: khung ghi chú 78 lượt claude.ai theo mục report
+C83  ["C 2026-12-08 14:37"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 7950e1d (14:41 08/12) HW06: SV sửa AI Critique theo góp ý (đếm từ, dữ kiện)
+C84  ["C 2026-12-08 14:38"]  Claude (không rõ model) push rồi nhé. Xem giúp mình nhé
+      → commit kế tiếp: 7950e1d (14:41 08/12) HW06: SV sửa AI Critique theo góp ý (đếm từ, dữ kiện)
+#38  ["2026-12-08 14:39"]  Claude Opus 5.5  Chạy thử E2E skill api-spec-testgen ở CHẾ ĐỘ DEMO cho HW06/_demo/profile-mini, t
+      → commit kế tiếp: 7950e1d (14:41 08/12) HW06: SV sửa AI Critique theo góp ý (đếm từ, dữ kiện)
+C85  ["C 2026-12-08 14:41"]  Claude (không rõ model) Sửa xong rồi, push rồi nhé
+      → commit kế tiếp: b03b51a (14:42 08/12) HW06: SV rút gọn AI Critique để backup số hạn từ
+C86  ["C 2026-12-08 14:43"]  Claude (không rõ model) Chạy hết bước 0→6, nhưng script gốc của skill bị chặn ở bước 2, 3 và 5. Demo khô
+      → commit kế tiếp: 70e5819 (14:46 08/12) HW06: skill v1.2 – sửa hướng dẫn theo E2E
+#39  ["2026-12-08 14:44"]  Claude Opus 5.5  Kết quả E2E (phiên mới, chế độ demo): xem HW06/_demo/E2E_REPORT.md. E1/E2: (a) –
+      → commit kế tiếp: 70e5819 (14:46 08/12) HW06: skill v1.2 – sửa hướng dẫn theo E2E
+#40  ["2026-12-08 14:47"]  Claude Opus 5.5  B8: (a) – xoá 7 file trong HW06/_demo/ (profile-mini/assumptions.md, tc.json, au
+      → commit kế tiếp: 893a3b3 (15:30 08/12) HW06: SV chấm AI-02
+C87  ["C 2026-12-08 14:47"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 893a3b3 (15:30 08/12) HW06: SV chấm AI-02
+C88  ["C 2026-12-08 14:48"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 893a3b3 (15:30 08/12) HW06: SV chấm AI-02
+C89  ["C 2026-12-08 14:49"]  Claude (không rõ model) Nãy giờ viết như vậy mà vẫn 56 dòng thôi sao? 
+      → commit kế tiếp: 893a3b3 (15:30 08/12) HW06: SV chấm AI-02
+C90  ["C 2026-12-08 15:30"]  Claude (không rõ model) Đã chấm xong, push rồi nhé. Kiểm tra giúp tôi nhé
+      → commit kế tiếp: 6a95956 (15:35 08/12) HW06: tỉ lệ verdict AI-02 theo SV chấm
+#41  ["2026-12-08 15:34"]  Claude Opus 5.5  SV đã chấm AI-02 (893a3b3). SV sửa dòng 13/15: PRO-STA-07 thuộc bước 2 → dòng 13
+      → commit kế tiếp: 6a95956 (15:35 08/12) HW06: tỉ lệ verdict AI-02 theo SV chấm
+C91  ["C 2026-12-08 15:36"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 216aa30 (15:41 08/12) HW06: SV chấm điểm
+C92  ["C 2026-12-08 15:41"]  Claude (không rõ model) Giờ mình sẽ quay video, mà không cần cho CLaude Code chạy E2E lại 1 lần nữa sau 
+      → commit kế tiếp: 216aa30 (15:41 08/12) HW06: SV chấm điểm
+C93  ["C 2026-12-08 15:57"]  Claude (không rõ model) Vì đây là demo E2E. Nên mình muốn khi demo thì hạn chế thực hiện manual giống nh
+      → commit kế tiếp: b077deb (16:02 08/12) HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo
+#42  ["2026-12-08 15:59"]  Claude Opus 5.5  SV đổi cách quay video: tại điểm dừng 🔒 chỉ dừng để xem rồi gõ "tiếp", không điề
+      → commit kế tiếp: b077deb (16:02 08/12) HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo
+C94  ["C 2026-12-08 16:02"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 987238b (16:29 08/12) HW06: skill v1.3.1 – điểm dừng demo phải chờ người dùng, bỏ cảnh báo gap thừa
+#43  ["2026-12-08 16:17"]  Claude Opus 5.5  /api-spec-testgen HW06/_demo/profile-mini 0 — chạy tới bước 6 ở chế độ demo, tại
+      → commit kế tiếp: 987238b (16:29 08/12) HW06: skill v1.3.1 – điểm dừng demo phải chờ người dùng, bỏ cảnh báo gap thừa
+C95  ["C 2026-12-08 16:27"]  Claude (không rõ model) Khi ấn vào tab Failed Tests thì ra vậy có đúng không nhỉ?
+      → commit kế tiếp: 987238b (16:29 08/12) HW06: skill v1.3.1 – điểm dừng demo phải chờ người dùng, bỏ cảnh báo gap thừa
+#44  ["2026-12-08 16:28"]  Claude Opus 5.5  E2E v1.3 (phiên mới, không SV): xem HW06/_demo/E2E_REPORT_v13.md. Lượt này AI tự
+      → commit kế tiếp: 987238b (16:29 08/12) HW06: skill v1.3.1 – điểm dừng demo phải chờ người dùng, bỏ cảnh báo gap thừa
+C96  ["C 2026-12-08 16:31"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+#45  ["2026-12-08 16:40"]  Claude Opus 5.5  /api-spec-testgen HW06/_demo/profile-mini 0 (không đọc HW06/skill/ và report)
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+#46  ["2026-12-08 16:43"]  Claude Opus 5.5  tiếp
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+#47  ["2026-12-08 16:46"]  Claude Opus 5.5  tiếp
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+C97  ["C 2026-12-08 17:00"]  Claude (không rõ model) Quay xong rồi. Viết title và description để tôi đăng nhé. Viết cả lệnh dọn dẹp l
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+C98  ["C 2026-12-08 17:00#2"]  Claude (không rõ model) Tôi không làm mốc thời gian nhé
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+#48  ["2026-12-08 17:02"]  Claude Opus 5.5  SV đã quay video demo skill (phiên Claude Code mới, demo v1.3.1). Link YouTube (
+      → commit kế tiếp: dfb9092 (17:03 08/12) HW06: link video demo skill, dọn demo
+C99  ["C 2026-12-08 17:03"]  Claude (không rõ model) https://youtu.be/S0WWND6SJN8
+      → commit kế tiếp: c09e1ae (17:05 08/12) HW06: dời mốc cắt AI-02, sơ đồ design.png
+#49  ["2026-12-08 17:04"]  Claude Opus 5.5  1. Dời mốc cắt AI-02 tới HEAD hiện tại (dfb9092): thêm các commit AI sau 3eef0e6
+      → commit kế tiếp: c09e1ae (17:05 08/12) HW06: dời mốc cắt AI-02, sơ đồ design.png
+C100 ["C 2026-12-08 17:05"]  Claude (không rõ model) Lúc nãy bạn nói mình sửa: "Sửa "v1.2" → "v1.3" ở dòng 537 (bảng tự chấm trong re
+      → commit kế tiếp: c86198c (17:11 08/12) HW06: SV chấm tiếp xong các audit trong AI-02
+#50  ["2026-12-08 17:11"]  Claude Opus 5.5  SV đã chấm 17 hàng mới của AI-02 (#70–#91) và sửa dòng tự chấm Agent Skill thành
+      → commit kế tiếp: c86198c (17:11 08/12) HW06: SV chấm tiếp xong các audit trong AI-02
+C101 ["C 2026-12-08 17:11"]  Claude (không rõ model) Chấm xong rồi, giúp mình viết prompt cho Claude Code thực hiện tiếp nhé
+      → commit kế tiếp: 5f856aa (17:13 08/12) HW06: tỉ lệ verdict AI-02 sau khi dời mốc cắt
+C102 ["C 2026-12-08 17:13"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 8cc34ba (17:16 08/12) HW06: khai bổ sung §9, khung notes #35–#51
+#51  ["2026-12-08 17:14"]  Claude Opus 5.5  B9: (a) – report_plan §9 thêm dòng khai cho 6a95956 (chép câu SV sang report_pla
+      → commit kế tiếp: 8cc34ba (17:16 08/12) HW06: khai bổ sung §9, khung notes #35–#51
+C103 ["C 2026-12-08 17:17"]  Claude (không rõ model) Báo cáo cho phiên thảo luận
+      → commit kế tiếp: 7c8a5bf (19:24 08/12) HW06: sửa số phiên bản skill trong tự chấm (theo yêu cầu SV)
+#52  ["2026-12-08 19:32"]  Claude Opus 5.5  Tôi muốn Claude ở đây không được đọc ra folder ở ngoài. Thêm cái đó vào settings
+      → commit kế tiếp: c5eb8e3 (19:43 08/12) HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+#53  ["2026-12-08 19:36"]  Claude Opus 5.5  Bật hook và giúp tôi lấy transcript của claude.ai từ: d:\GiaiCuuLTH\software-tes
+      → commit kế tiếp: c5eb8e3 (19:43 08/12) HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+#54  ["2026-12-08 19:41"]  Claude Opus 5.5  Giữ nguyên #1-#51 vì nó ở chỗ cũ, vì giờ tôi dùng chỗ mới nên không có, bạn cứ x
+      → commit kế tiếp: c5eb8e3 (19:43 08/12) HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+#55  ["2026-12-08 19:43"]  Claude Opus 5.5  Commit các file mới. Và lên kế hoạch xem tôi còn cần làm tiếp những gì để nộp bà
+      → commit kế tiếp: c5eb8e3 (19:43 08/12) HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+#56  ["2026-12-08 19:56"]  Claude Opus 5.5  Đã xong bước 1. Kiểm tra xem còn thiếu gì không. Kiểm tra xong hết rồi mới thực 
+      → commit kế tiếp: 34133ef (20:00 08/12) HW06: SV hoàn tất biểu mẫu AI-02/03/05, nhận xét CI, ghi chú C79–C103

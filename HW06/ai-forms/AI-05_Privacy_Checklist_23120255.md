@@ -7,8 +7,6 @@
 **Bài tập:** HW06-AI – API Testing on EShop
 **Công cụ AI:** Claude Code, claude.ai (AI-03 mục 1)
 
-*Chỉ tick sẵn mục có bằng chứng trong repo. Mục cam kết cá nhân để trống.*
-
 ## 1. Trước khi dùng AI
 
 - [x] Đã xác nhận Cấp độ AI cho bài tập này.

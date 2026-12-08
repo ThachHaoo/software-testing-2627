@@ -11,7 +11,7 @@
 
 hw    = "HW06"
 since = "2026-12-03 17:00"    # bỏ các lượt AI trước mốc này ("YYYY-MM-DD" hoặc "YYYY-MM-DD HH:MM", giờ Asia/Saigon)
-# until = "2026-12-09 09:00"  # bỏ các lượt sau mốc này (bật khi đã nộp)
+until = "2026-12-08 19:57"    # chốt log cho gói nộp: lượt cuối là lượt rà soát và đóng gói 19:56 08/12
 # Lượt của bài khác lọt sau mốc since (khoá giờ như notes: "YYYY-MM-DD HH:MM", "…#k", khoảng "A .. B").
 exclude = []
 separate_claude_ai = true     # lượt claude.ai đánh số C1, C2…; #n giữ cho Claude Code (quyết định B5; bài cũ không bật)

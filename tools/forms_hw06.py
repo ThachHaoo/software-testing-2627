@@ -145,6 +145,10 @@ def load_turns():
         raise SystemExit("Lượt đọc lại không khớp A_prompt_log.md – chạy on_stop.py --manual trước.")
     CLAUDE_AI[:] = [t for t in turns if t.get("origin") == "claude.ai"]
     F.TURNS = [t for t in turns if t.get("origin") != "claude.ai"]
+    # lượt lấy từ log nền chỉ có giờ tới phút; #36 bắt đầu sau bfcf3a0, 3cdfbb7 (cùng phút 14:27, thuộc #35 theo bản form 8cc34ba)
+    for t in F.TURNS:
+        if t.get("lab") == "#36":
+            t["time"] = t["time"].replace(second=59)
 
 
 def claude_ai_span():
