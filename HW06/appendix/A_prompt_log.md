@@ -5679,10 +5679,102 @@ Báo cáo rồi DỪNG.
 **Output:**
 ```
 API thật bị chặn đủ 5 chỗ. Giờ thử đường demo, cũng ngoài repo: chặn khi ô còn trống, sau `--skip-sv` thì qua tới render.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** skill v1.3 đã xong. Chỉ khi `demo = true`, điểm dừng SV mới được ghi "bỏ qua (demo)".
+- **Cách chạy khi quay:** ở bước 1 và 4, AI in "Điểm dừng SV – bài thật: HW06/api1-profile/…" rồi chờ. Sau khi SV gõ "tiếp", AI mới ghi "bỏ qua (demo)" vào ô còn trống. AI không điền OK, verdict hay TC thay SV.
+- **File đã sửa:** `SKILL.md` (có mục giới hạn), `_common.py`, `check_api_tc.py`. Bản nộp `HW06/skills/` đã chép lại, 9 file giống bản gốc. Đã khai ở `report_plan.md` §9 và sinh lại form.
+- **Kết quả kiểm tra:**
+  - 3 API thật: check stage 0, 2, 3, 5 đều PASS.
+  - Bản sao `api1-profile` ngoài repo: ghi "bỏ qua (demo)" vào từng chỗ (dòng A-xx, mục 7, `audit.md`, `extend_sv.md`, `gap_analysis_sv.md`) thì cả 5 lần đều FAIL; `freeze.py` cũng từ chối.
+  - Demo thử ngoài repo: ô trống thì FAIL, bỏ qua thì PASS kèm cảnh báo, render được 57 TC.
+  - Chưa chạy: Newman và E2E đầy đủ với v1.3.
+- **Ngoài lệnh:**
+  - Thêm lệnh `--skip-sv 1|4`, từ chối chạy với API thật.
+  - Thêm khoá `real` vào `_demo/profile-mini/api.toml` để in đường dẫn bài thật.
+  - Sửa các dòng AI nháp ở report §9 đã sai so với v1.3 (phiên bản, E1–E3) và thêm một đoạn về v1.3. SV cần duyệt lại.
+  - Demo bỏ qua bước 4b khi SV không viết TC nào.
+- **Commit:** `b077deb` HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo. Chưa push, đang hơn origin 3 commit.
+- **SV cần sửa:** bảng tự chấm trong report, dòng 537, còn ghi skill "v1.2". Em không sửa vì là chữ của SV.
+- **Khi quay video:** mở phiên Claude Code mới để nạp v1.3. `_demo/` đang sạch, chỉ có `api.toml` và `E2E_REPORT.md`.
+- **Cần quyết định:** không có điểm chặn.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 120 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 40 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42).
+## #43 | 16:17 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+/api-spec-testgen HW06/_demo/profile-mini 0 — chạy tới bước 6 ở chế độ demo, tại điểm dừng SV tự trả lời "tiếp".
+Lỗi ghi vào HW06/_demo/E2E_REPORT_v13.md (bước, lỗi, file:dòng). Không sửa skill. In khối Báo cáo.
+```
+
+**Output:**
+```
+Bắt đầu bước 0: kiểm thư mục demo và đọc phạm vi.
+
+Shell đang đứng trong `scripts`, quay lại gốc repo. Viết khảo sát bước 0 từ đặc tả.
+
+Chỉ có một `node server.js`. Kiểm nó giữ cổng 3000 rồi chạy bước 6.
+
+Không có ScriptError hay Blocked nên không cần vòng sửa nào. Kiểm bài thật không đổi và lấy số dòng cho report.
+
+Demo chạy hết bước 0 → 6 bằng script gốc, không gặp lỗi chặn. Skill và bài thật không bị sửa.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** chạy E2E skill `api-spec-testgen` v1.3 ở chế độ demo, `HW06/_demo/profile-mini`, bước 0 → 6.
+- **File đã tạo/sửa** (đều bị git ignore):
+  - `HW06/_demo/E2E_REPORT_v13.md`
+  - trong `HW06/_demo/profile-mini/`: `api.toml` (xếp SEC), `assumptions.md`, `tc.json`, `audit.md`, `extend_sv.md`, `_out/`
+- **Kết quả kiểm tra:**
+  - Check stage 0, 2, 3, 5: PASS. Có 24 TC (11 DOM, 4 STA, 5 SEC, 4 SCH), render thành 45 request.
+  - Ô SV ghi `bỏ qua (demo)`: 13 ở bước 1, 78 ở bước 4. AI không điền OK hay verdict. Bỏ qua 4b vì không có TC của SV.
+  - Newman: 6 Passed, 18 Failed, 0 ScriptError, 0 Blocked, dùng 0 vòng sửa. 108/108 request có X-Student-Id.
+  - Nhiều Expected dựa trên giả định SV chưa duyệt, nên không dùng 18 Failed để kết luận bug hay đưa vào số liệu.
+  - Backend đã restart ở bước 6, dữ liệu cũ trong SUT đã về seed.
+- **Lỗi skill:** 0 chặn, 3 mơ hồ, 2 nhỏ; file:dòng ở `E2E_REPORT_v13.md`.
+  - F1: không nói làm gì khi lệnh gọi cho sẵn "tiếp" (`SKILL.md:74`).
+  - F2: "một bước rồi dừng" trái với "chạy liền" của demo (`SKILL.md:9`, `:68`).
+  - F3: demo có `vars` thì token có là biến V-xx không (`SKILL.md:85`, `:91`).
+  - F4: `--note "#<lượt>"` không nói lấy số ở đâu (`SKILL.md:95`, `:111`, `:120`).
+  - F5: bỏ qua 4b vẫn bị cảnh báo thiếu gap analysis (`check_api_tc.py:285`).
+- **Hạn chế:**
+  - AI hiểu lệnh là cho sẵn "tiếp" nên chạy luôn qua hai điểm dừng. Việc dừng thật và chờ người gõ **chưa được thử**.
+  - AI đã đọc `E2E_REPORT.md` cũ trước khi khảo sát, nên lượt này không hoàn toàn độc lập.
+- **Commit:** không (demo cấm commit).
+- **Cần quyết định:** F1 – trước khi quay video, có chạy lại một lượt để SV tự gõ "tiếp" không? Có (nên làm) / Không.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #44 | 16:28 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+E2E v1.3 (phiên mới, không SV): xem HW06/_demo/E2E_REPORT_v13.md. Lượt này AI tự trả lời "tiếp" do lệnh SV cho sẵn → chưa kiểm việc dừng thật.
+1. Skill v1.3.1 – chỉ sửa: F1+F2 (SKILL.md: ở chế độ demo, tại điểm dừng bước 1/4 AI PHẢI kết thúc lượt và chờ tin nhắn "tiếp"
+   của người dùng; không tự coi "tiếp" có sẵn trong lệnh gọi; "chạy liền" chỉ áp cho các bước AI);
+   F5 (check: không cảnh báo thiếu gap analysis khi 4b bị bỏ qua vì không có TC SV). 3 API thật check PASS. Chép bản nộp. Commit.
+2. Chép E2E_REPORT_v13.md sang HW06/skill/ (commit). Report §9.3: ghi kết quả E2E v1.3 (24 TC, 18 TC Failed / 30 assertion, 0 ScriptError),
+   F1–F5 và cách xử lý, ghi rõ 2 hạn chế (AI tự trả lời "tiếp"; AI đã đọc E2E_REPORT cũ). F3, F4 = giới hạn đã biết.
+3. Dọn để quay: xoá mọi file sinh ra trong HW06/_demo/profile-mini/ trừ api.toml (đưa về ban đầu: giữ real, SEC trống) và E2E_REPORT cũ
+   KHÔNG để trong _demo/ (đã chép sang skill/) → để AI lúc quay không đọc được. Kiểm git ls-files rỗng. Commit. Không push.
+```
+
+**Output:**
+```
+Kiểm F5 trên chính dữ liệu demo còn đó trước khi xoá.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 122 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 42 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44).

@@ -126,6 +126,8 @@ Mỗi bước của mỗi API = 1 commit.
 - AI chạy E2E skill v1.1 ở phiên mới (08/12), viết `skill/E2E_REPORT.md`. Wrapper `skip_sv_gate.py` do AI viết chỉ dùng trong E2E để bỏ lỗi "SV chưa làm"; không thuộc skill, không nộp, đã xoá sau khi chạy.
 - AI sửa `SKILL.md` lên v1.2 theo E3–E7 (`70e5819`), nháp phần E2E ở report §9.3 (SV duyệt).
 - AI sửa skill lên v1.3 theo quyết định của SV về cách quay video: trong demo, điểm dừng SV được ghi "bỏ qua (demo)" sau khi SV gõ "tiếp"; API thật ghi chuỗi này là lỗi – commit "HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo". Ngoài lệnh: AI thêm lệnh `--skip-sv`, khoá `real` trong `api.toml` của demo, và sửa các dòng về v1.2 ở report §9 cho khớp.
+- AI chạy E2E skill v1.3 ở phiên mới, viết `skill/E2E_REPORT_v13.md`. Lượt này AI tự trả lời "tiếp" theo lệnh cho sẵn và đã đọc báo cáo E2E cũ.
+- AI sửa skill lên v1.3.1 theo F1, F2, F5 (`987238b`), nháp phần E2E v1.3 ở report §9.3 (SV duyệt).
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
