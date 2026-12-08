@@ -27,7 +27,7 @@ Báo cáo chính: `23120255_HW06_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-for
 | Passed | 109 |
 | Failed | 97 |
 | Blocked | 0 |
-| Bug SV quyết định lập | 16 (đã tạo issue: 0) |
+| Bug SV quyết định lập | 16 (đã tạo issue: 16) |
 <!-- /AUTO:summary -->
 
 Số liệu từ 3 lượt Newman chính thức (report §5). Excel: `excel/23120255_HW06_TestCases.xlsx`, sheet Test Summary Report.

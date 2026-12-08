@@ -4,7 +4,7 @@ Script trích từ `api1-profile.json` (bắt đầu 2026-12-08 01:32:42). Chỉ
 
 ## PRO-DOM-03 – Verify update profile with a 9-digit phone
 
-- Nguồn: FR-04, A-09, A-24, A-02, A-05 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-09, A-24, A-02, A-05 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone chỉ có 9 chữ số; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt (null hoặc rỗng); response có message hoặc error không rỗng
 - Assertion fail:
@@ -54,7 +54,7 @@ nhận:
 
 ## PRO-DOM-04 – Verify update profile with a 12-digit phone
 
-- Nguồn: FR-04, A-09, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-09, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone có 12 chữ số; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt (null hoặc rỗng)
 - Assertion fail:
@@ -104,7 +104,7 @@ nhận:
 
 ## PRO-DOM-05 – Verify update profile with a 10-digit phone not starting with 0
 
-- Nguồn: FR-04, A-09, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-09, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone không bắt đầu bằng 0; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt (null hoặc rỗng)
 - Assertion fail:
@@ -154,7 +154,7 @@ nhận:
 
 ## PRO-DOM-06 – Verify update profile with a letter inside a 10-character phone
 
-- Nguồn: FR-04, A-14, A-09, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-14, A-09, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone có chữ cái; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt (null hoặc rỗng)
 - Assertion fail:
@@ -254,7 +254,7 @@ nhận:
 
 ## PRO-DOM-08 – Verify update profile with a phone in +84 format
 
-- Nguồn: FR-04, A-14, A-09, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-14, A-09, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone ở dạng +84; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt (null hoặc rỗng)
 - Assertion fail:
@@ -800,7 +800,7 @@ nhận:
 
 ## PRO-DOM-28 – Verify update profile with only the name sent
 
-- Nguồn: FR-04, A-18, A-01, A-02 · known_bug: chờ issue: BUG-P05-P06
+- Nguồn: FR-04, A-18, A-01, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/330
 - Tiền điều kiện: Tài khoản riêng đã đăng nhập, hồ sơ đã đặt: name = "Tran Thi B", phone = "0987654321", shipping_address = "45 Nguyen Hue, Q1, TP.HCM" (S-03)
 - Expected (đã khoá): Trả 200; đọc lại hồ sơ: name là "Le Van C", phone và shipping_address giữ giá trị cũ
 - Assertion fail:
@@ -846,7 +846,7 @@ nhận:
 
 ## PRO-DOM-29 – Verify update profile with an empty JSON object
 
-- Nguồn: A-18, A-01, A-02 · known_bug: chờ issue: BUG-P05-P06
+- Nguồn: A-18, A-01, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/330
 - Tiền điều kiện: Tài khoản riêng đã đăng nhập, hồ sơ đã đặt: name = "Tran Thi B", phone = "0987654321", shipping_address = "45 Nguyen Hue, Q1, TP.HCM" (S-03)
 - Expected (đã khoá): Trả 200; đọc lại hồ sơ: cả ba trường giữ giá trị cũ
 - Assertion fail:
@@ -891,7 +891,7 @@ nhận:
 
 ## PRO-DOM-31 – Verify update profile with a JSON array instead of an object
 
-- Nguồn: A-10, A-24, A-02 · known_bug: chờ issue: BUG-P05-P06
+- Nguồn: A-10, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/330
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt
 - Assertion fail:
@@ -941,7 +941,7 @@ nhận:
 
 ## PRO-STA-04 – Verify new account stays unchanged when name and phone are both invalid
 
-- Nguồn: FR-04, A-09, A-12, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-09, A-12, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400; S-02 giữ nguyên: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt
 - Assertion fail:
@@ -991,7 +991,7 @@ nhận:
 
 ## PRO-STA-05 – Verify saved profile is kept when the next update has an invalid phone
 
-- Nguồn: FR-04, A-09, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: FR-04, A-09, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng đã đăng nhập, hồ sơ đã đặt: name = "Tran Thi B", phone = "0987654321", shipping_address = "45 Nguyen Hue, Q1, TP.HCM" (S-03)
 - Expected (đã khoá): Trả 400; S-03 giữ nguyên: cả ba trường vẫn là giá trị đã lưu, kể cả name và shipping_address hợp lệ gửi cùng
 - Assertion fail:
@@ -1041,7 +1041,7 @@ nhận:
 
 ## PRO-STA-07 – Verify update with the old token of a deleted account is rejected
 
-- Nguồn: SEC-02, A-11 · known_bug: chờ issue: BUG-P08
+- Nguồn: SEC-02, A-11 · known_bug: https://github.com/tkob-team/eshop-sut/issues/331
 - Tiền điều kiện: Tài khoản riêng đã đăng nhập, sau đó bị admin xoá; client còn giữ token cũ (S-04)
 - Expected (đã khoá): Trả 401; danh sách người dùng của admin không có email của tài khoản đã xoá; GET /api/users/me bằng token cũ trả 401
 - Assertion fail:
@@ -1199,7 +1199,7 @@ nhận:
 
 ## PRO-SEC-08 – Verify update profile with SQL injection in phone
 
-- Nguồn: SEC-05, FR-04, A-14, A-09, A-24, A-02 · known_bug: chờ issue: BUG-P01
+- Nguồn: SEC-05, FR-04, A-14, A-09, A-24, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/319
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 vì phone không chỉ gồm chữ số; đọc lại hồ sơ: name vẫn là "Nguyen Van A", phone và shipping_address vẫn chưa đặt
 - Assertion fail:
@@ -1249,7 +1249,7 @@ nhận:
 
 ## PRO-SEC-10 – Verify update profile with role admin as the only field
 
-- Nguồn: SEC-06, FR-04, A-21, A-24, A-02, API-1.2 · known_bug: chờ issue: BUG-P05-P06, BUG-P09
+- Nguồn: SEC-06, FR-04, A-21, A-24, A-02, API-1.2 · known_bug: https://github.com/tkob-team/eshop-sut/issues/330, https://github.com/tkob-team/eshop-sut/issues/320
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 200, 400 hoặc 403; đọc lại hồ sơ: role vẫn là "user"; đăng nhập lại trả 200 và thông tin user không có role "admin"; name vẫn là "Nguyen Van A"
 - Assertion fail:
@@ -1317,7 +1317,7 @@ nhận:
 
 ## PRO-SCH-03 – Verify update and profile responses do not expose the password
 
-- Nguồn: A-04, A-01, A-02 · known_bug: chờ issue: BUG-P10
+- Nguồn: A-04, A-01, A-02 · known_bug: https://github.com/tkob-team/eshop-sut/issues/329
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 200; response của PUT và của GET đọc lại đều đúng schema, không có field password, resetToken và không chứa chuỗi mật khẩu của tài khoản
 - Assertion fail:
@@ -1398,7 +1398,7 @@ nhận:
 
 ## PRO-SCH-06 – Verify error schema when the JSON body is broken
 
-- Nguồn: A-10, A-05, A-06 · known_bug: chờ issue: BUG-P11-C08-O06
+- Nguồn: A-10, A-05, A-06 · known_bug: https://github.com/tkob-team/eshop-sut/issues/333
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1476,7 +1476,7 @@ nhận:
 
 ## PRO-SV-01 – Verify update profile rejects mass assignment of nested or lowercase/snake_case privilege fields (is_admin, permissions)
 
-- Nguồn: FR-04, SEC-06, A-21, A-01, A-02, A-24, A-29 · known_bug: chờ issue: BUG-P14
+- Nguồn: FR-04, SEC-06, A-21, A-01, A-02, A-24, A-29 · known_bug: https://github.com/tkob-team/eshop-sut/issues/321
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", role = "user" (S-02)
 - Expected (đã khoá): Trả 200, 400 hoặc 403; đọc lại hồ sơ qua GET /api/users/me: role vẫn là "user" và gọi GET /api/admin/users bằng token của tài khoản này bị từ chối 403
 - Assertion fail:
@@ -1593,7 +1593,7 @@ nhận:
 
 ## PRO-SV-04 – Verify update profile rejects text/plain Content-Type header
 
-- Nguồn: API-2.2, A-10, A-05, A-06, A-24, A-28 · known_bug: chờ issue: BUG-P12-C09-O07
+- Nguồn: API-2.2, A-10, A-05, A-06, A-24, A-28 · known_bug: https://github.com/tkob-team/eshop-sut/issues/332
 - Tiền điều kiện: Tài khoản riêng vừa đăng ký và đăng nhập: name = "Nguyen Van A", chưa có số điện thoại và địa chỉ (S-02)
 - Expected (đã khoá): Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại hồ sơ: name vẫn là "Nguyen Van A"
 - Assertion fail:

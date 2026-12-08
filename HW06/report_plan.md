@@ -116,6 +116,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI xuất Excel, `fail_facts.md`, viết `scripts/recalc_excel.ps1` – `7072fe6`, `c9f7f48`.
 - AI viết phần data-driven: `scripts/data_driven.py`, CSV, folder `04-data-driven-coupon`, `RUNNER.md` – `a859332`.
 - AI dựng khung report, README, CI report (phần mô tả quy trình, môi trường, Postman features do AI nháp, SV duyệt) và `scripts/render_report.py` – commit "HW06: khung report, README, CI report".
+- AI ghép dọc ảnh bug SV chụp (không chỉnh nội dung), chạy `gh issue create` cho 16 issue #319–#334 từ file SV viết, ghi link vào `BUG-*.md`, `ISSUES.md`, `known_bugs.md`.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)

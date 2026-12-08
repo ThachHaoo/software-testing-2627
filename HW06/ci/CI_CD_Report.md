@@ -31,11 +31,11 @@ EShop có lỗi sẵn nên chạy toàn bộ TC thì pipeline luôn đỏ. TC Fa
 
 | | Commit A – pass hết | Commit B – một TC fail |
 |---|---|---|
-| Commit | [...] | [...] |
+| Commit | [`6b09901`](https://github.com/ThachHaoo/software-testing-2627/commit/6b09901) | [...] |
 | Thay đổi | Gắn `known_bug` cho TC đã biết lỗi, workflow bật `SKIP_KNOWN_BUGS` | Bật lại đúng 1 TC đã biết lỗi: `ORD-SCH-08` |
-| Link lượt chạy | [...] | [...] |
-| Kết quả trên GitHub | [...] | [...] |
-| Ảnh | [...] | [...] |
+| Link lượt chạy | [run #6](https://github.com/ThachHaoo/software-testing-2627/actions/runs/47995982024) | [...] |
+| Kết quả trên GitHub | Success, 40 giây; 708 request, 1042 assertion, 0 fail | [...] |
+| Ảnh | ![CI commit A](ci_run_A.png) | [...] |
 
 ## 4. Nhận xét
 

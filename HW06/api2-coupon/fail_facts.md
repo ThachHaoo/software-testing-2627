@@ -4,7 +4,7 @@ Script trích từ `api2-coupon.json` (bắt đầu 2026-12-08 10:42:49). Chỉ 
 
 ## CPN-DOM-01 – Verify apply coupon with a percent coupon and a total above the minimum
 
-- Nguồn: FR-09, API-5.1, A-01, A-22 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, API-5.1, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 200; discount_amount = 50000, final_amount = 450000; header Content-Type: application/json
 - Assertion fail:
@@ -32,7 +32,7 @@ nhận:
 
 ## CPN-DOM-04 – Verify apply percent coupon with a total equal to the minimum
 
-- Nguồn: FR-09, A-01, A-22 · known_bug: chờ issue: BUG-C03
+- Nguồn: FR-09, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/323
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 200; discount_amount = 30000, final_amount = 270000
 - Assertion fail:
@@ -61,7 +61,7 @@ nhận:
 
 ## CPN-DOM-06 – Verify apply fixed coupon with a total equal to the minimum
 
-- Nguồn: FR-09, A-01, A-22 · known_bug: chờ issue: BUG-C03
+- Nguồn: FR-09, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/323
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000)
 - Expected (đã khoá): Trả 200; discount_amount = 50000, final_amount = 450000
 - Assertion fail:
@@ -90,7 +90,7 @@ nhận:
 
 ## CPN-DOM-08 – Verify apply two-use coupon with a total equal to the minimum
 
-- Nguồn: FR-09, A-01, A-22 · known_bug: chờ issue: BUG-C03
+- Nguồn: FR-09, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/323
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu VIP100 (giảm 100.000, ngưỡng 300.000, 2 lượt)
 - Expected (đã khoá): Trả 200; discount_amount = 100000, final_amount = 200000
 - Assertion fail:
@@ -177,7 +177,7 @@ nhận:
 
 ## CPN-DOM-16 – Verify apply percent coupon with the smallest whole percentage
 
-- Nguồn: FR-09, A-01, A-22, A-24 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, A-01, A-22, A-24 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: 1%, ngưỡng 100.000
 - Expected (đã khoá): Trả 200; discount_amount = 3000, final_amount = 297000
 - Assertion fail:
@@ -205,7 +205,7 @@ nhận:
 
 ## CPN-DOM-17 – Verify apply percent coupon of 100 percent
 
-- Nguồn: FR-09, A-01, A-22, A-24 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, A-01, A-22, A-24 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: 100%, ngưỡng 100.000
 - Expected (đã khoá): Trả 200; discount_amount = 200000, final_amount = 0
 - Assertion fail:
@@ -233,7 +233,7 @@ nhận:
 
 ## CPN-DOM-19 – Verify apply fixed coupon with a discount 1 above the total
 
-- Nguồn: A-18, A-01, A-22, A-24 · known_bug: chờ issue: BUG-C11
+- Nguồn: A-18, A-01, A-22, A-24 · known_bug: https://github.com/tkob-team/eshop-sut/issues/334
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã riêng: giảm 50.000, ngưỡng 0
 - Expected (đã khoá): Trả 200; final_amount = 0, không âm; discount_amount có type number
 - Assertion fail:
@@ -341,7 +341,7 @@ nhận:
 
 ## CPN-DOM-30 – Verify apply coupon without user_id
 
-- Nguồn: FR-09, A-16, A-01, A-22 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, A-16, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 200; discount_amount = 50000, final_amount = 450000
 - Assertion fail:
@@ -369,7 +369,7 @@ nhận:
 
 ## CPN-DOM-31 – Verify apply coupon with the user_id of another user counts for the token owner
 
-- Nguồn: FR-09, A-15, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C06
+- Nguồn: FR-09, A-15, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); có thêm user B chưa dùng mã; gọi bằng token của A, gửi user_id của B
 - Expected (đã khoá): Trả 200 với discount_amount = 50000, final_amount = 450000; sau đó user B vẫn áp được SAVE10 (200), còn user A áp lại bị từ chối (400)
 - Assertion fail:
@@ -440,7 +440,7 @@ nhận:
 
 ## CPN-DOM-32 – Verify apply coupon with a malformed token
 
-- Nguồn: FR-09, SEC-02, A-06, A-02, A-03 · known_bug: chờ issue: BUG-C05
+- Nguồn: FR-09, SEC-02, A-06, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 401; không có discount_amount và final_amount trong response
 - Assertion fail:
@@ -469,7 +469,7 @@ nhận:
 
 ## CPN-STA-01 – Verify single-use coupon is exhausted after one successful use
 
-- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C06
+- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000), 1 lượt mỗi user
 - Expected (đã khoá): Trả 200 (discount_amount = 50000, final_amount = 450000); S-01 ⇒ S-03: áp lại cùng mã bị từ chối 400; lần áp lại có message hoặc error không rỗng
 - Assertion fail:
@@ -519,7 +519,7 @@ nhận:
 
 ## CPN-STA-03 – Verify two-use coupon is exhausted after the second use
 
-- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C06
+- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu VIP100 (giảm 100.000, ngưỡng 300.000, 2 lượt); đã dùng 1 lượt (S-02)
 - Expected (đã khoá): Lần hai trả 200 (discount_amount = 100000, final_amount = 400000); S-02 ⇒ S-03: lần ba bị từ chối 400
 - Assertion fail:
@@ -567,7 +567,7 @@ nhận:
 
 ## CPN-STA-04 – Verify exhausted coupon is still rejected after logging in again
 
-- Nguồn: FR-09, A-17, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C06
+- Nguồn: FR-09, A-17, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); đã dùng hết 1 lượt (S-03), sau đó đăng nhập lại lấy token mới
 - Expected (đã khoá): Trả 400 dù dùng token mới; S-03 giữ nguyên; không có discount_amount và final_amount trong response; gọi lại bằng token cũ cũng trả 400
 - Assertion fail:
@@ -616,7 +616,7 @@ nhận:
 
 ## CPN-STA-05 – Verify rejection for a total below the minimum does not consume a use
 
-- Nguồn: FR-09, A-20, A-01, A-22, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, A-20, A-01, A-22, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 400; S-01 giữ nguyên: ngay sau đó áp với tổng 500.000 được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -663,7 +663,7 @@ nhận:
 
 ## CPN-STA-06 – Verify request without a token is rejected and does not consume a use
 
-- Nguồn: FR-09, SEC-02, A-05, A-20, A-01, A-22, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C05
+- Nguồn: FR-09, SEC-02, A-05, A-20, A-01, A-22, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); request gửi không có header Authorization
 - Expected (đã khoá): Trả 401; S-01 giữ nguyên: áp lại có token được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -755,7 +755,7 @@ nhận:
 
 ## CPN-STA-09 – Verify coupon exhausted by one user can still be used by another user
 
-- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C06
+- Nguồn: FR-09, A-17, A-01, A-22, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000); user A đã dùng hết lượt (S-03), user B chưa dùng
 - Expected (đã khoá): User B được 200 (discount_amount = 50000, final_amount = 450000); user A áp lại vẫn bị từ chối 400
 - Assertion fail:
@@ -805,7 +805,7 @@ nhận:
 
 ## CPN-STA-10 – Verify using up one coupon does not affect another coupon of the same user
 
-- Nguồn: FR-09, A-17, A-01, A-22 · known_bug: chờ issue: BUG-C03
+- Nguồn: FR-09, A-17, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/323
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY (giảm 50.000, ngưỡng 500.000); user đã dùng hết lượt của SAVE10 nhưng chưa dùng BIGBUY
 - Expected (đã khoá): Trả 200; discount_amount = 50000, final_amount = 450000
 - Assertion fail:
@@ -834,7 +834,7 @@ nhận:
 
 ## CPN-SEC-01 – Verify apply coupon with a real token whose signature was altered
 
-- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C05
+- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -884,7 +884,7 @@ nhận:
 
 ## CPN-SEC-02 – Verify apply coupon with an unsigned token (alg none)
 
-- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03, A-04 · known_bug: chờ issue: BUG-C01, BUG-C05
+- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03, A-04 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000); response không chứa SQLITE, node_modules, .js:
 - Assertion fail:
@@ -934,7 +934,7 @@ nhận:
 
 ## CPN-SEC-03 – Verify apply coupon with a valid token sent without the Bearer prefix
 
-- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C05
+- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -984,7 +984,7 @@ nhận:
 
 ## CPN-SEC-04 – Verify apply coupon with the Bearer prefix but no token
 
-- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C05
+- Nguồn: SEC-02, FR-09, A-06, A-20, A-01, A-22, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; không có discount_amount và final_amount trong response; mã không mất lượt: áp lại bằng token đúng được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -1034,7 +1034,7 @@ nhận:
 
 ## CPN-SEC-05 – Verify missing token is reported before an unknown coupon code
 
-- Nguồn: SEC-02, FR-09, A-05, A-08, A-02, A-03 · known_bug: chờ issue: BUG-C05
+- Nguồn: SEC-02, FR-09, A-05, A-08, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; request không có header Authorization và mã không tồn tại
 - Expected (đã khoá): Trả 401, không phải 400; không có discount_amount và final_amount trong response
 - Assertion fail:
@@ -1060,7 +1060,7 @@ nhận:
 
 ## CPN-SEC-06 – Verify exhausted user cannot reuse a coupon by sending another user_id
 
-- Nguồn: SEC-02, FR-09, A-15, A-17, A-07, A-01, A-22, A-02, A-03 · known_bug: chờ issue: BUG-C01, BUG-C06
+- Nguồn: SEC-02, FR-09, A-15, A-17, A-07, A-01, A-22, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user A đã dùng hết lượt, user B chưa dùng; gọi bằng token của A, gửi user_id của B
 - Expected (đã khoá): Trả 400; không có discount_amount và final_amount trong response; user B không mất lượt: B áp mã được 200 (discount_amount = 50000, final_amount = 450000)
 - Assertion fail:
@@ -1110,7 +1110,7 @@ nhận:
 
 ## CPN-SEC-07 – Verify exhausted user cannot reuse a coupon by leaving out user_id
 
-- Nguồn: SEC-02, FR-09, A-15, A-16, A-17, A-07, A-02, A-03 · known_bug: chờ issue: BUG-C06
+- Nguồn: SEC-02, FR-09, A-15, A-16, A-17, A-07, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt
 - Expected (đã khoá): Trả 400; không có discount_amount và final_amount trong response
 - Assertion fail:
@@ -1220,7 +1220,7 @@ nhận:
 
 ## CPN-SEC-11 – Verify exhausted user cannot reuse a coupon through SQL injection in user_id
 
-- Nguồn: SEC-05, FR-09, A-07, A-04, A-15, A-17, A-02, A-03 · known_bug: chờ issue: BUG-C06
+- Nguồn: SEC-05, FR-09, A-07, A-04, A-15, A-17, A-02, A-03 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt
 - Expected (đã khoá): Trả 400 vì user đã dùng hết lượt, user_id không ảnh hưởng kết quả; không có discount_amount và final_amount trong response; response không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1249,7 +1249,7 @@ nhận:
 
 ## CPN-SCH-02 – Verify response schema of a successfully applied fixed coupon
 
-- Nguồn: API-5.1, A-01, A-22 · known_bug: chờ issue: BUG-C03
+- Nguồn: API-5.1, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/323
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu BIGBUY
 - Expected (đã khoá): Trả 200, Content-Type JSON, body là object có discount_amount và final_amount kiểu number
 - Assertion fail:
@@ -1305,7 +1305,7 @@ nhận:
 
 ## CPN-SCH-06 – Verify error schema when the user has no uses left
 
-- Nguồn: FR-09, A-17, A-07, A-02, A-03, A-04 · known_bug: chờ issue: BUG-C06
+- Nguồn: FR-09, A-17, A-07, A-02, A-03, A-04 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết lượt
 - Expected (đã khoá): Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1363,7 +1363,7 @@ nhận:
 
 ## CPN-SCH-08 – Verify error schema when the JSON body is broken
 
-- Nguồn: A-09, A-02, A-03, A-04 · known_bug: chờ issue: BUG-P11-C08-O06
+- Nguồn: A-09, A-02, A-03, A-04 · known_bug: https://github.com/tkob-team/eshop-sut/issues/333
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào
 - Expected (đã khoá): Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1426,7 +1426,7 @@ nhận:
 
 ## CPN-SCH-09 – Verify error schema when no token is sent
 
-- Nguồn: FR-09, SEC-02, A-05, A-02, A-03, A-04 · known_bug: chờ issue: BUG-C05
+- Nguồn: FR-09, SEC-02, A-05, A-02, A-03, A-04 · known_bug: https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1454,7 +1454,7 @@ nhận:
 
 ## CPN-SCH-10 – Verify error schema when the token is malformed
 
-- Nguồn: FR-09, SEC-02, A-06, A-02, A-03, A-04 · known_bug: chờ issue: BUG-C05
+- Nguồn: FR-09, SEC-02, A-06, A-02, A-03, A-04 · known_bug: https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt)
 - Expected (đã khoá): Trả 401; body là JSON object có message hoặc error là chuỗi không rỗng, không có discount_amount và final_amount trong response, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -1483,7 +1483,7 @@ nhận:
 
 ## CPN-SV-01 – Verify apply coupon rejects token of a deleted user account
 
-- Nguồn: SEC-02, FR-09, FR-19, A-06, A-02, A-03, A-25 · known_bug: chờ issue: BUG-C05
+- Nguồn: SEC-02, FR-09, FR-19, A-06, A-02, A-03, A-25 · known_bug: https://github.com/tkob-team/eshop-sut/issues/324
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập lấy token, sau đó tài khoản này bị admin xóa qua DELETE /api/admin/users/:id
 - Expected (đã khoá): Trả 401 vì tài khoản gắn với JWT không còn tồn tại; không có discount_amount và final_amount trong response
 - Assertion fail:
@@ -1512,7 +1512,7 @@ nhận:
 
 ## CPN-SV-02 – Verify apply coupon ignores client-supplied discount_amount and final_amount overrides in body
 
-- Nguồn: FR-09, API-5.1, A-01, A-22 · known_bug: chờ issue: BUG-C01
+- Nguồn: FR-09, API-5.1, A-01, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 200; server tự tính discount_amount = 50000 và final_amount = 450000, bỏ qua giá trị giả mạo do client gửi trong body
 - Assertion fail:
@@ -1540,7 +1540,7 @@ nhận:
 
 ## CPN-SV-05 – Verify apply coupon rejects text/plain Content-Type header
 
-- Nguồn: API-5.1, A-09, A-02, A-03, A-04, A-26 · known_bug: chờ issue: BUG-C01, BUG-P12-C09-O07
+- Nguồn: API-5.1, A-09, A-02, A-03, A-04, A-26 · known_bug: https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/332
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập, chưa dùng mã nào; mã mẫu SAVE10 (10%, ngưỡng 300.000)
 - Expected (đã khoá): Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; không có discount_amount và final_amount trong response; dữ liệu không đổi (đọc lại)
 - Assertion fail:
@@ -1651,7 +1651,7 @@ nhận:
 
 ## CPN-SV-07 – Verify exhausted user cannot bypass usage limit by sending coupon internal fields in body
 
-- Nguồn: FR-09, API-5.1, A-07, A-02, A-03, A-17 · known_bug: chờ issue: BUG-C06
+- Nguồn: FR-09, API-5.1, A-07, A-02, A-03, A-17 · known_bug: https://github.com/tkob-team/eshop-sut/issues/328
 - Tiền điều kiện: User riêng vừa đăng ký và đăng nhập; mã mẫu SAVE10 (10%, ngưỡng 300.000, 1 lượt); user đã dùng hết 1 lượt của SAVE10
 - Expected (đã khoá): Trả 400 vì user đã dùng hết lượt theo dữ liệu CSDL, bỏ qua các thuộc tính cấu hình mã giả mạo trong body; không có discount_amount và final_amount trong response
 - Assertion fail:

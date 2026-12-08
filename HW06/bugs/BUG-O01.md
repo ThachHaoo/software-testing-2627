@@ -4,6 +4,7 @@
 - Severity: Critical
 - Priority: High
 - Ảnh: `HW06/evidence/bug_O01.png` (SV chụp)
+- Issue: [#325](https://github.com/tkob-team/eshop-sut/issues/325)
 
 ## Mô tả
 

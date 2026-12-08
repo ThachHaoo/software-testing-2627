@@ -1299,10 +1299,50 @@ SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md
 Ảnh sạch: không có token, email chỉ là `@example.com` và tài khoản seed. Kiểm nốt đoạn SV vừa sửa và mã A-xx trong 8 lý do trước khi commit.
 
 Đủ điều kiện commit. Chỉ stage đúng file bug, lý do, 16 ảnh ghép và prompt log.
+
+Đã commit `4d67758`, chưa push. Đủ bài theo tiêu chí của lệnh, nhưng **ảnh của BUG-C05 và BUG-C06 chụp nhầm request, không chứng minh được bug**. Nên thay trước khi tạo issue.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – kiểm lại và commit 16 bug, 8 lý do không lập, ảnh bug.
+- **Kiểm file:** 16/16 file đủ trường, đủ ảnh, không còn `<SV viết>`; phần dữ kiện còn nguyên. Steps khớp dữ kiện. Mã A-xx trong các lý do khớp `assumptions.md`.
+- **Riêng tư:** đã xem cả 16 ảnh, không có token. Email chỉ là tài khoản seed và địa chỉ `@example.com`.
+- **Ảnh cần chụp lại** (từ `newman/official/*.html`):
+  - `bug_C05.png`: đang là "[CPN-STA-06] đọc lại 1 – áp lại có token", request **có** token và chờ 200. Cần request chính `[CPN-STA-06] Verify request without a token…` (chờ 401, nhận 200).
+  - `bug_C06.png`: đang là lần áp **đầu** của CPN-STA-01, vốn chờ 200; phần đỏ là lỗi của C01. Cần "[CPN-STA-01] đọc lại 1 – áp mã thêm một lần" (chờ 400, nhận 200).
+- **Ảnh nên bổ sung:** `bug_P05-P06.png` chỉ có phần P05. Phần P06 (trường không gửi thành null) ở "[PRO-DOM-28] đọc lại 1 – hồ sơ".
+- **Chữ nên sửa, không chặn:**
+  - BUG-O05, Tác động: đang ghi README:162; quy định user không được huỷ đơn `shipping` ở README:161.
+  - P03 trong `fail_groups.md`: yêu cầu họ tên khi đăng ký ở README:32, không thuộc FR-04.
+- **Commit:** `4d67758` "HW06: SV viết 16 bug + lý do không lập + ảnh bug".
+- **Chưa commit:** `evidence/bug_parts/`, `ci/ci_run_A.png`, và việc xoá `evidence/.gitkeep`.
+- **Cần quyết định:**
+  - B2 – thay ảnh C05, C06 trước khi tạo issue? Đề xuất: có. SV chụp lại các phần vào `bug_parts/`, em ghép và commit mới.
+  - G1 – `bug_parts/`: chỉ giữ trên máy (đề xuất) / commit.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 30 lượt; Claude Opus 5.5 28 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30); Claude (không rõ model) 2 lượt (#2, #9).
+## #31 | 13:35 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B2: SV đã chụp lại ảnh C05, C06 và thêm phần P06 vào HW06/evidence/bug_parts/; SV sửa chữ BUG-O05 (số dòng README) và lý do P03.
+G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
+1. Ghép lại bug_C05.png, bug_C06.png, bug_P05-P06.png (ghép dọc, không chỉnh nội dung); xem ảnh trước khi commit.
+2. Commit: ảnh ghép mới + BUG-O05.md + fail_groups.md + ci/ci_run_A.png + xoá evidence/.gitkeep:
+   "HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A". Không push.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 31 lượt; Claude Opus 5.5 29 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31); Claude (không rõ model) 2 lượt (#2, #9).

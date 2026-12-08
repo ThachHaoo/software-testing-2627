@@ -4,6 +4,7 @@
 - Severity: Critical
 - Priority: High
 - Ảnh: `HW06/evidence/bug_P09.png` (SV chụp)
+- Issue: [#320](https://github.com/tkob-team/eshop-sut/issues/320)
 
 ## Mô tả
 

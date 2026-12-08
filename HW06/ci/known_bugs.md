@@ -8,22 +8,22 @@ Tổng: **97 TC** – 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập 
 
 | Bug | Issue | TC |
 |---|---|---|
-| BUG-P01 |  | PRO-DOM-03, PRO-DOM-04, PRO-DOM-05, PRO-DOM-06, PRO-DOM-08, PRO-STA-04, PRO-STA-05, PRO-SEC-08 |
-| BUG-P09 |  | PRO-SEC-10 |
-| BUG-P14 |  | PRO-SV-01 |
-| BUG-C01 |  | CPN-DOM-01, CPN-DOM-16, CPN-DOM-17, CPN-DOM-30, CPN-DOM-31, CPN-STA-01, CPN-STA-05, CPN-STA-06, CPN-STA-09, CPN-SEC-01, CPN-SEC-02, CPN-SEC-03, CPN-SEC-04, CPN-SEC-06, CPN-SV-02, CPN-SV-05 |
-| BUG-C03 |  | CPN-DOM-04, CPN-DOM-06, CPN-DOM-08, CPN-STA-10, CPN-SCH-02 |
-| BUG-C05 |  | CPN-DOM-32, CPN-STA-06, CPN-SEC-01, CPN-SEC-02, CPN-SEC-03, CPN-SEC-04, CPN-SEC-05, CPN-SCH-09, CPN-SCH-10, CPN-SV-01 |
-| BUG-O01 |  | ORD-DOM-17, ORD-SEC-05, ORD-SEC-06, ORD-SEC-07, ORD-SEC-08, ORD-SEC-09, ORD-SCH-08, ORD-SV-03 |
-| BUG-O03 |  | ORD-STA-24 |
-| BUG-O05 |  | ORD-SV-02 |
-| BUG-C06 |  | CPN-DOM-31, CPN-STA-01, CPN-STA-03, CPN-STA-04, CPN-STA-09, CPN-SEC-06, CPN-SEC-07, CPN-SEC-11, CPN-SCH-06, CPN-SV-07 |
-| BUG-P10 |  | PRO-SCH-03 |
-| BUG-P05-P06 |  | PRO-DOM-28, PRO-DOM-29, PRO-DOM-31, PRO-SEC-10 |
-| BUG-P08 |  | PRO-STA-07 |
-| BUG-P12-C09-O07 |  | PRO-SV-04, CPN-SV-05, ORD-SV-05 |
-| BUG-P11-C08-O06 |  | PRO-SCH-06, CPN-SCH-08, ORD-SCH-05 |
-| BUG-C11 |  | CPN-DOM-19 |
+| BUG-P01 | https://github.com/tkob-team/eshop-sut/issues/319 | PRO-DOM-03, PRO-DOM-04, PRO-DOM-05, PRO-DOM-06, PRO-DOM-08, PRO-STA-04, PRO-STA-05, PRO-SEC-08 |
+| BUG-P09 | https://github.com/tkob-team/eshop-sut/issues/320 | PRO-SEC-10 |
+| BUG-P14 | https://github.com/tkob-team/eshop-sut/issues/321 | PRO-SV-01 |
+| BUG-C01 | https://github.com/tkob-team/eshop-sut/issues/322 | CPN-DOM-01, CPN-DOM-16, CPN-DOM-17, CPN-DOM-30, CPN-DOM-31, CPN-STA-01, CPN-STA-05, CPN-STA-06, CPN-STA-09, CPN-SEC-01, CPN-SEC-02, CPN-SEC-03, CPN-SEC-04, CPN-SEC-06, CPN-SV-02, CPN-SV-05 |
+| BUG-C03 | https://github.com/tkob-team/eshop-sut/issues/323 | CPN-DOM-04, CPN-DOM-06, CPN-DOM-08, CPN-STA-10, CPN-SCH-02 |
+| BUG-C05 | https://github.com/tkob-team/eshop-sut/issues/324 | CPN-DOM-32, CPN-STA-06, CPN-SEC-01, CPN-SEC-02, CPN-SEC-03, CPN-SEC-04, CPN-SEC-05, CPN-SCH-09, CPN-SCH-10, CPN-SV-01 |
+| BUG-O01 | https://github.com/tkob-team/eshop-sut/issues/325 | ORD-DOM-17, ORD-SEC-05, ORD-SEC-06, ORD-SEC-07, ORD-SEC-08, ORD-SEC-09, ORD-SCH-08, ORD-SV-03 |
+| BUG-O03 | https://github.com/tkob-team/eshop-sut/issues/326 | ORD-STA-24 |
+| BUG-O05 | https://github.com/tkob-team/eshop-sut/issues/327 | ORD-SV-02 |
+| BUG-C06 | https://github.com/tkob-team/eshop-sut/issues/328 | CPN-DOM-31, CPN-STA-01, CPN-STA-03, CPN-STA-04, CPN-STA-09, CPN-SEC-06, CPN-SEC-07, CPN-SEC-11, CPN-SCH-06, CPN-SV-07 |
+| BUG-P10 | https://github.com/tkob-team/eshop-sut/issues/329 | PRO-SCH-03 |
+| BUG-P05-P06 | https://github.com/tkob-team/eshop-sut/issues/330 | PRO-DOM-28, PRO-DOM-29, PRO-DOM-31, PRO-SEC-10 |
+| BUG-P08 | https://github.com/tkob-team/eshop-sut/issues/331 | PRO-STA-07 |
+| BUG-P12-C09-O07 | https://github.com/tkob-team/eshop-sut/issues/332 | PRO-SV-04, CPN-SV-05, ORD-SV-05 |
+| BUG-P11-C08-O06 | https://github.com/tkob-team/eshop-sut/issues/333 | PRO-SCH-06, CPN-SCH-08, ORD-SCH-05 |
+| BUG-C11 | https://github.com/tkob-team/eshop-sut/issues/334 | CPN-DOM-19 |
 
 ## 2. Từng TC
 

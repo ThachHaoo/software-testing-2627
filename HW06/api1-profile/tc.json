@@ -584,7 +584,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-DOM-04",
@@ -699,7 +699,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-DOM-05",
@@ -814,7 +814,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-DOM-06",
@@ -930,7 +930,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-DOM-07",
@@ -1163,7 +1163,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-DOM-09",
@@ -3464,7 +3464,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P05-P06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/330"
     },
     {
       "id": "PRO-DOM-29",
@@ -3581,7 +3581,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P05-P06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/330"
     },
     {
       "id": "PRO-DOM-30",
@@ -3807,7 +3807,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P05-P06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/330"
     },
     {
       "id": "PRO-STA-01",
@@ -4325,7 +4325,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-STA-05",
@@ -4446,7 +4446,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-STA-06",
@@ -4669,7 +4669,7 @@
       ],
       "cleanup": [],
       "notes": "Không cần dọn: setup đã xoá tài khoản.",
-      "known_bug": "chờ issue: BUG-P08"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/331"
     },
     {
       "id": "PRO-SEC-01",
@@ -5633,7 +5633,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/319"
     },
     {
       "id": "PRO-SEC-09",
@@ -5868,7 +5868,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P05-P06, BUG-P09"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/330, https://github.com/tkob-team/eshop-sut/issues/320"
     },
     {
       "id": "PRO-SEC-11",
@@ -6355,7 +6355,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P10"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/329"
     },
     {
       "id": "PRO-SCH-04",
@@ -6685,7 +6685,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P11-C08-O06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/333"
     },
     {
       "id": "PRO-SCH-07",
@@ -7023,7 +7023,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P14"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/321"
     },
     {
       "id": "PRO-SV-02",
@@ -7374,7 +7374,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P12-C09-O07"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/332"
     },
     {
       "id": "PRO-SV-05",

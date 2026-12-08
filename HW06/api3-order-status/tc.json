@@ -2286,7 +2286,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-DOM-18",
@@ -6132,7 +6132,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/326"
     },
     {
       "id": "ORD-STA-25",
@@ -6977,7 +6977,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SEC-06",
@@ -7103,7 +7103,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SEC-07",
@@ -7230,7 +7230,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SEC-08",
@@ -7355,7 +7355,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SEC-09",
@@ -7482,7 +7482,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SEC-10",
@@ -8836,7 +8836,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P11-C08-O06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/333"
     },
     {
       "id": "ORD-SCH-06",
@@ -9253,7 +9253,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SCH-09",
@@ -9802,7 +9802,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/327"
     },
     {
       "id": "ORD-SV-03",
@@ -9964,7 +9964,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-O01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SV-04",
@@ -10246,7 +10246,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P12-C09-O07"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/332"
     },
     {
       "id": "ORD-SV-06",

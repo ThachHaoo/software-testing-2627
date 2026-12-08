@@ -4,6 +4,7 @@
 - Severity: Medium
 - Priority: Medium
 - Ảnh: `HW06/evidence/bug_C11.png` (SV chụp)
+- Issue: [#334](https://github.com/tkob-team/eshop-sut/issues/334)
 
 ## Mô tả
 

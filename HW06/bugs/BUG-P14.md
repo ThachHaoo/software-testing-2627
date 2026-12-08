@@ -4,6 +4,7 @@
 - Severity: Critical
 - Priority: High
 - Ảnh: `HW06/evidence/bug_P14.png` (SV chụp)
+- Issue: [#321](https://github.com/tkob-team/eshop-sut/issues/321)
 
 ## Mô tả
 

@@ -309,7 +309,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-DOM-02",
@@ -589,7 +589,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/323"
     },
     {
       "id": "CPN-DOM-05",
@@ -757,7 +757,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/323"
     },
     {
       "id": "CPN-DOM-07",
@@ -926,7 +926,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/323"
     },
     {
       "id": "CPN-DOM-09",
@@ -1665,7 +1665,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-DOM-17",
@@ -1775,7 +1775,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-DOM-18",
@@ -1995,7 +1995,7 @@
         }
       ],
       "notes": "Không kiểm giá trị discount_amount trong trường hợp này (A-18), chỉ kiểm kiểu.",
-      "known_bug": "chờ issue: BUG-C11"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/334"
     },
     {
       "id": "CPN-DOM-20",
@@ -2995,7 +2995,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-DOM-31",
@@ -3170,7 +3170,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-DOM-32",
@@ -3255,7 +3255,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-DOM-33",
@@ -3561,7 +3561,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-STA-02",
@@ -3796,7 +3796,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-STA-04",
@@ -3918,7 +3918,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-STA-05",
@@ -4032,7 +4032,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-STA-06",
@@ -4146,7 +4146,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-STA-07",
@@ -4513,7 +4513,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-STA-10",
@@ -4608,7 +4608,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/323"
     },
     {
       "id": "CPN-SEC-01",
@@ -4722,7 +4722,7 @@
         }
       ],
       "notes": "Token thật của user, thêm 1 ký tự vào chữ ký.",
-      "known_bug": "chờ issue: BUG-C01, BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SEC-02",
@@ -4842,7 +4842,7 @@
         }
       ],
       "notes": "Payload tự tạo {id: 999999999, role: user}, id không tồn tại; hạn chế: 401 có thể do user không tồn tại chứ không phải do chữ ký.",
-      "known_bug": "chờ issue: BUG-C01, BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SEC-03",
@@ -4955,7 +4955,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SEC-04",
@@ -5068,7 +5068,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SEC-05",
@@ -5150,7 +5150,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SEC-06",
@@ -5307,7 +5307,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-SEC-07",
@@ -5402,7 +5402,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-SEC-08",
@@ -5769,7 +5769,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-SCH-01",
@@ -5946,7 +5946,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C03"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/323"
     },
     {
       "id": "CPN-SCH-03",
@@ -6428,7 +6428,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-SCH-07",
@@ -6664,7 +6664,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-P11-C08-O06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/333"
     },
     {
       "id": "CPN-SCH-09",
@@ -6781,7 +6781,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SCH-10",
@@ -6900,7 +6900,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SV-01",
@@ -6984,7 +6984,7 @@
       },
       "verify": [],
       "cleanup": [],
-      "known_bug": "chờ issue: BUG-C05"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/324"
     },
     {
       "id": "CPN-SV-02",
@@ -7068,7 +7068,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322"
     },
     {
       "id": "CPN-SV-03",
@@ -7376,7 +7376,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C01, BUG-P12-C09-O07"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/322, https://github.com/tkob-team/eshop-sut/issues/332"
     },
     {
       "id": "CPN-SV-06",
@@ -7587,7 +7587,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": "chờ issue: BUG-C06"
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/328"
     },
     {
       "id": "CPN-SV-08",

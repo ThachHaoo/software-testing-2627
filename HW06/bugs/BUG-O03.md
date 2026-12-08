@@ -4,6 +4,7 @@
 - Severity: High
 - Priority: High
 - Ảnh: `HW06/evidence/bug_O03.png` (SV chụp)
+- Issue: [#326](https://github.com/tkob-team/eshop-sut/issues/326)
 
 ## Mô tả
 

@@ -49,7 +49,7 @@ nhận:
 
 ## ORD-DOM-17 – Verify update order status with the token of the user who owns the order
 
-- Nguồn: FR-18, SEC-03, A-07, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: FR-18, SEC-03, A-07, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403 vì user thường không có role admin; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -95,7 +95,7 @@ nhận:
 
 ## ORD-STA-24 – Verify admin cannot change order status from canceled to delivered
 
-- Nguồn: FR-10, FR-18, A-17, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O03
+- Nguồn: FR-10, FR-18, A-17, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/326
 - Tiền điều kiện: User riêng có một đơn riêng đang ở canceled
 - Expected (đã khoá): Trả 400 vì canceled là trạng thái kết thúc; đọc lại đơn: vẫn là canceled
 - Assertion fail:
@@ -231,7 +231,7 @@ nhận:
 
 ## ORD-SEC-05 – Verify user cannot change the order status of another user
 
-- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending; user B cũng có một đơn pending; gọi bằng token của B lên đơn của A
 - Expected (đã khoá): Trả 403 vì user B không có role admin; đọc lại: cả đơn A và đơn B vẫn là pending
 - Assertion fail:
@@ -293,7 +293,7 @@ nhận:
 
 ## ORD-SEC-06 – Verify user cannot cancel their own order through the admin API
 
-- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403 vì user thường không được gọi API Admin, dù đơn pending được phép huỷ; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -339,7 +339,7 @@ nhận:
 
 ## ORD-SEC-07 – Verify user cannot gain admin rights by sending role admin in the body
 
-- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, FR-18, A-07, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403 vì vai trò lấy từ token, không lấy từ body; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -386,7 +386,7 @@ nhận:
 
 ## ORD-SEC-08 – Verify role is checked before the status value
 
-- Nguồn: SEC-03, FR-18, A-07, A-19, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, FR-18, A-07, A-19, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403 vì phân quyền kiểm trước dữ liệu, không phải 400; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -429,7 +429,7 @@ nhận:
 
 ## ORD-SEC-09 – Verify role is checked before the order is looked up
 
-- Nguồn: SEC-03, FR-18, A-07, A-19, A-04, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, FR-18, A-07, A-19, A-04, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403 vì phân quyền kiểm trước khi tìm đơn, không phải 404; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -474,7 +474,7 @@ nhận:
 
 ## ORD-SCH-05 – Verify error schema when the JSON body is broken
 
-- Nguồn: A-13, A-02, A-03, A-18, A-20 · known_bug: chờ issue: BUG-P11-C08-O06
+- Nguồn: A-13, A-02, A-03, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/333
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 400; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -550,7 +550,7 @@ nhận:
 
 ## ORD-SCH-08 – Verify error schema when the caller is not an admin
 
-- Nguồn: SEC-03, A-07, A-02, A-03, A-18, A-20 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-03, A-07, A-02, A-03, A-18, A-20 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 403; body là JSON object có message hoặc error là chuỗi không rỗng, không lộ SQLITE, node_modules hay vị trí file .js
 - Assertion fail:
@@ -579,7 +579,7 @@ nhận:
 
 ## ORD-SV-02 – Verify user cannot cancel order after admin has moved it to shipping
 
-- Nguồn: FR-10, FR-18, API-4.6, A-04, A-18, A-20, A-24 · known_bug: chờ issue: BUG-O05
+- Nguồn: FR-10, FR-18, API-4.6, A-04, A-18, A-20, A-24 · known_bug: https://github.com/tkob-team/eshop-sut/issues/327
 - Tiền điều kiện: User riêng có một đơn riêng được admin chuyển lần lượt pending -> confirmed -> shipping qua PUT /api/admin/orders/:id/status
 - Expected (đã khoá): Trả 400 hoặc 403 vì đơn đã ở trạng thái shipping nên user không được tự hủy; đọc lại đơn qua GET /api/orders/{{oid}}: vẫn là shipping
 - Assertion fail:
@@ -620,7 +620,7 @@ nhận:
 
 ## ORD-SV-03 – Verify update order status rejects token of a deleted user account
 
-- Nguồn: SEC-02, SEC-03, FR-19, A-06, A-04, A-18, A-20, A-22 · known_bug: chờ issue: BUG-O01
+- Nguồn: SEC-02, SEC-03, FR-19, A-06, A-04, A-18, A-20, A-22 · known_bug: https://github.com/tkob-team/eshop-sut/issues/325
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending; tạo một tài khoản phụ lấy token rồi dùng admin xóa tài khoản đó qua DELETE /api/admin/users/:id
 - Expected (đã khoá): Trả 401 vì tài khoản gắn với token không còn tồn tại; đọc lại đơn: vẫn là pending
 - Assertion fail:
@@ -666,7 +666,7 @@ nhận:
 
 ## ORD-SV-05 – Verify update order status rejects text/plain Content-Type header
 
-- Nguồn: API-6.2, A-13, A-02, A-03, A-18, A-20, A-23 · known_bug: chờ issue: BUG-P12-C09-O07
+- Nguồn: API-6.2, A-13, A-02, A-03, A-18, A-20, A-23 · known_bug: https://github.com/tkob-team/eshop-sut/issues/332
 - Tiền điều kiện: User riêng có một đơn riêng đang ở pending
 - Expected (đã khoá): Trả 400 hoặc 415 với JSON object chứa message hoặc error, không lộ SQLITE, node_modules hay vị trí file .js; đọc lại đơn: vẫn là pending
 - Assertion fail:
