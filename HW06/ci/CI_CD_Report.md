@@ -23,8 +23,8 @@ EShop có lỗi sẵn nên chạy toàn bộ TC thì pipeline luôn đỏ. TC Fa
 | Chỉ số | Giá trị |
 |---|---|
 | TC đang bật | 206 |
-| TC đã biết lỗi, CI bỏ qua | 96 |
-| TC CI thực sự chạy | 110 |
+| TC đã biết lỗi, CI bỏ qua | 97 |
+| TC CI thực sự chạy | 109 |
 <!-- /AUTO:ci -->
 
 ## 3. Hai commit mẫu

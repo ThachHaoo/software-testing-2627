@@ -2,7 +2,7 @@
 
 Sinh bằng `scripts/known_bugs.py` từ TC Failed của 3 lượt Newman chính thức và quyết định của SV trong `bugs/fail_groups.md`. Chỉ sửa tay cột Issue của bảng 1.
 
-Tổng: **97 TC** – 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập bug. Pipeline bỏ qua 96 TC, nên "pass hết" nghĩa là pass hết trừ các TC này.
+Tổng: **97 TC** – 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập bug. Pipeline bỏ qua 97 TC, nên "pass hết" nghĩa là pass hết trừ các TC này.
 
 ## 1. Bug và issue
 
@@ -122,7 +122,7 @@ Tổng: **97 TC** – 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập 
 | ORD-SEC-09 | O02 | BUG-O01 | bỏ qua |
 | ORD-SCH-05 | O06 | BUG-P11-C08-O06 | bỏ qua |
 | ORD-SCH-07 | O04 | SV không lập | bỏ qua |
-| ORD-SCH-08 | O01 | BUG-O01 | **chạy** (cố ý, để pipeline có 1 TC fail) |
+| ORD-SCH-08 | O01 | BUG-O01 | bỏ qua |
 | ORD-SV-02 | O05 | BUG-O05 | bỏ qua |
 | ORD-SV-03 | O02 | BUG-O01 | bỏ qua |
 | ORD-SV-05 | O07 | BUG-P12-C09-O07 | bỏ qua |

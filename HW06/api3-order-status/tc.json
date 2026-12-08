@@ -9253,7 +9253,7 @@
           "auth": "admin"
         }
       ],
-      "known_bug": null
+      "known_bug": "https://github.com/tkob-team/eshop-sut/issues/325"
     },
     {
       "id": "ORD-SCH-09",
