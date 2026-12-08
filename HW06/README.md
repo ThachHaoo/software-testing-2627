@@ -4,6 +4,8 @@ Lê Tấn Hiệp – 23120255 – Software Testing 23_3. Repo: https://github.co
 
 Báo cáo chính: `23120255_HW06_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-forms/`. CI/CD: `ci/CI_CD_Report.md`.
 
+Video demo Agent Skill (YouTube, Unlisted): https://youtu.be/S0WWND6SJN8. Chi tiết: `VideoLinks.md`.
+
 ## Bảng tự chấm 🔒
 
 | No. | Tiêu chí (đề §15) | Điểm | Tự đánh giá |
@@ -51,6 +53,7 @@ npm run official:order -- --force
 HW06/
 ├── 23120255_HW06_Report.md          báo cáo chính
 ├── README.md                        file này
+├── VideoLinks.md                    link video
 ├── api1-profile/ api2-coupon/ api3-order-status/
 │                                    api.toml, assumptions, tc.json, audit, extend_sv, gap_*, fail_facts
 ├── postman/                         collection, environment, data/coupon_dom.csv, RUNNER.md

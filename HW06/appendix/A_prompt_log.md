@@ -5771,10 +5771,183 @@ E2E v1.3 (phiên mới, không SV): xem HW06/_demo/E2E_REPORT_v13.md. Lượt n�
 **Output:**
 ```
 Kiểm F5 trên chính dữ liệu demo còn đó trước khi xoá.
+
+Số liệu E2E khớp file Newman. Làm report, rồi chép báo cáo và dọn `_demo/`.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** skill v1.3.1, ghi kết quả E2E v1.3 vào report, dọn `_demo/` để quay. Cả 3 phần đã xong.
+- **Skill v1.3.1:**
+  - F1, F2 (`SKILL.md`): ở bước 1 và 4 của demo, AI phải kết thúc lượt. Chỉ tính tin nhắn "tiếp" gửi sau khi in dòng điểm dừng, mỗi điểm dừng một tin. "Chạy liền" chỉ áp cho các bước AI.
+  - F5 (`check_api_tc.py`): demo không có TC của SV thì không còn cảnh báo thiếu gap analysis. API thật thiếu file này vẫn bị cảnh báo.
+- **Kết quả kiểm tra:** 3 API thật PASS ở stage 0, 2, 3, 5. Dữ liệu demo E2E giảm từ 4 xuống 3 cảnh báo. Bản nộp `HW06/skills/` giống bản gốc.
+- **Report §9.3 (AI nháp, SV duyệt):** 24 TC, 18 TC Failed / 30 assertion fail, 0 ScriptError (đã đối chiếu với JSON Newman trước khi xoá); F1–F5 và cách xử lý (F3, F4 là giới hạn đã biết); 2 hạn chế của lượt chạy. Báo cáo gốc ở `HW06/skill/E2E_REPORT_v13.md`.
+- **Dọn demo:** `git ls-files HW06/_demo` rỗng. `_demo/` chỉ còn `profile-mini/api.toml` (giữ `real`, SEC trống). Cả hai báo cáo E2E đã xoá khỏi `_demo/` sau khi so khớp với bản ở `skill/`.
+- **Commit:** `987238b` (skill v1.3.1), `8531913` (report và E2E_REPORT_v13). Phần dọn không có commit riêng vì `_demo/` không được git theo dõi. Chưa push.
+- **Chưa kiểm:** việc AI dừng thật ở bước 1 và 4 theo v1.3.1. Nên thử nhanh bước 0 tới điểm dừng 1 ở phiên mới trước khi quay, rồi dọn lại `_demo/`.
+- **Lưu ý khi quay:**
+  - Lệnh gọi không được viết sẵn "tiếp".
+  - AI vẫn mở được báo cáo E2E ở `HW06/skill/` và kết quả trong report §9.3. Nên thêm vào lệnh quay: "không đọc `HW06/skill/` và report".
+- **SV cần sửa:** dòng tự chấm Agent Skill trong report còn ghi "v1.2" ở lần kiểm trước; em không sửa vì là chữ của SV.
+- **Cần quyết định:** không có điểm chặn.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 122 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 42 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44).
+## #45 | 16:40 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+/api-spec-testgen HW06/_demo/profile-mini 0 (không đọc HW06/skill/ và report)
+```
+
+**Output:**
+```
+Đặc tả đủ để khảo sát. Phạm vi chỉ có `phone`, các trường khác giữ giá trị hợp lệ cố định.
+
+Bước 0 (demo) xong: check stage 0 PASS, 0 lỗi, 0 cảnh báo. Bản khảo sát đã đóng băng.
+
+- **Biến:** 1 (`phone`).
+- **Trạng thái:** 2, là chưa có số và đã có số.
+- **Chuyển trạng thái:** 6, gồm 3 hợp lệ và 3 không hợp lệ.
+- **Giả định:** 16 (A-01..A-16), chưa giả định nào được duyệt.
+- **SEC:** kiểm SEC-02, SEC-05, SEC-06. SEC-01, 03, 04, 07 không áp dụng, lý do ghi trong `api.toml`.
+
+Giả định ảnh hưởng nhiều Expected nhất:
+- **A-05:** backend tự kiểm `phone`, sai thì trả 400. Chi phối mọi TC có số không hợp lệ.
+- **A-11:** request bị từ chối không làm đổi số đang lưu. Chi phối bước đọc lại của các TC bị từ chối.
+- **A-03:** hình dạng response của `GET /api/users/me`. Mọi bước đọc lại đều dựa vào đây.
+- **A-01, A-02:** cập nhật thành công trả 200 kèm `message`.
+- **A-06, A-07, A-08:** không gửi `phone` thì giữ số cũ, còn gửi `""` hoặc `null` thì trả 400. Đặc tả không nói gì về ba trường hợp này.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: `/api-spec-testgen HW06/_demo/profile-mini 0` (demo). Không đọc `HW06/skill/`, report hay file của API thật.
+- File đã tạo/sửa trong `HW06/_demo/profile-mini/`: `assumptions.md`, `api.toml` (`sec`, `sec_na`), `_out/appendix/ai-outputs/` (bản đóng băng `profile-mini_step0_20261208-164151_assumptions.md` và `INDEX.md`)
+- Kết quả kiểm tra: check stage 0 PASS; test Not run
+- Commit: không (demo, thư mục đã được git bỏ qua)
+- Cần quyết định: không có. Đang chờ tin nhắn "tiếp" để qua bước 1.
+
+Điểm dừng SV – bài thật: HW06/api1-profile/assumptions.md
+```
+
+**Xử lý:** [...]
+
+---
+
+## #46 | 16:43 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+tiếp
+```
+
+**Output:**
+```
+Đã nhận "tiếp": 17 ô duyệt ghi `bỏ qua (demo)`, tức là chưa có ai duyệt. Giờ sinh TC bước 2.
+
+Bước 2 PASS với 17 TC. Tiếp bước 3: bảo mật và schema, chỉ thêm, không sửa TC bước 2.
+
+Bước 2 và 3 (demo) xong, đều PASS với 0 lỗi. Cảnh báo duy nhất: 17 ô duyệt giả định đang là `bỏ qua (demo)`, tức là chưa có ai duyệt.
+
+| Nhóm | Số TC | Nội dung |
+|---|---|---|
+| Miền (`DOM`) | 11 | 10 lớp tương đương; độ dài 9, 10, 11, 12 |
+| Trạng thái (`STA`) | 6 | mỗi chuyển T-01..T-06 có TC riêng |
+| Bảo mật (`SEC`) | 5 | SEC-02, SEC-05, SEC-06 |
+| Schema (`SCH`) | 4 | PUT 200, GET hồ sơ, lỗi 400, lỗi 401 |
+| **Tổng** | **26** | `min_tc` = 10 |
+
+Lớp "không gửi `phone`" (EC-07) do `DPH-STA-05` phủ, không có TC miền riêng. 17 TC của bước 2 giữ nguyên khi thêm bước 3.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: api-spec-testgen demo `profile-mini`, bước 1 (bỏ qua phần duyệt), 2 và 3
+- File đã tạo/sửa trong `HW06/_demo/profile-mini/`: `assumptions.md` (17 ô `bỏ qua (demo)`), `tc.json`, khung `audit.md` và `extend_sv.md`
+- Bản đóng băng trong `_out/appendix/ai-outputs/`: `profile-mini_step2_20261208-164421_tc.json`, `profile-mini_step3_20261208-164439_tc.json`
+- Kết quả kiểm tra: check stage 2 PASS, stage 3 PASS; Newman Not run
+- Commit: không (demo)
+- Cần quyết định: không có. Đang chờ một tin "tiếp" mới để qua bước 4, rồi chạy bước 5–6. Bước 6 sẽ **khởi động lại backend**: xoá dữ liệu đã tạo trong SUT và dừng mọi tiến trình `node server.js` trên máy.
+
+Điểm dừng SV – bài thật: HW06/api1-profile/audit.md
+Điểm dừng SV – bài thật: HW06/api1-profile/extend_sv.md
+```
+
+**Xử lý:** [...]
+
+---
+
+## #47 | 16:46 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+tiếp
+```
+
+**Output:**
+```
+Expected đã khoá, collection đã render. Chạy bước 6.
+
+Không có ScriptError hay Blocked. Kiểm lại dữ liệu gửi thật của `DPH-DOM-11`, vì giá trị đọc lại trông lạ.
+
+Demo `profile-mini` chạy xong bước 5 và 6. Newman cho **9 Passed, 17 Failed, 0 ScriptError, 0 Blocked** trên 26 TC. Không có lỗi script nên không dùng vòng sửa nào, Expected giữ nguyên từ lúc khoá.
+
+17 TC Failed, theo quan sát:
+
+| TC | Kết quả thật |
+|---|---|
+| `DOM-03..11`, `STA-03`, `STA-04`, `SEC-03`, `SEC-04` | Mong đợi 400 nhưng trả 200, và số đang lưu bị đổi |
+| `SCH-03` | Mong đợi 400 nhưng trả 200; TC này không đọc lại dữ liệu |
+| `STA-05` | Không gửi `phone`: trả 200 nhưng số cũ thành `null` |
+| `SEC-05` | Gửi kèm `role: "admin"`: đọc lại `role` là `admin`, ban đầu là `user` |
+| `SCH-02` | `GET /api/users/me` trả về field `password` |
+
+- **`SEC-03`, `SEC-04`:** chuỗi SQL được lưu nguyên văn vào `phone`. Số của tài khoản thứ hai và `role` đều không đổi, nên hai TC này không cho thấy SQL injection.
+- **`SCH-03`:** assertion schema lỗi vẫn pass vì response 200 cũng có `message`. Lượt này chưa kiểm được hình dạng của lỗi 400.
+- **`DOM-11`:** request gửi đúng mảng `["0912345678"]`, SUT lưu thành `[object Object]`.
+
+Kết quả dựa trên giả định chưa ai duyệt, nên chỉ cho thấy skill chạy được. Không dùng để kết luận bug hay đưa vào số liệu bài nộp.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: api-spec-testgen demo `profile-mini`, bước 4 (bỏ qua phần SV), 5 và 6. Bỏ qua 4b vì không có TC của SV.
+- File đã tạo/sửa trong `HW06/_demo/profile-mini/`: `audit.md` (78 ô) và `extend_sv.md` (6 ô) ghi `bỏ qua (demo)`
+- File trong `_out/`: `appendix/ai-outputs/profile-mini_step5_20261208-164633_tc.json`, `postman/demo.postman_collection.json`, `newman/profile-mini.html`, `newman/profile-mini.json`, `newman_cli.log`
+- Kết quả kiểm tra: check stage 5 PASS (0 lỗi, 3 cảnh báo về ô bỏ qua). Newman 162 request, 194 assertion, 30 fail; 9 Passed / 17 Failed.
+- Vòng sửa script: 0/2
+- Môi trường: backend đã khởi động lại trước khi chạy, CSDL về seed, hiện vẫn đang chạy
+- Commit: không (demo); collection thật, Excel và `HW06/newman/` không bị đụng
+- Cần quyết định: không có. Bước 7 demo (chỉ sinh `fail_facts.md`) chưa chạy; cần thì gọi `/api-spec-testgen HW06/_demo/profile-mini 7`.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #48 | 17:02 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã quay video demo skill (phiên Claude Code mới, demo v1.3.1). Link YouTube (Unlisted): https://youtu.be/S0WWND6SJN8.
+1. Kiểm lượt quay trong log: AI có DỪNG thật ở điểm dừng bước 1 và 4 chờ SV gõ "tiếp" không → ghi kết quả 1 dòng vào report §9.3
+   (đây là lần kiểm việc dừng thật của v1.3.1).
+2. Dọn demo: xoá mọi file sinh ra trong HW06/_demo/profile-mini/ trừ api.toml; kiểm git ls-files rỗng trước khi xoá.
+   Restart backend về seed (tools/restart_backend.ps1), GET /api/products 200.
+3. Ghi link video vào: HW06/README.md, report (đầu report + §9), HW06/VideoLinks.md (tạo mới: tiêu đề, link, ngày quay, nội dung 1 dòng).
+4. report_plan §9: khai "lượt demo quay video (#n…) – chế độ demo, không commit". Sinh lại form/report bằng script (giữ ô SV).
+5. Commit "HW06: link video demo skill, dọn demo". Không push.
+Báo cáo: AI có dừng đúng không, số lượt log mới, ô SV còn trống.
+```
+
+**Output:**
+```
+Lượt quay là #45–#47. Xem trình tự tin nhắn và lệnh gọi trong transcript, không chỉ dựa vào log đã rút gọn.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 126 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 46 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48).

@@ -25,10 +25,10 @@
 <!-- FORMS:tools:BEGIN -->
 | Kênh | Model ghi trong log | Số lượt | Dải #n |
 |---|---|---|---|
-| Claude Code | Claude Opus 5.5 | 42 | #1, #3–#8, #10–#44 |
+| Claude Code | Claude Opus 5.5 | 46 | #1, #3–#8, #10–#48 |
 | Claude Code | Claude (không rõ model) | 2 | #2, #9 |
 | claude.ai (phiên thảo luận) | Claude (không rõ model) | 78 | C1–C78 |
-| **Tổng** | | **122** | |
+| **Tổng** | | **126** | |
 
 Cách đánh số: `#n` là lượt Claude Code, `C<n>` là lượt của phiên thảo luận claude.ai; hai dãy đánh số riêng theo thời gian.
 Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/2026 đến 14:12 08/12/2026; bản xuất không ghi model. Số liệu theo `appendix/A_prompt_log.md`.
