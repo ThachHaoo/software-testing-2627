@@ -3,6 +3,7 @@
 
   python check_api_tc.py <api-dir> --stage 0|2|3|5
   python check_api_tc.py <api-dir> --init-sv     # sinh khung audit.md, extend_sv.md (giữ ô SV đã điền)
+  python check_api_tc.py <api-dir> --skip-sv 1|4 # chỉ demo = true: ô SV còn trống → "bỏ qua (demo)"
 
 stage 0: khảo sát đủ bảng, đủ 7 SEC được phân loại.
 stage 2: thêm – SV đã duyệt; TC miền + trạng thái đúng cấu trúc, phủ mọi EC và T.
@@ -14,8 +15,8 @@ import json
 import re
 from pathlib import Path
 
-from _common import (ALL_SEC, GROUP_CODE, PLACEHOLDER, SKILL, enabled, expect_text, latest_frozen, load_api,
-                     load_tc, locked_view, md_cell, md_rows, request_text)
+from _common import (ALL_SEC, GROUP_CODE, PLACEHOLDER, SKILL, SKIP, enabled, die, expect_text, latest_frozen,
+                     load_api, load_tc, locked_view, md_cell, md_rows, request_text)
 
 VERDICTS = ("VALID", "INVALID", "INCOMPLETE")
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
@@ -80,6 +81,14 @@ class Checker:
             return ""
         return p.read_text(encoding="utf-8")
 
+    def skipped(self, name, text):
+        """Chuỗi bỏ qua chỉ hợp lệ trong demo. Với API thật, có ở bất kỳ đâu trong file của SV cũng là lỗi."""
+        if n := text.count(SKIP):
+            if self.api["demo"]:
+                self.warn.append(f"{name}: {n} ô SV '{SKIP}'")
+            else:
+                self.err.append(f"{name}: {n} ô '{SKIP}' – chỉ dùng được khi demo = true, SV phải tự điền")
+
     # bước 0–1
     def survey(self, approved):
         text = self.read("assumptions.md")
@@ -101,11 +110,12 @@ class Checker:
         if unknown := sorted((sec | na) - set(ALL_SEC)):
             self.err.append(f"api.toml: mã lạ {unknown}")
         if approved:
+            self.skipped("assumptions.md", text)
             n = re.sub(r"<!--.*?-->", "", text, flags=re.S).count(PLACEHOLDER)  # chú thích của template có nhắc tên ô
             if n:
                 self.err.append(f"assumptions.md: còn {n} ô '{PLACEHOLDER}…' – SV chưa duyệt xong (bước 1)")
             for i, c in self.survey_ids["A"].items():
-                if not re.match(r"(OK|BỎ)\b", c[-1]):
+                if not re.match(r"(OK|BỎ)\b", c[-1]) and not (self.api["demo"] and c[-1] == SKIP):
                     self.err.append(f"assumptions.md {i}: cột SV duyệt phải bắt đầu bằng OK hoặc BỎ, đang là {c[-1]!r}")
 
     # bước 2–3
@@ -214,7 +224,10 @@ class Checker:
     def human(self, data):
         tcs = {t["id"]: t for t in data["tcs"]}
         ai = {i: t for i, t in tcs.items() if t["origin"] != "SV"}
-        rows, dup = md_rows(self.read("audit.md"), r"[A-Z]{2,5}-[A-Z]+-\d{2,}")
+        audit, extend = self.read("audit.md"), self.read("extend_sv.md")
+        self.skipped("audit.md", audit)
+        self.skipped("extend_sv.md", extend)
+        rows, dup = md_rows(audit, r"[A-Z]{2,5}-[A-Z]+-\d{2,}")
         self.err += [f"audit.md: {d} có 2 dòng" for d in dup]
         f3 = latest_frozen(self.dir, "3")
         if not f3:
@@ -231,7 +244,8 @@ class Checker:
             if any(PLACEHOLDER in x for x in c[6:]) or not reason:
                 self.err.append(f"audit.md: {i} SV chưa chấm xong")
                 continue
-            if verdict not in VERDICTS:
+            skip = self.api["demo"] and c[6:] == [SKIP] * 3
+            if verdict not in VERDICTS and not skip:
                 self.err.append(f"audit.md: {i} verdict {verdict!r} không thuộc {VERDICTS}")
                 continue
             if i not in orig:
@@ -241,15 +255,18 @@ class Checker:
             changed = locked_view(t) != locked_view(orig[i])
             if changed and verdict == "VALID":
                 self.err.append(f"{i}: verdict VALID nhưng nội dung đã khác bản AI")
-            if not changed and verdict != "VALID":
+            if changed and skip:
+                self.err.append(f"{i}: audit bỏ qua nhưng nội dung đã khác bản AI")
+            if not changed and verdict != "VALID" and not skip:
                 self.err.append(f"{i}: verdict {verdict} nhưng chưa sửa và chưa enabled=false")
             if enabled(t) and changed != (t["origin"] == "Both"):
                 self.err.append(f"{i}: origin phải là {'Both' if changed else 'AI'}")
         # TC của SV: lời trong extend_sv.md là bản gốc, tc.json chỉ là bản chép
-        ext = parse_extend(self.read("extend_sv.md"))
+        ext = parse_extend(extend)
         sv = {i: t for i, t in tcs.items() if t["origin"] == "SV"}
-        filled = {i: x for i, x in ext.items() if PLACEHOLDER not in x["raw"]}
-        if len(filled) < self.api["min_sv"]:
+        skip = {i for i, x in ext.items() if self.api["demo"] and x["title"] == x["expected"] == x["source"] == SKIP}
+        filled = {i: x for i, x in ext.items() if PLACEHOLDER not in x["raw"] and i not in skip}
+        if len(filled) + len(skip) < self.api["min_sv"]:
             self.err.append(f"extend_sv.md: {len(filled)} TC đã viết xong, cần ≥ {self.api['min_sv']}")
         for i in sorted(set(filled) ^ set(sv)):
             self.err.append(f"{i}: chỉ có ở {'extend_sv.md' if i in filled else 'tc.json'}")
@@ -262,7 +279,9 @@ class Checker:
             if src != sv[i]["source"]:
                 self.err.append(f"{i}: source khác dòng Nguồn SV viết")
         gap = self.dir / "gap_analysis_sv.md"
-        if not gap.exists() or PLACEHOLDER in gap.read_text(encoding="utf-8"):
+        gap_text = gap.read_text(encoding="utf-8") if gap.exists() else ""
+        self.skipped("gap_analysis_sv.md", gap_text)
+        if not gap_text or PLACEHOLDER in gap_text:
             self.warn.append("gap_analysis_sv.md chưa có hoặc chưa viết xong (bước 4b)")
         # khoá Expected
         base = latest_frozen(self.dir, "5")
@@ -338,16 +357,36 @@ def init_sv(c):
     print(f"{q}: khung {c.api['min_sv']} TC")
 
 
+def skip_sv(c, step):
+    """Demo: ghi SKIP vào ô SV còn trống của bước 1 hoặc 4; giữ ô SV đã điền và chú thích HTML."""
+    if not c.api["demo"]:
+        die(f"{c.dir}: không phải demo, phần 🔒 phải do SV làm")
+    texts = {c.dir / f: c.read(f) for f in (["assumptions.md"] if step == 1 else ["audit.md", "extend_sv.md"])}
+    if c.err:
+        die("; ".join(c.err))
+    for p, text in texts.items():
+        parts = re.split(r"(<!--.*?-->)", text, flags=re.S)
+        n = 0
+        for k in range(0, len(parts), 2):
+            parts[k], m = re.subn(re.escape(PLACEHOLDER) + r"[^>\n]*>", SKIP, parts[k])
+            n += m
+        p.write_text("".join(parts), encoding="utf-8", newline="\n")
+        print(f"[DEMO] {p}: {n} ô SV → '{SKIP}'")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("api_dir", type=Path)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--stage", type=int, choices=[0, 2, 3, 5])
     g.add_argument("--init-sv", action="store_true")
+    g.add_argument("--skip-sv", type=int, choices=[1, 4])
     a = ap.parse_args()
     c = Checker(a.api_dir)
     if a.init_sv:
         return init_sv(c)
+    if a.skip_sv:
+        return skip_sv(c, a.skip_sv)
     data = c.run(a.stage)
     raise SystemExit(report(c, a.stage, data))
 

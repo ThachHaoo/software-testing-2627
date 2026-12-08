@@ -205,6 +205,7 @@ Việc AI làm ngoài lệnh, lỗi của AI và phần hỗ trợ khác (ghi d�
 - AI thêm chế độ demo cho skill (v1.1). Khi kiểm lại, AI chạy nhầm `freeze.py` trên 3 API thật, sinh 3 bản đóng băng thừa; đã xoá ngay, `ai-outputs/` giữ nguyên như commit trước.
 - AI chạy E2E skill v1.1 ở phiên mới (08/12), viết `skill/E2E_REPORT.md`. Wrapper `skip_sv_gate.py` do AI viết chỉ dùng trong E2E để bỏ lỗi "SV chưa làm"; không thuộc skill, không nộp, đã xoá sau khi chạy.
 - AI sửa `SKILL.md` lên v1.2 theo E3–E7 (`70e5819`), nháp phần E2E ở report §9.3 (SV duyệt).
+- AI sửa skill lên v1.3 theo quyết định của SV về cách quay video: trong demo, điểm dừng SV được ghi "bỏ qua (demo)" sau khi SV gõ "tiếp"; API thật ghi chuỗi này là lỗi – commit "HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo". Ngoài lệnh: AI thêm lệnh `--skip-sv`, khoá `real` trong `api.toml` của demo, và sửa các dòng về v1.2 ở report §9 cho khớp.
 <!-- FORMS:disclosure:END -->
 
 ## 4. Kết luận chung

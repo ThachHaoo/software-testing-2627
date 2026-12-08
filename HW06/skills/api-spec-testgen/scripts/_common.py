@@ -13,6 +13,7 @@ for _s in (sys.stdout, sys.stderr):  # Windows: in tiếng Việt khi output b�
 
 SKILL = Path(__file__).resolve().parent.parent
 PLACEHOLDER = "<SV"          # mọi ô chờ SV đều bắt đầu bằng chuỗi này
+SKIP = "bỏ qua (demo)"       # ô SV bỏ qua: cảnh báo khi demo = true, lỗi với API thật
 ALL_SEC = [f"SEC-0{i}" for i in range(1, 8)]
 GROUP_CODE = {"domain": "DOM", "state": "STA", "security": "SEC", "schema": "SCH"}
 # Phần tạo nên ý nghĩa của TC: không được đổi sau khi đã khoá ở bước 5.

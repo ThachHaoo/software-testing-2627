@@ -63,12 +63,21 @@ Mọi lệnh chạy từ gốc repo, `S=.claude/skills/api-spec-testgen/scripts`
 
 ## Chế độ demo
 
-Dùng để chạy thử hoặc quay video mà không đụng bài thật. Bật bằng `demo = true` trong `api.toml`. Các bước, điểm dừng và phần 🔒 giữ nguyên, chỉ khác:
+Dùng để chạy thử hoặc quay video mà không đụng bài thật. Bật bằng `demo = true` trong `api.toml`. Các bước và điểm dừng giữ nguyên, chỉ khác:
 
-- **Cần SV có mặt.** Không có chế độ bỏ qua phần 🔒: script chặn bước 2 khi SV chưa duyệt, chặn bước 5 khi SV chưa audit và chưa viết TC. Có thể chạy liền các bước AI, nhưng phải dừng ở hai chỗ:
-  - Sau bước 0: dừng ở bước 1, chờ SV duyệt `assumptions.md` rồi gõ "tiếp" → làm bước 2, 3.
-  - Sau bước 3: dừng ở bước 4, chờ SV điền `audit.md`, `extend_sv.md` rồi gõ "tiếp" → chép TC của SV sang `tc.json` theo bước 4, làm 4b, 5, 6.
-  - Nhận "tiếp" thì kiểm ô còn trống trước; còn thiếu thì liệt kê và chờ. SV không có mặt → dừng tại đó, báo đã tới bước nào; không điền thay, không vá script để đi qua.
+- **Điểm dừng SV vẫn phải dừng, nhưng được bỏ qua phần điền.** Chạy liền các bước AI và dừng ở bước 1 (sau bước 0) và bước 4 (sau bước 3). Tại mỗi điểm dừng:
+  1. In đúng một dòng cho mỗi file, rồi kết thúc lượt và chờ người dùng gõ "tiếp":
+     - Bước 1: `Điểm dừng SV – bài thật: <real>/assumptions.md`
+     - Bước 4: `Điểm dừng SV – bài thật: <real>/audit.md` và `Điểm dừng SV – bài thật: <real>/extend_sv.md`
+
+     `<real>` là khoá `real` trong `api.toml` của demo, vd `HW06/api1-profile`. Chỉ in đường dẫn, không mở file.
+  2. Nhận "tiếp" mới chạy `python $S/check_api_tc.py <api-dir> --skip-sv 1` (hoặc `4`). Lệnh ghi `bỏ qua (demo)` vào ô SV còn trống, giữ ô SV đã điền. Không tự gõ "tiếp", không chạy lệnh này trước khi có "tiếp".
+  3. Làm tiếp: sau bước 1 là bước 2, 3; sau bước 4 là 5, 6. SV không viết TC nào thì bỏ qua 4b vì không có gì để so.
+- **Giới hạn của việc bỏ qua:**
+  - Chỉ có khi `demo = true`. Với API thật, `--skip-sv` từ chối chạy, và `bỏ qua (demo)` trong `assumptions.md`, `audit.md`, `extend_sv.md`, `gap_analysis_sv.md` là LỖI: không đóng băng, không render được. Không đổi API thật sang `demo = true` để lách.
+  - AI không điền `OK`, verdict hay TC thay SV, kể cả trong demo. `bỏ qua (demo)` nghĩa là chưa có ai duyệt.
+  - Check báo số ô bỏ qua thành cảnh báo. TC có audit bỏ qua phải giữ nguyên bản AI.
+  - Kết quả Newman của lượt này dựa trên giả định chưa duyệt: chỉ cho thấy skill chạy được, không dùng để kết luận bug hay đưa vào số liệu.
 - **Không commit**, kể cả khi bước đó ghi "commit". Thư mục demo phải nằm trong `.git/info/exclude`; kiểm bằng `git check-ignore <api-dir>` trước khi làm, không được bỏ qua thì dừng và báo.
 - **Đầu ra nằm trong `<api-dir>/_out/`** (đổi tên bằng `out = "…"`, vẫn phải ở trong api-dir): bản đóng băng ở `_out/appendix/ai-outputs/`, collection ở `_out/postman/demo.postman_collection.json`. Script tự dựng collection này từ phần khung và folder `00-setup` của collection thật, collection thật chỉ được đọc.
 - **Không đụng Excel, CI**, `known_bugs`, report hay `<HW>/newman/`. Bước 6 dùng khối biến demo ghi ở bước đó. Bước 7 thay `--xlsx` bằng `--facts`, chỉ sinh `fail_facts.md`.

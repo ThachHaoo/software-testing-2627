@@ -5647,10 +5647,42 @@ Commit "HW06: tỉ lệ verdict AI-02 theo SV chấm". Báo cáo VALID/INCOMPLET
 **Output:**
 ```
 SV sửa dòng 13, 15 khớp `audit.md`. Ô verdict có dấu backtick, nên em xem bộ đếm có nhận không rồi mới chạy.
+
+Bộ đếm có bỏ backtick. Lưu bản trước, chạy 2 lần, so ô SV và đếm độc lập.
+
+Script dừng, chưa ghi gì: khối Disclosure của AI-02 và report đang khác nhau. Xem SV đã sửa gì trong khối này.
+
+Script so sánh tạm của em hỏng regex (dấu `\` bị mất). So trực tiếp bằng `diff` thay thế: AI-02 trước và sau chỉ được khác dòng tỉ lệ.
+
+No response requested.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 119 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 39 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41).
+## #42 | 15:59 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đổi cách quay video: tại điểm dừng 🔒 chỉ dừng để xem rồi gõ "tiếp", không điền tay. Hủy tổng duyệt có SV điền.
+1. Skill v1.3: khi api.toml có demo = true (và chỉ khi đó), ô SV được phép ghi "bỏ qua (demo)":
+   - Bước 1, 4: AI DỪNG, in "Điểm dừng SV – bài thật: <đường dẫn file tương ứng của API thật>", chờ "tiếp",
+     rồi ghi "bỏ qua (demo)" vào các ô SV (KHÔNG điền OK/verdict/TC thay SV).
+   - check/render chấp nhận "bỏ qua (demo)" như cảnh báo khi demo = true; với API thật (demo = false) vẫn là LỖI.
+   - Kiểm: thử ghi "bỏ qua (demo)" vào bản sao của api1-profile ngoài repo → check phải FAIL. 3 API thật check PASS.
+2. Chép bản nộp skills/; SKILL.md mô tả rõ giới hạn này. Commit "HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo". Khai §9.
+Báo cáo rồi DỪNG.
+```
+
+**Output:**
+```
+API thật bị chặn đủ 5 chỗ. Giờ thử đường demo, cũng ngoài repo: chặn khi ô còn trống, sau `--skip-sv` thì qua tới render.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 120 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 40 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42).
