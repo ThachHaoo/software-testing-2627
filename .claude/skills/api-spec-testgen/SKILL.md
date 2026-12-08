@@ -195,3 +195,10 @@ python $S/export_excel.py <api-dir> --newman <json lượt chính thức> --xlsx
 
 Mỗi bước một commit theo mẫu của bài (HW06: `HW06: <API> bước <k> – <mô tả>`). Sau commit, báo ngắn: file, kết quả check, bản đóng băng, việc SV cần làm tiếp.
 Bản thân skill và script là artifact AI hỗ trợ viết theo thiết kế của SV: khai trong AI Audit.
+
+## Liên quan
+
+Đọc thêm khi cần, không phải bước bắt buộc; khác nhau thì theo skill này.
+
+- `.claude/skills/domain-bva-testing/SKILL.md` (HW02): phân lớp tương đương và giá trị biên chi tiết hơn bước 2. Skill đó cho đọc mã nguồn; ở đây vẫn giữ hộp đen.
+- `.claude/skills/playwright-ddt-automation/SKILL.md` (HW04): nguyên tắc không đổi Expected để test xanh, đóng băng ngoài thư mục công cụ nạp, lỗi harness là Blocked chứ không phải Failed. Trước khi quay video dùng skill, chạy thử trọn quy trình ở phiên mới.
