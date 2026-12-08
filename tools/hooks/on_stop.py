@@ -83,7 +83,8 @@ def main():
     cmd = [sys.executable, str(ROOT / "tools" / "extract_prompt_log.py"), *sessions,
            "--title", cfg.get("title", "Prompt Log"), "--name", cfg.get("name", ""), "--mssv", cfg.get("mssv", ""),
            "-o", str(ROOT / cfg["log"])]
-    for key, flag in (("notes", "--notes"), ("extra", "--extra"), ("since", "--since"), ("until", "--until")):
+    for key, flag in (("notes", "--notes"), ("extra", "--extra"), ("since", "--since"), ("until", "--until"),
+                      ("base_log", "--base-log")):
         if cfg.get(key):
             val = str(ROOT / cfg[key]) if key in ("notes", "extra") else cfg[key]
             cmd += [flag, val]

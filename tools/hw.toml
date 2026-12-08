@@ -15,6 +15,9 @@ since = "2026-12-03 17:00"    # bỏ các lượt AI trước mốc này ("YYYY-
 # Lượt của bài khác lọt sau mốc since (khoá giờ như notes: "YYYY-MM-DD HH:MM", "…#k", khoảng "A .. B").
 exclude = []
 separate_claude_ai = true     # lượt claude.ai đánh số C1, C2…; #n giữ cho Claude Code (quyết định B5; bài cũ không bật)
+# Đổi nơi làm việc 08/12: transcript Claude Code cũ không có ở đây → giữ #1–#51 từ bản log đã commit, lượt mới từ #52.
+# Bài mới: bỏ dòng này.
+base_log = "8cc34ba:HW06/appendix/A_prompt_log.md"
 title = "Prompt Log – HW06"
 name  = "Lê Tấn Hiệp"
 mssv  = "23120255"

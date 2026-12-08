@@ -209,6 +209,56 @@ def load_session(path: Path, keep_no_text=False):
     return turns
 
 
+BASE_HEAD = re.compile(r"^## (?P<lab>#\d+|C\d+) \| (?P<time>\d\d:\d\d \d\d/\d\d/\d{4}) \| (?P<tool>.*?) \| ")
+
+
+def load_base_log(spec):
+    """Lượt Claude Code (#n) đọc lại từ một bản log đã commit, spec = "<commit>:<đường dẫn log>" (cú pháp git show).
+    Dùng khi transcript gốc không còn ở máy đang làm: #n cũ giữ nguyên, lượt mới đánh số tiếp.
+    Ghi chú SV (Section/Mục đích/Xử lý) không lấy từ bản cũ mà áp lại từ --notes. Giờ chỉ chính xác tới phút."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parents[1]), "show", spec],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        sys.exit(f"Không đọc được log nền {spec}: {r.stderr.strip()}")
+    turns, cur, field, lines = [], None, None, iter(r.stdout.split("\n"))
+    for line in lines:
+        m = BASE_HEAD.match(line)
+        if m:
+            cur = {"lab": m["lab"], "time": dt.datetime.strptime(m["time"], "%H:%M %d/%m/%Y").replace(tzinfo=LOCAL_TZ),
+                   "tool": m["tool"], "prompt": "", "attachments": [], "output": [], "files": [], "origin": "claude-code"}
+            turns.append(cur)
+        elif cur is None:
+            continue
+        elif line in ("**Prompt:**", "**Output:**"):
+            field = line
+        elif field and re.fullmatch(r"`{3,}", line):  # khối nguyên văn: chép tới đúng hàng rào đóng
+            body = []
+            for b in lines:
+                if b == line:
+                    break
+                body.append(b)
+            else:
+                sys.exit(f"Log nền {spec}: khối của {cur['lab']} không đóng")
+            if field == "**Prompt:**":
+                cur["prompt"] = "\n".join(body)
+            else:
+                cur["output"] = ["\n".join(body)]
+            field = None
+        elif line.startswith("*Đính kèm:* "):
+            cur["attachments"] = re.findall(r"`([^`]+)`", line)
+        elif line.startswith("*File AI ghi/gửi trong lượt này:* "):
+            cur["files"] = re.findall(r"`([^`]+)`", line)
+    # log chỉ ghi tới phút: lượt #n đứng sau lượt C cùng phút → đặt cuối phút để giữ thứ tự cũ
+    for prev, t in zip(turns, turns[1:]):
+        if t["lab"][0] == "#" and prev["time"].replace(second=0) == t["time"] and (prev["lab"][0] == "C" or prev["time"].second):
+            t["time"] = t["time"].replace(second=59)
+    turns = [t for t in turns if t["lab"].startswith("#")]
+    if [t["lab"] for t in turns] != [f"#{i}" for i in range(1, len(turns) + 1)] or not turns:
+        sys.exit(f"Log nền {spec}: dãy #n không liên tục từ #1")
+    return turns
+
+
 def load_toml(path):
     if not path:
         return {}
@@ -381,7 +431,10 @@ def render(turns, notes, args):
            "",
            "> Prompt và output được trích tự động, nguyên văn, từ transcript của công cụ AI bằng script "
            "`tools/extract_prompt_log.py` (không qua AI). Section, Mục đích và Xử lý do em tự ghi.",
-           *([SEP_NOTE] if sep else []), "", "---", ""]
+           *([SEP_NOTE] if sep else []),
+           *([f">\n> Các lượt #1–#{args.base_count} lấy lại nguyên văn từ bản log đã commit `{args.base_log.split(':')[0]}` "
+              "(transcript gốc ở nơi làm việc cũ); các lượt Claude Code sau đó trích từ transcript ở nơi làm việc mới."]
+             if args.base_log else []), "", "---", ""]
     for i, t in enumerate(turns, 1):
         n = note_for(notes, keys, i, turns, ranges, labs)
         out.append(f"## {labs[i - 1]} | {t['time']:%H:%M %d/%m/%Y} | {t['tool']} | {n.get('section', '[...]')}")
@@ -452,9 +505,13 @@ def apply_exclude(turns, excl, sep=False):
     return keep
 
 
-def collect(paths, extra=None, since=None, until=None, exclude=(), sep=False):
-    """Đọc mọi transcript + extra, bỏ lượt trùng, xếp theo giờ, lọc since/until/exclude."""
+def collect(paths, extra=None, since=None, until=None, exclude=(), sep=False, base=None):
+    """Đọc mọi transcript + extra, bỏ lượt trùng, xếp theo giờ, lọc since/until/exclude.
+    base: lượt Claude Code từ log nền; transcript Claude Code chỉ lấy lượt sau phút của lượt nền cuối."""
     turns = [t for s in paths for t in load_session(Path(s), keep_no_text=sep)]
+    if base:
+        cut = max(t["time"] for t in base).replace(second=0) + dt.timedelta(minutes=1)
+        turns = base + [t for t in turns if t["origin"] != "claude-code" or t["time"] >= cut]
     for e in load_toml(extra).get("entry", []):
         turns.append({"time": dt.datetime.fromisoformat(e["time"]).replace(tzinfo=LOCAL_TZ),
                       "tool": e["tool"], "prompt": e["prompt"].strip(), "attachments": e.get("attachments", []),
@@ -499,11 +556,14 @@ def main():
     ap.add_argument("--commits", action="store_true", help="cùng --list: in kèm commit đầu tiên sau mỗi lượt")
     ap.add_argument("--migrate-notes",action="store_true", help="đổi khoá [n] trong --notes sang khoá giờ rồi thoát")
     ap.add_argument("--separate-claude-ai", action="store_true", help="lượt claude.ai đánh số riêng C1, C2…; #n giữ cho Claude Code")
+    ap.add_argument("--base-log", help="'<commit>:<đường dẫn log>': giữ các lượt #n của bản log đã commit, đánh số tiếp")
     ap.add_argument("-o", "--out")
     args = ap.parse_args()
 
     paths = sorted({Path(f) for pat in args.sessions for f in (glob.glob(pat) or [pat])})
-    turns = collect(paths, args.extra, args.since, args.until, args.exclude, args.separate_claude_ai)
+    base = load_base_log(args.base_log) if args.base_log else None
+    args.base_count = len(base or [])
+    turns = collect(paths, args.extra, args.since, args.until, args.exclude, args.separate_claude_ai, base)
 
     if args.migrate_notes:
         if not args.notes:

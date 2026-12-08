@@ -137,7 +137,8 @@ def load_turns():
     cfg = tomllib.loads((REPO / "tools/hw.toml").read_text(encoding="utf-8"))
     d = REPO / cfg["transcripts"]
     turns = E.collect(sorted([*d.glob("*.jsonl"), *d.glob("claude-ai_*.json")]), str(REPO / cfg["extra"]),
-                      cfg.get("since"), cfg.get("until"), cfg.get("exclude", []), sep=cfg["separate_claude_ai"])
+                      cfg.get("since"), cfg.get("until"), cfg.get("exclude", []), sep=cfg["separate_claude_ai"],
+                      base=E.load_base_log(cfg["base_log"]) if cfg.get("base_log") else None)
     want = [(x, f"{t['time']:%H:%M %d/%m/%Y}", t["tool"]) for x, t in zip(E.labels(turns, True), turns)]
     log = (HW / "appendix/A_prompt_log.md").read_text(encoding="utf-8")
     if re.findall(r"^## ([#C]\d+) \| (\d\d:\d\d \d\d/\d\d/\d{4}) \| ([^|]+?) \|", log, re.M) != want:
