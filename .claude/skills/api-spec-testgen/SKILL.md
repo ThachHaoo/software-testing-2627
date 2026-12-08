@@ -22,7 +22,7 @@ Thiếu số bước → xem file nào đã có, nêu bước kế tiếp và h�
 ## File
 
 ```
-<HW>/<api-dir>/
+<api-dir>/            vd HW06/api1-profile
   api.toml            phạm vi API
   assumptions.md      biến V-xx, trạng thái S-xx, chuyển T-xx, giả định A-xx       AI viết, SV duyệt
   tc.json             mọi TC (cấu trúc: references/tc_schema.json)                 AI viết, SV sửa
@@ -51,15 +51,27 @@ min_sv = 5
 "SEC-07" = "API này không xử lý OTP"
 ```
 
-Lệnh dưới đây chạy từ gốc repo, `S=.claude/skills/api-spec-testgen/scripts`.
+Ký hiệu dùng trong mọi bước (lệnh viết cho Git Bash):
+
+| Ký hiệu | Nghĩa | Ví dụ bài thật | Ví dụ demo |
+|---|---|---|---|
+| `<HW>` | thư mục bài, tính từ gốc repo | `HW06` | `HW06` |
+| `<api-dir>` | thư mục API, **luôn tính từ gốc repo** | `HW06/api1-profile` | `HW06/_demo/profile-mini` |
+| `<api>` | tên cuối của `<api-dir>`, cũng là tên folder trong collection | `api1-profile` | `profile-mini` |
+
+Mọi lệnh chạy từ gốc repo, `S=.claude/skills/api-spec-testgen/scripts`. Ngoại lệ duy nhất là Newman ở bước 6, chạy trong `<HW>`.
 
 ## Chế độ demo
 
 Dùng để chạy thử hoặc quay video mà không đụng bài thật. Bật bằng `demo = true` trong `api.toml`. Các bước, điểm dừng và phần 🔒 giữ nguyên, chỉ khác:
 
+- **Cần SV có mặt.** Không có chế độ bỏ qua phần 🔒: script chặn bước 2 khi SV chưa duyệt, chặn bước 5 khi SV chưa audit và chưa viết TC. Có thể chạy liền các bước AI, nhưng phải dừng ở hai chỗ:
+  - Sau bước 0: dừng ở bước 1, chờ SV duyệt `assumptions.md` rồi gõ "tiếp" → làm bước 2, 3.
+  - Sau bước 3: dừng ở bước 4, chờ SV điền `audit.md`, `extend_sv.md` rồi gõ "tiếp" → chép TC của SV sang `tc.json` theo bước 4, làm 4b, 5, 6.
+  - Nhận "tiếp" thì kiểm ô còn trống trước; còn thiếu thì liệt kê và chờ. SV không có mặt → dừng tại đó, báo đã tới bước nào; không điền thay, không vá script để đi qua.
 - **Không commit**, kể cả khi bước đó ghi "commit". Thư mục demo phải nằm trong `.git/info/exclude`; kiểm bằng `git check-ignore <api-dir>` trước khi làm, không được bỏ qua thì dừng và báo.
 - **Đầu ra nằm trong `<api-dir>/_out/`** (đổi tên bằng `out = "…"`, vẫn phải ở trong api-dir): bản đóng băng ở `_out/appendix/ai-outputs/`, collection ở `_out/postman/demo.postman_collection.json`. Script tự dựng collection này từ phần khung và folder `00-setup` của collection thật, collection thật chỉ được đọc.
-- **Không đụng Excel, CI**, `known_bugs`, report hay `<HW>/newman/`. Bước 6 chạy trong thư mục bài, thay đường dẫn collection và report bằng `<api-dir>/_out/postman/…` và `<api-dir>/_out/newman/…`; environment dùng `postman/env.local.json`. Bước 7 thay `--xlsx` bằng `--facts`, chỉ sinh `fail_facts.md`.
+- **Không đụng Excel, CI**, `known_bugs`, report hay `<HW>/newman/`. Bước 6 dùng khối biến demo ghi ở bước đó. Bước 7 thay `--xlsx` bằng `--facts`, chỉ sinh `fail_facts.md`.
 - **Làm từ đặc tả**: không đọc hay chép `assumptions.md`, `tc.json`, `audit.md` của API thật cùng endpoint, nếu không thì lượt thử không cho biết skill tự chạy được hay không.
 - `vars = ["…"]` trong `api.toml` giới hạn biến được khảo sát và sinh TC; trường khác giữ một giá trị hợp lệ cố định. `min_tc`, `min_sv` đặt nhỏ theo phạm vi.
 
@@ -133,14 +145,43 @@ Render làm gì:
 
 ## Bước 6 — Chạy Newman, sửa lỗi script
 
-Khởi động lại backend để dữ liệu về seed, rồi chạy trong thư mục bài (lượt thử vào `newman/_trial/`, không commit; lượt chính thức do SV chạy):
+Lượt thử ghi vào `newman/_trial/`, không commit; lượt chính thức do SV chạy. Làm ba lệnh theo thứ tự, đều gọi từ gốc repo.
+
+Đặt biến cho bài thật (đường dẫn `COL`, `OUT` tính từ `<HW>`):
 
 ```bash
-npx newman run postman/<file>.postman_collection.json -e postman/env.local.json \
-  --folder 00-setup --folder <api-dir> -r cli,htmlextra,json \
-  --reporter-json-export newman/_trial/<api-dir>.json --reporter-htmlextra-export newman/_trial/<api-dir>.html
-python $S/export_excel.py <api-dir> --newman <json> --triage
+S=.claude/skills/api-spec-testgen/scripts; HW=HW06; D=HW06/api1-profile; API=${D##*/}
+COL=postman/<file>.postman_collection.json; OUT=newman/_trial
 ```
+
+Chế độ demo thay bằng:
+
+```bash
+S=.claude/skills/api-spec-testgen/scripts; HW=HW06; D=HW06/_demo/profile-mini; API=${D##*/}
+COL=${D#$HW/}/_out/postman/demo.postman_collection.json; OUT=${D#$HW/}/_out/newman
+```
+
+Biến không giữ giữa hai lần gọi công cụ Bash: đặt biến và chạy lệnh trong cùng một lần gọi.
+
+1. Khởi động lại backend để dữ liệu về seed. Lệnh này xoá dữ liệu đã tạo trong SUT và dừng mọi tiến trình `node server.js` trên máy:
+
+   ```bash
+   powershell -ExecutionPolicy Bypass -File tools/restart_backend.ps1
+   ```
+
+   Chờ dòng `backend restart xong`. Repo khác không có script này: dừng tiến trình đang giữ cổng của backend rồi chạy lại `node server.js` trong thư mục backend.
+2. Newman, chạy trong `<HW>`. Dấu ngoặc giữ cho shell vẫn ở gốc repo sau khi chạy:
+
+   ```bash
+   ( cd "$HW" && npx newman run "$COL" -e postman/env.local.json --folder 00-setup --folder "$API"        -r cli,htmlextra,json --reporter-json-export "$OUT/$API.json" --reporter-htmlextra-export "$OUT/$API.html" )
+   ```
+
+   Exit 1 khi có assertion fail là bình thường; vẫn chạy lệnh 3.
+3. Triage, chạy từ gốc repo:
+
+   ```bash
+   python $S/export_excel.py "$D" --newman "$HW/$OUT/$API.json" --triage
+   ```
 
 | Triage báo | Nghĩa | AI làm gì |
 |---|---|---|
@@ -150,7 +191,7 @@ python $S/export_excel.py <api-dir> --newman <json> --triage
 | `Skipped` | `known_bug` + `SKIP_KNOWN_BUGS=true` | – |
 
 - Được sửa: `setup`, `cleanup`, `vars`, request của `verify` trong `tc.json`; script render; environment. Không được: phần đã khoá. Thấy phần khoá sai → báo SV, SV quyết định và nêu lý do, khi đó mới `freeze.py --step 5 --rebase "<lý do>"`.
-- **Tối đa 2 vòng** (sửa → render → restart backend → chạy lại → triage), **mỗi vòng một commit** ghi `vòng 1`/`vòng 2`. Đếm vòng đã dùng bằng `git log --oneline -- <api-dir>`. Sau 2 vòng còn lỗi → để Blocked, liệt kê và dừng.
+- **Tối đa 2 vòng** (sửa → render → restart backend → chạy lại → triage), **mỗi vòng một commit** ghi `vòng 1`/`vòng 2`. Đếm vòng đã dùng bằng `git log --oneline -- <api-dir>`. Demo không commit: trước mỗi vòng ghi thêm một dòng `vòng <k> · <giờ> · <TC và lỗi triage> · <đã sửa gì>` vào `<api-dir>/_out/rounds.log` và đếm số dòng; chưa có file nghĩa là 0 vòng. Sau 2 vòng còn lỗi → để Blocked, liệt kê và dừng.
 - Không biến Failed thành Pass bằng cách đổi setup. Trước khi sửa setup, nêu lỗi nào trong triage khiến phải sửa.
 
 `known_bug` điền URL issue SV đã tạo. Issue chưa có thì ghi `chờ issue: <mã bug>`, thay bằng URL sau; nhóm SV quyết định không lập bug thì ghi `không lập bug: <nhóm>`. Lượt CI ổn định: thêm `--env-var SKIP_KNOWN_BUGS=true`. Muốn một TC có lỗi đã biết chạy lại trong lượt đó: đặt `known_bug: null` và render.
