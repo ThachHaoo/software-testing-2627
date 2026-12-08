@@ -43,7 +43,7 @@ npm run official:coupon -- --force     # 07:00–24:00 giờ Việt Nam (A-19 c�
 npm run official:order -- --force
 ```
 
-`--force` ghi đè report trong `newman/official/`. Data-driven bằng Collection Runner: `postman/RUNNER.md`.
+`--force` ghi đè report trong `newman/official/`. Data-driven bằng Newman và file CSV: `postman/RUNNER.md`.
 
 ## Cấu trúc thư mục
 
@@ -54,7 +54,7 @@ HW06/
 ├── api1-profile/ api2-coupon/ api3-order-status/
 │                                    api.toml, assumptions, tc.json, audit, extend_sv, gap_*, fail_facts
 ├── postman/                         collection, environment, data/coupon_dom.csv, RUNNER.md
-├── newman/official/                 report HTML + log của 3 lượt chính thức
+├── newman/official/                 report HTML + log của 3 lượt chính thức, lượt data-driven
 ├── bugs/                            fail_groups.md, BUG-*.md
 ├── ci/                              CI_CD_Report.md, known_bugs.md
 ├── excel/                           Excel incremental (từ bản HW03)

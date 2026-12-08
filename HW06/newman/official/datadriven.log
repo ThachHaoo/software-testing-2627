@@ -1,0 +1,216 @@
+newman
+
+HW06_API – EShop (23120255)
+
+Iteration 1/9
+
+□ 04-data-driven-coupon
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 22ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  √  [CPN-DOM-01] SAVE10 / 500000: status 200
+  1. [CPN-DOM-01] discount_amount = 50000
+  2. [CPN-DOM-01] final_amount = 450000
+
+Iteration 2/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 4ms]
+  √  [CPN-DOM-02] BIGBUY / 800000: status 200
+  √  [CPN-DOM-02] discount_amount = 50000
+  √  [CPN-DOM-02] final_amount = 750000
+
+Iteration 3/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 4ms]
+  √  [CPN-DOM-03] SAVE10 / 299999: status 400
+  √  [CPN-DOM-03] không có discount_amount
+  √  [CPN-DOM-03] không có final_amount
+
+Iteration 4/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 4ms]
+  3. [CPN-DOM-04] SAVE10 / 300000: status 200
+  4. [CPN-DOM-04] discount_amount = 30000
+  5. [CPN-DOM-04] final_amount = 270000
+
+Iteration 5/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  √  [CPN-DOM-05] BIGBUY / 499999: status 400
+  √  [CPN-DOM-05] không có discount_amount
+  √  [CPN-DOM-05] không có final_amount
+
+Iteration 6/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 4ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  6. [CPN-DOM-06] BIGBUY / 500000: status 200
+  7. [CPN-DOM-06] discount_amount = 50000
+  8. [CPN-DOM-06] final_amount = 450000
+
+Iteration 7/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 2ms]
+  √  [CPN-DOM-07] BIGBUY / 500001: status 200
+  √  [CPN-DOM-07] discount_amount = 50000
+  √  [CPN-DOM-07] final_amount = 450001
+
+Iteration 8/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  9. [CPN-DOM-08] VIP100 / 300000: status 200
+ 10. [CPN-DOM-08] discount_amount = 100000
+ 11. [CPN-DOM-08] final_amount = 200000
+
+Iteration 9/9
+
+└ Apply coupon – dữ liệu từ CSV
+  ┌
+  │ 'X-Student-Id:', '23120255'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  SETUP /api/register: 2xx
+  POST http://localhost:3000/api/login [200 OK, 679B, 3ms]
+  √  SETUP /api/login: 2xx
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  √  [CPN-DOM-10] SAVE10 / 0: status 400
+  √  [CPN-DOM-10] không có discount_amount
+  √  [CPN-DOM-10] không có final_amount
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               9 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              27 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               9 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              18 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              45 │              11 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 913ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 5.12kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 2ms, max: 22ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                         [39m
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 01.  AssertionError  [CPN-DOM-01] discount_amount = 50000                           
+      iteration: 1    expected -4500000 to equal 50000                               
+                      at assertion:1 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 02.  AssertionError  [CPN-DOM-01] final_amount = 450000                             
+      iteration: 1    expected 5000000 to equal 450000                               
+                      at assertion:2 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 03.  AssertionError  [CPN-DOM-04] SAVE10 / 300000: status 200                       
+      iteration: 4    expected response to have status code 200 but got 400          
+                      at assertion:0 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 04.  AssertionError  [CPN-DOM-04] discount_amount = 30000                           
+      iteration: 4    expected undefined to equal 30000                              
+                      at assertion:1 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 05.  AssertionError  [CPN-DOM-04] final_amount = 270000                             
+      iteration: 4    expected undefined to equal 270000                             
+                      at assertion:2 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 06.  AssertionError  [CPN-DOM-06] BIGBUY / 500000: status 200                       
+      iteration: 6    expected response to have status code 200 but got 400          
+                      at assertion:0 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 07.  AssertionError  [CPN-DOM-06] discount_amount = 50000                           
+      iteration: 6    expected undefined to equal 50000                              
+                      at assertion:1 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 08.  AssertionError  [CPN-DOM-06] final_amount = 450000                             
+      iteration: 6    expected undefined to equal 450000                             
+                      at assertion:2 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 09.  AssertionError  [CPN-DOM-08] VIP100 / 300000: status 200                       
+      iteration: 8    expected response to have status code 200 but got 400          
+                      at assertion:0 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 10.  AssertionError  [CPN-DOM-08] discount_amount = 100000                          
+      iteration: 8    expected undefined to equal 100000                             
+                      at assertion:1 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 
+[90m     [39m[90m                [39m[90m                                                                [39m
+ 11.  AssertionError  [CPN-DOM-08] final_amount = 200000                             
+      iteration: 8    expected undefined to equal 200000                             
+                      at assertion:2 in test-script                                  
+                      inside "04-data-driven-coupon / Apply coupon – dữ liệu từ CSV" 

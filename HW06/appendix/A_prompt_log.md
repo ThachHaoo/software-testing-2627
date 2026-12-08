@@ -1338,11 +1338,62 @@ G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Đã commit `f577c3e`, chưa push. Ba ảnh thay mới giờ đều chứng minh đúng bug.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – B2 (thay ảnh bug, sửa trích dẫn), G1 (`bug_parts/` chỉ giữ trên máy).
+- **Ảnh ghép** (pixel giống ảnh gốc; đã xem, không có token hay email cá nhân):
+  - `bug_C05.png`: CPN-STA-06, gửi không có token, chờ 401, nhận 200.
+  - `bug_C06.png`: CPN-STA-01, áp mã thêm một lần, chờ 400, nhận 200.
+  - `bug_P05-P06.png`: PRO-DOM-31 (P05), rồi PRO-DOM-28 (P06, `phone` và `shipping_address` thành null).
+- **Xử lý thêm ở P05-P06:** ba phần P06 SV mới chụp trùng tên nên đã đè ba phần P05 cũ. Em lấy lại ảnh P05 của SV từ commit `4d67758`, lưu thành `bug_parts/bug_P05-P06_0.png`, rồi ghép trước P06.
+- **Chữ SV sửa:** BUG-O05 (README:161–162 và 161) và lý do P03 (README:32) đã đúng dòng.
+- **CI commit A:** `ci_run_A.png` cho thấy run #6, commit `6b09901`, Success, 40 giây. Link trên ảnh: https://github.com/ThachHaoo/software-testing-2627/actions/runs/47995982024. Có 1 cảnh báo action dùng Node 20, không ảnh hưởng kết quả.
+- **G1:** đã thêm `HW06/evidence/bug_parts/` vào `.git/info/exclude`.
+- **Commit:** `f577c3e` "HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A" (kèm prompt log). Working tree sạch; `main` hơn `origin/main` 6 commit.
+- **Chưa làm:** điền link và ảnh commit A vào `ci/CI_CD_Report.md`; tạo 16 issue.
+- **Cần quyết định:**
+  - B1 (còn treo) – TC bật lại cho commit B: ORD-SCH-08 (đề xuất) / TC khác.
+  - B3 – tạo 16 issue từ `BUG-*.md` bằng `gh issue create`? Ảnh trong file là đường dẫn repo nên không hiện trên issue: chèn link GitHub tới ảnh sau khi push (đề xuất) / SV tự kéo ảnh vào.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 31 lượt; Claude Opus 5.5 29 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31); Claude (không rõ model) 2 lượt (#2, #9).
+## #32 | 13:38 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B1: OK – commit B bật lại ORD-SCH-08. B3: chèn link raw GitHub (main đã push).
+1. Tạo 16 issue ở tkob-team/eshop-sut: gh issue create --label bug --title "<Tiêu đề SV viết>" --body-file <file tạm>;
+   body = nguyên văn các mục SV viết + phần Dữ kiện + ảnh ![bug](https://raw.githubusercontent.com/ThachHaoo/software-testing-2627/main/HW06/evidence/bug_<mã>.png).
+   Không sửa câu chữ của SV. Kiểm 1 issue đầu tiên hiển thị được ảnh rồi mới tạo 15 issue còn lại.
+2. Ghi số + link issue vào HW06/bugs/ISSUES.md, cột Issue của HW06/ci/known_bugs.md, và dòng "Issue:" trong từng BUG-*.md.
+3. Report: bảng bug "(AI chép từ BUG-*.md)"; điền link + ảnh commit A vào ci/CI_CD_Report.md; render_report.py. Commit.
+4. Commit B: known_bugs.py --enable ORD-SCH-08 + render_report.py;
+   "HW06: CI commit B – bật lại ORD-SCH-08 (BUG-O01, issue #<số>) → 1 TC fail". Không push.
+Báo cáo: 16 số issue + link, ảnh issue đầu hiện được không, hash commit B.
+```
+
+**Output:**
+```
+Kiểm điều kiện trước khi tạo: main đã push chưa, ảnh raw mở được không, tài khoản `gh`, nhãn, độ dài body, issue trùng.
+
+Mọi điều kiện đạt, chưa có issue nào của SV trùng. Tạo issue đầu (BUG-P01) rồi kiểm ảnh qua HTML GitHub render.
+
+Issue #319 hiện được ảnh. Tạo 15 issue còn lại và kiểm cả 16.
+
+16 issue khớp nguyên văn. Lấy dữ kiện lượt CI commit A từ GitHub; xem cột Bug trong Excel có còn ghi "chờ issue" không.
+
+CI commit A xanh trên GitHub, số liệu trùng lượt local. Excel còn 63 ô "chờ issue", xuất lại để ô này có link. Điền CI report, render, commit.
+
+Commit B: bật ORD-SCH-08, chạy thử local cùng cấu hình CI trước khi commit.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 32 lượt; Claude Opus 5.5 30 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32); Claude (không rõ model) 2 lượt (#2, #9).
