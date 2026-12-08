@@ -1110,8 +1110,11 @@ Báo cáo: Coupon Passed/Failed/Blocked; nhóm fail có khác lượt thử khô
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Ảnh `newman_official_coupon.png` không có trong `HW06/evidence/`. Tìm chỗ khác, và tiếp tục phần không phụ thuộc ảnh.
+
+Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng file.
 ```
+*File AI ghi/gửi trong lượt này:* `patch_refresh.py`
 
 **Xử lý:** [...]
 
