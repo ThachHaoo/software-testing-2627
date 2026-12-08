@@ -5412,7 +5412,7 @@ Xong phần AI của report, bộ form và khung ghi chú log. 4 commit, chưa p
 
 ---
 
-## #35 | 14:24 08/12/2026 | Claude Opus 5.5 | [...]
+## #35 | 14:24 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5465,7 +5465,7 @@ Log đã có thêm 78 lượt claude.ai (C1–C78), `#n` của Claude Code giữ
 
 ---
 
-## #36 | 14:27 08/12/2026 | Claude Opus 5.5 | [...]
+## #36 | 14:27 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5486,7 +5486,7 @@ Kiểm bằng chứng trong repo trước khi viết.
 
 ---
 
-## #37 | 14:31 08/12/2026 | Claude Opus 5.5 | [...]
+## #37 | 14:31 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5530,7 +5530,7 @@ Skill v1.1 có chế độ demo, khung ghi chú cho 78 lượt C đã dựng. Ch
 
 ---
 
-## #38 | 14:39 08/12/2026 | Claude Opus 5.5 | [...]
+## #38 | 14:39 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5584,7 +5584,7 @@ Chạy hết bước 0→6, nhưng **script gốc của skill bị chặn ở b�
 
 ---
 
-## #39 | 14:44 08/12/2026 | Claude Opus 5.5 | [...]
+## #39 | 14:44 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5613,7 +5613,7 @@ Khối lệnh bước 6 mới ra đúng kết quả E2E (5 Passed, 14 Failed). C
 
 ---
 
-## #40 | 14:47 08/12/2026 | Claude Opus 5.5 | [...]
+## #40 | 14:47 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5634,7 +5634,7 @@ Chạy thử tools/restart_backend.ps1 một lần (backend :3000 lên lại, GE
 
 ---
 
-## #41 | 15:34 08/12/2026 | Claude Opus 5.5 | [...]
+## #41 | 15:34 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5661,7 +5661,7 @@ No response requested.
 
 ---
 
-## #42 | 15:59 08/12/2026 | Claude Opus 5.5 | [...]
+## #42 | 15:59 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5704,7 +5704,7 @@ API thật bị chặn đủ 5 chỗ. Giờ thử đường demo, cũng ngoài r
 
 ---
 
-## #43 | 16:17 08/12/2026 | Claude Opus 5.5 | [...]
+## #43 | 16:17 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5753,7 +5753,7 @@ Demo chạy hết bước 0 → 6 bằng script gốc, không gặp lỗi chặn
 
 ---
 
-## #44 | 16:28 08/12/2026 | Claude Opus 5.5 | [...]
+## #44 | 16:28 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5795,7 +5795,7 @@ Số liệu E2E khớp file Newman. Làm report, rồi chép báo cáo và dọn
 
 ---
 
-## #45 | 16:40 08/12/2026 | Claude Opus 5.5 | [...]
+## #45 | 16:40 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5836,7 +5836,7 @@ Giả định ảnh hưởng nhiều Expected nhất:
 
 ---
 
-## #46 | 16:43 08/12/2026 | Claude Opus 5.5 | [...]
+## #46 | 16:43 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5878,7 +5878,7 @@ Lớp "không gửi `phone`" (EC-07) do `DPH-STA-05` phủ, không có TC miền
 
 ---
 
-## #47 | 16:46 08/12/2026 | Claude Opus 5.5 | [...]
+## #47 | 16:46 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5925,7 +5925,7 @@ Kết quả dựa trên giả định chưa ai duyệt, nên chỉ cho thấy sk
 
 ---
 
-## #48 | 17:02 08/12/2026 | Claude Opus 5.5 | [...]
+## #48 | 17:02 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5952,7 +5952,7 @@ AI dừng thật ở cả hai điểm (lượt kết thúc, `--skip-sv` chỉ ch
 
 ---
 
-## #49 | 17:04 08/12/2026 | Claude Opus 5.5 | [...]
+## #49 | 17:04 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §12 Mandatory Disclosure
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5996,7 +5996,7 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 
 ---
 
-## #50 | 17:11 08/12/2026 | Claude Opus 5.5 | [...]
+## #50 | 17:11 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §12 Mandatory Disclosure
 **Mục đích:** [...]
 
 **Prompt:**
@@ -6013,11 +6013,38 @@ Báo cáo: tỉ lệ VALID/INCOMPLETE/INVALID theo commit, hàng lệch (nếu c
 
 **Output:**
 ```
-(không có output dạng văn bản)
+Phần SV đã nằm ở `c86198c` nên không còn gì để commit ở mục 1. Nhưng commit đó chỉ đụng AI-02; kiểm dòng tự chấm, rồi chạy form và sinh helper.
+
+Hàng 21 có dấu hiệu lệch: diff `0db6832` không thấy sửa cột "Vì sao". Kiểm theo từng ô trước khi báo.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 128 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 48 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50).
+## #51 | 17:14 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §12 Mandatory Disclosure
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B9: (a) – report_plan §9 thêm dòng khai cho 6a95956 (chép câu SV sang report_plan/§12, ngoài lệnh) và lỗi chưa khai của #3, #5, #45, #50, #51, #74. Sinh lại form (giữ ô SV).
+B10: (a) – dựng khung khoảng trong prompt_log_notes.toml cho #35–#50 (và các lượt # mới hơn nếu có), Mục đích/Xử lý để trống.
+Transcript claude.ai: SV đã xuất lại, đè file cũ ở D:\HK7\Testing\Exercise\HW\conversations-000\conversations.json.
+ 1. Lấy lại hội thoại uuid 9171250a-3036-4f55-b928-eb81a50f28ed → ghi đè .transcripts/claude-ai_session_HW06_p1.json.
+ 2. Trích log: on_stop.py --manual. Kiểm: C1–C78 không đổi nội dung, lượt C mới nối tiếp; #n Claude Code không đổi.
+ 3. Dựng khung khoảng cho các lượt C mới (sau C78). Cập nhật notes_helper.md.
+ 4. Cập nhật AI-03: số lượt theo model, mốc lượt claude.ai cuối của bản xuất; sinh lại form + report.
+Commit "HW06: khai bổ sung §9, transcript claude.ai lần cuối, khung notes". Không push.
+Báo cáo: số lượt C mới + giờ lượt cuối, tổng lượt, số ô notes SV còn trống.
+```
+
+**Output:**
+```
+File xuất mới không có uuid này. Xem nó chứa gì (chỉ metadata), và có file xuất nào khác cạnh đó không.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 129 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 49 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51).

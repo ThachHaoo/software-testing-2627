@@ -132,6 +132,55 @@ section  = "§9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure"
 muc_dich = "[...]"
 xu_ly    = "[...]"
 
+# 17. #35 · Đánh số riêng lượt claude.ai, cập nhật AI-03 (bfcf3a0, 3cdfbb7)
+["2026-12-08 14:24 .. 2026-12-08 14:24"]
+nguon_luot = "claude-code"
+section  = "§11 AI Audit Report"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 18. #36–#37 · Kế thừa skill cũ, khung ghi chú lượt C, skill v1.1 (561e7c4 … b13414f)
+["2026-12-08 14:27 .. 2026-12-08 14:31"]
+nguon_luot = "claude-code"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 19. #38–#40 · E2E skill v1.1, skill v1.2, dọn demo (70e5819, adfb227)
+["2026-12-08 14:39 .. 2026-12-08 14:47"]
+nguon_luot = "claude-code"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 20. #41 · Tỉ lệ verdict AI-02 (6a95956)
+["2026-12-08 15:34 .. 2026-12-08 15:34"]
+nguon_luot = "claude-code"
+section  = "§11 AI Audit Report"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 21. #42–#44 · Skill v1.3, E2E v1.3, skill v1.3.1 (b077deb … 8531913)
+["2026-12-08 15:59 .. 2026-12-08 16:28"]
+nguon_luot = "claude-code"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 22. #45–#48 · Lượt demo quay video, ghi link video (dfb9092)
+["2026-12-08 16:40 .. 2026-12-08 17:02"]
+nguon_luot = "claude-code"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 23. #49–#51 · Dời mốc cắt AI-02, tỉ lệ verdict, khai bổ sung, khung notes (c09e1ae, 5f856aa …)
+["2026-12-08 17:04 .. 2026-12-08 17:14"]
+nguon_luot = "claude-code"
+section  = "§11 AI Audit Report; §12 Mandatory Disclosure"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
 # ---------------------------------------------------------------------------
 # Lượt claude.ai (phiên thảo luận) – khung do AI dựng, SV điền.
 
