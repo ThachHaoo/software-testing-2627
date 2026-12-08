@@ -327,7 +327,7 @@ def suggest_ranges(turns, cms, gap_min=60, sep=False):
         groups = [[labs[i] for i in r["idx"] if labs[i][0] == p] for p in "#C"]
         span = ", ".join(f"{g[0]}–{g[-1]}" for g in groups if g)
         out.append(f'["{a["time"]:%Y-%m-%d %H:%M} .. {b["time"]:%Y-%m-%d %H:%M}"] | {len(r["idx"])} | '
-                   f'{span(r["idx"])} | {", ".join(models)} | {fmt(c0)} / {fmt(c1)}')
+                   f'{span} | {", ".join(models)} | {fmt(c0)} / {fmt(c1)}')
     return "\n".join(out) + "\n"
 
 
