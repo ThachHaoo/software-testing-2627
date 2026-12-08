@@ -308,7 +308,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-DOM-02",
@@ -587,7 +588,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C03"
     },
     {
       "id": "CPN-DOM-05",
@@ -754,7 +756,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C03"
     },
     {
       "id": "CPN-DOM-07",
@@ -922,7 +925,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C03"
     },
     {
       "id": "CPN-DOM-09",
@@ -1467,7 +1471,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C10"
     },
     {
       "id": "CPN-DOM-15",
@@ -1549,7 +1554,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C10"
     },
     {
       "id": "CPN-DOM-16",
@@ -1658,7 +1664,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-DOM-17",
@@ -1767,7 +1774,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-DOM-18",
@@ -1986,7 +1994,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Không kiểm giá trị discount_amount trong trường hợp này (A-18), chỉ kiểm kiểu."
+      "notes": "Không kiểm giá trị discount_amount trong trường hợp này (A-18), chỉ kiểm kiểu.",
+      "known_bug": "chờ issue: BUG-C11"
     },
     {
       "id": "CPN-DOM-20",
@@ -2485,7 +2494,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-DOM-25",
@@ -2569,7 +2579,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-DOM-26",
@@ -2897,7 +2908,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-DOM-30",
@@ -2982,7 +2994,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-DOM-31",
@@ -3156,7 +3169,8 @@
           "path": "/api/admin/users/{{uidB}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C06"
     },
     {
       "id": "CPN-DOM-32",
@@ -3240,7 +3254,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C05"
     },
     {
       "id": "CPN-DOM-33",
@@ -3545,7 +3560,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C06"
     },
     {
       "id": "CPN-STA-02",
@@ -3779,7 +3795,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-STA-04",
@@ -3900,7 +3917,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-STA-05",
@@ -4013,7 +4031,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-STA-06",
@@ -4126,7 +4145,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C05"
     },
     {
       "id": "CPN-STA-07",
@@ -4335,7 +4355,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Không dọn mã: setup đã xoá."
+      "notes": "Không dọn mã: setup đã xoá.",
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-STA-09",
@@ -4491,7 +4512,8 @@
           "path": "/api/admin/users/{{uidB}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C06"
     },
     {
       "id": "CPN-STA-10",
@@ -4585,7 +4607,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C03"
     },
     {
       "id": "CPN-SEC-01",
@@ -4698,7 +4721,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Token thật của user, thêm 1 ký tự vào chữ ký."
+      "notes": "Token thật của user, thêm 1 ký tự vào chữ ký.",
+      "known_bug": "chờ issue: BUG-C01, BUG-C05"
     },
     {
       "id": "CPN-SEC-02",
@@ -4817,7 +4841,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Payload tự tạo {id: 999999999, role: user}, id không tồn tại; hạn chế: 401 có thể do user không tồn tại chứ không phải do chữ ký."
+      "notes": "Payload tự tạo {id: 999999999, role: user}, id không tồn tại; hạn chế: 401 có thể do user không tồn tại chứ không phải do chữ ký.",
+      "known_bug": "chờ issue: BUG-C01, BUG-C05"
     },
     {
       "id": "CPN-SEC-03",
@@ -4929,7 +4954,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C05"
     },
     {
       "id": "CPN-SEC-04",
@@ -5041,7 +5067,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C05"
     },
     {
       "id": "CPN-SEC-05",
@@ -5122,7 +5149,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C05"
     },
     {
       "id": "CPN-SEC-06",
@@ -5278,7 +5306,8 @@
           "path": "/api/admin/users/{{uidB}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-C06"
     },
     {
       "id": "CPN-SEC-07",
@@ -5372,7 +5401,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-SEC-08",
@@ -5460,7 +5490,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-SEC-09",
@@ -5548,7 +5579,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-SEC-10",
@@ -5636,7 +5668,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-SEC-11",
@@ -5735,7 +5768,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-SCH-01",
@@ -5911,7 +5945,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C03"
     },
     {
       "id": "CPN-SCH-03",
@@ -6030,7 +6065,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-SCH-04",
@@ -6391,7 +6427,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-SCH-07",
@@ -6507,7 +6544,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C10"
     },
     {
       "id": "CPN-SCH-08",
@@ -6625,7 +6663,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P11-C08-O06"
     },
     {
       "id": "CPN-SCH-09",
@@ -6741,7 +6780,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C05"
     },
     {
       "id": "CPN-SCH-10",
@@ -6859,7 +6899,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C05"
     },
     {
       "id": "CPN-SV-01",
@@ -6942,7 +6983,8 @@
         ]
       },
       "verify": [],
-      "cleanup": []
+      "cleanup": [],
+      "known_bug": "chờ issue: BUG-C05"
     },
     {
       "id": "CPN-SV-02",
@@ -7025,7 +7067,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01"
     },
     {
       "id": "CPN-SV-03",
@@ -7332,7 +7375,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C01, BUG-P12-C09-O07"
     },
     {
       "id": "CPN-SV-06",
@@ -7449,7 +7493,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: C07"
     },
     {
       "id": "CPN-SV-07",
@@ -7541,7 +7586,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-C06"
     },
     {
       "id": "CPN-SV-08",

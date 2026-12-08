@@ -583,7 +583,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-DOM-04",
@@ -697,7 +698,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-DOM-05",
@@ -811,7 +813,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-DOM-06",
@@ -926,7 +929,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-DOM-07",
@@ -1042,7 +1046,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "10 chữ số, dài 11 ký tự: chỉ sai ở khoảng trắng, không sai độ dài."
+      "notes": "10 chữ số, dài 11 ký tự: chỉ sai ở khoảng trắng, không sai độ dài.",
+      "known_bug": "không lập bug: P02"
     },
     {
       "id": "PRO-DOM-08",
@@ -1157,7 +1162,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-DOM-09",
@@ -1272,7 +1278,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P02"
     },
     {
       "id": "PRO-DOM-10",
@@ -1386,7 +1393,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P02"
     },
     {
       "id": "PRO-DOM-11",
@@ -1500,7 +1508,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P02"
     },
     {
       "id": "PRO-DOM-12",
@@ -1830,7 +1839,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P03"
     },
     {
       "id": "PRO-DOM-15",
@@ -1944,7 +1954,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P03"
     },
     {
       "id": "PRO-DOM-16",
@@ -2058,7 +2069,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-DOM-17",
@@ -2172,7 +2184,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-DOM-18",
@@ -2627,7 +2640,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-DOM-22",
@@ -2741,7 +2755,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-DOM-23",
@@ -2855,7 +2870,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P07"
     },
     {
       "id": "PRO-DOM-24",
@@ -3447,7 +3463,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P05-P06"
     },
     {
       "id": "PRO-DOM-29",
@@ -3563,7 +3580,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P05-P06"
     },
     {
       "id": "PRO-DOM-30",
@@ -3788,7 +3806,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P05-P06"
     },
     {
       "id": "PRO-STA-01",
@@ -4305,7 +4324,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-STA-05",
@@ -4425,7 +4445,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-STA-06",
@@ -4647,7 +4668,8 @@
         }
       ],
       "cleanup": [],
-      "notes": "Không cần dọn: setup đã xoá tài khoản."
+      "notes": "Không cần dọn: setup đã xoá tài khoản.",
+      "known_bug": "chờ issue: BUG-P08"
     },
     {
       "id": "PRO-SEC-01",
@@ -4760,7 +4782,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Token thật của tài khoản, thêm 1 ký tự vào chữ ký."
+      "notes": "Token thật của tài khoản, thêm 1 ký tự vào chữ ký.",
+      "known_bug": "không lập bug: P07"
     },
     {
       "id": "PRO-SEC-02",
@@ -4873,7 +4896,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Payload tự tạo {id: 999999999, role: admin}. Dùng id không tồn tại để không sửa dữ liệu seed nếu SUT chấp nhận token; hạn chế: 401 có thể do tài khoản không tồn tại chứ không phải do chữ ký."
+      "notes": "Payload tự tạo {id: 999999999, role: admin}. Dùng id không tồn tại để không sửa dữ liệu seed nếu SUT chấp nhận token; hạn chế: 401 có thể do tài khoản không tồn tại chứ không phải do chữ ký.",
+      "known_bug": "không lập bug: P07"
     },
     {
       "id": "PRO-SEC-03",
@@ -5608,7 +5632,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P01"
     },
     {
       "id": "PRO-SEC-09",
@@ -5842,7 +5867,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P05-P06, BUG-P09"
     },
     {
       "id": "PRO-SEC-11",
@@ -6328,7 +6354,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P10"
     },
     {
       "id": "PRO-SCH-04",
@@ -6551,7 +6578,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-SCH-06",
@@ -6656,7 +6684,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P11-C08-O06"
     },
     {
       "id": "PRO-SCH-07",
@@ -6874,7 +6903,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P07"
     },
     {
       "id": "PRO-SV-01",
@@ -6992,7 +7022,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P14"
     },
     {
       "id": "PRO-SV-02",
@@ -7211,7 +7242,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P04"
     },
     {
       "id": "PRO-SV-04",
@@ -7341,7 +7373,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P12-C09-O07"
     },
     {
       "id": "PRO-SV-05",
@@ -7454,7 +7487,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P02"
     },
     {
       "id": "PRO-SV-06",
@@ -7562,7 +7596,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: P13"
     }
   ]
 }

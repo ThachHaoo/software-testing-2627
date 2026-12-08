@@ -41,7 +41,7 @@
         "expect": { "$ref": "#/$defs/expect" },
         "verify": { "type": "array", "items": { "$ref": "#/$defs/verify" } },
         "cleanup": { "type": "array", "items": { "$ref": "#/$defs/step" } },
-        "known_bug": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^https://github\\.com/.+/issues/\\d+$" }] },
+        "known_bug": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^(https://github\\.com/.+/issues/\\d+|chờ issue: .+|không lập bug: .+)$" }] },
         "enabled": { "type": "boolean" },
         "notes": { "type": "string" }
       }

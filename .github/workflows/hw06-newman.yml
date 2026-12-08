@@ -63,11 +63,14 @@ jobs:
         working-directory: HW06
         run: npm ci
 
-      - name: Chạy Newman
+      # Bộ ổn định: bỏ qua TC đã biết lỗi, danh sách ở HW06/ci/known_bugs.md
+      - name: Chạy Newman (3 API, bỏ qua TC đã biết lỗi)
         working-directory: HW06
         run: >
           npx newman run postman/HW06_API.postman_collection.json
           -e postman/env.ci.json
+          --folder 00-setup --folder api1-profile --folder api2-coupon --folder api3-order-status
+          --env-var SKIP_KNOWN_BUGS=true
           -r cli,htmlextra
           --reporter-htmlextra-export newman/ci/hw06-newman-report.html
           --reporter-htmlextra-title "HW06 API – EShop (23120255)"

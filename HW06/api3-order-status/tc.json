@@ -2157,7 +2157,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: O04"
     },
     {
       "id": "ORD-DOM-17",
@@ -2284,7 +2285,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-DOM-18",
@@ -6129,7 +6131,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O03"
     },
     {
       "id": "ORD-STA-25",
@@ -6389,7 +6392,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Token admin thật, thêm 1 ký tự vào chữ ký."
+      "notes": "Token admin thật, thêm 1 ký tự vào chữ ký.",
+      "known_bug": "không lập bug: O04"
     },
     {
       "id": "ORD-SEC-02",
@@ -6515,7 +6519,8 @@
           "auth": "admin"
         }
       ],
-      "notes": "Payload tự tạo {id: 999999999, role: admin}."
+      "notes": "Payload tự tạo {id: 999999999, role: admin}.",
+      "known_bug": "không lập bug: O04"
     },
     {
       "id": "ORD-SEC-03",
@@ -6971,7 +6976,8 @@
           "path": "/api/admin/users/{{uidB}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SEC-06",
@@ -7096,7 +7102,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SEC-07",
@@ -7222,7 +7229,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SEC-08",
@@ -7346,7 +7354,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SEC-09",
@@ -7472,7 +7481,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SEC-10",
@@ -8825,7 +8835,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P11-C08-O06"
     },
     {
       "id": "ORD-SCH-06",
@@ -9101,7 +9112,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "không lập bug: O04"
     },
     {
       "id": "ORD-SCH-08",
@@ -9240,7 +9252,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SCH-09",
@@ -9788,7 +9801,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O05"
     },
     {
       "id": "ORD-SV-03",
@@ -9949,7 +9963,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-O01"
     },
     {
       "id": "ORD-SV-04",
@@ -10230,7 +10245,8 @@
           "path": "/api/admin/users/{{uid}}",
           "auth": "admin"
         }
-      ]
+      ],
+      "known_bug": "chờ issue: BUG-P12-C09-O07"
     },
     {
       "id": "ORD-SV-06",

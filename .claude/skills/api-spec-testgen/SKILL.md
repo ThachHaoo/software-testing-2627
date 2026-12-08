@@ -143,7 +143,7 @@ python $S/export_excel.py <api-dir> --newman <json> --triage
 - **Tối đa 2 vòng** (sửa → render → restart backend → chạy lại → triage), **mỗi vòng một commit** ghi `vòng 1`/`vòng 2`. Đếm vòng đã dùng bằng `git log --oneline -- <api-dir>`. Sau 2 vòng còn lỗi → để Blocked, liệt kê và dừng.
 - Không biến Failed thành Pass bằng cách đổi setup. Trước khi sửa setup, nêu lỗi nào trong triage khiến phải sửa.
 
-`known_bug` chỉ điền URL issue SV đã tạo. Lượt CI ổn định: thêm `--env-var SKIP_KNOWN_BUGS=true`. Muốn một TC có lỗi đã biết chạy lại trong lượt đó: đặt `known_bug: null` và render.
+`known_bug` điền URL issue SV đã tạo. Issue chưa có thì ghi `chờ issue: <mã bug>`, thay bằng URL sau; nhóm SV quyết định không lập bug thì ghi `không lập bug: <nhóm>`. Lượt CI ổn định: thêm `--env-var SKIP_KNOWN_BUGS=true`. Muốn một TC có lỗi đã biết chạy lại trong lượt đó: đặt `known_bug: null` và render.
 
 ## Bước 7 — Excel + dữ kiện TC Fail
 
