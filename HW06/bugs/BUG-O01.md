@@ -1,21 +1,44 @@
 # BUG-O01
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Admin Orders] PUT /api/admin/orders/:id/status cho phép tài khoản user thường cập nhật trạng thái đơn hàng (trả 200 OK thay vì 403)
+- Severity: Critical
+- Priority: High
 - Ảnh: `HW06/evidence/bug_O01.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi tài khoản người dùng thường (`role = "user"`) đã đăng nhập gọi API quản trị `PUT /api/admin/orders/:id/status` để thay đổi trạng thái đơn hàng, hệ thống không từ chối bằng mã lỗi phân quyền **HTTP 403 Forbidden** mà vẫn thực thi thành công, trả về **HTTP 200 OK** (`{"message":"Order status updated"}`) và cập nhật trạng thái đơn hàng trong CSDL.
+
+Hiện tượng này tái hiện nhất quán trên toàn bộ 5 test case thuộc nhóm O01:
+
+- **User thường tự cập nhật đơn của chính mình từ `pending` sang `confirmed` (`ORD-DOM-17`, `ORD-SCH-08`) hoặc `canceled` (`ORD-SEC-06`):** hệ thống đều trả `200 OK` và đọc lại qua `GET /api/orders/:id` xác nhận trạng thái đơn đã đổi sang `confirmed` / `canceled`.
+- **User thường B cập nhật trạng thái đơn hàng của user khác (`ORD-SEC-05`):** gọi bằng token của user B lên đơn hàng `pending` của user A vẫn trả `200 OK` và đổi trạng thái đơn của A thành `confirmed`.
+- **User thường gửi kèm `"role": "admin"` trong body (`ORD-SEC-07`):** hệ thống vẫn trả `200 OK` và chuyển đơn sang `confirmed`.
+
+Hành vi này vi phạm trực tiếp yêu cầu chức năng **FR-12** (`README:176`: *"Phân hệ Admin chỉ dành cho tài khoản có `role = 'admin'`. Tất cả các API Admin (`/api/admin/*`) ... đều phải yêu cầu: 1. Token JWT hợp lệ. 2. `role = 'admin'` trong Token"*) và yêu cầu bảo mật **SEC-03** (`README:280`: *"API Admin phải kiểm tra `role = 'admin'` trong Token, không chỉ kiểm tra sự tồn tại của Token"*).
+
+(Ghi nhận thêm từ `fail_groups.md`: lỗi thiếu kiểm tra phân quyền này cũng kéo theo hệ quả dây chuyền ở nhóm `O02` gồm `ORD-SEC-08`, `ORD-SEC-09` và `ORD-SV-03` khi hệ thống không chặn yêu cầu ngay tại bước kiểm tra quyền truy cập).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` và `POST /api/login` để tạo một tài khoản người dùng thường (`role = "user"`), lấy JWT `token`, sau đó tạo một đơn hàng ở trạng thái `pending` (ví dụ `id = 17` trong `ORD-DOM-17`).
+3. Gửi request `PUT http://localhost:3000/api/admin/orders/17/status` kèm header `Authorization: Bearer <token>` (của tài khoản `role = "user"`), `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON:
+
+```json
+{
+  "status": "confirmed"
+}
+```
+
+4. Quan sát HTTP Status Code và nội dung phản hồi (Expected: `403 Forbidden`; Actual: `200 OK` với `{"message":"Order status updated"}`).
+5. Gọi `GET http://localhost:3000/api/orders/17` với token của chủ đơn để kiểm tra lại trạng thái đơn hàng (Actual: `"status": "confirmed"`).
+6. Tái hiện tương tự khi dùng token của một user thường B khác để cập nhật đơn của user A (`ORD-SEC-05`), hoặc cập nhật sang `"canceled"` (`ORD-SEC-06`).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `PUT /api/admin/orders/:id/status` chấp nhận mọi JWT token của người dùng thường (kể cả khi user đó không phải chủ đơn hàng như ở `ORD-SEC-05`), cho thấy API không kiểm tra ràng buộc `role = 'admin'` của token trước khi cho phép thay đổi trạng thái đơn hàng.
+- **Tác động:** Mọi người dùng thông thường đã đăng nhập đều có thể gọi trực tiếp API quản trị để tự ý chuyển trạng thái đơn hàng từ `pending` sang `confirmed` hoặc `canceled` cho chính mình lẫn cho người dùng khác (`ORD-DOM-17`, `ORD-SEC-05`, `ORD-SEC-06`, `ORD-SEC-07`, `ORD-SCH-08`), vi phạm nghiêm trọng **FR-12** (`README:177-179`) và **SEC-03** (`README:280`).
 
 ## Dữ kiện (AI chép bằng script)
 

@@ -1,21 +1,39 @@
 # BUG-P09
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Profile] PUT /api/users/me cho phép người dùng tự nâng quyền role thành "admin" từ body request
+- Severity: Critical
+- Priority: High
 - Ảnh: `HW06/evidence/bug_P09.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi người dùng thường (`role = "user"`) đã đăng nhập gọi `PUT /api/users/me` và gửi kèm trường `"role": "admin"` trong body JSON (`PRO-SEC-10`), hệ thống không từ chối hay bỏ qua trường này mà trả về **HTTP 200 OK** (`{"message":"Profile updated"}`) và cập nhật thẳng thuộc tính `role` của tài khoản thành `"admin"` trong CSDL.
+
+Kết quả kiểm chứng qua cả 2 bước đọc lại đều ghi nhận trường `role` đã bị thay đổi thành `"admin"`:
+- Gọi lại `GET /api/users/me` trả về `"role": "admin"` (đồng thời trường `name` bị ghi đè thành `null` do không gửi kèm trong payload).
+- Đăng nhập lại qua `POST /api/login` bằng tài khoản này trả về `200 OK` với đối tượng `user` có `"role": "admin"`.
+
+Hành vi này vi phạm trực tiếp yêu cầu bảo mật **SEC-06** (`README:283`: *"API cập nhật hồ sơ không được cho phép thay đổi trường `role` từ client"*) và yêu cầu chức năng **FR-04** (`README:67`: *"Người dùng chỉ có thể cập nhật hồ sơ của chính mình; không thể tự thay đổi thuộc tính `role`"*).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` và `POST /api/login` để tạo một tài khoản người dùng mới (mặc định có `role = "user"`) và lấy JWT `token`.
+3. Gửi request `PUT http://localhost:3000/api/users/me` kèm header `Authorization: Bearer <token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON chứa trường `role`:
+   ```json
+   {
+     "role": "admin"
+   }
+   ```
+4. Quan sát HTTP Status Code và nội dung phản hồi của `PUT /api/users/me` (Expected: từ chối `400`/`403` hoặc trả `200` nhưng bỏ qua `role`; Actual: `200 OK` `{"message":"Profile updated"}`).
+5. Gọi `GET http://localhost:3000/api/users/me` với cùng JWT `token` để kiểm tra thông tin hồ sơ (Actual: thuộc tính `"role"` đã chuyển thành `"admin"`).
+6. Gọi `POST http://localhost:3000/api/login` với email và mật khẩu của tài khoản trên (Actual: `200 OK`, đối tượng `user` trong phản hồi có `"role": "admin"`).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `PUT /api/users/me` không lọc danh sách trường cho phép cập nhật (`name`, `phone`, `shipping_address`) trước khi ghi xuống CSDL, cho phép client truyền trực tiếp trường nhạy cảm `role` để đổi thành `"admin"`.
+- **Tác động:** Người dùng thông thường có thể tự thay đổi thuộc tính `role` của tài khoản thành `"admin"` (được ghi nhận qua cả `GET /api/users/me` và `user.role = "admin"` trong phản hồi `POST /api/login`), vi phạm **SEC-06** (`README:283`) và **FR-04** (`README:67`).
+- **Lưu ý phạm vi:** Trong lần thử này, do request chỉ gửi `{"role": "admin"}` mà không gửi kèm `name`, trường `name` bị ghi đè thành `null` (hành vi này thuộc nhóm tách biệt `P06`), và phản hồi `GET /api/users/me` / `POST /api/login` vẫn kèm trường `password` dạng chuỗi rõ (thuộc nhóm `P10`).
 
 ## Dữ kiện (AI chép bằng script)
 

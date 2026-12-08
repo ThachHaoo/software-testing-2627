@@ -1,21 +1,40 @@
 # BUG-P10
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Users Profile] GET /api/users/me trả về nguyên văn trường `password` của người dùng trong response JSON
+- Severity: High
+- Priority: High
 - Ảnh: `HW06/evidence/bug_P10.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi người dùng đã đăng nhập gọi API đọc thông tin hồ sơ cá nhân `GET /api/users/me`, hệ thống trả về đối tượng JSON đại diện cho tài khoản kèm theo thuộc tính `"password"` chứa nguyên văn chuỗi mật khẩu đã đăng ký (`"Test1234!"`) thay vì loại bỏ hoặc ẩn trường nhạy cảm này khỏi dữ liệu phản hồi.
+
+Hiện tượng này thể hiện rõ ở test case `PRO-SCH-03` thuộc nhóm P10: sau khi tài khoản `id = 55` đăng ký với mật khẩu `Test1234!`, đăng nhập và cập nhật hồ sơ qua `PUT /api/users/me` thành công (`200 OK`), request đọc lại hồ sơ `GET /api/users/me` trả về đầy đủ cả thuộc tính `"password":"Test1234!"` trong response body.
+
+Hành vi này trái với giả định **A-04** (quy định schema phản hồi của `GET /api/users/me` không được chứa các trường nhạy cảm như `password`, `resetToken` và không được chứa chuỗi mật khẩu của tài khoản trong nội dung trả về).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` để tạo một tài khoản người dùng mới với mật khẩu `Test1234!`, sau đó gọi `POST /api/login` để lấy JWT `token` (ví dụ tài khoản `id = 55` trong `PRO-SCH-03`).
+3. Gửi request `PUT http://localhost:3000/api/users/me` kèm header `Authorization: Bearer <token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON:
+
+```json
+{
+  "name": "Le Van C",
+  "phone": "0912345678",
+  "shipping_address": "123 Le Loi, Q1, TP.HCM"
+}
+```
+
+4. Quan sát phản hồi của `PUT /api/users/me` (`200 OK` với `{"message":"Profile updated"}`).
+5. Gọi tiếp request `GET http://localhost:3000/api/users/me` kèm header `Authorization: Bearer <token>` và `X-Student-Id: 23120255`.
+6. Quan sát Response Body trả về (Expected: đối tượng JSON thông tin hồ sơ không tồn tại trường `password` và không chứa chuỗi `Test1234!`; Actual: `200 OK` kèm trường `"password":"Test1234!"` hiển thị công khai trong JSON).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `GET /api/users/me` trả về toàn bộ các cột của bản ghi người dùng dưới dạng JSON mà không lọc bỏ trường `password` trước khi gửi phản hồi về phía client.
+- **Tác động:** Làm lộ thông tin xác thực nhạy cảm (mật khẩu dạng rõ) qua giao tiếp mạng, nhật ký trình duyệt hoặc công cụ gỡ lỗi phía client, gia tăng rủi ro chiếm đoạt tài khoản nếu phiên làm việc hoặc lưu lượng phản hồi bị rò rỉ, đồng thời trái với giả định **A-04**.
 
 ## Dữ kiện (AI chép bằng script)
 

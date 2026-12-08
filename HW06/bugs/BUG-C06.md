@@ -1,21 +1,47 @@
 # BUG-C06
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Coupon] POST /api/apply-coupon không ghi nhận lượt sử dụng và không giới hạn số lần áp mã tối đa mỗi người dùng (`max_uses_per_user`) (trả 200 OK thay vì 400)
+- Severity: High
+- Priority: High
 - Ảnh: `HW06/evidence/bug_C06.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi tài khoản người dùng đã áp dụng thành công một mã giảm giá và đạt tới giới hạn `max_uses_per_user` (ví dụ `SAVE10` có `max_uses_per_user = 1` hoặc `VIP100` có `max_uses_per_user = 2`), nếu người dùng đó tiếp tục gọi API `POST /api/apply-coupon` để áp lại chính mã giảm giá này, hệ thống không từ chối bằng mã lỗi **HTTP 400 Bad Request** mà vẫn chấp nhận áp mã không giới hạn số lần và trả về **HTTP 200 OK**.
+
+Hiện tượng này tái hiện nhất quán trên toàn bộ 10 test case thuộc nhóm C06:
+
+- **Áp lại mã có giới hạn 1 lượt/người (`SAVE10`):**
+  - Sau khi user áp dụng thành công `SAVE10` ở lần thứ nhất, gọi lại `POST /api/apply-coupon` với cùng token và cùng `user_id` (`CPN-STA-01`, `CPN-SCH-06`), đăng nhập lại lấy token mới rồi áp tiếp (`CPN-STA-04`), hoặc gọi xen kẽ sau khi user B áp mã (`CPN-DOM-31`, `CPN-STA-09`) đều tiếp tục trả về `200 OK` thay vì từ chối `400`.
+  - Khi user đã hết lượt nhưng gửi kèm các trường cấu hình giả mạo trong body như `"max_uses_per_user": 99, "used_count": 0, "is_active": 1` (`CPN-SV-07`), gửi thiếu `user_id` (`CPN-SEC-07`), gửi `user_id` của user B (`CPN-SEC-06`), hoặc gửi `user_id` dạng chuỗi `"0 OR 1=0"` (`CPN-SEC-11`), hệ thống vẫn trả về `200 OK`.
+- **Áp lại mã có giới hạn 2 lượt/người (`VIP100`):**
+  - Ở `CPN-STA-03`, sau khi user đã sử dụng đủ 2 lượt của `VIP100`, lần gọi thứ ba tiếp tục trả về `200 OK` (`discount_amount: 100000`, `final_amount: 400000`) thay vì bị chặn với mã lỗi `400`.
+
+Hành vi này trái với giả định **A-17** (quy định chi tiết điều kiện C5 của **FR-09** tại `README:120` rằng mỗi lần gọi `POST /api/apply-coupon` thành công được tính là một lần sử dụng mã của người dùng và phải bị từ chối bằng mã `400` theo giả định **A-07** khi số lượt đã chạm ngưỡng `max_uses_per_user`), đồng thời liên quan đến giả định **A-15** về xác định danh tính người dùng từ JWT token thay vì tin cậy `user_id` trong body.
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` và `POST /api/login` để tạo một tài khoản người dùng thường mới (chưa từng sử dụng mã giảm giá), lưu lại JWT `token` và `user_id` (ví dụ `user_id = 36` trong `CPN-STA-01`).
+3. Gửi request lần thứ nhất tới `POST http://localhost:3000/api/apply-coupon` kèm header `Authorization: Bearer <token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON:
+
+```json
+{
+  "code": "SAVE10",
+  "total_amount": 500000,
+  "user_id": 36
+}
+```
+
+4. Quan sát phản hồi lần 1 (`200 OK`, mã `SAVE10` có `max_uses_per_user = 1` đã được áp dụng 1 lần).
+5. Tiếp tục gửi request lần thứ hai với cùng token và cùng body như bước 3 tới `POST http://localhost:3000/api/apply-coupon`.
+6. Quan sát HTTP Status Code và nội dung phản hồi (Expected: `400 Bad Request` kèm thông báo lỗi, không chứa `discount_amount` và `final_amount`; Actual: `200 OK` và hệ thống vẫn cho áp dụng mã `SAVE10` thêm lần nữa).
+7. Tái hiện tương tự với mã `VIP100` (`max_uses_per_user = 2` ở `CPN-STA-03`): gọi thành công 2 lần liên tiếp và gọi tiếp lần thứ 3 vẫn nhận về `200 OK` thay vì `400 Bad Request`.
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `POST /api/apply-coupon` không tăng bộ đếm lượt sử dụng theo từng người dùng khi áp mã thành công (hoặc không kiểm tra điều kiện số lượt đã dùng so với `max_uses_per_user`), cho phép cùng một tài khoản gọi API áp dụng cùng một mã giảm giá lặp lại vô hạn lần dù đăng nhập lại hay truyền các giá trị `user_id` khác nhau.
+- **Tác động:** Quy tắc giới hạn số lần sử dụng mã trên mỗi người dùng (`max_uses_per_user`) hoàn toàn vô hiệu ở tầng API áp dụng mã, cho phép người dùng lạm dụng mã giảm giá vượt quá số lượt quy định, trái với giả định **A-17** (cụ thể hóa điều kiện C5 của **FR-09**) và giả định **A-07**, **A-15**.
 
 ## Dữ kiện (AI chép bằng script)
 

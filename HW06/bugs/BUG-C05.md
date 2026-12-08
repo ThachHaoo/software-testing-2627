@@ -1,21 +1,40 @@
 # BUG-C05
-
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Coupon] POST /api/apply-coupon bỏ qua xác thực JWT Token (cho phép không gửi token, sai chữ ký, alg:none hoặc sai định dạng Bearer và vẫn áp mã trả 200 OK)
+- Severity: Critical
+- Priority: High
 - Ảnh: `HW06/evidence/bug_C05.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi gọi `POST /api/apply-coupon` mà không đính kèm header `Authorization` hoặc gửi kèm token JWT không hợp lệ, hệ thống không từ chối yêu cầu bằng mã lỗi xác thực **HTTP 401 Unauthorized** mà vẫn xử lý bình thường và trả về **HTTP 200 OK** kèm thông báo áp dụng mã thành công (`"Áp dụng thành công! Giảm 10%"`).
+
+Hiện tượng này tái hiện trên toàn bộ 8 test case thuộc nhóm C05 với nhiều dạng vi phạm xác thực khác nhau:
+- **Không gửi header `Authorization`:** `CPN-STA-06`, `CPN-SCH-09`.
+- **Token là chuỗi rác hoặc sai cấu trúc JWT:** `Bearer invalid-token-string` (`CPN-DOM-32`), `Bearer abc.def.ghi` (`CPN-SCH-10`).
+- **Token thật bị sửa chữ ký:** thêm ký tự vào cuối chữ ký (`CPN-SEC-01`).
+- **Token không có chữ ký (`alg: none`):** payload tự tạo với `id: 999999999` (`CPN-SEC-02`).
+- **Sai định dạng header `Authorization`:** gửi token trực tiếp không có tiền tố `Bearer` (`CPN-SEC-03`) hoặc chỉ gửi chữ `Bearer` không kèm token (`CPN-SEC-04`).
+
+Hành vi này vi phạm trực tiếp yêu cầu chức năng **FR-09** điều kiện **C4** (`README:119`: *"Đã đăng nhập: Người dùng phải có JWT Token hợp lệ"*) và yêu cầu bảo mật **SEC-02** (`README:279`: *"Các API có tính bảo mật phải yêu cầu JWT Token hợp lệ"*).
+
+(Ghi nhận thêm từ dữ kiện: lỗi thiếu xác thực này cũng kéo theo hệ quả dây chuyền ở nhóm `C12` gồm `CPN-SEC-05` và `CPN-SV-01` khi hệ thống không chặn yêu cầu ở bước kiểm tra danh tính người dùng).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` để tạo một tài khoản người dùng mới và lấy `user_id` (ví dụ `user_id = 41`).
+3. Gửi request `POST http://localhost:3000/api/apply-coupon` với header `Content-Type: application/json`, `X-Student-Id: 23120255` nhưng **không gửi header `Authorization`** (`CPN-STA-06`, `CPN-SCH-09`):
+   ```json
+   {"code": "SAVE10", "total_amount": 500000, "user_id": 41}
+   ```
+4. Quan sát HTTP Status Code và nội dung phản hồi (Expected: `401 Unauthorized` và không trả về `discount_amount`, `final_amount`; Actual: `200 OK` với `"success": true`, `"message": "Áp dụng thành công! Giảm 10%"`).
+5. Tái hiện tương tự bằng cách gửi header `Authorization` chứa token không hợp lệ như `Bearer invalid-token-string` (`CPN-DOM-32`), `Bearer abc.def.ghi` (`CPN-SCH-10`), token bị sửa chữ ký (`CPN-SEC-01`), token `alg: none` (`CPN-SEC-02`), hoặc thiếu/rỗng giá trị sau `Bearer` (`CPN-SEC-03`, `CPN-SEC-04`).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `POST /api/apply-coupon` chấp nhận và thực thi nghiệp vụ áp mã giảm giá ngay cả khi request không có header `Authorization` hoặc chứa token bị giả mạo/hỏng chữ ký. Điều này cho thấy endpoint này không áp dụng kiểm tra xác thực JWT hợp lệ trước khi xử lý yêu cầu.
+- **Tác động:** Bất kỳ client bên ngoài nào chưa đăng nhập hoặc dùng token giả đều có thể gọi trực tiếp API kiểm tra và áp dụng mã giảm giá của hệ thống (đồng thời có thể truyền `user_id` bất kỳ trong body), vi phạm yêu cầu **FR-09** điều kiện **C4** (`README:119`) và **SEC-02** (`README:279`).
+- **Lưu ý phạm vi:** Giá trị `discount_amount = -4500000` và `final_amount = 5000000` xuất hiện trong phản hồi của các test case này là dấu hiệu của lỗi tính công thức mã phần trăm thuộc nhóm gốc `C01` (`BUG-C01`).
 
 ## Dữ kiện (AI chép bằng script)
 

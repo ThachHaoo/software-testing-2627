@@ -1,21 +1,38 @@
 # BUG-O03
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Admin Orders] PUT /api/admin/orders/:id/status cho phép Admin chuyển đơn hàng đã ở trạng thái kết thúc `canceled` sang `delivered` (trả 200 OK thay vì 400)
+- Severity: High
+- Priority: High
 - Ảnh: `HW06/evidence/bug_O03.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi tài khoản quản trị (`role = "admin"`) gọi API `PUT /api/admin/orders/:id/status` với body `{"status": "delivered"}` đối với một đơn hàng đã ở trạng thái kết thúc `canceled`, hệ thống không từ chối bằng mã lỗi **HTTP 400 Bad Request** mà vẫn chấp nhận cập nhật, trả về **HTTP 200 OK** (`{"message":"Order status updated"}`) và ghi đè trạng thái đơn hàng thành `delivered` trong CSDL.
+
+Hiện tượng này thể hiện rõ ở test case `ORD-STA-24` thuộc nhóm O03: với đơn hàng `id = 45` của người dùng thường đang ở trạng thái `canceled`, request cập nhật sang `delivered` bằng token Admin trả về `200 OK`, và khi đọc lại qua `GET /api/orders/45` thì trường `"status"` đã chuyển sang `"delivered"`.
+
+Hành vi này vi phạm trực tiếp quy tắc máy trạng thái đơn hàng (Order State Machine) tại yêu cầu chức năng **FR-10** (`README:160, 162`: *"Trạng thái `delivered` và `canceled` là trạng thái kết thúc — không được phép chuyển sang bất kỳ trạng thái nào khác"* và *"Mọi chuyển đổi không hợp lệ phải trả về lỗi với thông báo phù hợp"*) cùng yêu cầu **FR-18** (`README:221`: *"Admin có thể chuyển đổi trạng thái đơn hàng theo đúng State Machine đã định nghĩa ở FR-10"*).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Tạo một tài khoản người dùng thường, tạo một đơn hàng ở trạng thái `pending` và hủy đơn hàng đó để đưa về trạng thái `canceled` (ví dụ `id = 45` trong `ORD-STA-24`).
+3. Gọi `POST /api/login` bằng tài khoản quản trị (`admin@eshop.com`) để lấy JWT `token` của Admin.
+4. Gửi request `PUT http://localhost:3000/api/admin/orders/45/status` kèm header `Authorization: Bearer <admin_token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON:
+
+```json
+{
+  "status": "delivered"
+}
+```
+
+5. Quan sát HTTP Status Code và nội dung phản hồi (Expected: `400 Bad Request`; Actual: `200 OK` với `{"message":"Order status updated"}`).
+6. Gọi `GET http://localhost:3000/api/orders/45` với token hợp lệ để kiểm tra lại trạng thái đơn hàng (Actual: `"status": "delivered"`).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `PUT /api/admin/orders/:id/status` không kiểm tra ràng buộc bất biến của trạng thái kết thúc `canceled` trước khi cập nhật, cho phép chuyển thẳng từ `canceled` sang `delivered` mà không báo lỗi chuyển đổi trạng thái không hợp lệ.
+- **Tác động:** Làm phá vỡ tính toàn vẹn của máy trạng thái đơn hàng theo **FR-10** (`README:160, 162`) và **FR-18** (`README:221`), đồng thời có thể làm sai lệch số liệu thống kê doanh thu trên Dashboard (**FR-13** tính tổng `total_amount` của các đơn có `status = 'delivered'`).
 
 ## Dữ kiện (AI chép bằng script)
 

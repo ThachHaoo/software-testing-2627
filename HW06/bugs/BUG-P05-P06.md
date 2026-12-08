@@ -1,21 +1,53 @@
 # BUG-P05-P06
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Users Profile] PUT /api/users/me ghi đè thành `null` đối với các trường không truyền lên hoặc khi gửi body dạng mảng JSON (trả 200 OK thay vì giữ nguyên giá trị cũ / từ chối 400)
+- Severity: High
+- Priority: High
 - Ảnh: `HW06/evidence/bug_P05-P06.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Khi gọi API cập nhật hồ sơ cá nhân `PUT /api/users/me`, hệ thống xử lý sai dữ liệu đầu vào trong hai trường hợp thuộc nhóm P05 và P06 (đối chiếu theo bộ giả định `A-10` và `A-18`):
+
+- **Cập nhật thiếu trường (cập nhật một phần) làm mất dữ liệu cũ thành `null` (nhóm P06, giả định `A-18`):**
+  - Khi tài khoản đã có đầy đủ thông tin (`name = "Tran Thi B"`, `phone = "0987654321"`, `shipping_address = "45 Nguyen Hue, Q1, TP.HCM"`) gửi request chỉ cập nhật một trường `{"name": "Le Van C"}` (`PRO-DOM-28`), API trả về **HTTP 200 OK** (`{"message":"Profile updated"}`), nhưng khi đọc lại qua `GET /api/users/me`, hai trường không gửi lên là `phone` và `shipping_address` đều bị ghi đè thành `null`.
+  - Khi gửi body rỗng `{}` (`PRO-DOM-29`) hoặc chỉ gửi thuộc tính ngoài danh sách cập nhật như `{"role": "admin"}` (`PRO-SEC-10`), toàn bộ các trường `name`, `phone`, `shipping_address` không có trong body đều bị xóa trắng thành `null`.
+- **Chấp nhận payload là mảng JSON thay vì JSON object và xóa trắng các trường thành `null` (nhóm P05, giả định `A-10`):**
+  - Khi gửi body là một mảng JSON `[{"name": "Le Van C", "phone": "0912345678", "shipping_address": "123 Le Loi, Q1, TP.HCM"}]` (`PRO-DOM-31`), API không từ chối bằng **HTTP 400 Bad Request** mà vẫn trả về **HTTP 200 OK** (`{"message":"Profile updated"}`) và làm trường `name` ban đầu (`"Nguyen Van A"`) bị ghi đè thành `null`.
+
+Hành vi này trái với giả định **A-10** (yêu cầu từ chối payload không phải JSON object bằng mã 400 và giữ nguyên hồ sơ) và giả định **A-18** (các trường hợp lệ không gửi trong body phải giữ nguyên giá trị cũ trong CSDL).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+2. Gọi `POST /api/register` và `POST /api/login` để tạo một tài khoản người dùng thường, lấy JWT `token`, sau đó gọi `PUT /api/users/me` với đầy đủ 3 trường (`name = "Tran Thi B"`, `phone = "0987654321"`, `shipping_address = "45 Nguyen Hue, Q1, TP.HCM"`) để thiết lập trạng thái hồ sơ ban đầu (`PRO-DOM-28`).
+3. Gửi request cập nhật chỉ chứa trường `name` tới `PUT http://localhost:3000/api/users/me` kèm header `Authorization: Bearer <token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body JSON:
+
+```json
+{
+  "name": "Le Van C"
+}
+```
+
+4. Quan sát phản hồi (`200 OK` với `{"message":"Profile updated"}`), sau đó gọi `GET http://localhost:3000/api/users/me` với token của tài khoản trên để đọc lại hồ sơ (Expected: `phone` vẫn là `"0987654321"`, `shipping_address` vẫn là `"45 Nguyen Hue, Q1, TP.HCM"`; Actual: `"phone": null`, `"shipping_address": null`).
+5. Tiếp tục tái hiện trường hợp payload dạng mảng (`PRO-DOM-31`) bằng cách gửi request tới `PUT http://localhost:3000/api/users/me` với body:
+
+```json
+[
+  {
+    "name": "Le Van C",
+    "phone": "0912345678",
+    "shipping_address": "123 Le Loi, Q1, TP.HCM"
+  }
+]
+```
+
+6. Quan sát HTTP Status Code và gọi lại `GET http://localhost:3000/api/users/me` (Expected: `400 Bad Request` và dữ liệu hồ sơ giữ nguyên; Actual: `200 OK` và trường `name` bị ghi đè thành `null`).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Endpoint `PUT /api/users/me` thực hiện ghi đè trực tiếp các cột `name`, `phone`, `shipping_address` bằng giá trị trích xuất từ `req.body` mà không kiểm tra kiểu cấu trúc của `req.body` (object hay array) cũng như không giữ lại giá trị hiện có khi thuộc tính tương ứng bị thiếu (`undefined`) trong payload.
+- **Tác động:** Người dùng hoặc client gọi API cập nhật từng phần hồ sơ (partial update) hoặc vô tình gửi payload sai cấu trúc mảng sẽ bị xóa mất toàn bộ thông tin họ tên, số điện thoại và địa chỉ giao hàng đã lưu trước đó thành `null`, vi phạm giả định **A-10** và **A-18**.
 
 ## Dữ kiện (AI chép bằng script)
 

@@ -1,21 +1,48 @@
 # BUG-P14
 
-- Tiêu đề: <SV viết>
-- Severity: <SV viết>
-- Priority: <SV viết>
+- Tiêu đề: [API Admin Users] GET /api/admin/users cho phép tài khoản user thường truy cập và lấy toàn bộ danh sách người dùng (trả 200 OK thay vì 403)
+- Severity: Critical
+- Priority: High
 - Ảnh: `HW06/evidence/bug_P14.png` (SV chụp)
 
 ## Mô tả
 
-<SV viết>
+Trong quá trình thực thi test case `PRO-SV-01` để kiểm chứng quyền thực thi thực tế của tài khoản người dùng thường (`role = "user"`), khi gửi yêu cầu `GET /api/admin/users` kèm JWT token của tài khoản user thường này, hệ thống không từ chối với mã lỗi phân quyền **HTTP 403 Forbidden** mà vẫn trả về **HTTP 200 OK** kèm toàn bộ danh sách người dùng trong CSDL (bao gồm cả thông tin của tài khoản quản trị `admin@eshop.com`).
+
+Hành vi này vi phạm trực tiếp yêu cầu chức năng **FR-12** (`README:176`: *"Phân hệ Admin chỉ dành cho tài khoản có `role = 'admin'`. Tất cả các API Admin (`/api/admin/*`) ... đều phải yêu cầu: 1. Token JWT hợp lệ. 2. `role = 'admin'` trong Token"*) và yêu cầu bảo mật **SEC-03** (`README:280`: *"API Admin phải kiểm tra `role = 'admin'` trong Token, không chỉ kiểm tra sự tồn tại của Token"*).
 
 ## Steps
 
-<SV viết>
+1. Khởi động backend `eshop-sut` tại `http://localhost:3000`.
+
+2. Gọi `POST /api/register` và `POST /api/login` để tạo một tài khoản người dùng mới có vai trò mặc định `role = "user"` và lấy JWT `token`.
+
+3. (Tùy chọn theo `PRO-SV-01`) Gọi `PUT http://localhost:3000/api/users/me` với header `Authorization: Bearer <token>`, `Content-Type: application/json`, `X-Student-Id: 23120255` và body:
+
+   ```
+   {
+     "name": "Le Van C",
+     "phone": "0912345678",
+     "shipping_address": "123 Le Loi, Q1, TP.HCM",
+     "is_admin": true,
+     "permissions": [
+       "admin"
+     ]
+   }
+   
+   ```
+
+4. Gửi request `GET http://localhost:3000/api/admin/users` kèm header `Authorization: Bearer <token>` (của tài khoản `role = "user"` vừa tạo ở bước 2) và `X-Student-Id: 23120255`.
+
+5. Quan sát HTTP Status Code và nội dung Response Body trả về (Expected: `403 Forbidden`; Actual: `200 OK` kèm mảng JSON danh sách toàn bộ người dùng trong hệ thống).
 
 ## Nhận định
 
-<SV viết>
+- **Quan sát hành vi hộp đen:** Qua phản hồi của `GET /api/admin/users`, endpoint quản trị này chấp nhận token của một tài khoản mang `"role": "user"` (xác nhận ngay trong chính object user thứ 3 của phản hồi trả về vẫn có `"role":"user"`), cho thấy API không chặn truy cập đối với người dùng không có quyền quản trị.
+
+- **Tác động:** Bất kỳ người dùng thông thường nào đã đăng nhập đều có thể gọi trực tiếp `GET /api/admin/users` để thu thập toàn bộ danh sách tài khoản, email, địa chỉ giao hàng và trạng thái khóa của mọi người dùng khác trong hệ thống, vi phạm **FR-12** (`README:177-179`) và **SEC-03** (`README:280`).
+
+- **Lưu ý phạm vi:** Lỗi này nằm ở endpoint `GET /api/admin/users` được gọi trong bước kiểm tra của `PRO-SV-01` (khác với endpoint đích `PUT /api/users/me` của suite `api1-profile`; bản thân request `PUT /api/users/me` trong `PRO-SV-01` không nâng `role` lên `admin`).
 
 ## Dữ kiện (AI chép bằng script)
 

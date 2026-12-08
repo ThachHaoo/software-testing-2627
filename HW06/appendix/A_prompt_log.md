@@ -1113,6 +1113,21 @@ Báo cáo: Coupon Passed/Failed/Blocked; nhóm fail có khác lượt thử khô
 Ảnh `newman_official_coupon.png` không có trong `HW06/evidence/`. Tìm chỗ khác, và tiếp tục phần không phụ thuộc ảnh.
 
 Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng file.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** đã commit report và log Coupon, đã làm mới dữ kiện 16 file BUG. **Còn thiếu ảnh Coupon:** `HW06/evidence/newman_official_coupon.png` không có trong repo, nên chưa commit được.
+- **Coupon chính thức (SV chạy 10:42 08/12):** 71 TC · Passed 25 · Failed 46 · Blocked 0 · ScriptError 0 · Skipped 0.
+- **Nhóm fail so với lượt thử:** không khác. Cả 3 API giống hai lượt thử về trạng thái, mã HTTP và danh sách assertion fail; số nhóm giữ nguyên (Profile 14, Coupon 12, Admin status 7).
+- **CPN-DOM-20..22:** lượt 10:42 nằm trong khung giờ của A-19, cả ba Passed như lượt 17:41 07/12. Điểm còn treo ở báo cáo trước đã xong.
+- **`fail_groups.py --bugs --refresh`:**
+  - Chỉ thay phần "Dữ kiện", và chỉ khi cả 6 ô `<SV viết>` của file còn trống. Đã thử với một ô có chữ: file giữ nguyên.
+  - Cả 16 file đã làm mới từ JSON chính thức và trỏ tới `HW06/newman/official/`. `fail_groups.md` cũng lấy số liệu từ lượt chính thức.
+- **Kiểm trước khi commit:** HTML và log Coupon không có username.
+- **Commit (không push):** `fb19b8b` lượt Coupon chính thức (report + log) · `(commit mới nhất)` "HW06: fail_groups.py làm mới dữ kiện 16 file BUG từ lượt Newman chính thức".
+- **SV cần làm:**
+  - Lưu ảnh Coupon vào `HW06/evidence/newman_official_coupon.png`; em xem ảnh rồi commit.
+  - Viết 6 ô trong 16 file BUG và 8 ô lý do "không lập" trong `fail_groups.md`.
+- **Cần quyết định:** không có.
 ```
 *File AI ghi/gửi trong lượt này:* `patch_refresh.py`
 
@@ -1120,4 +1135,134 @@ Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng fil
 
 ---
 
-**Tổng:** 26 lượt; Claude Opus 5.5 24 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26); Claude (không rõ model) 2 lượt (#2, #9).
+## #27 | 10:47 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+HW06 – chạy song song trong lúc SV viết bug. KHÔNG đụng 6 ô <SV viết> trong HW06/bugs/ và ô lý do trong fail_groups.md.
+0. Commit HW06/evidence/newman_official_coupon.png (SV chụp; xem ảnh trước khi commit).
+1. CI commit A (D2): workflow chạy 3 collection đã render với SKIP_KNOWN_BUGS=true; gắn known_bug cho các TC Failed
+   ở lượt chính thức (ghi danh sách vào HW06/ci/known_bugs.md, cột issue để trống – điền sau khi tạo issue).
+   Chạy local cùng cấu hình → phải 0 assertion fail. Commit "HW06: CI commit A – bộ ổn định (bỏ qua TC đã biết lỗi)". DỪNG, chờ SV push.
+   Soạn sẵn (chưa commit) thay đổi cho commit B: bật lại đúng 1 TC known_bug → CI có đúng 1 TC fail.
+2. Excel: export_excel.py từ JSON chính thức, nối vào file Excel incremental (bản HW03) → HW06/excel/23120255_HW06_TestCases.xlsx,
+   kiểm công thức tính lại không lỗi (skill xlsx). Commit.
+3. Data-driven: xuất HW06/postman/data/coupon_dom.csv cho một nhóm TC miền của Coupon + 1 request dùng {{biến}} từ CSV
+   để SV chạy bằng Collection Runner; ghi hướng dẫn 5 dòng vào HW06/postman/RUNNER.md. Commit.
+4. Khung HW06/23120255_HW06_Report.md + README.md theo report_plan: bảng số liệu sinh bằng script giữa marker
+   (TC AI/SV theo nhóm, audit VALID/INCOMPLETE/INVALID, kết quả 3 lượt chính thức, danh sách nhóm fail); bảng bug để
+   "(AI chép từ BUG-*.md sau khi SV viết)"; mục 🔒 (AI Critique, tự chấm, gap analysis – chép nguyên văn file SV) để trống.
+   Khung HW06/ci/CI_CD_Report.md. Commit.
+Báo cáo: số TC known_bug, kết quả chạy local commit A, file Excel (số dòng HW06, công thức OK?), đường dẫn các khung.
+```
+
+**Output:**
+```
+Ảnh Coupon sạch, commit. Xem cổng và đường dẫn CSDL của SUT (phần bị cắt ở trên).
+
+SUT ghi cứng cổng 3000. Chạy bản clone `de0f48f` trong scratchpad, dùng preload đổi cổng thành 3100, không sửa mã. Viết script known_bugs.
+
+Chạy local cùng cấu hình CI (env.ci.json, cùng folder, TZ): commit A, rồi thử commit B. Bản B chỉ chạy để kiểm rồi hoàn nguyên.
+
+0 assertion fail, exit 0, bỏ qua 97 TC. Commit A, rồi thử B.
+
+Phần 1 xong: B cho đúng 1 assertion fail. Sang Excel.
+
+Excel từ chối lệnh Save (đang bận), để lại một tiến trình ẩn giữ file. Xác định đúng tiến trình mình tạo trước khi tắt.
+
+Chỉ có một tiến trình, chạy `/automation`, khởi động 10:51:55: đúng của em. Tắt nó, rồi chạy lại trên bản sao, có thử lại khi Excel bận.
+
+Script `.ps1` bị hỏng ký tự (`\231` thành mã octal), sửa ngay. Rồi viết phần data-driven: nhóm ngưỡng tổng đơn, CPN-DOM-01..08 và 10.
+
+Data-driven cho kết quả trùng lượt chính thức (5 pass, 4 fail), và cấu hình CI vẫn 0 fail sau khi thêm folder. Commit, rồi dựng khung report.
+
+Bảng khớp số đã biết, chạy lần 2 không đổi. Kiểm các đường dẫn và tên đã ghi trong khung, rồi xem §9 để khai phần vừa làm.
+
+Mục 0–4 xong, đã commit, chưa push. Không đụng file nào trong `HW06/bugs/`.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 #27 – CI commit A, Excel, data-driven, khung report.
+- **Ảnh Coupon:** đã xem, không có thông tin cá nhân – `b049995`.
+- **known_bug:** 97 TC (Profile 35, Coupon 46, Admin status 16): 63 TC thuộc 16 bug, 34 TC thuộc nhóm SV không lập. Danh sách: `HW06/ci/known_bugs.md`, cột Issue để trống.
+- **Chạy local cấu hình commit A:** 708 request, 1042 assertion, **0 fail**, bỏ qua 97 TC, còn 109 TC chạy thật. Chạy trên bản SUT `de0f48f` riêng ở cổng 3100, không đụng backend :3000. Chưa chạy trên GitHub.
+- **Commit B (chưa commit):** `python HW06/scripts/known_bugs.py --enable ORD-SCH-08`, rồi `python HW06/scripts/render_report.py`. Chạy thử: đúng 1 TC, 1 assertion fail, exit 1; đã hoàn nguyên.
+- **Excel:** `HW06/excel/23120255_HW06_TestCases.xlsx`, 211 dòng HW06 (Passed 109, Failed 97, N/A 5), 74 dòng HW03 không đổi. 45 công thức tính lại bằng Excel, 0 lỗi. Giữ file `.state.json` cạnh nó.
+- **Data-driven:** `HW06/postman/data/coupon_dom.csv` (9 dòng), folder `04-data-driven-coupon`, `HW06/postman/RUNNER.md`. Thử bằng Newman: 5 dòng pass, 4 fail (CPN-DOM-01, 04, 06, 08), trùng lượt chính thức. Chưa thử trong Postman.
+- **Khung:** `HW06/23120255_HW06_Report.md`, `HW06/README.md`, `HW06/ci/CI_CD_Report.md`. Số liệu sinh bằng `scripts/render_report.py`, chạy 2 lần không đổi. Ô 🔒 để trống; §1–§3, §7 và CI report §1–§2 do AI nháp, SV cần duyệt.
+- **Ngoài lệnh:** nới schema `known_bug` của skill để nhận `chờ issue: …` và `không lập bug: …`; đã khai ở report_plan §9.
+- **Commit:** A `6b09901`; Excel `7072fe6`, `c9f7f48` (sửa đường dẫn script); data-driven `a859332`; khung `d437e31`.
+- **SV làm tiếp, theo thứ tự:**
+  1. `git push origin 6b09901:main` để CI chạy đúng commit A, chờ xanh, chụp ảnh và lưu link.
+  2. `git push origin main`. CI chạy thêm một lượt vì collection có folder mới, dự kiến xanh.
+  3. Chạy Collection Runner theo `RUNNER.md`, chụp ảnh.
+- **Cần quyết định:** B1 – dùng ORD-SCH-08 (token user thường đổi được trạng thái đơn, BUG-O01) cho commit B? OK / chọn TC khác.
+```
+*File AI ghi/gửi trong lượt này:* `known_bugs.py`, `data_driven.py`, `RUNNER.md`, `render_report.py`, `23120255_HW06_Report.md`, `README.md`, `CI_CD_Report.md`
+
+**Xử lý:** [...]
+
+---
+
+## #28 | 12:40 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md, và chụp ảnh evidence/bug_<mã>.png.
+1. Chỉ KIỂM (không sửa nội dung SV): file nào còn <SV viết>, thiếu ảnh, thiếu Severity/Priority, Steps có tham chiếu TC/request không khớp dữ kiện.
+   Báo danh sách; nếu có thiếu thì DỪNG, không commit.
+2. Đủ thì xem từng ảnh (không có token/email cá nhân) rồi commit: "HW06: SV viết 16 bug + lý do không lập + ảnh bug". Không push.
+```
+
+**Output:**
+```
+Thiếu 16 ảnh và 8 ô lý do, nên sẽ không commit. Vẫn kiểm hết nội dung 16 file để báo một lần.
+
+Đối chiếu giá trị cụ thể trong Steps/Mô tả với phần dữ kiện và tc.json.
+
+**Dừng, chưa commit.** Thiếu 16 ảnh và 8 ô lý do; không tìm thấy thay đổi nào trong `fail_groups.md` trên đĩa (có thể chưa lưu file). Em không sửa nội dung nào của SV.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – kiểm 16 file bug, 8 ô lý do, ảnh. Kết quả: **chưa đủ, không commit**.
+- **Thiếu, chặn commit:**
+  - **Ảnh: thiếu cả 16.** `HW06/evidence/` chưa có file `bug_*.png` nào. Tên cần đặt: `bug_<mã>.png`, mã = P01, P05-P06, P08, P09, P10, P14, P11-C08-O06, P12-C09-O07, C01, C03, C05, C06, C11, O01, O03, O05.
+  - **`fail_groups.md`: 8 ô vẫn là `<SV viết>`**: P02 (dòng 32), P03 (33), P04 (34), P07 (37), P13 (43), C07 (51), C10 (54), O04 (60).
+  - **`BUG-C05.md`:** mất dòng tiêu đề `# BUG-C05` ở đầu file.
+- **Đạt:** 16 file không còn `<SV viết>`, đủ Tiêu đề, Severity, Priority, Mô tả, Steps, Nhận định. Phần dữ kiện còn nguyên.
+- **Steps so với dữ kiện:** không thấy mã TC, endpoint, body, id hay Actual nào lệch.
+- **Trích dẫn cần chỉnh số dòng:**
+  - BUG-O05: câu "Mọi chuyển đổi không hợp lệ…" ở README:162, đang ghi 161.
+  - BUG-P14, BUG-O01: câu "Phân hệ Admin chỉ dành cho…" ở README:176, đang ghi 177-179.
+- **Khẳng định vượt dữ kiện, SV cân nhắc (không chặn):**
+  - BUG-P11-C08-O06: ghi lộ "phiên bản thư viện `body-parser`"; response chỉ có đường dẫn, không có số phiên bản.
+  - BUG-O01: ghi user thường chuyển được sang `shipping`, `delivered`; các TC của nhóm chỉ thử `confirmed` và `canceled`.
+  - BUG-O05: ghi endpoint "chỉ kiểm tra quyền sở hữu đơn hàng"; ORD-SV-02 chỉ thử bằng token chủ đơn.
+  - BUG-P09: ghi JWT mới "mang quyền quản trị"; dữ kiện chỉ cho thấy `user.role` là `admin`, chưa dùng token đó gọi API admin.
+- **Commit:** không có. Không push.
+- **SV làm tiếp:** lưu `fail_groups.md`, chép 16 ảnh vào `HW06/evidence/`, thêm lại tiêu đề BUG-C05, rồi gửi lại lệnh này. Khi chụp, che token và email cá nhân.
+```
+
+**Xử lý:** [...]
+
+---
+
+## #29 | 13:25 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Ghép dọc các ảnh bug_<mã>_1.png, _2.png, _3.png (theo thứ tự số, có bao nhiêu ghép bấy nhiêu) thành bug_<mã>.png cho 16 mã;
+chỉ ghép, không cắt/chỉnh nội dung; giữ ảnh gốc trong HW06/evidence/bug_parts/.
+```
+
+**Output:**
+```
+Windows Application Control chặn DLL của Pillow. Không vượt chặn; ghép bằng `System.Drawing` có sẵn của Windows, rồi so từng pixel với ảnh gốc.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 29 lượt; Claude Opus 5.5 27 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29); Claude (không rõ model) 2 lượt (#2, #9).

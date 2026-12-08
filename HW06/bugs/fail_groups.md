@@ -29,18 +29,18 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 | Nhóm | Loại | Quyết định SV | Lý do (SV ghi) |
 |---|---|---|---|
 | P01 | trái FR/SEC | lập: `BUG-P01.md` | - |
-| P02 | chỉ trái A-xx | không lập | <SV viết> |
-| P03 | chỉ trái A-xx | không lập | <SV viết> |
-| P04 | chỉ trái A-xx | không lập | <SV viết> |
+| P02 | chỉ trái A-xx | không lập | Đặc tả FR-04 không quy định chi tiết việc xử lý khoảng trắng, rỗng, kiểu số/null hay ký tự full-width ở tầng API nên chỉ lệch giả định thiết kế. |
+| P03 | chỉ trái A-xx | không lập | Đặc tả FR-04 chỉ yêu cầu họ tên khi đăng ký mà không quy định ràng buộc không rỗng khi cập nhật hồ sơ nên chỉ lệch giả định A-12. |
+| P04 | chỉ trái A-xx | không lập | Đặc tả FR-04 không quy định kiểm tra kiểu dữ liệu JSON (số, boolean, object, null) ở payload cập nhật hồ sơ nên chỉ lệch giả định A-19. |
 | P05 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |
 | P06 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |
-| P07 | chỉ trái A-xx | không lập | <SV viết> |
+| P07 | chỉ trái A-xx | không lập | Hệ thống vẫn từ chối token không hợp lệ và bảo vệ được dữ liệu, chỉ khác mã trạng thái HTTP (trả 403 thay vì 401 theo giả định A-08). |
 | P08 | chỉ trái A-xx | lập: `BUG-P08.md` | - |
 | P09 | trái FR/SEC | lập: `BUG-P09.md` | - |
 | P10 | chỉ trái A-xx | lập: `BUG-P10.md` | - |
 | P11 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
 | P12 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
-| P13 | chỉ trái A-xx | không lập | <SV viết> |
+| P13 | chỉ trái A-xx | không lập | Yêu cầu không có token kèm JSON hỏng vẫn bị từ chối bằng mã 400, chỉ khác thứ tự ưu tiên kiểm tra xác thực trước khi parse JSON theo giả định A-27. |
 | P14 | trái FR/SEC | lập: `BUG-P14.md` | - |
 | C01 | trái FR/SEC | lập: `BUG-C01.md` | - |
 | C02 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
@@ -48,16 +48,16 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 | C04 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | C05 | trái FR/SEC | lập: `BUG-C05.md` | - |
 | C06 | chỉ trái A-xx | lập: `BUG-C06.md` | - |
-| C07 | chỉ trái A-xx | không lập | <SV viết> |
+| C07 | chỉ trái A-xx | không lập | Hệ thống vẫn từ chối mã giảm giá không tồn tại trong CSDL đúng mục tiêu FR-09 C1, chỉ khác cách chọn mã trạng thái (trả 404 Not Found thay vì 400 theo giả định A-07). |
 | C08 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
 | C09 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
-| C10 | chỉ trái A-xx | không lập | <SV viết> |
+| C10 | chỉ trái A-xx | không lập | Đặc tả FR-09 không quy định ràng buộc kiểu dữ liệu JSON cho trường total_amount khi truyền chuỗi số hoặc mảng một phần tử nên chỉ lệch giả định A-13. |
 | C11 | chỉ trái A-xx | lập: `BUG-C11.md` | - |
 | C12 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | O01 | trái FR/SEC | lập: `BUG-O01.md` | - |
 | O02 | dây chuyền | dây chuyền từ nhóm gốc, không lập riêng | - |
 | O03 | trái FR/SEC | lập: `BUG-O03.md` | - |
-| O04 | chỉ trái A-xx | không lập | <SV viết> |
+| O04 | chỉ trái A-xx | không lập | Hệ thống vẫn từ chối token không hợp lệ và giữ nguyên trạng thái đơn hàng, chỉ khác mã trạng thái HTTP (trả 403 thay vì 401 theo giả định A-06). |
 | O05 | trái FR/SEC | lập: `BUG-O05.md` | - |
 | O06 | chỉ trái A-xx | lập: `BUG-P11-C08-O06.md` | - |
 | O07 | chỉ trái A-xx | lập: `BUG-P12-C09-O07.md` | - |
