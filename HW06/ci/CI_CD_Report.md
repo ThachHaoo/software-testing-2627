@@ -23,8 +23,8 @@ EShop có lỗi sẵn nên chạy toàn bộ TC thì pipeline luôn đỏ. TC Fa
 | Chỉ số | Giá trị |
 |---|---|
 | TC đang bật | 206 |
-| TC đã biết lỗi, CI bỏ qua | 97 |
-| TC CI thực sự chạy | 109 |
+| TC đã biết lỗi, CI bỏ qua | 96 |
+| TC CI thực sự chạy | 110 |
 <!-- /AUTO:ci -->
 
 ## 3. Hai commit mẫu
@@ -32,7 +32,7 @@ EShop có lỗi sẵn nên chạy toàn bộ TC thì pipeline luôn đỏ. TC Fa
 | | Commit A – pass hết | Commit B – một TC fail |
 |---|---|---|
 | Commit | [`6b09901`](https://github.com/ThachHaoo/software-testing-2627/commit/6b09901) | [...] |
-| Thay đổi | Gắn `known_bug` cho TC đã biết lỗi, workflow bật `SKIP_KNOWN_BUGS` | Bật lại đúng 1 TC đã biết lỗi: `ORD-SCH-08` |
+| Thay đổi | Gắn `known_bug` cho TC đã biết lỗi (bỏ qua 97 TC, chạy 109), workflow bật `SKIP_KNOWN_BUGS` | Bật lại đúng 1 TC đã biết lỗi: `ORD-SCH-08` (BUG-O01, [issue #325](https://github.com/tkob-team/eshop-sut/issues/325)); bỏ qua 96 TC, chạy 110 |
 | Link lượt chạy | [run #6](https://github.com/ThachHaoo/software-testing-2627/actions/runs/47995982024) | [...] |
 | Kết quả trên GitHub | Success, 40 giây; 708 request, 1042 assertion, 0 fail | [...] |
 | Ảnh | ![CI commit A](ci_run_A.png) | [...] |
