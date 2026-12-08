@@ -30,7 +30,7 @@ AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON củ
 |---|---|---|---|
 | P01 | trái FR/SEC | lập: `BUG-P01.md` | - |
 | P02 | chỉ trái A-xx | không lập | Đặc tả FR-04 không quy định chi tiết việc xử lý khoảng trắng, rỗng, kiểu số/null hay ký tự full-width ở tầng API nên chỉ lệch giả định thiết kế. |
-| P03 | chỉ trái A-xx | không lập | Đặc tả FR-04 chỉ yêu cầu họ tên khi đăng ký mà không quy định ràng buộc không rỗng khi cập nhật hồ sơ nên chỉ lệch giả định A-12. |
+| P03 | chỉ trái A-xx | không lập | Đặc tả FR-01 (README:32) chỉ yêu cầu họ tên khi đăng ký, còn FR-04 không quy định ràng buộc không rỗng khi cập nhật hồ sơ nên chỉ lệch giả định A-12. |
 | P04 | chỉ trái A-xx | không lập | Đặc tả FR-04 không quy định kiểm tra kiểu dữ liệu JSON (số, boolean, object, null) ở payload cập nhật hồ sơ nên chỉ lệch giả định A-19. |
 | P05 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |
 | P06 | chỉ trái A-xx | lập: `BUG-P05-P06.md` | - |

@@ -11,7 +11,7 @@ Khi tài khoản người dùng thường (`role = "user"`) gọi API `PUT /api/
 
 Hiện tượng này thể hiện rõ ở test case `ORD-SV-02` thuộc nhóm O05: với đơn hàng `id = 73` đã được Admin chuyển lần lượt từ `pending` sang `confirmed` và sang `shipping`, khi chủ đơn hàng gọi `PUT /api/orders/73/cancel` bằng token của mình, hệ thống trả về `200 OK` và đọc lại qua `GET /api/orders/73` ghi nhận `"status": "canceled"`.
 
-Hành vi này vi phạm trực tiếp ràng buộc phân quyền thao tác theo trạng thái trong yêu cầu chức năng **FR-10** (`README:161`: *"Khi đơn hàng đã ở trạng thái `shipping`, User không được phép tự hủy — chỉ Admin mới có thể thao tác"* và *"Mọi chuyển đổi không hợp lệ phải trả về lỗi với thông báo phù hợp"*).
+Hành vi này vi phạm trực tiếp ràng buộc phân quyền thao tác theo trạng thái trong yêu cầu chức năng **FR-10** (`README:161–162`: *"Khi đơn hàng đã ở trạng thái `shipping`, User không được phép tự hủy — chỉ Admin mới có thể thao tác"* và *"Mọi chuyển đổi không hợp lệ phải trả về lỗi với thông báo phù hợp"*).
 
 ## Steps
 
@@ -25,7 +25,7 @@ Hành vi này vi phạm trực tiếp ràng buộc phân quyền thao tác theo 
 ## Nhận định
 
 - **Quan sát hành vi hộp đen:** Khi người dùng thường (chủ đơn hàng) gọi `PUT /api/orders/:id/cancel` đối với đơn hàng đang ở trạng thái `shipping`, hệ thống vẫn chấp nhận yêu cầu và trả về `200 OK` (`{"message":"Order canceled successfully"}`) kèm cập nhật trạng thái đơn sang `canceled` (giả thuyết khả dĩ là endpoint chưa kiểm tra ràng buộc điều kiện trạng thái đơn phải ở `pending` hoặc `confirmed` trước khi cho phép chủ đơn hủy).
-- **Tác động:** Người dùng có thể tự hủy đơn hàng ngay cả khi đơn đã được bàn giao vận chuyển (`shipping`), vi phạm quy trình xử lý đơn hàng tại **FR-10** (`README:162`) và gây sai lệch trong quản lý giao nhận thực tế.
+- **Tác động:** Người dùng có thể tự hủy đơn hàng ngay cả khi đơn đã được bàn giao vận chuyển (`shipping`), vi phạm quy trình xử lý đơn hàng tại **FR-10** (`README:161`) và gây sai lệch trong quản lý giao nhận thực tế.
 
 ## Dữ kiện (AI chép bằng script)
 

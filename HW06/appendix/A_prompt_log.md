@@ -1259,10 +1259,50 @@ chỉ ghép, không cắt/chỉnh nội dung; giữ ảnh gốc trong HW06/evide
 **Output:**
 ```
 Windows Application Control chặn DLL của Pillow. Không vượt chặn; ghép bằng `System.Drawing` có sẵn của Windows, rồi so từng pixel với ảnh gốc.
+
+Đã ghép đủ 16 ảnh `HW06/evidence/bug_<mã>.png`. Chưa commit, vì lệnh này chỉ yêu cầu ghép.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – ghép dọc ảnh bug theo thứ tự số.
+- **Kết quả:** 16/16 mã, từ 50 ảnh gốc. 14 mã có 3 phần; P11-C08-O06 và P12-C09-O07 có 4 phần nên ghép cả `_4`.
+- **Kiểm tra:**
+  - So từng pixel: mọi phần trong ảnh ghép giống hệt ảnh gốc, không cắt, không co giãn.
+  - Các phần lệch bề rộng vài pixel nên mép phải được chèn nền trắng.
+  - Ảnh ghép rộng khoảng 1110 px, cao 1998–2760 px, mỗi ảnh 103–154 KB.
+- **Ảnh gốc:** còn nguyên trong `HW06/evidence/bug_parts/` (khoảng 2 MB).
+- **Công cụ:** `System.Drawing` của Windows, vì Application Control chặn DLL của Pillow. Script chỉ để tạm, không nằm trong repo.
+- **Xem nội dung ảnh:** mới xem `bug_P11-C08-O06.png`: đúng thứ tự, không có token hay email. 15 ảnh còn lại chưa xem.
+- **Điểm chặn lần trước:** đã hết. `fail_groups.md` không còn `<SV viết>`, `BUG-C05.md` có lại tiêu đề, đủ 16 ảnh. Chưa đọc lại nội dung SV vừa sửa.
+- **Commit:** không có. Không push.
+- **Cần quyết định:**
+  - G1 – commit cả `bug_parts/` (trùng nội dung với ảnh ghép, thêm khoảng 2 MB vào zip) hay chỉ giữ trên máy? Đề xuất: chỉ giữ trên máy.
+- **Bước tiếp:** gửi lại lệnh kiểm + commit bug; em sẽ xem nốt 15 ảnh rồi commit. `HW06/ci/ci_run_A.png` cũng chưa commit, cần lệnh riêng kèm link lượt CI.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 29 lượt; Claude Opus 5.5 27 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29); Claude (không rõ model) 2 lượt (#2, #9).
+## #30 | 13:27 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md, và chụp ảnh evidence/bug_<mã>.png.
+1. Chỉ KIỂM (không sửa nội dung SV): file nào còn <SV viết>, thiếu ảnh, thiếu Severity/Priority, Steps có tham chiếu TC/request không khớp dữ kiện.
+   Báo danh sách; nếu có thiếu thì DỪNG, không commit.
+2. Đủ thì xem từng ảnh (không có token/email cá nhân) rồi commit: "HW06: SV viết 16 bug + lý do không lập + ảnh bug". Không push.
+```
+
+**Output:**
+```
+Ảnh sạch: không có token, email chỉ là `@example.com` và tài khoản seed. Kiểm nốt đoạn SV vừa sửa và mã A-xx trong 8 lý do trước khi commit.
+
+Đủ điều kiện commit. Chỉ stage đúng file bug, lý do, 16 ảnh ghép và prompt log.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 30 lượt; Claude Opus 5.5 28 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30); Claude (không rõ model) 2 lượt (#2, #9).
