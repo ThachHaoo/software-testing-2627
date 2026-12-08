@@ -1495,6 +1495,12 @@ Commit từng phần. Báo cáo: các ô SV còn phải điền (file + số lư
 **Output:**
 ```
 CI khôi phục run #9 success, đúng commit `3eef0e6`. Đọc script form HW05 để làm bản HW06.
+
+Đọc nốt mẫu HW05 (mục h, README skill), yêu cầu đề, và script skill để viết pseudocode đúng.
+
+Phần 1–2: CI link, gap analysis nguyên văn, bản skill nộp, pseudocode.
+
+Chuẩn hoá xuống dòng về LF (chỉ khác ký tự CR), thêm số liệu run #9, rồi chép skill và viết pseudocode.
 ```
 
 **Xử lý:** [...]

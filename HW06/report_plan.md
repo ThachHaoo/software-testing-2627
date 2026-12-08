@@ -117,11 +117,21 @@ Mỗi bước của mỗi API = 1 commit.
 - AI viết phần data-driven: `scripts/data_driven.py`, CSV, folder `04-data-driven-coupon`, `RUNNER.md` – `a859332`.
 - AI dựng khung report, README, CI report (phần mô tả quy trình, môi trường, Postman features do AI nháp, SV duyệt) và `scripts/render_report.py` – commit "HW06: khung report, README, CI report".
 - AI ghép dọc ảnh bug SV chụp (không chỉnh nội dung), chạy `gh issue create` cho 16 issue #319–#334 từ file SV viết, ghi link vào `BUG-*.md`, `ISSUES.md`, `known_bugs.md`.
+- AI xuất lại Excel ngoài lệnh sau khi có link issue – `2f9e9b5`.
+- AI viết mục Postman features của report, phần cảnh báo và giới hạn của CI report; viết lại `RUNNER.md` và sửa 2 dòng README ngoài lệnh – `136f1ab`.
+- AI viết `tools/forms_hw06.py`, sinh khung AI-02, AI-03, AI-05, report §11–§12; khung section trong `prompt_log_notes.toml`.
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)
-- AI (phiên claude.ai): đọc đề, tóm tắt slide, đề xuất bộ API, lập report_plan này, soạn tin nhắn báo nhóm.
-- [...]
+- AI (phiên claude.ai): đọc đề, tóm tắt slide, đề xuất bộ API, lập `report_plan.md`, soạn tin nhắn báo nhóm, soạn lệnh cho Claude Code.
+- AI (Claude Code) viết Agent Skill `api-spec-testgen` theo thiết kế của SV – `a6ddd2c`.
+- AI khảo sát đặc tả, lập biến, trạng thái, giả định của 3 API (SV duyệt) và sinh 191 TC (SV chấm từng TC).
+- AI trả lời đã nghĩ / không nghĩ tới các TC SV tự viết, đối chiếu dữ kiện trong gap analysis SV viết.
+- AI chép kết quả audit và 20 TC của SV vào `tc.json`, khoá Expected, render Postman collection, chạy các lượt Newman thử.
+- AI gom TC Failed theo dấu hiệu, dựng khung 16 file bug chỉ có dữ kiện. SV viết tiêu đề, các bước, mô tả, nhận định, severity, priority.
+- AI viết workflow CI, các script trong `HW06/scripts/`, phần data-driven, xuất Excel.
+- AI nháp phần mô tả của report, README, CI report và pseudocode của skill; chép nguyên văn phần SV viết vào report.
+- SV xem xét và sửa: `<SV viết>`
 
 ## 11. Cây thư mục dự kiến
 ```
