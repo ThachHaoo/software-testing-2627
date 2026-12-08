@@ -1,0 +1,676 @@
+c1ea116 | 17:35 03/12/2026 | TonKnight | HW06: khung bài, cập nhật harness, môi trường Newman
+A	HW06/.gitattributes
+A	HW06/CLAUDE.md
+A	HW06/ai-forms/.gitkeep
+A	HW06/api1-login/.gitkeep
+A	HW06/api2-coupon/.gitkeep
+A	HW06/api3-order-status/.gitkeep
+A	HW06/appendix/A_prompt_log.md
+A	HW06/appendix/ai-outputs/.gitkeep
+A	HW06/appendix/prompt_log_extra.toml
+A	HW06/appendix/prompt_log_notes.toml
+A	HW06/bugs/.gitkeep
+A	HW06/ci/.gitkeep
+A	HW06/evidence/.gitkeep
+A	HW06/excel/.gitkeep
+A	HW06/newman/.gitkeep
+A	HW06/package-lock.json
+A	HW06/package.json
+A	HW06/postman/data/.gitkeep
+A	HW06/report_plan.md
+A	HW06/skill/.gitkeep
+A	HW06/spec/.gitkeep
+
+14b7c6d | 17:37 03/12/2026 | TonKnight | HW06: ghi quyết định D7, khai Audit bước 0
+M	HW06/report_plan.md
+
+11de99a | 17:39 03/12/2026 | TonKnight | HW06: khung Postman (X-Student-Id, env, setup) + CI Newman
+A	HW06/postman/HW06_API.postman_collection.json
+A	HW06/postman/env.ci.json
+A	HW06/postman/env.local.json
+
+09a8a96 | 17:48 03/12/2026 | TonKnight | HW06: đổi API A sang PUT /api/users/me (D1)
+R100	HW06/api1-login/.gitkeep	HW06/api1-profile/.gitkeep
+
+66e612c | 17:48 03/12/2026 | TonKnight | HW06: đổi API A sang PUT /api/users/me (D1) – report_plan, CLAUDE.md
+M	HW06/CLAUDE.md
+M	HW06/report_plan.md
+
+ec5d86b | 17:51 03/12/2026 | TonKnight | HW06: khai Audit, cập nhật prompt log
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+a6ddd2c | 15:10 07/12/2026 | TonKnight | HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết)
+A	HW06/api1-profile/api.toml
+A	HW06/api2-coupon/api.toml
+A	HW06/api3-order-status/api.toml
+A	HW06/skill/design_draft.png
+
+ffadb99 | 15:12 07/12/2026 | TonKnight | HW06: ảnh console X-Student-Id (SV chụp), bỏ qua thư mục Postman desktop
+M	HW06/appendix/A_prompt_log.md
+A	HW06/evidence/console_x_student_id.png
+
+67ed8a3 | 15:14 07/12/2026 | TonKnight | HW06: Profile bước 0 – khảo sát đặc tả, biến/trạng thái/giả định
+D	HW06/api1-profile/.gitkeep
+M	HW06/api1-profile/api.toml
+A	HW06/api1-profile/assumptions.md
+A	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step0_20261207-151435_assumptions.md
+
+e6ab0d9 | 15:28 07/12/2026 | TonKnight | HW06: Profile bước 1 – SV duyệt giả định
+M	HW06/api1-profile/assumptions.md
+M	HW06/appendix/A_prompt_log.md
+
+94ec57e | 15:29 07/12/2026 | TonKnight | HW06: Profile bước 2 – sinh 38 TC (31 miền, 7 trạng thái)
+A	HW06/api1-profile/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step2_20261207-152903_tc.json
+
+56c260d | 15:31 07/12/2026 | TonKnight | HW06: khai Audit sửa skill b9d1ebb, cập nhật prompt log
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+ca443f5 | 15:32 07/12/2026 | TonKnight | HW06: Profile bước 3 – thêm 19 TC (11 bảo mật, 8 schema), khung audit và extend cho SV
+A	HW06/api1-profile/audit.md
+A	HW06/api1-profile/extend_sv.md
+M	HW06/api1-profile/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step3_20261207-153147_tc.json
+
+db4d43e | 15:33 07/12/2026 | TonKnight | HW06: Coupon bước 0 – khảo sát đặc tả, biến/trạng thái/giả định
+D	HW06/api2-coupon/.gitkeep
+M	HW06/api2-coupon/api.toml
+A	HW06/api2-coupon/assumptions.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step0_20261207-153317_assumptions.md
+
+0e60769 | 15:44 07/12/2026 | TonKnight | HW06: Coupon bước 1 – SV duyệt giả định
+M	HW06/api2-coupon/assumptions.md
+M	HW06/appendix/A_prompt_log.md
+
+14f7cb7 | 15:46 07/12/2026 | TonKnight | HW06: Coupon bước 2 – sinh 44 TC (34 miền, 10 trạng thái)
+A	HW06/api2-coupon/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step2_20261207-154619_tc.json
+
+2f59041 | 15:47 07/12/2026 | TonKnight | HW06: Coupon bước 3 – thêm 21 TC (11 bảo mật, 10 schema), khung audit và extend cho SV
+A	HW06/api2-coupon/audit.md
+A	HW06/api2-coupon/extend_sv.md
+M	HW06/api2-coupon/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step3_20261207-154717_tc.json
+
+93270c9 | 15:47 07/12/2026 | TonKnight | HW06: Admin status bước 0 – khảo sát đặc tả, biến/trạng thái/giả định
+D	HW06/api3-order-status/.gitkeep
+M	HW06/api3-order-status/api.toml
+A	HW06/api3-order-status/assumptions.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step0_20261207-154718_assumptions.md
+
+0db6832 | 15:53 07/12/2026 | TonKnight | HW06: Admin status bước 1 – SV duyệt giả định
+M	HW06/api3-order-status/assumptions.md
+M	HW06/appendix/A_prompt_log.md
+
+ce3eaf3 | 15:55 07/12/2026 | TonKnight | HW06: CI đặt TZ Asia/Ho_Chi_Minh, khai Audit ed4e46b, thêm M8 (shipping → canceled)
+M	HW06/CLAUDE.md
+M	HW06/report_plan.md
+
+fde06ea | 15:55 07/12/2026 | TonKnight | HW06: Admin status bước 2 – sinh 46 TC (21 miền, 25 trạng thái)
+A	HW06/api3-order-status/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step2_20261207-155531_tc.json
+
+aaa0fdd | 15:55 07/12/2026 | TonKnight | HW06: Admin status bước 3 – thêm 23 TC (13 bảo mật, 10 schema), khung audit và extend cho SV
+A	HW06/api3-order-status/audit.md
+A	HW06/api3-order-status/extend_sv.md
+M	HW06/api3-order-status/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step3_20261207-155531_tc.json
+
+431e363 | 16:25 07/12/2026 | TonKnight | HW06: Admin status bước 4 – SV audit + TC bổ sung
+M	HW06/api3-order-status/audit.md
+M	HW06/api3-order-status/extend_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+1b957a2 | 16:25 07/12/2026 | TonKnight | HW06: Admin status bước 4b – AI trả lời đã nghĩ / không nghĩ tới 5 TC của SV
+A	HW06/api3-order-status/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step4b_20261207-162540_gap_ai_answers.md
+
+59a6d5d | 16:42 07/12/2026 | TonKnight | HW06: api1-profile bước 4 – SV audit + TC bổ sung
+M	HW06/api1-profile/audit.md
+M	HW06/api1-profile/extend_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+e26bc98 | 16:42 07/12/2026 | TonKnight | HW06: api1-profile bước 4b – AI trả lời đã nghĩ / không nghĩ tới 5 TC của SV
+A	HW06/api1-profile/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step4b_20261207-164233_gap_ai_answers.md
+
+4262474 | 16:52 07/12/2026 | TonKnight | HW06: api2-coupon bước 4 – SV audit + TC bổ sung
+M	HW06/api2-coupon/audit.md
+M	HW06/api2-coupon/extend_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+89e179d | 16:52 07/12/2026 | TonKnight | HW06: api2-coupon bước 4b – AI trả lời đã nghĩ / không nghĩ tới 5 TC của SV
+A	HW06/api2-coupon/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step4b_20261207-165225_gap_ai_answers.md
+
+5f12875 | 17:06 07/12/2026 | TonKnight | HW06: SV sửa TC bổ sung 3 API (thay TC trùng)
+M	HW06/api1-profile/extend_sv.md
+M	HW06/api2-coupon/extend_sv.md
+M	HW06/api3-order-status/extend_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+19ec5ce | 17:07 07/12/2026 | TonKnight | HW06: api1-profile bước 4b lần 2 – AI trả lời theo 6 TC SV đã sửa
+M	HW06/api1-profile/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step4b_20261207-170716_gap_ai_answers.md
+
+52bc761 | 17:07 07/12/2026 | TonKnight | HW06: api2-coupon bước 4b lần 2 – AI trả lời theo 6 TC SV đã sửa
+M	HW06/api2-coupon/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step4b_20261207-170717_gap_ai_answers.md
+
+750768f | 17:07 07/12/2026 | TonKnight | HW06: api3-order-status bước 4b lần 2 – AI trả lời theo 6 TC SV đã sửa
+M	HW06/api3-order-status/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step4b_20261207-170717_gap_ai_answers.md
+
+3425053 | 17:07 07/12/2026 | TonKnight | HW06: api3-order-status bước 4b lần 2 – sửa dòng ORD-SV-04 bị vỡ bảng
+M	HW06/api3-order-status/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api3-order-status_step4b_20261207-170737_gap_ai_answers.md
+
+4bc0934 | 17:18 07/12/2026 | TonKnight | HW06: Coupon – SV thêm TC bổ sung SV-07
+M	HW06/api2-coupon/api.toml
+M	HW06/api2-coupon/extend_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+2bf9209 | 17:18 07/12/2026 | TonKnight | HW06: Profile, Admin status – SV sửa Expected/tiêu đề TC bổ sung, thêm FR-19 vào api.toml
+M	HW06/api1-profile/extend_sv.md
+M	HW06/api3-order-status/api.toml
+M	HW06/api3-order-status/extend_sv.md
+
+7de8e05 | 17:18 07/12/2026 | TonKnight | HW06: api2-coupon bước 4b lần 3 – AI trả lời thêm SV-07, SV-08
+M	HW06/api2-coupon/gap_ai_answers.md
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step4b_20261207-171828_gap_ai_answers.md
+
+e16f28c | 17:28 07/12/2026 | TonKnight | HW06: SV viết gap analysis 3 API
+A	HW06/api1-profile/gap_analysis_sv.md
+A	HW06/api2-coupon/gap_analysis_sv.md
+A	HW06/api3-order-status/gap_analysis_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+e164769 | 17:29 07/12/2026 | TonKnight | HW06: AI review dữ kiện gap analysis
+A	HW06/api1-profile/gap_review_ai.md
+A	HW06/api2-coupon/gap_review_ai.md
+A	HW06/api3-order-status/gap_review_ai.md
+
+8bb5621 | 17:39 07/12/2026 | TonKnight | HW06: SV sửa gap analysis theo review
+M	HW06/api1-profile/gap_analysis_sv.md
+M	HW06/api2-coupon/gap_analysis_sv.md
+M	HW06/api3-order-status/gap_analysis_sv.md
+M	HW06/appendix/A_prompt_log.md
+
+97ba23f | 17:39 07/12/2026 | TonKnight | HW06: ghi quyết định của SV sau bước 4 (A-xx mới 3 API), khai Audit gap_ai_answers
+M	HW06/api1-profile/assumptions.md
+M	HW06/api1-profile/extend_sv.md
+M	HW06/api2-coupon/api.toml
+M	HW06/api2-coupon/assumptions.md
+M	HW06/api2-coupon/extend_sv.md
+M	HW06/api3-order-status/assumptions.md
+M	HW06/api3-order-status/extend_sv.md
+M	HW06/report_plan.md
+
+312484d | 17:40 07/12/2026 | TonKnight | HW06: tc.json theo audit + TC SV (AI chép)
+M	HW06/api1-profile/tc.json
+M	HW06/api2-coupon/tc.json
+M	HW06/api3-order-status/tc.json
+
+cf8781b | 17:40 07/12/2026 | TonKnight | HW06: 3 API bước 5 – khoá Expected, render Postman collection
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api1-profile_step5_20261207-174050_tc.json
+A	HW06/appendix/ai-outputs/api2-coupon_step5_20261207-174051_tc.json
+A	HW06/appendix/ai-outputs/api3-order-status_step5_20261207-174051_tc.json
+M	HW06/postman/HW06_API.postman_collection.json
+
+7f0f60d | 01:06 08/12/2026 | TonKnight | HW06: khai Audit – AI sửa skill ngoài lệnh, sửa extend_sv theo quyết định SV
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+c54089d | 01:06 08/12/2026 | TonKnight | HW06: Coupon, Admin status bước 5 – sửa tiêu đề CPN-SV-08, ORD-SV-03 (rebase, không đổi oracle)
+M	HW06/api2-coupon/extend_sv.md
+M	HW06/api2-coupon/tc.json
+M	HW06/api3-order-status/extend_sv.md
+M	HW06/api3-order-status/tc.json
+M	HW06/appendix/ai-outputs/INDEX.md
+A	HW06/appendix/ai-outputs/api2-coupon_step5_20261208-010640_tc.json
+A	HW06/appendix/ai-outputs/api3-order-status_step5_20261208-010640_tc.json
+M	HW06/postman/HW06_API.postman_collection.json
+
+cf8d48e | 01:09 08/12/2026 | TonKnight | HW06: lệnh npm chạy Newman chính thức cho 3 API
+M	HW06/package.json
+A	HW06/scripts/run_newman.mjs
+
+f45b3ff | 01:11 08/12/2026 | TonKnight | HW06: bước 7 – gom dữ kiện TC Failed theo dấu hiệu (3 API), kiểm ổn định 2 lượt
+A	HW06/bugs/fail_groups.md
+A	HW06/scripts/fail_groups.py
+
+db43e98 | 01:33 08/12/2026 | TonKnight | HW06: khung bug 16 issue (dữ kiện, AI chép)
+M	HW06/appendix/A_prompt_log.md
+A	HW06/bugs/BUG-C01.md
+A	HW06/bugs/BUG-C03.md
+A	HW06/bugs/BUG-C05.md
+A	HW06/bugs/BUG-C06.md
+A	HW06/bugs/BUG-C11.md
+A	HW06/bugs/BUG-O01.md
+A	HW06/bugs/BUG-O03.md
+A	HW06/bugs/BUG-O05.md
+A	HW06/bugs/BUG-P01.md
+A	HW06/bugs/BUG-P05-P06.md
+A	HW06/bugs/BUG-P08.md
+A	HW06/bugs/BUG-P09.md
+A	HW06/bugs/BUG-P10.md
+A	HW06/bugs/BUG-P11-C08-O06.md
+A	HW06/bugs/BUG-P12-C09-O07.md
+A	HW06/bugs/BUG-P14.md
+M	HW06/bugs/fail_groups.md
+M	HW06/scripts/fail_groups.py
+
+7565d62 | 01:33 08/12/2026 | TonKnight | HW06: fail_groups.py giữ trọn ô lý do của SV khi chạy lại
+M	HW06/scripts/fail_groups.py
+
+5ca7502 | 01:40 08/12/2026 | TonKnight | HW06: fail_groups – quyết định SV cho P13 và 4 nhóm dây chuyền
+M	HW06/appendix/A_prompt_log.md
+M	HW06/bugs/fail_groups.md
+M	HW06/scripts/fail_groups.py
+
+a18825d | 01:40 08/12/2026 | TonKnight | HW06: lượt Newman chính thức Profile + Admin status (SV chạy 01:32–01:35)
+A	HW06/evidence/newman_official_order.png
+A	HW06/evidence/newman_official_profile.png
+A	HW06/newman/official/api1-profile.html
+A	HW06/newman/official/api1-profile.log
+A	HW06/newman/official/api3-order-status.html
+A	HW06/newman/official/api3-order-status.log
+
+952ac50 | 01:40 08/12/2026 | TonKnight | HW06: lịch – việc sau lượt Coupon chính thức
+M	HW06/report_plan.md
+
+fb19b8b | 10:44 08/12/2026 | TonKnight | HW06: lượt Newman chính thức Coupon (SV chạy 10:42)
+M	HW06/appendix/A_prompt_log.md
+A	HW06/newman/official/api2-coupon.html
+A	HW06/newman/official/api2-coupon.log
+
+e23c4f8 | 10:45 08/12/2026 | TonKnight | HW06: fail_groups.py làm mới dữ kiện 16 file BUG từ lượt Newman chính thức
+M	HW06/bugs/BUG-C01.md
+M	HW06/bugs/BUG-C03.md
+M	HW06/bugs/BUG-C05.md
+M	HW06/bugs/BUG-C06.md
+M	HW06/bugs/BUG-C11.md
+M	HW06/bugs/BUG-O01.md
+M	HW06/bugs/BUG-O03.md
+M	HW06/bugs/BUG-O05.md
+M	HW06/bugs/BUG-P01.md
+M	HW06/bugs/BUG-P05-P06.md
+M	HW06/bugs/BUG-P08.md
+M	HW06/bugs/BUG-P09.md
+M	HW06/bugs/BUG-P10.md
+M	HW06/bugs/BUG-P11-C08-O06.md
+M	HW06/bugs/BUG-P12-C09-O07.md
+M	HW06/bugs/BUG-P14.md
+M	HW06/bugs/fail_groups.md
+M	HW06/scripts/fail_groups.py
+
+b049995 | 10:48 08/12/2026 | TonKnight | HW06: ảnh lượt Newman chính thức Coupon (SV chụp)
+M	HW06/appendix/A_prompt_log.md
+A	HW06/evidence/newman_official_coupon.png
+
+6b09901 | 10:50 08/12/2026 | TonKnight | HW06: CI commit A – bộ ổn định (bỏ qua TC đã biết lỗi)
+M	HW06/api1-profile/tc.json
+M	HW06/api2-coupon/tc.json
+M	HW06/api3-order-status/tc.json
+A	HW06/ci/known_bugs.md
+M	HW06/postman/HW06_API.postman_collection.json
+A	HW06/scripts/known_bugs.py
+
+7072fe6 | 10:53 08/12/2026 | TonKnight | HW06: bước 7 – Excel incremental từ lượt chính thức (211 TC), dữ kiện TC Failed
+A	HW06/api1-profile/fail_facts.md
+A	HW06/api2-coupon/fail_facts.md
+A	HW06/api3-order-status/fail_facts.md
+A	HW06/excel/23120255_HW06_TestCases.state.json
+A	HW06/excel/23120255_HW06_TestCases.xlsx
+A	HW06/scripts/recalc_excel.ps1
+
+c9f7f48 | 10:54 08/12/2026 | TonKnight | HW06: sửa đường dẫn trong recalc_excel.ps1
+M	HW06/scripts/recalc_excel.ps1
+
+a859332 | 10:55 08/12/2026 | TonKnight | HW06: data-driven Coupon (CSV + folder Collection Runner, RUNNER.md)
+M	HW06/postman/HW06_API.postman_collection.json
+A	HW06/postman/RUNNER.md
+A	HW06/postman/data/coupon_dom.csv
+A	HW06/scripts/data_driven.py
+
+d437e31 | 10:56 08/12/2026 | TonKnight | HW06: khung report, README, CI report (bảng số liệu sinh bằng script)
+A	HW06/23120255_HW06_Report.md
+A	HW06/README.md
+A	HW06/ci/CI_CD_Report.md
+M	HW06/report_plan.md
+A	HW06/scripts/render_report.py
+
+4d67758 | 13:27 08/12/2026 | TonKnight | HW06: SV viết 16 bug + lý do không lập + ảnh bug
+M	HW06/appendix/A_prompt_log.md
+M	HW06/bugs/BUG-C01.md
+M	HW06/bugs/BUG-C03.md
+M	HW06/bugs/BUG-C05.md
+M	HW06/bugs/BUG-C06.md
+M	HW06/bugs/BUG-C11.md
+M	HW06/bugs/BUG-O01.md
+M	HW06/bugs/BUG-O03.md
+M	HW06/bugs/BUG-O05.md
+M	HW06/bugs/BUG-P01.md
+M	HW06/bugs/BUG-P05-P06.md
+M	HW06/bugs/BUG-P08.md
+M	HW06/bugs/BUG-P09.md
+M	HW06/bugs/BUG-P10.md
+M	HW06/bugs/BUG-P11-C08-O06.md
+M	HW06/bugs/BUG-P12-C09-O07.md
+M	HW06/bugs/BUG-P14.md
+M	HW06/bugs/fail_groups.md
+A	HW06/evidence/bug_C01.png
+A	HW06/evidence/bug_C03.png
+A	HW06/evidence/bug_C05.png
+A	HW06/evidence/bug_C06.png
+A	HW06/evidence/bug_C11.png
+A	HW06/evidence/bug_O01.png
+A	HW06/evidence/bug_O03.png
+A	HW06/evidence/bug_O05.png
+A	HW06/evidence/bug_P01.png
+A	HW06/evidence/bug_P05-P06.png
+A	HW06/evidence/bug_P08.png
+A	HW06/evidence/bug_P09.png
+A	HW06/evidence/bug_P10.png
+A	HW06/evidence/bug_P11-C08-O06.png
+A	HW06/evidence/bug_P12-C09-O07.png
+A	HW06/evidence/bug_P14.png
+
+f577c3e | 13:36 08/12/2026 | TonKnight | HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A
+M	HW06/appendix/A_prompt_log.md
+M	HW06/bugs/BUG-O05.md
+M	HW06/bugs/fail_groups.md
+A	HW06/ci/ci_run_A.png
+D	HW06/evidence/.gitkeep
+M	HW06/evidence/bug_C05.png
+M	HW06/evidence/bug_C06.png
+M	HW06/evidence/bug_P05-P06.png
+
+2f9e9b5 | 13:42 08/12/2026 | TonKnight | HW06: 16 issue (#319–#334), bảng bug trong report, CI report commit A
+M	HW06/23120255_HW06_Report.md
+M	HW06/README.md
+M	HW06/api1-profile/fail_facts.md
+M	HW06/api1-profile/tc.json
+M	HW06/api2-coupon/fail_facts.md
+M	HW06/api2-coupon/tc.json
+M	HW06/api3-order-status/fail_facts.md
+M	HW06/api3-order-status/tc.json
+M	HW06/appendix/A_prompt_log.md
+M	HW06/bugs/BUG-C01.md
+M	HW06/bugs/BUG-C03.md
+M	HW06/bugs/BUG-C05.md
+M	HW06/bugs/BUG-C06.md
+M	HW06/bugs/BUG-C11.md
+M	HW06/bugs/BUG-O01.md
+M	HW06/bugs/BUG-O03.md
+M	HW06/bugs/BUG-O05.md
+M	HW06/bugs/BUG-P01.md
+M	HW06/bugs/BUG-P05-P06.md
+M	HW06/bugs/BUG-P08.md
+M	HW06/bugs/BUG-P09.md
+M	HW06/bugs/BUG-P10.md
+M	HW06/bugs/BUG-P11-C08-O06.md
+M	HW06/bugs/BUG-P12-C09-O07.md
+M	HW06/bugs/BUG-P14.md
+A	HW06/bugs/ISSUES.md
+M	HW06/ci/CI_CD_Report.md
+M	HW06/ci/known_bugs.md
+M	HW06/excel/23120255_HW06_TestCases.state.json
+M	HW06/excel/23120255_HW06_TestCases.xlsx
+M	HW06/postman/HW06_API.postman_collection.json
+M	HW06/report_plan.md
+
+30257e8 | 13:43 08/12/2026 | TonKnight | HW06: CI commit B – bật lại ORD-SCH-08 (BUG-O01, issue #325) → 1 TC fail
+M	HW06/api3-order-status/tc.json
+M	HW06/ci/CI_CD_Report.md
+M	HW06/ci/known_bugs.md
+M	HW06/postman/HW06_API.postman_collection.json
+
+136f1ab | 14:11 08/12/2026 | TonKnight | HW06: CI report lượt B, Postman features, lượt data-driven, ảnh Issues (SV chụp)
+M	HW06/23120255_HW06_Report.md
+M	HW06/README.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/ci/CI_CD_Report.md
+A	HW06/ci/ci_run_B.png
+A	HW06/evidence/github_issues_1.png
+A	HW06/evidence/github_issues_2.png
+A	HW06/evidence/newman_datadriven_1.png
+A	HW06/evidence/newman_datadriven_2.png
+A	HW06/evidence/postman_mock_call.png
+A	HW06/evidence/postman_mock_server.png
+A	HW06/evidence/postman_runner_paywall.png
+A	HW06/newman/official/datadriven.html
+A	HW06/newman/official/datadriven.log
+M	HW06/postman/RUNNER.md
+
+3eef0e6 | 14:12 08/12/2026 | TonKnight | HW06: CI khôi phục – bỏ qua lại TC đã biết lỗi
+M	HW06/api3-order-status/tc.json
+M	HW06/ci/CI_CD_Report.md
+M	HW06/ci/known_bugs.md
+M	HW06/postman/HW06_API.postman_collection.json
+
+9688953 | 14:16 08/12/2026 | TonKnight | HW06: report §4.3 gap analysis (SV viết, AI chép nguyên văn), link lượt CI khôi phục
+M	HW06/23120255_HW06_Report.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/ci/CI_CD_Report.md
+
+79d2463 | 14:17 08/12/2026 | TonKnight | HW06: bản nộp Agent Skill, report §9 pseudocode (AI nháp, SV duyệt)
+M	HW06/23120255_HW06_Report.md
+A	HW06/skills/api-spec-testgen/SKILL.md
+A	HW06/skills/api-spec-testgen/references/assumptions_template.md
+A	HW06/skills/api-spec-testgen/references/checklist_7_attributes.md
+A	HW06/skills/api-spec-testgen/references/tc_schema.json
+A	HW06/skills/api-spec-testgen/scripts/_common.py
+A	HW06/skills/api-spec-testgen/scripts/check_api_tc.py
+A	HW06/skills/api-spec-testgen/scripts/export_excel.py
+A	HW06/skills/api-spec-testgen/scripts/freeze.py
+A	HW06/skills/api-spec-testgen/scripts/render_postman.py
+
+e6d90e7 | 14:20 08/12/2026 | TonKnight | HW06: khung AI-02, AI-03, AI-05, report §11–§12 (verdict và cam kết để SV điền)
+M	HW06/23120255_HW06_Report.md
+A	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+A	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+A	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+bba9542 | 14:20 08/12/2026 | TonKnight | HW06: danh sách lượt prompt log, khung ghi chú theo mục report
+M	HW06/appendix/A_prompt_log.md
+M	HW06/appendix/prompt_log_notes.toml
+A	HW06/appendix/prompt_log_turns.txt
+
+bfcf3a0 | 14:27 08/12/2026 | TonKnight | HW06: prompt log thêm phiên claude.ai (C1–C78, đánh số riêng), cập nhật AI-03
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/appendix/prompt_log_notes.toml
+M	HW06/report_plan.md
+
+3cdfbb7 | 14:27 08/12/2026 | TonKnight | HW06: sửa --list --commits khi đánh số riêng claude.ai, cập nhật danh sách lượt
+M	HW06/appendix/prompt_log_turns.txt
+
+75e0985 | 14:28 08/12/2026 | TonKnight | HW06: report §9.3 kế thừa skill các bài trước (AI nháp, SV duyệt), chép lại bản nộp skill
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+M	HW06/skills/api-spec-testgen/SKILL.md
+
+d289003 | 14:34 08/12/2026 | TonKnight | HW06: khung ghi chú 78 lượt claude.ai theo mục report
+M	HW06/appendix/prompt_log_notes.toml
+
+b13414f | 14:34 08/12/2026 | TonKnight | HW06: skill v1.1 – chế độ demo
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+M	HW06/skills/api-spec-testgen/SKILL.md
+M	HW06/skills/api-spec-testgen/scripts/_common.py
+M	HW06/skills/api-spec-testgen/scripts/check_api_tc.py
+M	HW06/skills/api-spec-testgen/scripts/export_excel.py
+M	HW06/skills/api-spec-testgen/scripts/freeze.py
+M	HW06/skills/api-spec-testgen/scripts/render_postman.py
+
+ddebd03 | 14:37 08/12/2026 | TonKnight | HW06: SV viết AI Critique
+M	HW06/23120255_HW06_Report.md
+
+7950e1d | 14:41 08/12/2026 | TonKnight | HW06: SV sửa AI Critique theo góp ý (đếm từ, dữ kiện)
+M	HW06/23120255_HW06_Report.md
+
+b03b51a | 14:42 08/12/2026 | TonKnight | HW06: SV rút gọn AI Critique để backup số hạn từ
+M	HW06/23120255_HW06_Report.md
+M	HW06/appendix/A_prompt_log.md
+
+70e5819 | 14:46 08/12/2026 | TonKnight | HW06: skill v1.2 – sửa hướng dẫn theo E2E
+M	HW06/skills/api-spec-testgen/SKILL.md
+
+adfb227 | 14:46 08/12/2026 | TonKnight | HW06: report §9.3 kết quả E2E skill (AI nháp, SV duyệt), kèm E2E_REPORT
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+A	HW06/skill/E2E_REPORT.md
+
+893a3b3 | 15:30 08/12/2026 | TonKnight | HW06: SV chấm AI-02
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/appendix/A_prompt_log.md
+
+6a95956 | 15:35 08/12/2026 | TonKnight | HW06: tỉ lệ verdict AI-02 theo SV chấm
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+216aa30 | 15:41 08/12/2026 | TonKnight | HW06: SV chấm điểm
+M	HW06/23120255_HW06_Report.md
+M	HW06/README.md
+
+b077deb | 16:02 08/12/2026 | TonKnight | HW06: skill v1.3 – bỏ qua điểm dừng SV chỉ trong demo
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+M	HW06/skills/api-spec-testgen/SKILL.md
+M	HW06/skills/api-spec-testgen/scripts/_common.py
+M	HW06/skills/api-spec-testgen/scripts/check_api_tc.py
+
+987238b | 16:29 08/12/2026 | TonKnight | HW06: skill v1.3.1 – điểm dừng demo phải chờ người dùng, bỏ cảnh báo gap thừa
+M	HW06/skills/api-spec-testgen/SKILL.md
+M	HW06/skills/api-spec-testgen/scripts/check_api_tc.py
+
+8531913 | 16:29 08/12/2026 | TonKnight | HW06: report §9.3 kết quả E2E skill v1.3 (AI nháp, SV duyệt), kèm E2E_REPORT_v13
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+A	HW06/skill/E2E_REPORT_v13.md
+
+dfb9092 | 17:03 08/12/2026 | TonKnight | HW06: link video demo skill, dọn demo
+M	HW06/23120255_HW06_Report.md
+M	HW06/README.md
+A	HW06/VideoLinks.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/report_plan.md
+
+c09e1ae | 17:05 08/12/2026 | TonKnight | HW06: dời mốc cắt AI-02, sơ đồ design.png
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.md
+M	HW06/appendix/A_prompt_log.md
+A	HW06/skill/design.png
+
+c86198c | 17:11 08/12/2026 | TonKnight | HW06: SV chấm tiếp xong các audit trong AI-02
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+
+5f856aa | 17:13 08/12/2026 | TonKnight | HW06: tỉ lệ verdict AI-02 sau khi dời mốc cắt
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+
+8cc34ba | 17:16 08/12/2026 | TonKnight | HW06: khai bổ sung §9, khung notes #35–#51
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/appendix/A_prompt_log.md
+M	HW06/appendix/prompt_log_notes.toml
+M	HW06/report_plan.md
+
+0fc6168 | 17:17 08/12/2026 | TonKnight | HW06: SV sửa Audit AI-02 theo review của AI
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+
+7c8a5bf | 19:24 08/12/2026 | TonKnight | HW06: sửa số phiên bản skill trong tự chấm (theo yêu cầu SV)
+M	HW06/23120255_HW06_Report.md
+
+8e3b0fb | 19:25 08/12/2026 | TonKnight | HW06: SV sửa AI-02 theo review của AI
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+
+2f5be6e | 19:29 08/12/2026 | TonKnight | HW06: SV ghi chú prompt log
+M	HW06/appendix/prompt_log_notes.toml
+
+c5eb8e3 | 19:43 08/12/2026 | TonKnight | HW06: giữ #1–#51 từ log đã commit, đánh số tiếp từ #52; thêm lượt claude.ai C79–C103
+M	HW06/appendix/A_prompt_log.md
+
+34133ef | 20:00 08/12/2026 | TonKnight | HW06: SV hoàn tất biểu mẫu AI-02/03/05, nhận xét CI, ghi chú C79–C103
+M	HW06/23120255_HW06_Report.md
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+M	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.md
+A	HW06/ai-forms/signature.png
+M	HW06/appendix/prompt_log_notes.toml
+M	HW06/ci/CI_CD_Report.md
+
+72156ff | 20:02 08/12/2026 | TonKnight | HW06: chốt prompt log, sinh lại biểu mẫu, xuất PDF, bỏ .gitkeep thừa
+M	HW06/23120255_HW06_Report.md
+A	HW06/23120255_HW06_Report.pdf
+M	HW06/README.md
+D	HW06/ai-forms/.gitkeep
+M	HW06/ai-forms/AI-02_Audit_Report_23120255.md
+A	HW06/ai-forms/AI-02_Audit_Report_23120255.pdf
+M	HW06/ai-forms/AI-03_Disclosure_Form_23120255.md
+A	HW06/ai-forms/AI-03_Disclosure_Form_23120255.pdf
+M	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.md
+A	HW06/ai-forms/AI-05_Privacy_Checklist_23120255.pdf
+M	HW06/appendix/A_prompt_log.md
+M	HW06/appendix/prompt_log_turns.txt
+D	HW06/bugs/.gitkeep
+D	HW06/ci/.gitkeep
+M	HW06/ci/CI_CD_Report.md
+A	HW06/ci/CI_CD_Report.pdf
+D	HW06/excel/.gitkeep
+D	HW06/newman/.gitkeep
+D	HW06/postman/data/.gitkeep
+M	HW06/report_plan.md
+D	HW06/skill/.gitkeep
+D	HW06/spec/.gitkeep
