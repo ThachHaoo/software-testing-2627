@@ -5,7 +5,7 @@
 
 ---
 
-## #1 | 17:25 03/12/2026 | Claude Opus 5.5 | [...]
+## #1 | 17:25 03/12/2026 | Claude Opus 5.5 | §2 Môi trường và công cụ
 **Mục đích:** [...]
 
 **Prompt:**
@@ -38,7 +38,8 @@ version node/newman, Excel tìm thấy ở đâu, HW05 log có bị ghi thêm kh
 
 ---
 
-## #2 | 17:25 03/12/2026 | Claude (không rõ model) | [...]
+## #2 | 17:25 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -55,7 +56,7 @@ version node/newman, Excel tìm thấy ở đâu, HW05 log có bị ghi thêm kh
 
 ---
 
-## #3 | 17:29 03/12/2026 | Claude Opus 5.5 | [...]
+## #3 | 17:29 03/12/2026 | Claude Opus 5.5 | §2 Môi trường và công cụ
 **Mục đích:** [...]
 
 **Prompt:**
@@ -145,7 +146,7 @@ Xong bước 0. Commit `c1ea116`. Backend vẫn chạy nền ở :3000.
 
 ---
 
-## #4 | 17:37 03/12/2026 | Claude Opus 5.5 | [...]
+## #4 | 17:37 03/12/2026 | Claude Opus 5.5 | §2 Môi trường và công cụ
 **Mục đích:** [...]
 
 **Prompt:**
@@ -177,7 +178,7 @@ HW06 – dọn sau bước 0:
 
 ---
 
-## #5 | 17:38 03/12/2026 | Claude Opus 5.5 | [...]
+## #5 | 17:38 03/12/2026 | Claude Opus 5.5 | §8 CI/CD
 **Mục đích:** [...]
 
 **Prompt:**
@@ -236,7 +237,7 @@ Newman local pass. Không có parser YAML sẵn → bỏ kiểm cú pháp workfl
 
 ---
 
-## #6 | 17:42 03/12/2026 | Claude Opus 5.5 | [...]
+## #6 | 17:42 03/12/2026 | Claude Opus 5.5 | §8 CI/CD
 **Mục đích:** [...]
 
 **Prompt:**
@@ -264,7 +265,7 @@ bằng SHA 40 ký tự (giữ comment de0f48f). Commit: "HW06: CI dùng SHA đ�
 
 ---
 
-## #7 | 17:47 03/12/2026 | Claude Opus 5.5 | [...]
+## #7 | 17:47 03/12/2026 | Claude Opus 5.5 | §1 Tổng quan và phạm vi
 **Mục đích:** [...]
 
 **Prompt:**
@@ -305,7 +306,7 @@ HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06
 
 ---
 
-## #8 | 17:50 03/12/2026 | Claude Opus 5.5 | [...]
+## #8 | 17:50 03/12/2026 | Claude Opus 5.5 | §1 Tổng quan và phạm vi
 **Mục đích:** [...]
 
 **Prompt:**
@@ -334,7 +335,8 @@ No response requested.
 
 ---
 
-## #9 | 14:51 07/12/2026 | Claude (không rõ model) | [...]
+## #9 | 14:51 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -357,7 +359,7 @@ No response requested.
 
 ---
 
-## #10 | 14:52 07/12/2026 | Claude Opus 5.5 | [...]
+## #10 | 14:52 07/12/2026 | Claude Opus 5.5 | §9 Agent Skill
 **Mục đích:** [...]
 
 **Prompt:**
@@ -428,7 +430,7 @@ Shell lại nuốt `\\`. Ghi bản vá bằng Write để giữ nguyên ký tự
 
 ---
 
-## #11 | 15:12 07/12/2026 | Claude Opus 5.5 | [...]
+## #11 | 15:12 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
 **Prompt:**
@@ -476,7 +478,7 @@ Hai tài liệu không nêu mã lỗi HTTP nào, nên toàn bộ mã 4xx là gi�
 
 ---
 
-## #12 | 15:26 07/12/2026 | Claude Opus 5.5 | [...]
+## #12 | 15:26 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
 **Prompt:**
@@ -511,7 +513,7 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 
 ---
 
-## #13 | 15:30 07/12/2026 | Claude Opus 5.5 | [...]
+## #13 | 15:30 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
 **Prompt:**
@@ -559,7 +561,7 @@ Không mở nội dung HW03 về coupon, để Expected chỉ lấy từ đặc 
 
 ---
 
-## #14 | 15:43 07/12/2026 | Claude Opus 5.5 | [...]
+## #14 | 15:43 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
 **Prompt:**
@@ -601,7 +603,7 @@ Bước 3 PASS; A-21 và A-23 là giả định "không viết TC" nên không �
 
 ---
 
-## #15 | 15:53 07/12/2026 | Claude Opus 5.5 | [...]
+## #15 | 15:53 07/12/2026 | Claude Opus 5.5 | §4.1 Số TC theo nguồn và nhóm
 **Mục đích:** [...]
 
 **Prompt:**
@@ -639,7 +641,7 @@ Hàm ngày chạy đúng cả ở `setup` lẫn request chính, 5/5 assertion. C
 
 ---
 
-## #16 | 16:24 07/12/2026 | Claude Opus 5.5 | [...]
+## #16 | 16:24 07/12/2026 | Claude Opus 5.5 | §4.2 Audit TC do AI sinh
 **Mục đích:** [...]
 
 **Prompt:**
@@ -678,7 +680,7 @@ Chỉ `api3-order-status` được SV điền xong, hai API kia còn trống. V�
 
 ---
 
-## #17 | 16:41 07/12/2026 | Claude Opus 5.5 | [...]
+## #17 | 16:41 07/12/2026 | Claude Opus 5.5 | §4.2 Audit TC do AI sinh
 **Mục đích:** [...]
 
 **Prompt:**
@@ -711,7 +713,7 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Co
 
 ---
 
-## #18 | 16:51 07/12/2026 | Claude Opus 5.5 | [...]
+## #18 | 16:51 07/12/2026 | Claude Opus 5.5 | §4.2 Audit TC do AI sinh
 **Mục đích:** [...]
 
 **Prompt:**
@@ -746,7 +748,7 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Com
 
 ---
 
-## #19 | 17:06 07/12/2026 | Claude Opus 5.5 | [...]
+## #19 | 17:06 07/12/2026 | Claude Opus 5.5 | §4.3 TC SV tự viết và vì sao AI sót
 **Mục đích:** [...]
 
 **Prompt:**
@@ -794,7 +796,7 @@ Bản đóng băng của api3 dài hơn 2 dòng so với dự kiến. Nghi `\r\n
 
 ---
 
-## #20 | 17:17 07/12/2026 | Claude Opus 5.5 | [...]
+## #20 | 17:17 07/12/2026 | Claude Opus 5.5 | §4.3 TC SV tự viết và vì sao AI sót
 **Mục đích:** [...]
 
 **Prompt:**
@@ -834,7 +836,7 @@ Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đươn
 
 ---
 
-## #21 | 17:27 07/12/2026 | Claude Opus 5.5 | [...]
+## #21 | 17:27 07/12/2026 | Claude Opus 5.5 | §4.3 TC SV tự viết và vì sao AI sót
 **Mục đích:** [...]
 
 **Prompt:**
@@ -880,7 +882,7 @@ Mọi mã đều tồn tại và cột "AI trả lời" khớp. Phần khẳng �
 
 ---
 
-## #22 | 17:37 07/12/2026 | Claude Opus 5.5 | [...]
+## #22 | 17:37 07/12/2026 | Claude Opus 5.5 | §3 Quy trình cho mỗi API
 **Mục đích:** [...]
 
 **Prompt:**
@@ -951,7 +953,7 @@ Harness sạch, không cần vòng sửa nào. Kiểm nốt số dòng đặc t�
 
 ---
 
-## #23 | 01:06 08/12/2026 | Claude Opus 5.5 | [...]
+## #23 | 01:06 08/12/2026 | Claude Opus 5.5 | §6.1 Nhóm TC Failed theo dấu hiệu
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1010,7 +1012,7 @@ Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thu
 
 ---
 
-## #24 | 01:31 08/12/2026 | Claude Opus 5.5 | [...]
+## #24 | 01:31 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1058,7 +1060,7 @@ SV đang tự chạy lượt chính thức, em không đụng `official/`. Phép
 
 ---
 
-## #25 | 01:40 08/12/2026 | Claude Opus 5.5 | [...]
+## #25 | 01:40 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1097,7 +1099,7 @@ Repo public, nên xem từng ảnh trước khi commit.
 
 ---
 
-## #26 | 10:43 08/12/2026 | Claude Opus 5.5 | [...]
+## #26 | 10:43 08/12/2026 | Claude Opus 5.5 | §5 Kết quả chạy
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1135,7 +1137,7 @@ Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng fil
 
 ---
 
-## #27 | 10:47 08/12/2026 | Claude Opus 5.5 | [...]
+## #27 | 10:47 08/12/2026 | Claude Opus 5.5 | §8 CI/CD; §7 Postman features đã dùng
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1204,7 +1206,7 @@ Mục 0–4 xong, đã commit, chưa push. Không đụng file nào trong `HW06/
 
 ---
 
-## #28 | 12:40 08/12/2026 | Claude Opus 5.5 | [...]
+## #28 | 12:40 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1247,7 +1249,7 @@ Thiếu 16 ảnh và 8 ô lý do, nên sẽ không commit. Vẫn kiểm hết n�
 
 ---
 
-## #29 | 13:25 08/12/2026 | Claude Opus 5.5 | [...]
+## #29 | 13:25 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1283,7 +1285,7 @@ Windows Application Control chặn DLL của Pillow. Không vượt chặn; ghé
 
 ---
 
-## #30 | 13:27 08/12/2026 | Claude Opus 5.5 | [...]
+## #30 | 13:27 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1324,7 +1326,7 @@ SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md
 
 ---
 
-## #31 | 13:35 08/12/2026 | Claude Opus 5.5 | [...]
+## #31 | 13:35 08/12/2026 | Claude Opus 5.5 | §6.2 Bug
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1361,7 +1363,7 @@ G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
 
 ---
 
-## #32 | 13:38 08/12/2026 | Claude Opus 5.5 | [...]
+## #32 | 13:38 08/12/2026 | Claude Opus 5.5 | §6.2 Bug; §8 CI/CD
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1417,7 +1419,7 @@ Commit B: bật ORD-SCH-08, chạy thử local cùng cấu hình CI trước khi
 
 ---
 
-## #33 | 14:10 08/12/2026 | Claude Opus 5.5 | [...]
+## #33 | 14:10 08/12/2026 | Claude Opus 5.5 | §7 Postman features đã dùng; §8 CI/CD
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1474,7 +1476,7 @@ CI đã khôi phục bằng commit `3eef0e6`; chạy local cùng cấu hình ra 
 
 ---
 
-## #34 | 14:15 08/12/2026 | Claude Opus 5.5 | [...]
+## #34 | 14:15 08/12/2026 | Claude Opus 5.5 | §9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1501,6 +1503,10 @@ CI khôi phục run #9 success, đúng commit `3eef0e6`. Đọc script form HW05
 Phần 1–2: CI link, gap analysis nguyên văn, bản skill nộp, pseudocode.
 
 Chuẩn hoá xuống dòng về LF (chỉ khác ký tự CR), thêm số liệu run #9, rồi chép skill và viết pseudocode.
+
+Đọc lại kết quả và thử: điền giả một verdict rồi sinh lại xem có giữ không.
+
+Sửa 2 chỗ nhỏ (output hiện `.gitkeep`, chữ "report_plan này"), commit, rồi làm phần prompt log.
 ```
 
 **Xử lý:** [...]

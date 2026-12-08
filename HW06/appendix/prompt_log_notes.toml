@@ -12,3 +12,113 @@
 # section  = "..."
 # muc_dich = "..."
 # xu_ly    = "..."
+
+# ---------------------------------------------------------------------------
+# Khung do AI dựng theo prompt_log_turns.txt: khoá khoảng và section (tên mục report).
+# SV điền muc_dich, xu_ly (thay "[...]"); sửa section nếu thấy chưa đúng.
+# Số #n là theo log hiện tại, sẽ đổi sau khi thêm transcript claude.ai; khoá theo giờ thì không đổi.
+# Lượt claude.ai rơi vào giữa các khoảng sẽ cần khoá riêng (nguon_luot = "claude.ai").
+
+# 1. #1–#4 · Khung bài, harness, môi trường (c1ea116, 14b7c6d)
+["2026-12-03 17:25 .. 2026-12-03 17:37"]
+section  = "§2 Môi trường và công cụ"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# #2 không ghi model ("[Request interrupted by user]")
+["2026-12-03 17:25#2"]
+ghi_chu_model = "[...]"
+
+# 2. #5–#6 · Khung Postman, CI (11de99a, d3190b5)
+["2026-12-03 17:38 .. 2026-12-03 17:42"]
+section  = "§8 CI/CD"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 3. #7–#8 · Đổi API 1 sang Update profile (09a8a96, 66e612c, ec5d86b)
+["2026-12-03 17:47 .. 2026-12-03 17:50"]
+section  = "§1 Tổng quan và phạm vi"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 4. #9–#10 · Agent Skill v1 (a6ddd2c)
+["2026-12-07 14:51 .. 2026-12-07 14:52"]
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# #9 không ghi model (thông báo tác vụ nền của Claude Code)
+["2026-12-07 14:51"]
+ghi_chu_model = "[...]"
+
+# 5. #11–#15 · Bước 0–3: khảo sát, sinh TC 3 API (67ed8a3 … aaa0fdd)
+["2026-12-07 15:12 .. 2026-12-07 15:53"]
+section  = "§4.1 Số TC theo nguồn và nhóm"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 6. #16–#18 · Bước 4 + 4b: audit, TC SV tự viết (431e363 … 89e179d)
+["2026-12-07 16:24 .. 2026-12-07 16:51"]
+section  = "§4.2 Audit TC do AI sinh"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 7. #19–#21 · SV sửa TC tự viết, 4b lại, gap analysis (5f12875 … e164769)
+["2026-12-07 17:06 .. 2026-12-07 17:27"]
+section  = "§4.3 TC SV tự viết và vì sao AI sót"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 8. #22 · Bước 5–6: chép TC, khoá Expected, render, chạy thử (97ba23f … cf8781b)
+["2026-12-07 17:37"]
+section  = "§3 Quy trình cho mỗi API"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 9. #23 · Gom TC Failed, lệnh chạy chính thức (7f0f60d … f45b3ff)
+["2026-12-08 01:06"]
+section  = "§6.1 Nhóm TC Failed theo dấu hiệu"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 10. #24–#25 · Khung bug, quyết định không lập (db43e98 … 952ac50)
+["2026-12-08 01:31 .. 2026-12-08 01:40"]
+section  = "§6.2 Bug"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 11. #26 · Lượt Coupon chính thức, làm mới dữ kiện bug (fb19b8b, e23c4f8)
+["2026-12-08 10:43"]
+section  = "§5 Kết quả chạy"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 12. #27 · CI commit A, Excel, data-driven, khung report (b049995 … d437e31)
+["2026-12-08 10:47"]
+section  = "§8 CI/CD; §7 Postman features đã dùng"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 13. #28–#31 · Kiểm 16 bug SV viết, ghép ảnh (4d67758, f577c3e)
+["2026-12-08 12:40 .. 2026-12-08 13:35"]
+section  = "§6.2 Bug"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 14. #32 · Tạo 16 issue, CI commit B (2f9e9b5, 30257e8)
+["2026-12-08 13:38"]
+section  = "§6.2 Bug; §8 CI/CD"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 15. #33 · Postman features, CI khôi phục (136f1ab, 3eef0e6)
+["2026-12-08 14:10"]
+section  = "§7 Postman features đã dùng; §8 CI/CD"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# 16. #34 · Phần AI của report, skill nộp, biểu mẫu, khung ghi chú log (9688953 …)
+["2026-12-08 14:15"]
+section  = "§9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure"
+muc_dich = "[...]"
+xu_ly    = "[...]"

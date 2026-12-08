@@ -1,0 +1,79 @@
+# Danh sách lượt (sinh bởi tools/extract_prompt_log.py --list --commits). Dùng để gom khoá khoảng trong prompt_log_notes.toml.
+# Commit kế tiếp = commit đầu tiên có giờ commit sau giờ lượt (git log --all).
+
+# Khoảng gợi ý (5 khoảng; tách khi tiền tố bước của commit kế tiếp đổi hoặc hai lượt cách > 60 phút)
+# khoá khoảng | số lượt | #đầu–#cuối | model | commit kế tiếp đầu / cuối
+["2026-12-03 17:25 .. 2026-12-03 17:50"] | 8 | #1–#8 | Claude (không rõ model), Claude Opus 5.5 | c1ea116 HW06: khung bài, cập nhật harness, môi trường Newm / ec5d86b HW06: khai Audit, cập nhật prompt log
+["2026-12-07 14:51 .. 2026-12-07 17:37"] | 14 | #9–#22 | Claude (không rõ model), Claude Opus 5.5 | a6ddd2c HW06: Agent Skill v1 api-spec-testgen (thiết kế SV / 8bb5621 HW06: SV sửa gap analysis theo review
+["2026-12-08 01:06 .. 2026-12-08 01:40"] | 3 | #23–#25 | Claude Opus 5.5 | 7f0f60d HW06: khai Audit – AI sửa skill ngoài lệnh, sửa ex / 5ca7502 HW06: fail_groups – quyết định SV cho P13 và 4 nhó
+["2026-12-08 10:43 .. 2026-12-08 10:47"] | 2 | #26–#27 | Claude Opus 5.5 | fb19b8b HW06: lượt Newman chính thức Coupon (SV chạy 10:42 / b049995 HW06: ảnh lượt Newman chính thức Coupon (SV chụp)
+["2026-12-08 12:40 .. 2026-12-08 14:15"] | 7 | #28–#34 | Claude Opus 5.5 | 4d67758 HW06: SV viết 16 bug + lý do không lập + ảnh bug / 9688953 HW06: report §4.3 gap analysis (SV viết, AI chép n
+
+#1   ["2026-12-03 17:25"]  Claude Opus 5.5  HW06 (API Testing) – bước 0: dựng khung + môi trường. Đọc HW06/report_plan.md tr
+      → commit kế tiếp: c1ea116 (17:35 03/12) HW06: khung bài, cập nhật harness, môi trường Newman
+#2   ["2026-12-03 17:25#2"]  Claude (không rõ model) [Request interrupted by user]
+      → commit kế tiếp: c1ea116 (17:35 03/12) HW06: khung bài, cập nhật harness, môi trường Newman
+#3   ["2026-12-03 17:29"]  Claude Opus 5.5  HW06 (API Testing) – bước 0: khung bài theo HARNESS_SETUP.md §6. Đọc HW06/report
+      → commit kế tiếp: c1ea116 (17:35 03/12) HW06: khung bài, cập nhật harness, môi trường Newman
+#4   ["2026-12-03 17:37"]  Claude Opus 5.5  HW06 – dọn sau bước 0:
+      → commit kế tiếp: 14b7c6d (17:37 03/12) HW06: ghi quyết định D7, khai Audit bước 0
+#5   ["2026-12-03 17:38"]  Claude Opus 5.5  HW06 – khung Postman + CI (chưa có TC nghiệp vụ). Đọc HW06/CLAUDE.md.
+      → commit kế tiếp: 11de99a (17:39 03/12) HW06: khung Postman (X-Student-Id, env, setup) + CI Newman
+#6   ["2026-12-03 17:42"]  Claude Opus 5.5  HW06 – sửa CI: bước checkout SUT fail (dán lỗi vào đây).
+      → commit kế tiếp: d3190b5 (17:43 03/12) HW06: CI dùng SHA đầy đủ của SUT
+#7   ["2026-12-03 17:47"]  Claude Opus 5.5  HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06).
+      → commit kế tiếp: 09a8a96 (17:48 03/12) HW06: đổi API A sang PUT /api/users/me (D1)
+#8   ["2026-12-03 17:50"]  Claude Opus 5.5  HW06: report_plan §9 thêm "AI sửa ngoài lệnh cho nhất quán: D6, §8 (Login→Profil
+      → commit kế tiếp: ec5d86b (17:51 03/12) HW06: khai Audit, cập nhật prompt log
+#9   ["2026-12-07 14:51"]  Claude (không rõ model) <task-notification>
+      → commit kế tiếp: a6ddd2c (15:10 07/12) HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết)
+#10  ["2026-12-07 14:52"]  Claude Opus 5.5  HW06 – viết Agent Skill v1 "api-spec-testgen" theo thiết kế của SV (ảnh sơ đồ: H
+      → commit kế tiếp: a6ddd2c (15:10 07/12) HW06: Agent Skill v1 api-spec-testgen (thiết kế SV, AI viết)
+#11  ["2026-12-07 15:12"]  Claude Opus 5.5  1. Xem nội dung .postman/ và postman/ ở gốc repo (chỉ liệt kê). Nếu là metadata 
+      → commit kế tiếp: ffadb99 (15:12 07/12) HW06: ảnh console X-Student-Id (SV chụp), bỏ qua thư mục Postman desktop
+#12  ["2026-12-07 15:26"]  Claude Opus 5.5  SV đã duyệt HW06/api1-profile/assumptions.md (bước 1; SV sửa cột "Vì sao" của A-
+      → commit kế tiếp: b9d1ebb (15:28 07/12) HW06: skill api-spec-testgen – check bỏ qua chú thích HTML khi đếm ô SV chưa duyệt
+#13  ["2026-12-07 15:30"]  Claude Opus 5.5  report_plan §9 thêm: "AI sửa skill ngoài lệnh: check bỏ qua chú thích HTML – b9d
+      → commit kế tiếp: 56c260d (15:31 07/12) HW06: khai Audit sửa skill b9d1ebb, cập nhật prompt log
+#14  ["2026-12-07 15:43"]  Claude Opus 5.5  SV đã duyệt HW06/api2-coupon/assumptions.md (bước 1). Commit "HW06: Coupon bước 
+      → commit kế tiếp: 0e60769 (15:44 07/12) HW06: Coupon bước 1 – SV duyệt giả định
+#15  ["2026-12-07 15:53"]  Claude Opus 5.5  SV đã duyệt HW06/api3-order-status/assumptions.md (bước 1). Commit "HW06: Admin 
+      → commit kế tiếp: 0db6832 (15:53 07/12) HW06: Admin status bước 1 – SV duyệt giả định
+#16  ["2026-12-07 16:24"]  Claude Opus 5.5  SV đã chấm xong audit.md và viết extend_sv.md của HW06/api3-order-status. Commit
+      → commit kế tiếp: 431e363 (16:25 07/12) HW06: Admin status bước 4 – SV audit + TC bổ sung
+#17  ["2026-12-07 16:41"]  Claude Opus 5.5  SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Commit "HW0
+      → commit kế tiếp: 59a6d5d (16:42 07/12) HW06: api1-profile bước 4 – SV audit + TC bổ sung
+#18  ["2026-12-07 16:51"]  Claude Opus 5.5  SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Commit "HW06
+      → commit kế tiếp: 4262474 (16:52 07/12) HW06: api2-coupon bước 4 – SV audit + TC bổ sung
+#19  ["2026-12-07 17:06"]  Claude Opus 5.5  SV đã sửa extend_sv.md của 3 API (api1-profile, api2-coupon, api3-order-status):
+      → commit kế tiếp: 5f12875 (17:06 07/12) HW06: SV sửa TC bổ sung 3 API (thay TC trùng)
+#20  ["2026-12-07 17:17"]  Claude Opus 5.5  SV thêm CPN-SV-07, CPN-SV-08 vào HW06/api2-coupon/extend_sv.md. Commit "HW06: Co
+      → commit kế tiếp: 2bf9209 (17:18 07/12) HW06: Profile, Admin status – SV sửa Expected/tiêu đề TC bổ sung, thêm FR-19 vào api.toml
+#21  ["2026-12-07 17:27"]  Claude Opus 5.5  SV đã viết xong gap_analysis_sv.md của 3 API. Commit: "HW06: SV viết gap analysi
+      → commit kế tiếp: e16f28c (17:28 07/12) HW06: SV viết gap analysis 3 API
+#22  ["2026-12-07 17:37"]  Claude Opus 5.5  HW06 – gộp bước 5–6 cho api1-profile, api2-coupon, api3-order-status.
+      → commit kế tiếp: 8bb5621 (17:39 07/12) HW06: SV sửa gap analysis theo review
+#23  ["2026-12-08 01:06"]  Claude Opus 5.5  HW06 – sau lượt thử bước 6.
+      → commit kế tiếp: 7f0f60d (01:06 08/12) HW06: khai Audit – AI sửa skill ngoài lệnh, sửa extend_sv theo quyết định SV
+#24  ["2026-12-08 01:31"]  Claude Opus 5.5  HW06 – khung bug (KHÔNG viết mô tả). SV chọn lập:
+      → commit kế tiếp: db43e98 (01:33 08/12) HW06: khung bug 16 issue (dữ kiện, AI chép)
+#25  ["2026-12-08 01:40"]  Claude Opus 5.5  1. fail_groups.md – Quyết định SV: P13 "không lập" (P17 là gõ nhầm, thay bằng P1
+      → commit kế tiếp: 5ca7502 (01:40 08/12) HW06: fail_groups – quyết định SV cho P13 và 4 nhóm dây chuyền
+#26  ["2026-12-08 10:43"]  Claude Opus 5.5  SV đã chạy official:coupon (ảnh: HW06/evidence/newman_official_coupon.png).
+      → commit kế tiếp: fb19b8b (10:44 08/12) HW06: lượt Newman chính thức Coupon (SV chạy 10:42)
+#27  ["2026-12-08 10:47"]  Claude Opus 5.5  HW06 – chạy song song trong lúc SV viết bug. KHÔNG đụng 6 ô <SV viết> trong HW06
+      → commit kế tiếp: b049995 (10:48 08/12) HW06: ảnh lượt Newman chính thức Coupon (SV chụp)
+#28  ["2026-12-08 12:40"]  Claude Opus 5.5  SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md, và c
+      → commit kế tiếp: 4d67758 (13:27 08/12) HW06: SV viết 16 bug + lý do không lập + ảnh bug
+#29  ["2026-12-08 13:25"]  Claude Opus 5.5  Ghép dọc các ảnh bug_<mã>_1.png, _2.png, _3.png (theo thứ tự số, có bao nhiêu gh
+      → commit kế tiếp: 4d67758 (13:27 08/12) HW06: SV viết 16 bug + lý do không lập + ảnh bug
+#30  ["2026-12-08 13:27"]  Claude Opus 5.5  SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md, và c
+      → commit kế tiếp: 4d67758 (13:27 08/12) HW06: SV viết 16 bug + lý do không lập + ảnh bug
+#31  ["2026-12-08 13:35"]  Claude Opus 5.5  B2: SV đã chụp lại ảnh C05, C06 và thêm phần P06 vào HW06/evidence/bug_parts/; S
+      → commit kế tiếp: f577c3e (13:36 08/12) HW06: SV thay ảnh bug C05/C06/P05-P06, sửa trích dẫn; ảnh CI commit A
+#32  ["2026-12-08 13:38"]  Claude Opus 5.5  B1: OK – commit B bật lại ORD-SCH-08. B3: chèn link raw GitHub (main đã push).
+      → commit kế tiếp: 2f9e9b5 (13:42 08/12) HW06: 16 issue (#319–#334), bảng bug trong report, CI report commit A
+#33  ["2026-12-08 14:10"]  Claude Opus 5.5  B4: trả CI về xanh bằng commit mới sau khi đã có ảnh B. Postman desktop khoá dat
+      → commit kế tiếp: 136f1ab (14:11 08/12) HW06: CI report lượt B, Postman features, lượt data-driven, ảnh Issues (SV chụp)
+#34  ["2026-12-08 14:15"]  Claude Opus 5.5  HW06 – phần AI của report (không đụng ô 🔒 của SV).
+      → commit kế tiếp: 9688953 (14:16 08/12) HW06: report §4.3 gap analysis (SV viết, AI chép nguyên văn), link lượt CI khôi phục
