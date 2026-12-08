@@ -8,11 +8,11 @@ Báo cáo chính: `23120255_HW06_Report.md` (+ `.pdf`). Biểu mẫu AI: `ai-for
 
 | No. | Tiêu chí (đề §15) | Điểm | Tự đánh giá |
 |---|---|---|---|
-| 1 | API 1 – Update profile (`PUT /api/users/me`): generate + audit + extend + execute + bugs | 30 | [...] |
-| 2 | API 2 – Apply coupon (`POST /api/apply-coupon`): như trên | 30 | [...] |
-| 3 | API 3 – Admin order status (`PUT /api/admin/orders/:id/status`): như trên | 30 | [...] |
-| 4 | Agent Skills – bộ sinh test API dùng AI | 10 | [...] |
-| | Tổng | 100 | [...] |
+| 1 | API 1 – Update profile (`PUT /api/users/me`): generate + audit + extend + execute + bugs | 30 | 29 |
+| 2 | API 2 – Apply coupon (`POST /api/apply-coupon`): như trên | 30 | 29 |
+| 3 | API 3 – Admin order status (`PUT /api/admin/orders/:id/status`): như trên | 30 | 30 |
+| 4 | Agent Skills – bộ sinh test API dùng AI | 10 | 9 |
+| | Tổng | 100 | **97** |
 
 ## Test summary
 
