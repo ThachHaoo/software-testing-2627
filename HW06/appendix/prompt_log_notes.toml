@@ -179,7 +179,14 @@ xu_ly    = "Sinh viên trực tiếp thao tác tại các điểm dừng bước
 nguon_luot = "claude-code"
 section  = "§11 AI Audit Report; §12 Mandatory Disclosure"
 muc_dich = "Dời mốc cắt AI-02 tới commit dfb9092, cập nhật tỉ lệ verdict sau khi sinh viên chấm thêm 17 hàng mới và khai bổ sung các mục vào report_plan §9."
-xu_ly    = "Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log."
+xu_ly    = "Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (46 VALID, 24 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log." 
+
+# 24. #52–#56 · Rà bước 1, chốt log, sinh form, xuất PDF, commit log, zip (34133ef, 72156ff, 3a8074d)
+["2026-12-08 19:32 .. 2026-12-08 19:57"]
+nguon_luot = "claude-code"
+section  = "§11 AI Audit Report; §13 Tự đánh giá"
+muc_dich = "Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip."
+xu_ly    = "Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén." 
 
 # ---------------------------------------------------------------------------
 # Lượt claude.ai (phiên thảo luận) – khung do AI dựng, SV điền.

@@ -7089,7 +7089,7 @@ Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
 - **Cần quyết định:** không có. SV chấm xong 17 hàng thì chạy lại `python tools/forms_hw06.py` để cập nhật tỉ lệ.
 ```
 
-**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
+**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (46 VALID, 24 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
 
 ---
 
@@ -7178,7 +7178,7 @@ Phần SV đã nằm ở `c86198c` nên không còn gì để commit ở mục 1
 Hàng 21 có dấu hiệu lệch: diff `0db6832` không thấy sửa cột "Vì sao". Kiểm theo từng ô trước khi báo.
 ```
 
-**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
+**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (46 VALID, 24 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
 
 ---
 
@@ -7296,7 +7296,7 @@ Báo cáo: số lượt C mới + giờ lượt cuối, tổng lượt, số ô 
 File xuất mới không có uuid này. Xem nó chứa gì (chỉ metadata), và có file xuất nào khác cạnh đó không.
 ```
 
-**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
+**Xử lý:** Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (46 VALID, 24 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log.
 
 ---
 
@@ -7353,8 +7353,8 @@ Sau đó là ký form và đóng gói. Em báo anh khi xong notes.
 
 ---
 
-## #52 | 19:32 08/12/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #52 | 19:32 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §13 Tự đánh giá
+**Mục đích:** Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip.
 
 **Prompt:**
 ```
@@ -7371,12 +7371,12 @@ Thử đọc một file vô hại ngoài repo để kiểm.
 ```
 *File AI ghi/gửi trong lượt này:* `settings.local.json`
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén.
 
 ---
 
-## #53 | 19:36 08/12/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #53 | 19:36 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §13 Tự đánh giá
+**Mục đích:** Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip.
 
 **Prompt:**
 ```
@@ -7421,12 +7421,12 @@ Hook chạy được và transcript claude.ai đã vào `.transcripts/`. **Nhưn
 - Không chặn: C79–C103 cần SV kiểm và bổ sung ghi chú trong `prompt_log_notes.toml`; số lượt ở report, Audit, AI-03, AI-05 cập nhật sau khi log đủ
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén.
 
 ---
 
-## #54 | 19:41 08/12/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #54 | 19:41 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §13 Tự đánh giá
+**Mục đích:** Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip.
 
 **Prompt:**
 ```
@@ -7459,12 +7459,12 @@ Log giờ giữ nguyên #1–#51 và đánh số tiếp từ #52. Các lượt s
   - Cập nhật số lượt ở report, Audit, AI-03, AI-05 sau lần trích cuối
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén.
 
 ---
 
-## #55 | 19:43 08/12/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #55 | 19:43 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §13 Tự đánh giá
+**Mục đích:** Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip.
 
 **Prompt:**
 ```
@@ -7519,12 +7519,12 @@ Hạn 09:00 mai. Rà trạng thái thật của report, form, README, gói zip.
   - T3 – em dựng khung ghi chú và cài công cụ xuất PDF ngay? (a) có, **đề xuất**; (b) chưa
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén.
 
 ---
 
-## #56 | 19:56 08/12/2026 | Claude Opus 5.5 | [...]
-**Mục đích:** [...]
+## #56 | 19:56 08/12/2026 | Claude Opus 5.5 | §11 AI Audit Report; §13 Tự đánh giá
+**Mục đích:** Rà soát lại lịch sử commit sau khi clone lại repo, chốt 159 lượt prompt log, sinh lại biểu mẫu AI-02/AI-03/AI-05, xuất 5 file PDF và đóng gói zip.
 
 **Prompt:**
 ```
@@ -7538,9 +7538,44 @@ Bước 1 gần đủ. Kiểm sâu hơn: hash, số liệu, khẳng định tron
 Rõ: lượt cũ không thiếu, ghi chú đó dành cho phiên này. Xem lại file bạn vừa sửa rồi vào bước 2.
 
 Bạn đã xoá hẳn ghi chú #52 trở đi, hai hash lạ cũng hết. Commit phần bạn viết riêng trước, rồi làm bước 2.
+
+Cuối phút còn sai nhiều hơn. Chỉ #36 (14:27) thực sự mơ hồ: bản form cũ, có giờ tới giây, gán hai commit 14:27 cho #35. Sửa đúng lượt đó.
+
+`#n` của cả 70 artifact đã khớp bản cũ. Xem PDF bằng mắt trước khi commit.
+
+Ảnh CI trong PDF bị CSS ép còn 70px, không đọc được. Giới hạn đó chỉ cần cho chữ ký; sửa, xuất lại, rồi xem report.
+
+**Bước 2 xong, đã có zip nộp được:** `D:\GiaiCuuLTH\23120255_HW06_AI_API_097.zip`, 6,7 MB, 172 file. Không còn tài liệu bắt buộc nào thiếu so với đề §14. Còn vài ô ghi chú nên điền trước khi nộp.
+
+## Đã làm
+- **Prompt log:** chốt 159 lượt (C1–C103, #1–#56), khớp AI-03. Tỉ lệ verdict trong AI-02 và report cập nhật từ 44/26 thành 46/24, đúng với các ô bạn đã chấm.
+- **PDF:** 5 file gồm report, AI-02, AI-03, AI-05 và CI report. Chữ ký và ảnh đều hiện; em phóng to ảnh CI vì bản đầu quá nhỏ. Em chỉ xem trọn AI-03, AI-05 và CI report; bạn nên lướt PDF report và AI-02.
+- **Commit log:** `HW06/commit_log.txt`, 97 commit, đọc được tiếng Việt.
+- **File dư:** xoá 8 `.gitkeep`. Còn một file trong `appendix/ai-outputs/`, em không động vì thư mục đó bị khoá sửa; nó không vào zip.
+- **Sửa nhỏ trong file của bạn:** bỏ câu "`[...]` là ô chưa điền" ở report và CI report, bỏ câu "Mục cam kết cá nhân để trống" ở AI-05 (file đã ký).
+- **Online:** repo đang public, đủ 16 issue #319–#334.
+
+## Bạn cần xem
+1. **#52–#56 chưa có Section, Mục đích, Xử lý**, do khối ghi chú vừa bị xoá. Thêm lại với khoá `["2026-12-08 19:32 .. 2026-12-08 19:57"]` và `nguon_luot = "claude-code"`.
+2. **Ghi chú #49–#51 ghi "51 VALID, 19 INCOMPLETE".** Con số này không khớp bản AI-02 nào trong các commit em kiểm; hiện là 46/24.
+3. **`design.png` và `design_draft.png` giống hệt nhau**, trong khi report §9 gọi file sau là "bản phác". Nếu có bản phác khác thì thay vào, không thì sửa câu đó.
+
+Sửa xong nhắn em để trích lại log, xuất lại PDF nếu report đổi, rồi đóng lại zip. Sau đó bạn `git push` (đang hơn origin 7 commit) và nộp Moodle tối nay; hạn là 09:00 sáng mai.
+
+### Báo cáo cho phiên thảo luận
+- Nhiệm vụ: rà bước 1, chốt log, sinh form, xuất PDF, commit log, zip
+- File đã tạo/sửa: 5 PDF, `commit_log.txt`, report, README, 3 form, CI report, prompt log, `report_plan.md` §9; `tools/` (`hw.toml`, `forms_hw06.py`, `md2pdf.js`)
+- Kết quả kiểm tra:
+  - `#n` của 70 artifact không đổi
+  - `forms_hw06.py --check` còn báo `newman/_trial/` (thư mục không commit, đã ghi rõ ở AI-02)
+  - `render_report.py` không chạy được vì thiếu JSON lượt chính thức ở máy này; bảng AUTO giữ nguyên
+  - test: Not run
+- Commit: `34133ef` (phần SV), `72156ff` (form, PDF), `3a8074d` (commit log)
+- Zip: 6.684.119 byte, sha256 `47a775b7a3d57a357b35a3b0cecca4aba6d3b5da6c19c1f83301c23012daf1ea`
+- Cần quyết định: T4 – (a) sửa 3 điểm trên rồi đóng lại zip, **đề xuất**; (b) nộp bản hiện tại
 ```
 
-**Xử lý:** [...]
+**Xử lý:** Kiểm tra số liệu khớp giữa prompt log, AI-02 (46 VALID, 24 INCOMPLETE), AI-03, AI-05 và đối chiếu 5 file PDF trước khi nén.
 
 ---
 
