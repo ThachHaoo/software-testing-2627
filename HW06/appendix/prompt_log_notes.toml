@@ -23,163 +23,164 @@
 ["2026-12-03 17:25 .. 2026-12-03 17:37"]
 nguon_luot = "claude-code"
 section  = "§2 Môi trường và công cụ"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Cập nhật harness chung (CLAUDE.md, HARNESS_SETUP.md), đổi hook prompt log sang HW06, dựng cây thư mục, cài Newman và smoke test backend EShop."
+xu_ly    = "Kiểm tra kết quả smoke test, xác nhận log HW05 giữ nguyên 207 lượt và chốt quyết định D7 (revert lượt #208 dư ở working tree HW05 về HEAD)."
 
 # #2 không ghi model ("[Request interrupted by user]")
 ["2026-12-03 17:25#2"]
-ghi_chu_model = "[...]"
+ghi_chu_model = "Lượt chạy bị người dùng ngắt ngang ([Request interrupted by user]) ngay sau khi gửi prompt #1 để bổ sung mục cập nhật harness nên CLI không ghi model."
 
 # 2. #5–#6 · Khung Postman, CI (11de99a, d3190b5)
 ["2026-12-03 17:38 .. 2026-12-03 17:42"]
 nguon_luot = "claude-code"
 section  = "§8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Tạo khung Postman collection v2.1 (pre-request gắn X-Student-Id, folder 00-setup), environment local/CI và workflow GitHub Actions."
+xu_ly    = "Push kiểm tra CI lượt đầu bị fail ở bước checkout SUT do dùng SHA rút gọn; yêu cầu AI sửa sang SHA đầy đủ 40 ký tự (d3190b5) và xác nhận CI chạy xanh."
 
 # 3. #7–#8 · Đổi API 1 sang Update profile (09a8a96, 66e612c, ec5d86b)
 ["2026-12-03 17:47 .. 2026-12-03 17:50"]
 nguon_luot = "claude-code"
 section  = "§1 Tổng quan và phạm vi"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Đổi API Pool A từ POST /api/login sang PUT /api/users/me (FR-04, SEC-06) theo quyết định D1 để giảm trùng với thành viên cùng nhóm."
+xu_ly    = "Rà soát các file report_plan.md và CLAUDE.md sau khi đổi tên thư mục và ghi nhận phần AI sửa nhất quán ngoài lệnh (66e612c) vào mục Khai cho Audit."
 
 # 4. #9–#10 · Agent Skill v1 (a6ddd2c)
 ["2026-12-07 14:51 .. 2026-12-07 14:52"]
 nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Yêu cầu AI viết Agent Skill v1 api-spec-testgen (SKILL.md, references, 4 script Python) theo sơ đồ thiết kế tự vẽ của sinh viên."
+xu_ly    = "Kiểm tra kết quả chạy thử fixture 10 TC của skill và ghi nhận các điểm còn hạn chế ở v1 để theo dõi khi áp dụng vào API thật."
 
 # #9 không ghi model (thông báo tác vụ nền của Claude Code)
 ["2026-12-07 14:51"]
-ghi_chu_model = "[...]"
+ghi_chu_model = "Thông báo tác vụ nền của hệ thống Claude Code (<task-notification> báo tiến trình cũ đã dừng) nên không có phản hồi AI hay nhãn model."
 
 # 5. #11–#15 · Bước 0–3: khảo sát, sinh TC 3 API (67ed8a3 … aaa0fdd)
 ["2026-12-07 15:12 .. 2026-12-07 15:53"]
 nguon_luot = "claude-code"
 section  = "§4.1 Số TC theo nguồn và nhóm"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Thực thi quy trình skill bước 0–3 cho cả 3 API (khảo sát biến/trạng thái/giả định, sinh 191 TC thuộc 4 nhóm) xen kẽ các bước sinh viên duyệt giả định."
+xu_ly    = "Sinh viên trực tiếp duyệt toàn bộ giả định A-xx ở bước 1 cho 3 API, chỉnh sửa cột 'Vì sao' (Profile A-06/07/09, Coupon A-07) và ghi nhận 2 lần AI sửa skill ngoài lệnh (b9d1ebb, ed4e46b)."
 
 # 6. #16–#18 · Bước 4 + 4b: audit, TC SV tự viết (431e363 … 89e179d)
 ["2026-12-07 16:24 .. 2026-12-07 16:51"]
 nguon_luot = "claude-code"
 section  = "§4.2 Audit TC do AI sinh"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Commit kết quả sinh viên tự audit 191 TC và viết TC mở rộng ở bước 4, sau đó chạy bước 4b để AI đối chiếu đã nghĩ tới hay chưa từng TC của sinh viên."
+xu_ly    = "Đối chiếu báo cáo bước 4b, phát hiện 4 TC bổ sung ban đầu bị trùng lớp/ý với TC của AI nên quyết định viết thêm các TC thay thế ở lượt kế tiếp."
 
 # 7. #19–#21 · SV sửa TC tự viết, 4b lại, gap analysis (5f12875 … e164769)
 ["2026-12-07 17:06 .. 2026-12-07 17:27"]
 nguon_luot = "claude-code"
 section  = "§4.3 TC SV tự viết và vì sao AI sót"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Chạy lại bước 4b sau khi sinh viên thay thế các TC trùng và bổ sung CPN-SV-07, CPN-SV-08; sau đó kiểm tra tính chính xác dữ kiện của 3 bản gap_analysis_sv.md."
+xu_ly    = "Đọc 3 file gap_review_ai.md, tự chỉnh sửa các điểm sai lệch trong gap analysis của mình và ghi nhận 3 sai sót của AI trong gap_ai_answers.md mà vẫn giữ nguyên bản đóng băng."
 
 # 8. #22 · Bước 5–6: chép TC, khoá Expected, render, chạy thử (97ba23f … cf8781b)
 ["2026-12-07 17:37"]
 section  = "§3 Quy trình cho mỗi API"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Ghi các giả định A-xx mới theo quyết định của sinh viên, chép kết quả audit và 20 TC tự viết vào tc.json, khóa Expected, render Postman collection và chạy thử Newman."
+xu_ly    = "Kiểm tra diff các chỉnh sửa trên extend_sv.md/tc.json, xác nhận không có ScriptError/Blocked ở lượt thử và khai báo bổ sung lần sửa skill 6b29f7e."
 
 # 9. #23 · Gom TC Failed, lệnh chạy chính thức (7f0f60d … f45b3ff)
 ["2026-12-08 01:06"]
 section  = "§6.1 Nhóm TC Failed theo dấu hiệu"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Cập nhật tiêu đề CPN-SV-08 và ORD-SV-03 cho khớp Expected, chạy kiểm tra ổn định 2 lượt thử, gom các TC Failed theo dấu hiệu và tạo lệnh npm chạy chính thức."
+xu_ly    = "Rà soát bảng phân nhóm fail_groups.md (trái FR/SEC, chỉ trái A-xx, dây chuyền) để chuẩn bị chạy lượt chính thức và chọn nhóm lập bug."
 
 # 10. #24–#25 · Khung bug, quyết định không lập (db43e98 … 952ac50)
 ["2026-12-08 01:31 .. 2026-12-08 01:40"]
 nguon_luot = "claude-code"
 section  = "§6.2 Bug"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Dựng khung 16 file báo cáo lỗi chỉ chứa dữ kiện thô (chừa trống ô SV viết), ghi quyết định không lập bug vào fail_groups.md và commit bằng chứng lượt chính thức Profile và Order."
+xu_ly    = "Đính chính mã gõ nhầm P17 thành P13 trong danh sách không lập bug và kiểm tra script fail_groups.py bảo toàn trọn vẹn ô lý do của sinh viên."
 
 # 11. #26 · Lượt Coupon chính thức, làm mới dữ kiện bug (fb19b8b, e23c4f8)
 ["2026-12-08 10:43"]
 section  = "§5 Kết quả chạy"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Commit report/log lượt chạy chính thức của API Coupon và chạy chế độ làm mới phần dữ kiện trong 16 file BUG từ kết quả chính thức."
+xu_ly    = "Xác nhận dữ kiện 16 file bug đã cập nhật khớp với lượt chạy chính thức của cả 3 API trước khi sinh viên bắt đầu viết nội dung chi tiết."
 
 # 12. #27 · CI commit A, Excel, data-driven, khung report (b049995 … d437e31)
 ["2026-12-08 10:47"]
 section  = "§8 CI/CD; §7 Postman features đã dùng"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Chạy song song trong lúc sinh viên viết bug: commit ảnh Coupon, tạo CI commit A (bỏ qua 97 TC đã biết lỗi), xuất Excel incremental, tạo bộ data-driven CSV và dựng khung report."
+xu_ly    = "Kiểm tra số dòng Excel (211 dòng HW06, 0 lỗi công thức), xác nhận cấu hình CI commit A chạy local 0 fail và chốt chọn ORD-SCH-08 cho CI commit B."
 
 # 13. #28–#31 · Kiểm 16 bug SV viết, ghép ảnh (4d67758, f577c3e)
 ["2026-12-08 12:40 .. 2026-12-08 13:35"]
 nguon_luot = "claude-code"
 section  = "§6.2 Bug"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Kiểm tra tính đầy đủ và khớp dữ kiện của 16 file BUG-*.md, 8 ô lý do không lập bug và ghép dọc các phần ảnh chụp bằng chứng của sinh viên."
+xu_ly    = "Bổ sung tiêu đề BUG-C05, chỉnh lại số dòng trích dẫn README và khẳng định vượt dữ kiện trong các file bug, đồng thời chụp lại 3 ảnh minh chứng bị nhầm request (C05, C06, P06)."
 
 # 14. #32 · Tạo 16 issue, CI commit B (2f9e9b5, 30257e8)
 ["2026-12-08 13:38"]
 section  = "§6.2 Bug; §8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Đăng tự động 16 GitHub Issues (#319–#334) từ nội dung sinh viên viết kèm ảnh raw GitHub, cập nhật link vào báo cáo/Excel và tạo CI commit B bật lại ORD-SCH-08."
+xu_ly    = "Push commit B lên GitHub Actions, xác nhận pipeline đỏ với đúng 1 assertion fail như kỳ vọng và chụp ảnh bằng chứng CI cùng trang danh sách Issues."
 
 # 15. #33 · Postman features, CI khôi phục (136f1ab, 3eef0e6)
 ["2026-12-08 14:10"]
 section  = "§7 Postman features đã dùng; §8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Commit các ảnh bằng chứng Postman (paywall, data-driven, mock server) và trang Issues, cập nhật mục Postman features/CI report và khôi phục trạng thái xanh cho CI."
+xu_ly    = "Push commit khôi phục lên nhánh chính, kiểm tra pipeline CI xanh trở lại và đối chiếu độ khớp của lượt data-driven 9 iteration."
 
 # 16. #34 · Phần AI của report, skill nộp, biểu mẫu, khung ghi chú log (9688953 …)
 ["2026-12-08 14:15"]
 section  = "§9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Chép nguyên văn 3 file gap analysis vào §4.3 báo cáo, đóng gói bản nộp skill vào HW06/skills/, nháp pseudocode §9.2 và dựng khung biểu mẫu AI-02, AI-03, AI-05."
+xu_ly    = "Rà soát bản nháp pseudocode so với mã nguồn skill và chốt phương án đánh số riêng dải C1..Cn cho các lượt hội thoại từ claude.ai."
 
 # 17. #35 · Đánh số riêng lượt claude.ai, cập nhật AI-03 (bfcf3a0, 3cdfbb7)
 ["2026-12-08 14:24 .. 2026-12-08 14:24"]
 nguon_luot = "claude-code"
 section  = "§11 AI Audit Report"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Cập nhật script trích log để đánh số riêng C1–C78 cho phiên thảo luận claude.ai, hợp nhất vào A_prompt_log.md và cập nhật số liệu AI-03."
+xu_ly    = "Kiểm tra dải số #1–#34 của Claude Code giữ nguyên không bị lệch tham chiếu và xác nhận bản vá lỗi cờ --list --commits của script (3cdfbb7)."
 
 # 18. #36–#37 · Kế thừa skill cũ, khung ghi chú lượt C, skill v1.1 (561e7c4 … b13414f)
 ["2026-12-08 14:27 .. 2026-12-08 14:31"]
 nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Bổ sung mục kế thừa từ các skill HW02/HW04 vào §9.3 và SKILL.md, dựng khung ghi chú 20 khoảng cho 78 lượt C và nâng cấp skill v1.1 thêm chế độ demo."
+xu_ly    = "Duyệt bảng kế thừa skill cũ, kiểm tra tính cô lập của thư mục _demo và ghi nhận việc AI xóa ngay 3 bản đóng băng nháp tạo nhầm trên API thật."
 
 # 19. #38–#40 · E2E skill v1.1, skill v1.2, dọn demo (70e5819, adfb227)
 ["2026-12-08 14:39 .. 2026-12-08 14:47"]
 nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Chạy thử nghiệm đầu-cuối (E2E) skill v1.1 ở chế độ demo trên profile-mini, ghi nhận các điểm vướng E1–E10 và cập nhật hướng dẫn SKILL.md lên v1.2."
+xu_ly    = "Chốt giữ nguyên các điểm dừng xác nhận của con người (E1/E2) trong quy trình skill và kiểm tra dọn sạch các file sinh ra trong thư mục demo."
 
 # 20. #41 · Tỉ lệ verdict AI-02 (6a95956)
 ["2026-12-08 15:34 .. 2026-12-08 15:34"]
 nguon_luot = "claude-code"
 section  = "§11 AI Audit Report"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Chạy lại script forms_hw06.py để thống kê tỉ lệ verdict của 53 commit AI đầu tiên sau khi sinh viên chấm xong AI-02 và chỉnh lại dòng 13/15."
+xu_ly    = "Kiểm tra số liệu thống kê đồng bộ giữa AI-02 §3.2 và báo cáo chính §11, đồng thời ghi nhận phần AI chép câu cam kết sang report_plan/§12."
 
 # 21. #42–#44 · Skill v1.3, E2E v1.3, skill v1.3.1 (b077deb … 8531913)
 ["2026-12-08 15:59 .. 2026-12-08 16:28"]
 nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Điều chỉnh cơ chế điểm dừng ở chế độ demo (v1.3), chạy thử E2E v1.3 phát hiện lỗi F1–F5 và hoàn thiện bản skill v1.3.1 bảo đảm dừng chờ người dùng xác nhận."
+xu_ly    = "Đối chiếu báo cáo E2E_REPORT_v13.md, xác nhận bản v1.3.1 khắc phục triệt để lỗi tự chạy qua điểm dừng và sẵn sàng cho lượt quay video."
 
 # 22. #45–#48 · Lượt demo quay video, ghi link video (dfb9092)
 ["2026-12-08 16:40 .. 2026-12-08 17:02"]
 nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Thực thi trực tiếp quy trình skill v1.3.1 từ bước 0 đến bước 6 trên phiên Claude Code mới để quay video minh chứng, sau đó cập nhật link YouTube và dọn thư mục demo."
+xu_ly    = "Sinh viên trực tiếp thao tác tại các điểm dừng bước 1 và bước 4 khi quay video, kiểm tra link YouTube Unlisted và xác nhận thư mục demo đã được dọn sạch."
 
 # 23. #49–#51 · Dời mốc cắt AI-02, tỉ lệ verdict, khai bổ sung, khung notes (c09e1ae, 5f856aa …)
 ["2026-12-08 17:04 .. 2026-12-08 17:14"]
 nguon_luot = "claude-code"
 section  = "§11 AI Audit Report; §12 Mandatory Disclosure"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Dời mốc cắt AI-02 tới commit dfb9092, cập nhật tỉ lệ verdict sau khi sinh viên chấm thêm 17 hàng mới và khai bổ sung các mục vào report_plan §9."
+xu_ly    = "Rà soát toàn bộ 70 commit AI đã chấm trong AI-02 (51 VALID, 19 INCOMPLETE) và chuẩn bị điền nội dung ghi chú cho các lượt prompt log."
+
 
 # ---------------------------------------------------------------------------
 # Lượt claude.ai (phiên thảo luận) – khung do AI dựng, SV điền.
@@ -187,144 +188,144 @@ xu_ly    = "[...]"
 # Ghi chú model chung cho mọi lượt claude.ai (bản xuất không ghi model)
 ["2026-12-03 17:06 .. 2026-12-09 09:00"]
 nguon_luot    = "claude.ai"
-ghi_chu_model = "[...]"
+ghi_chu_model = "Các lượt từ claude.ai (phiên thảo luận 'Bài tập HW06 API testing') được trích từ bản xuất dữ liệu tài khoản nên không ghi model tag; sinh viên xác nhận sử dụng Claude Opus 5.5."
 
 # C-1. C1–C5 · Đọc đề, slide, chọn 3 API
 ["2026-12-03 17:06 .. 2026-12-03 17:16"]
 nguon_luot = "claude.ai"
 section  = "§1 Tổng quan và phạm vi"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Phân tích yêu cầu đề HW06, chọn lọc các slide bài giảng trọng tâm (API Testing, Security, State Transition, CI/CD) và đề xuất bộ 3 API ít rủi ro nhất."
+xu_ly    = "Chốt bộ 3 API ban đầu (Login, Apply coupon, Admin order status), chọn hướng CI 2 commit mẫu (a) và gửi tin nhắn thông báo lựa chọn cho nhóm."
 
 # C-2. C6–C10 · Kế hoạch, cập nhật harness, dựng khung
 ["2026-12-03 17:18 .. 2026-12-03 17:36"]
 nguon_luot = "claude.ai"
 section  = "§2 Môi trường và công cụ"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Thảo luận thứ tự xây dựng Agent Skill, rà soát các điểm mâu thuẫn trong CLAUDE.md/HARNESS_SETUP.md gốc và tối ưu cách nạp tóm tắt slide để tiết kiệm ngữ cảnh."
+xu_ly    = "Chốt quy trình tự phác thiết kế skill trước khi nhờ AI viết mã, đặt các file tóm tắt vào context/ và xuất lệnh dựng khung bước 0 cho Claude Code."
 
 # C-3. C11–C13 · Khung Postman, CI
 ["2026-12-03 17:37 .. 2026-12-03 17:41"]
 nguon_luot = "claude.ai"
 section  = "§8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Xác định các việc có thể triển khai song song trong lúc phác thảo skill và kiểm tra nguyên nhân lỗi lượt chạy GitHub Actions đầu tiên."
+xu_ly    = "Chốt dựng khung Postman collection cùng pipeline CI sớm và nhận lệnh sửa tham số ref của SUT sang mã SHA đầy đủ 40 ký tự."
 
 # C-4. C14–C21 · So bộ API với bạn cùng nhóm, đổi API 1
 ["2026-12-03 17:43 .. 2026-12-03 17:51"]
 nguon_luot = "claude.ai"
 section  = "§1 Tổng quan và phạm vi"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Đối chiếu danh sách API đã chọn với thành viên cùng nhóm để giảm mức độ trùng lặp từ 2/3 xuống 1/3 nhưng vẫn giữ được máy trạng thái trọng tâm."
+xu_ly    = "Quyết định đổi API Pool A sang PUT /api/users/me (FR-04, SEC-06), giữ nguyên Coupon và Admin order status, sau đó thông báo lại cho nhóm."
 
 # C-5. C22–C27 · Thiết kế skill, review sơ đồ
 ["2026-12-03 17:53 .. 2026-12-07 14:49"]
 nguon_luot = "claude.ai"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Trao đổi phương pháp thiết kế Agent Skill theo khung Prompt-Context-Harness-Loop và rà soát bản vẽ sơ đồ quy trình tự phác trên draw.io."
+xu_ly    = "Tự hoàn thiện sơ đồ design_draft.png bổ sung bước 4b, nhánh quay lại bước 4 khi check fail, giới hạn 2 vòng sửa ở bước 6 và xuất lệnh viết skill v1."
 
 # C-6. C28–C30 · Cài Postman, ảnh console X-Student-Id
 ["2026-12-07 14:52 .. 2026-12-07 15:03"]
 nguon_luot = "claude.ai"
 section  = "§7 Postman features đã dùng"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Hỏi hướng dẫn cài đặt Postman Desktop, import collection/environment và kiểm tra tính hợp lệ của ảnh chụp màn hình console chứng minh header X-Student-Id."
+xu_ly    = "Tự thao tác gửi request trong Postman Desktop, chụp ảnh bằng chứng sạch thông tin nhạy cảm và lưu vào HW06/evidence/console_x_student_id.png."
 
 # C-7. C31 · Báo cáo skill v1
 ["2026-12-07 15:11 .. 2026-12-07 15:11"]
 nguon_luot = "claude.ai"
 section  = "§9 Agent Skill"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Gửi báo cáo hoàn thành Agent Skill v1 cho phiên thảo luận rà soát các lưu ý kỹ thuật trước khi áp dụng vào API thật."
+xu_ly    = "Ghi nhận việc bổ sung .gitignore cho thư mục metadata của Postman Desktop ở gốc repo và nhận lệnh chạy bước 0 cho API Profile."
 
 # C-8. C32–C40 · Bước 0–3 của 3 API, duyệt giả định
 ["2026-12-07 15:15 .. 2026-12-07 15:57"]
 nguon_luot = "claude.ai"
 section  = "§4.1 Số TC theo nguồn và nhóm"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Tham khảo hệ quả kỹ thuật của từng nhóm giả định A-xx (mã lỗi RFC 9110, cơ chế tính lượt dùng coupon, ma trận chuyển trạng thái đơn hàng) trong quá trình duyệt bước 1 cho 3 API."
+xu_ly    = "Tự quyết định và duyệt toàn bộ giả định A-xx cho Profile, Coupon, Admin order status, điều chỉnh căn cứ theo chuẩn HTTP và lên kế hoạch audit bước 4."
 
 # C-9. C41–C43 · Báo cáo bước 4, 4b
 ["2026-12-07 16:29 .. 2026-12-07 16:58"]
 nguon_luot = "claude.ai"
 section  = "§4.2 Audit TC do AI sinh"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Gửi kết quả audit 191 TC AI sinh và bước 4b của 3 API cho phiên thảo luận, xin khung bảng trống cho gap_analysis_sv.md và tổng hợp các điểm quyết định trước bước 5."
+xu_ly    = "Nhận diện 4 TC bổ sung ban đầu bị trùng lớp với AI (PRO-SV-02, PRO-SV-05, CPN-SV-03, ORD-SV-04) và chuẩn bị viết các TC mới thay thế."
 
 # C-10. C44–C47 · Sửa TC tự viết, gap analysis
 ["2026-12-07 17:06 .. 2026-12-07 17:30"]
 nguon_luot = "claude.ai"
 section  = "§4.3 TC SV tự viết và vì sao AI sót"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Soạn lệnh chạy lại bước 4b sau khi sinh viên thay thế các TC trùng, kiểm tra điều kiện đủ >= 5 TC không trùng/API và tổng hợp lệnh gộp bước 5–6."
+xu_ly    = "Viết bổ sung CPN-SV-07/08, tự biên soạn 3 file gap_analysis_sv.md, rà soát lại các điểm theo gap_review_ai.md và chốt các giả định mới sau bước 4."
 
 # C-11. C48–C50 · Báo cáo bước 5–6, tiến độ
 ["2026-12-07 17:45 .. 2026-12-07 17:49"]
 nguon_luot = "claude.ai"
 section  = "§3 Quy trình cho mỗi API"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Đánh giá kết quả lượt chạy Newman thử nghiệm (109 Passed, 97 Failed), thống nhất phương pháp phân loại fail trước khi viết bug và kiểm tra tiến độ chung."
+xu_ly    = "Nhận lệnh chuẩn bị chạy chính thức và phân nhóm TC Failed, lưu trạng thái bàn giao trước khi tạm nghỉ buổi tối."
 
 # C-12. C51–C52 · Nhóm TC Failed, chọn nhóm lập bug
 ["2026-12-08 01:12 .. 2026-12-08 01:30"]
 nguon_luot = "claude.ai"
 section  = "§6.1 Nhóm TC Failed theo dấu hiệu"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Xem xét dữ kiện phân nhóm lỗi từ fail_groups.md và quyết định các nhóm sẽ lập GitHub Issue (9 nhóm trái FR/SEC cùng 7 nhóm trái A-xx có tác động rõ rệt)."
+xu_ly    = "Chốt danh sách 16 báo cáo lỗi cần lập (gộp P05-P06 và 2 nhóm lộ stack trace qua 3 API) và 8 nhóm không lập bug."
 
 # C-13. C53–C55 · Xem kết quả chạy chính thức Profile, Admin status
 ["2026-12-08 01:34 .. 2026-12-08 01:38"]
 nguon_luot = "claude.ai"
 section  = "§5 Kết quả chạy"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Kiểm tra tính hợp lệ của các ảnh chụp màn hình bằng chứng sau khi sinh viên tự chạy lệnh Newman chính thức cho API Profile và Admin order status."
+xu_ly    = "Chụp lại bảng tổng kết kèm thông tin host localhost:3000 và header X-Student-Id từ file log chính thức để lưu vào thư mục evidence/."
 
 # C-14. C56–C57 · Khung bug, quyết định không lập
 ["2026-12-08 01:39 .. 2026-12-08 01:41"]
 nguon_luot = "claude.ai"
 section  = "§6.2 Bug"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Rà soát khung 16 file BUG-*.md, đính chính mã nhóm P13 và lên kế hoạch chi tiết cho ngày làm việc 08/12."
+xu_ly    = "Xác nhận commit các báo cáo Newman chính thức của Profile và Order, push mã nguồn lên GitHub để sao lưu."
 
 # C-15. C58 · Lượt chính thức Coupon
 ["2026-12-08 10:46 .. 2026-12-08 10:46"]
 nguon_luot = "claude.ai"
 section  = "§5 Kết quả chạy"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Gửi ảnh chụp bảng tổng kết lượt chạy chính thức của API Coupon (chạy trong khung giờ 07:00–24:00 theo A-19) cùng báo cáo làm mới dữ kiện bug."
+xu_ly    = "Lưu ảnh newman_official_coupon.png và xuất lệnh chạy song song các tác vụ CI, Excel, data-driven trong lúc sinh viên viết 16 báo cáo lỗi."
 
 # C-16. C59 · Báo cáo CI commit A, Excel, data-driven
 ["2026-12-08 12:38 .. 2026-12-08 12:38"]
 nguon_luot = "claude.ai"
 section  = "§8 CI/CD; §7 Postman features đã dùng"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Báo cáo hoàn thành phần viết 16 báo cáo lỗi của sinh viên cùng kết quả chuẩn bị CI commit A, Excel incremental và data-driven CSV."
+xu_ly    = "Push CI commit A lên GitHub Actions và chạy lệnh kiểm tra tính đầy đủ của 16 file bug cùng ảnh chụp minh chứng."
 
 # C-17. C60–C65 · Ảnh bug, kiểm 16 bug
 ["2026-12-08 12:41 .. 2026-12-08 13:36"]
 nguon_luot = "claude.ai"
 section  = "§6.2 Bug"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Xác nhận ảnh CI commit A chạy xanh, thống nhất cách chụp từng phần của báo cáo htmlextra để tránh lộ token JWT và xử lý 3 ảnh bug bị nhầm request."
+xu_ly    = "Chụp đủ các phần bằng chứng sạch token cho 16 bug, ghép dọc tự động, sửa các điểm trích dẫn và hoàn thiện 8 ô lý do không lập bug."
 
 # C-18. C66 · Báo cáo 16 issue, CI commit B
 ["2026-12-08 13:48 .. 2026-12-08 13:48"]
 nguon_luot = "claude.ai"
 section  = "§6.2 Bug; §8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Gửi báo cáo tạo thành công 16 GitHub Issues (#319–#334) và xác nhận kết quả chạy CI commit B (đỏ với đúng 1 assertion fail tại ORD-SCH-08)."
+xu_ly    = "Chốt quyết định khôi phục trạng thái xanh cho nhánh chính bằng một commit mới sau khi đã lưu ảnh và link bằng chứng của lượt B."
 
 # C-19. C67–C77 · Data file bị khoá, Newman data-driven, mock server
 ["2026-12-08 13:52 .. 2026-12-08 14:08"]
 nguon_luot = "claude.ai"
 section  = "§7 Postman features đã dùng"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Xử lý việc Postman Desktop khóa tính năng chọn file dữ liệu ở gói miễn phí bằng cách chạy Newman cờ -d, đồng thời thiết lập và gọi thử Postman Mock Server."
+xu_ly    = "Chụp ảnh thông báo giới hạn gói miễn phí, ảnh kết quả chạy 9 iteration data-driven, ảnh cấu hình và log gọi Mock Server lưu vào thư mục evidence/."
 
 # C-20. C78 · Báo cáo Postman features, CI khôi phục
 ["2026-12-08 14:12 .. 2026-12-08 14:12"]
 nguon_luot = "claude.ai"
 section  = "§7 Postman features đã dùng; §8 CI/CD"
-muc_dich = "[...]"
-xu_ly    = "[...]"
+muc_dich = "Gửi báo cáo hoàn thiện mục Postman features cùng commit khôi phục pipeline CI về trạng thái xanh."
+xu_ly    = "Push nhánh chính lên GitHub, yêu cầu xuất dữ liệu hội thoại claude.ai và chuyển sang hoàn thiện báo cáo tổng hợp, AI Critique và các biểu mẫu AI."
