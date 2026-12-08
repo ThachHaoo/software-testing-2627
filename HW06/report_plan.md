@@ -121,6 +121,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI viết mục Postman features của report, phần cảnh báo và giới hạn của CI report; viết lại `RUNNER.md` và sửa 2 dòng README ngoài lệnh – `136f1ab`.
 - AI viết `tools/forms_hw06.py`, sinh khung AI-02, AI-03, AI-05, report §11–§12; khung section trong `prompt_log_notes.toml`.
 - AI sửa `tools/extract_prompt_log.py`: đánh số riêng lượt claude.ai (C1, C2…) theo quyết định SV; giữ cả tin chỉ gửi ảnh (ngoài lệnh).
+- AI thêm mục "Liên quan" vào `SKILL.md` (`561e7c4`), nháp report §9.3 kế thừa skill cũ (SV duyệt).
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)

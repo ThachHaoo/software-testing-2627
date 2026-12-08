@@ -5354,10 +5354,58 @@ Báo cáo: uuid đã dùng, số lượt C, giờ lượt cuối, tổng lượt
 Đúng 1 ứng viên: `9171250a…` "Bài tập HW06 API testing", tin đầu có PDF đề. Vì log sẽ lên repo public, rà nội dung nhạy cảm trước khi ghép.
 
 Không có token, email hay SĐT cá nhân. Hai chỗ cần xem: 78 tin của SV nhưng script chỉ ra 75 lượt, và C14–C17 có nhắc tin nhắn của bạn cùng nhóm.
+
+Trích lại log HW05 bằng script mới cho kết quả trùng từng byte với script cũ. Giờ kiểm `#n` không đổi và cập nhật form.
+
+Chế độ `--list --commits` lỗi do em gọi nhầm biến. Log không bị ảnh hưởng. Sửa bằng commit mới.
+
+Log đã có thêm 78 lượt claude.ai (C1–C78), `#n` của Claude Code giữ nguyên. Chưa push.
+
+### Báo cáo cho phiên thảo luận
+- **Nhiệm vụ:** HW06 – B5(a), ghép transcript claude.ai, cập nhật AI-03.
+- **uuid đã dùng:** `9171250a-3036-4f55-b928-eb81a50f28ed`, "Bài tập HW06 API testing"; ứng viên duy nhất, tin đầu kèm PDF đề. File nằm ở `.transcripts/claude-ai_session_HW06_p1.json`, git bỏ qua.
+- **Số lượt C:** 78, từ 17:06 03/12 đến **lượt cuối 14:12 08/12/2026**.
+- **Tổng 113 lượt theo model:**
+  - Claude Opus 5.5: 33 (Claude Code).
+  - Claude (không rõ model): 80, gồm 78 lượt claude.ai (bản xuất không ghi model) và #2, #9 của Claude Code.
+- **#n không đổi:** #1–#33 giống từng ký tự bản trước. #34 chỉ khác vì lần trích trước lượt đó còn đang chạy; #35 là lượt này.
+- **Script:** bật bằng `separate_claude_ai` trong `tools/hw.toml`. Trích lại log HW05 ra kết quả giống script cũ.
+- **Ngoài lệnh:**
+  - Giữ 3 tin chỉ gửi ảnh thành lượt riêng; cách cũ bỏ qua chúng nên chỉ ra 75 lượt.
+  - Cập nhật theo số mới: report §11–§12, AI-02, AI-05, `report_plan` §9, `prompt_log_turns.txt`, chú thích trong file notes.
+- **Riêng tư:** quét theo mẫu các lượt C, không thấy token, email cá nhân hay SĐT. C14–C15 có danh sách API bạn cùng nhóm chọn, không có tên.
+- **Commit:** `bfcf3a0` (log, script, AI-03), `3cdfbb7` (sửa lỗi em gây ra ở chế độ liệt kê lượt; log không bị ảnh hưởng).
+- **SV cần làm thêm:**
+  - 48/78 lượt C chưa thuộc khoảng nào trong `prompt_log_notes.toml`. 30 lượt còn lại đang dùng chung ghi chú với lượt Claude Code cùng giờ.
+  - Ghi chú model cho các lượt claude.ai.
+  - Trước khi nộp, xuất lại claude.ai để có các lượt sau 14:12; mục prompt log trong AI-05 chưa tick vì lý do này.
+- **Cần quyết định:**
+  - B6 – ghi chú lượt C: (a) em dựng thêm khung khoảng riêng cho claude.ai, SV điền – em đề xuất; (b) SV tự mở rộng các khoảng hiện có.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 113 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 33 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35).
+## #36 | 14:27 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+Report §9 thêm mục "Kế thừa skill các bài trước" – bảng: skill cũ (đường dẫn) | bước của api-spec-testgen | dùng lại gì.
+Chỉ ghi điều có bằng chứng trong repo: domain-bva-testing (HW02) → khung bước + JSON + check/freeze/render, EP/BVA ở bước 2;
+playwright-ddt-automation (HW04) → bài học đóng băng ngoài testDir, khoá Expected, Blocked ≠ Fail, chạy E2E trước video.
+jmeter-perf-testing (HW05): ghi "chưa dùng". Gắn "📝 AI nháp – SV duyệt".
+SKILL.md của api-spec-testgen: thêm mục "Liên quan" trỏ tới 2 skill trên (không đổi các bước). Chép lại bản nộp skills/. Commit.
+```
+
+**Output:**
+```
+Kiểm bằng chứng trong repo trước khi viết.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 114 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 34 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36).
