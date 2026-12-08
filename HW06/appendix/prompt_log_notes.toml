@@ -16,11 +16,12 @@
 # ---------------------------------------------------------------------------
 # Khung do AI dựng theo prompt_log_turns.txt: khoá khoảng và section (tên mục report).
 # SV điền muc_dich, xu_ly (thay "[...]"); sửa section nếu thấy chưa đúng.
-# #n là lượt Claude Code, C<n> là lượt claude.ai (đánh số riêng). Khoá khoảng áp cho cả hai; chỉ áp cho một bên thì thêm nguon_luot = "claude-code" hoặc "claude.ai".
+# #n là lượt Claude Code, C<n> là lượt claude.ai (đánh số riêng). Khoảng có nguon_luot chỉ áp cho nguồn đó: "claude-code" hoặc "claude.ai".
 # Khoá đơn của lượt claude.ai có tiền tố C: ["C 2026-12-03 17:06"].
 
 # 1. #1–#4 · Khung bài, harness, môi trường (c1ea116, 14b7c6d)
 ["2026-12-03 17:25 .. 2026-12-03 17:37"]
+nguon_luot = "claude-code"
 section  = "§2 Môi trường và công cụ"
 muc_dich = "[...]"
 xu_ly    = "[...]"
@@ -31,18 +32,21 @@ ghi_chu_model = "[...]"
 
 # 2. #5–#6 · Khung Postman, CI (11de99a, d3190b5)
 ["2026-12-03 17:38 .. 2026-12-03 17:42"]
+nguon_luot = "claude-code"
 section  = "§8 CI/CD"
 muc_dich = "[...]"
 xu_ly    = "[...]"
 
 # 3. #7–#8 · Đổi API 1 sang Update profile (09a8a96, 66e612c, ec5d86b)
 ["2026-12-03 17:47 .. 2026-12-03 17:50"]
+nguon_luot = "claude-code"
 section  = "§1 Tổng quan và phạm vi"
 muc_dich = "[...]"
 xu_ly    = "[...]"
 
 # 4. #9–#10 · Agent Skill v1 (a6ddd2c)
 ["2026-12-07 14:51 .. 2026-12-07 14:52"]
+nguon_luot = "claude-code"
 section  = "§9 Agent Skill"
 muc_dich = "[...]"
 xu_ly    = "[...]"
@@ -53,18 +57,21 @@ ghi_chu_model = "[...]"
 
 # 5. #11–#15 · Bước 0–3: khảo sát, sinh TC 3 API (67ed8a3 … aaa0fdd)
 ["2026-12-07 15:12 .. 2026-12-07 15:53"]
+nguon_luot = "claude-code"
 section  = "§4.1 Số TC theo nguồn và nhóm"
 muc_dich = "[...]"
 xu_ly    = "[...]"
 
 # 6. #16–#18 · Bước 4 + 4b: audit, TC SV tự viết (431e363 … 89e179d)
 ["2026-12-07 16:24 .. 2026-12-07 16:51"]
+nguon_luot = "claude-code"
 section  = "§4.2 Audit TC do AI sinh"
 muc_dich = "[...]"
 xu_ly    = "[...]"
 
 # 7. #19–#21 · SV sửa TC tự viết, 4b lại, gap analysis (5f12875 … e164769)
 ["2026-12-07 17:06 .. 2026-12-07 17:27"]
+nguon_luot = "claude-code"
 section  = "§4.3 TC SV tự viết và vì sao AI sót"
 muc_dich = "[...]"
 xu_ly    = "[...]"
@@ -83,6 +90,7 @@ xu_ly    = "[...]"
 
 # 10. #24–#25 · Khung bug, quyết định không lập (db43e98 … 952ac50)
 ["2026-12-08 01:31 .. 2026-12-08 01:40"]
+nguon_luot = "claude-code"
 section  = "§6.2 Bug"
 muc_dich = "[...]"
 xu_ly    = "[...]"
@@ -101,6 +109,7 @@ xu_ly    = "[...]"
 
 # 13. #28–#31 · Kiểm 16 bug SV viết, ghép ảnh (4d67758, f577c3e)
 ["2026-12-08 12:40 .. 2026-12-08 13:35"]
+nguon_luot = "claude-code"
 section  = "§6.2 Bug"
 muc_dich = "[...]"
 xu_ly    = "[...]"
@@ -120,5 +129,153 @@ xu_ly    = "[...]"
 # 16. #34 · Phần AI của report, skill nộp, biểu mẫu, khung ghi chú log (9688953 …)
 ["2026-12-08 14:15"]
 section  = "§9 Agent Skill; §11 AI Audit Report; §12 Mandatory Disclosure"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# ---------------------------------------------------------------------------
+# Lượt claude.ai (phiên thảo luận) – khung do AI dựng, SV điền.
+
+# Ghi chú model chung cho mọi lượt claude.ai (bản xuất không ghi model)
+["2026-12-03 17:06 .. 2026-12-09 09:00"]
+nguon_luot    = "claude.ai"
+ghi_chu_model = "[...]"
+
+# C-1. C1–C5 · Đọc đề, slide, chọn 3 API
+["2026-12-03 17:06 .. 2026-12-03 17:16"]
+nguon_luot = "claude.ai"
+section  = "§1 Tổng quan và phạm vi"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-2. C6–C10 · Kế hoạch, cập nhật harness, dựng khung
+["2026-12-03 17:18 .. 2026-12-03 17:36"]
+nguon_luot = "claude.ai"
+section  = "§2 Môi trường và công cụ"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-3. C11–C13 · Khung Postman, CI
+["2026-12-03 17:37 .. 2026-12-03 17:41"]
+nguon_luot = "claude.ai"
+section  = "§8 CI/CD"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-4. C14–C21 · So bộ API với bạn cùng nhóm, đổi API 1
+["2026-12-03 17:43 .. 2026-12-03 17:51"]
+nguon_luot = "claude.ai"
+section  = "§1 Tổng quan và phạm vi"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-5. C22–C27 · Thiết kế skill, review sơ đồ
+["2026-12-03 17:53 .. 2026-12-07 14:49"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-6. C28–C30 · Cài Postman, ảnh console X-Student-Id
+["2026-12-07 14:52 .. 2026-12-07 15:03"]
+nguon_luot = "claude.ai"
+section  = "§7 Postman features đã dùng"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-7. C31 · Báo cáo skill v1
+["2026-12-07 15:11 .. 2026-12-07 15:11"]
+nguon_luot = "claude.ai"
+section  = "§9 Agent Skill"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-8. C32–C40 · Bước 0–3 của 3 API, duyệt giả định
+["2026-12-07 15:15 .. 2026-12-07 15:57"]
+nguon_luot = "claude.ai"
+section  = "§4.1 Số TC theo nguồn và nhóm"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-9. C41–C43 · Báo cáo bước 4, 4b
+["2026-12-07 16:29 .. 2026-12-07 16:58"]
+nguon_luot = "claude.ai"
+section  = "§4.2 Audit TC do AI sinh"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-10. C44–C47 · Sửa TC tự viết, gap analysis
+["2026-12-07 17:06 .. 2026-12-07 17:30"]
+nguon_luot = "claude.ai"
+section  = "§4.3 TC SV tự viết và vì sao AI sót"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-11. C48–C50 · Báo cáo bước 5–6, tiến độ
+["2026-12-07 17:45 .. 2026-12-07 17:49"]
+nguon_luot = "claude.ai"
+section  = "§3 Quy trình cho mỗi API"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-12. C51–C52 · Nhóm TC Failed, chọn nhóm lập bug
+["2026-12-08 01:12 .. 2026-12-08 01:30"]
+nguon_luot = "claude.ai"
+section  = "§6.1 Nhóm TC Failed theo dấu hiệu"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-13. C53–C55 · Xem kết quả chạy chính thức Profile, Admin status
+["2026-12-08 01:34 .. 2026-12-08 01:38"]
+nguon_luot = "claude.ai"
+section  = "§5 Kết quả chạy"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-14. C56–C57 · Khung bug, quyết định không lập
+["2026-12-08 01:39 .. 2026-12-08 01:41"]
+nguon_luot = "claude.ai"
+section  = "§6.2 Bug"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-15. C58 · Lượt chính thức Coupon
+["2026-12-08 10:46 .. 2026-12-08 10:46"]
+nguon_luot = "claude.ai"
+section  = "§5 Kết quả chạy"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-16. C59 · Báo cáo CI commit A, Excel, data-driven
+["2026-12-08 12:38 .. 2026-12-08 12:38"]
+nguon_luot = "claude.ai"
+section  = "§8 CI/CD; §7 Postman features đã dùng"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-17. C60–C65 · Ảnh bug, kiểm 16 bug
+["2026-12-08 12:41 .. 2026-12-08 13:36"]
+nguon_luot = "claude.ai"
+section  = "§6.2 Bug"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-18. C66 · Báo cáo 16 issue, CI commit B
+["2026-12-08 13:48 .. 2026-12-08 13:48"]
+nguon_luot = "claude.ai"
+section  = "§6.2 Bug; §8 CI/CD"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-19. C67–C77 · Data file bị khoá, Newman data-driven, mock server
+["2026-12-08 13:52 .. 2026-12-08 14:08"]
+nguon_luot = "claude.ai"
+section  = "§7 Postman features đã dùng"
+muc_dich = "[...]"
+xu_ly    = "[...]"
+
+# C-20. C78 · Báo cáo Postman features, CI khôi phục
+["2026-12-08 14:12 .. 2026-12-08 14:12"]
+nguon_luot = "claude.ai"
+section  = "§7 Postman features đã dùng; §8 CI/CD"
 muc_dich = "[...]"
 xu_ly    = "[...]"
