@@ -5605,10 +5605,31 @@ Kết quả E2E (phiên mới, chế độ demo): xem HW06/_demo/E2E_REPORT.md. 
 Đọc xong báo cáo E2E. Xem tiếp §9.3, `report_plan` §9 và bản `api.toml` ban đầu trước khi sửa.
 
 Sửa `SKILL.md` (chỉ file này), rồi chạy thử khối lệnh bước 6 mới trên collection demo trước khi dọn.
+
+Khối lệnh bước 6 mới ra đúng kết quả E2E (5 Passed, 14 Failed). Commit v1.2, rồi làm report.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 117 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 37 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39).
+## #40 | 14:47 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B8: (a) – xoá 7 file trong HW06/_demo/ (profile-mini/assumptions.md, tc.json, audit.md, extend_sv.md, gap_ai_answers.md, _gen_tc.py; newman_cli.txt),
+chỉ giữ profile-mini/api.toml + E2E_REPORT.md (kiểm git ls-files rỗng trước khi xoá).
+Chạy thử tools/restart_backend.ps1 một lần (backend :3000 lên lại, GET /api/products 200). Báo cáo 2 dòng.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 118 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 38 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40).
