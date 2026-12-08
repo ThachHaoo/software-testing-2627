@@ -5,6 +5,8 @@
       chỉ in phân loại (bước 6), không ghi file; exit 2 nếu còn lỗi script/Blocked/chưa chạy
   python export_excel.py <api-dir> --newman <run.json> --xlsx <đích.xlsx> [--base <bản HW trước.xlsx>]
       ghi <api-dir>/fail_facts.md + sheet Test Cases, Test Summary Report (cần openpyxl)
+  python export_excel.py <api-dir> --newman <run.json> --facts
+      chỉ ghi <api-dir>/fail_facts.md, không đụng Excel (chế độ demo chỉ dùng được --triage và --facts)
 
 Phân loại: assertion so Expected fail = Failed (kết quả thật). Setup không 2xx = Blocked.
 Lỗi JS, request không gửi được, 0 assertion = ScriptError (ghi Excel là Blocked + lý do).
@@ -267,10 +269,13 @@ def main():
     ap.add_argument("--newman", type=Path, required=True)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--triage", action="store_true")
+    g.add_argument("--facts", action="store_true")
     g.add_argument("--xlsx", type=Path)
     ap.add_argument("--base", type=Path)
     a = ap.parse_args()
     api = load_api(a.api_dir)
+    if api["demo"] and a.xlsx:
+        die("chế độ demo không ghi Excel; dùng --facts")
     tcs = {t["id"]: t for t in load_tc(a.api_dir / "tc.json")["tcs"]}
     res, started = read_newman(a.newman, tcs)
     missing = [i for i, t in tcs.items() if enabled(t) and i not in res]
@@ -285,7 +290,8 @@ def main():
                 print(f"              {w}")
     if a.triage:
         raise SystemExit(2 if missing or count.get("ScriptError") or count.get("Blocked") else 0)
-    export(a, api, tcs, res, started)
+    if a.xlsx:
+        export(a, api, tcs, res, started)
     p = a.api_dir / "fail_facts.md"
     p.write_text(facts(api, tcs, res, a.newman, started), encoding="utf-8", newline="\n")
     print(f"{p}: {count.get('Failed', 0)} TC Failed")

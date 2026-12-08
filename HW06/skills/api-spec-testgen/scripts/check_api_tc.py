@@ -361,7 +361,7 @@ def report(c, stage, data):
         by = {g: sum(t["group"] == g for t in data["tcs"]) for g in GROUP_CODE}
         org = {o: sum(t["origin"] == o for t in data["tcs"]) for o in ("AI", "Both", "SV")}
         print(f"{len(data['tcs'])} TC · nhóm {by} · nguồn {org} · tắt {sum(not enabled(t) for t in data['tcs'])}")
-    print(f"check stage {stage}: {'FAIL' if c.err else 'PASS'} ({len(c.err)} lỗi, {len(c.warn)} cảnh báo)")
+    print(f"{'[DEMO] ' if c.api['demo'] else ''}check stage {stage}: {'FAIL' if c.err else 'PASS'} ({len(c.err)} lỗi, {len(c.warn)} cảnh báo)")
     return 1 if c.err else 0
 
 

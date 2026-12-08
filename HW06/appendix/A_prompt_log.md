@@ -7,7 +7,8 @@
 
 ---
 
-## C1 | 17:06 03/12/2026 | Claude (không rõ model) | [...]
+## C1 | 17:06 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -82,7 +83,8 @@ Giờ em gửi danh sách slide, anh sẽ chỉ ra những slide cần đọc k�
 
 ---
 
-## C2 | 17:09 03/12/2026 | Claude (không rõ model) | [...]
+## C2 | 17:09 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -211,7 +213,8 @@ Em upload 6 file trên. Đọc xong anh sẽ đề xuất bộ 3 API và lập `
 
 ---
 
-## C3 | 17:11 03/12/2026 | Claude (không rõ model) | [...]
+## C3 | 17:11 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -287,7 +290,8 @@ Em chốt bộ 3 API, và báo trước em nghiêng về hướng (a) hay (b) ch
 
 ---
 
-## C4 | 17:14 03/12/2026 | Claude (không rõ model) | [...]
+## C4 | 17:14 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -323,7 +327,8 @@ Em đồng ý bộ này thì anh lập `report_plan.md` và viết lệnh dựng
 
 ---
 
-## C5 | 17:16 03/12/2026 | Claude (không rõ model) | [...]
+## C5 | 17:16 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -342,7 +347,8 @@ Gửi xong em báo anh, anh sẽ lập `report_plan.md` và viết lệnh dựng
 
 ---
 
-## C6 | 17:18 03/12/2026 | Claude (không rõ model) | [...]
+## C6 | 17:18 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -392,7 +398,8 @@ Em đồng ý thứ tự này thì anh làm bước 1 trước.
 
 ---
 
-## C7 | 17:21 03/12/2026 | Claude (không rõ model) | [...]
+## C7 | 17:21 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -433,7 +440,8 @@ Có 2 chỗ em kiểm lại:
 
 ---
 
-## C8 | 17:23 03/12/2026 | Claude (không rõ model) | [...]
+## C8 | 17:23 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -551,6 +559,7 @@ version node/newman, Excel tìm thấy ở đâu, HW05 log có bị ghi thêm kh
 ---
 
 ## C9 | 17:26 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -682,6 +691,7 @@ Xong bước 0. Commit `c1ea116`. Backend vẫn chạy nền ở :3000.
 ---
 
 ## C10 | 17:36 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -796,7 +806,8 @@ HW06 – dọn sau bước 0:
 
 ---
 
-## C11 | 17:37 03/12/2026 | Claude (không rõ model) | §2 Môi trường và công cụ
+## C11 | 17:37 03/12/2026 | Claude (không rõ model) | §8 CI/CD
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -907,6 +918,7 @@ Newman local pass. Không có parser YAML sẵn → bỏ kiểm cú pháp workfl
 ---
 
 ## C12 | 17:40 03/12/2026 | Claude (không rõ model) | §8 CI/CD
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -956,6 +968,7 @@ Push xong em báo anh. Nếu CI fail, dán dòng lỗi trong log, anh sẽ xem c
 ---
 
 ## C13 | 17:41 03/12/2026 | Claude (không rõ model) | §8 CI/CD
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1016,7 +1029,8 @@ bằng SHA 40 ký tự (giữ comment de0f48f). Commit: "HW06: CI dùng SHA đ�
 
 ---
 
-## C14 | 17:43 03/12/2026 | Claude (không rõ model) | [...]
+## C14 | 17:43 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1043,7 +1057,8 @@ Bạn xem có trùng không nhé. Trùng thì giúp tôi chọn lại feature kh
 
 ---
 
-## C15 | 17:43 03/12/2026 | Claude (không rõ model) | [...]
+## C15 | 17:43 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1101,7 +1116,8 @@ Nhớ commit luôn `A_prompt_log.md` để log không bị tồn quá nhiều l�
 
 ---
 
-## C16 | 17:45 03/12/2026 | Claude (không rõ model) | [...]
+## C16 | 17:45 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1135,7 +1151,8 @@ Không nên. Đổi cả A và C để không trùng API nào thì em mất nhi�
 
 ---
 
-## C17 | 17:46 03/12/2026 | Claude (không rõ model) | [...]
+## C17 | 17:46 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1164,7 +1181,8 @@ Phần chuyển trạng thái của API A giờ mỏng hơn Login, vì không c�
 
 ---
 
-## C18 | 17:46 03/12/2026 | Claude (không rõ model) | [...]
+## C18 | 17:46 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1230,6 +1248,7 @@ HW06 – đổi API Pool A: POST /api/login → PUT /api/users/me (FR-04, SEC-06
 ---
 
 ## C19 | 17:47 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1252,6 +1271,7 @@ Giờ em dán lệnh đổi API A cho Claude Code. Sau đó việc chính còn l
 ---
 
 ## C20 | 17:50 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1335,7 +1355,8 @@ No response requested.
 
 ---
 
-## C21 | 17:51 03/12/2026 | Claude (không rõ model) | [...]
+## C21 | 17:51 03/12/2026 | Claude (không rõ model) | §1 Tổng quan và phạm vi
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1368,7 +1389,8 @@ Còn 2 việc của em:
 
 ---
 
-## C22 | 17:53 03/12/2026 | Claude (không rõ model) | [...]
+## C22 | 17:53 03/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1408,7 +1430,8 @@ Em chỉ cần gõ dạng `Q1: a – vì …`, mỗi câu một dòng, lý do ng
 
 ---
 
-## C23 | 17:55 03/12/2026 | Claude (không rõ model) | [...]
+## C23 | 17:55 03/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1461,7 +1484,8 @@ Nếu muốn đọc thêm, Claude Code có sẵn skill `skill-creator` hướng 
 
 ---
 
-## C24 | 17:56 03/12/2026 | Claude (không rõ model) | [...]
+## C24 | 17:56 03/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1485,7 +1509,8 @@ Nhớ chụp ảnh console `X-Student-Id` trước khi quên.
 
 ---
 
-## C25 | 14:40 07/12/2026 | Claude (không rõ model) | [...]
+## C25 | 14:40 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1576,7 +1601,8 @@ Trước khi dán, em đặt ảnh sơ đồ vào `HW06/skill/design_draft.png`.
 
 ---
 
-## C26 | 14:41 07/12/2026 | Claude (không rõ model) | [...]
+## C26 | 14:41 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1608,7 +1634,8 @@ Xuất ảnh ra `HW06/skill/design_draft.png`, giữ file `.drawio` gốc cạnh
 
 ---
 
-## C27 | 14:49 07/12/2026 | Claude (không rõ model) | [...]
+## C27 | 14:49 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1728,7 +1755,8 @@ Shell lại nuốt `\\`. Ghi bản vá bằng Write để giữ nguyên ký tự
 
 ---
 
-## C28 | 14:52 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+## C28 | 14:52 07/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1761,7 +1789,8 @@ Anh không thấy em báo đã chụp. Nếu `HW06/evidence/` chưa có ảnh th
 
 ---
 
-## C29 | 14:53 07/12/2026 | Claude (không rõ model) | [...]
+## C29 | 14:53 07/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1788,7 +1817,8 @@ Lưu ý:
 
 ---
 
-## C30 | 15:03 07/12/2026 | Claude (không rõ model) | [...]
+## C30 | 15:03 07/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1819,7 +1849,8 @@ Commit kèm: HW06/evidence/console_x_student_id.png và HW06/skill/design_draft.
 
 ---
 
-## C31 | 15:11 07/12/2026 | Claude (không rõ model) | [...]
+## C31 | 15:11 07/12/2026 | Claude (không rõ model) | §9 Agent Skill
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1919,6 +1950,7 @@ Hai tài liệu không nêu mã lỗi HTTP nào, nên toàn bộ mã 4xx là gi�
 ---
 
 ## C32 | 15:15 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -1991,6 +2023,7 @@ Muốn tiết kiệm thời gian thì trong lúc Claude Code chạy Bước 2 c�
 ---
 
 ## C33 | 15:16 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2014,6 +2047,7 @@ Lưu ý: chỉ sửa đúng các ô dành cho SV. Không sửa các cột khác 
 ---
 
 ## C34 | 15:24 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2186,6 +2220,7 @@ Rồi /api-spec-testgen HW06/api1-profile 2 → commit theo skill. Báo cáo: s�
 ---
 
 ## C35 | 15:27 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2223,6 +2258,7 @@ Làm được, nhưng anh **không khuyên dùng worktree** ở bài này. Lợi
 ---
 
 ## C36 | 15:29 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2320,6 +2356,7 @@ Không mở nội dung HW03 về coupon, để Expected chỉ lấy từ đặc 
 ---
 
 ## C37 | 15:30 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2352,6 +2389,7 @@ Mốc cho hôm nay: **cả 3 API xong tới Bước 4b** (đã audit, có ≥ 5 
 ---
 
 ## C38 | 15:34 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2451,6 +2489,7 @@ Bước 3 PASS; A-21 và A-23 là giả định "không viết TC" nên không �
 ---
 
 ## C39 | 15:48 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2549,7 +2588,8 @@ Hàm ngày chạy đúng cả ở `setup` lẫn request chính, 5/5 assertion. C
 
 ---
 
-## C40 | 15:57 07/12/2026 | Claude (không rõ model) | [...]
+## C40 | 15:57 07/12/2026 | Claude (không rõ model) | §4.1 Số TC theo nguồn và nhóm
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2652,6 +2692,7 @@ Chỉ `api3-order-status` được SV điền xong, hai API kia còn trống. V�
 ---
 
 ## C41 | 16:29 07/12/2026 | Claude (không rõ model) | §4.2 Audit TC do AI sinh
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2760,6 +2801,7 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api1-profile. Co
 ---
 
 ## C42 | 16:43 07/12/2026 | Claude (không rõ model) | §4.2 Audit TC do AI sinh
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2861,7 +2903,8 @@ SV đã chấm xong audit.md và viết extend_sv.md của HW06/api2-coupon. Com
 
 ---
 
-## C43 | 16:58 07/12/2026 | Claude (không rõ model) | [...]
+## C43 | 16:58 07/12/2026 | Claude (không rõ model) | §4.2 Audit TC do AI sinh
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -2937,6 +2980,7 @@ Lệnh này dài vì gộp nhiều việc cho kịp giờ. Nếu Claude Code d�
 ---
 
 ## C44 | 17:06 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3033,6 +3077,7 @@ Bản đóng băng của api3 dài hơn 2 dòng so với dự kiến. Nghi `\r\n
 ---
 
 ## C45 | 17:08 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3143,6 +3188,7 @@ Báo cáo: SV-07 thuộc nhóm nào (đã nghĩ / không nghĩ / tương đươn
 ---
 
 ## C46 | 17:22 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3261,7 +3307,8 @@ Mọi mã đều tồn tại và cột "AI trả lời" khớp. Phần khẳng �
 
 ---
 
-## C47 | 17:30 07/12/2026 | Claude (không rõ model) | [...]
+## C47 | 17:30 07/12/2026 | Claude (không rõ model) | §4.3 TC SV tự viết và vì sao AI sót
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3383,7 +3430,8 @@ Harness sạch, không cần vòng sửa nào. Kiểm nốt số dòng đặc t�
 
 ---
 
-## C48 | 17:45 07/12/2026 | Claude (không rõ model) | [...]
+## C48 | 17:45 07/12/2026 | Claude (không rõ model) | §3 Quy trình cho mỗi API
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3449,7 +3497,8 @@ Em nhớ `git push` để sao lưu. Đã gần 20 commit chưa push.
 
 ---
 
-## C49 | 17:48 07/12/2026 | Claude (không rõ model) | [...]
+## C49 | 17:48 07/12/2026 | Claude (không rõ model) | §3 Quy trình cho mỗi API
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3487,7 +3536,8 @@ Anh đã cập nhật `claude/HW06_handoff.md` trong Project với toàn bộ tr
 
 ---
 
-## C50 | 17:49 07/12/2026 | Claude (không rõ model) | [...]
+## C50 | 17:49 07/12/2026 | Claude (không rõ model) | §3 Quy trình cho mỗi API
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3569,7 +3619,8 @@ Cần xem API-5.2 và nguyên văn A-17: nhóm "vượt lượt dùng" phụ thu
 
 ---
 
-## C51 | 01:12 08/12/2026 | Claude (không rõ model) | [...]
+## C51 | 01:12 08/12/2026 | Claude (không rõ model) | §6.1 Nhóm TC Failed theo dấu hiệu
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3641,7 +3692,8 @@ Commit "HW06: khung bug (dữ kiện, AI chép)". Không tạo issue.
 
 ---
 
-## C52 | 01:30 08/12/2026 | Claude (không rõ model) | [...]
+## C52 | 01:30 08/12/2026 | Claude (không rõ model) | §6.1 Nhóm TC Failed theo dấu hiệu
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3745,7 +3797,8 @@ SV đang tự chạy lượt chính thức, em không đụng `official/`. Phép
 
 ---
 
-## C53 | 01:34 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+## C53 | 01:34 08/12/2026 | Claude (không rõ model) | §5 Kết quả chạy
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3772,7 +3825,8 @@ Chụp xong thì đi ngủ được. Sáng mai: `official:coupon` (sau 7:00) + c
 
 ---
 
-## C54 | 01:36 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+## C54 | 01:36 08/12/2026 | Claude (không rõ model) | §5 Kết quả chạy
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3812,7 +3866,8 @@ Xong 2 ảnh này là có thể đi ngủ.
 
 ---
 
-## C55 | 01:38 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+## C55 | 01:38 08/12/2026 | Claude (không rõ model) | §5 Kết quả chạy
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3835,6 +3890,7 @@ Lưu thành `HW06/evidence/newman_official_profile.png`. Xong phần của đêm
 ---
 
 ## C56 | 01:39 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -3929,7 +3985,8 @@ Repo public, nên xem từng ảnh trước khi commit.
 
 ---
 
-## C57 | 01:41 08/12/2026 | Claude (không rõ model) | [...]
+## C57 | 01:41 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4031,7 +4088,8 @@ Heredoc nuốt dấu `\`, nên patch chưa được ghi. Viết lại bằng fil
 
 ---
 
-## C58 | 10:46 08/12/2026 | Claude (không rõ model) | [...]
+## C58 | 10:46 08/12/2026 | Claude (không rõ model) | §5 Kết quả chạy
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4170,7 +4228,8 @@ Mục 0–4 xong, đã commit, chưa push. Không đụng file nào trong `HW06/
 
 ---
 
-## C59 | 12:38 08/12/2026 | Claude (không rõ model) | [...]
+## C59 | 12:38 08/12/2026 | Claude (không rõ model) | §8 CI/CD; §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4284,6 +4343,7 @@ Thiếu 16 ảnh và 8 ô lý do, nên sẽ không commit. Vẫn kiểm hết n�
 ---
 
 ## C60 | 12:41 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4341,6 +4401,7 @@ Xong thì dán lại **lệnh ④a** (giữ nguyên). Đạt rồi thì `git pus
 ---
 
 ## C61 | 12:49 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4373,6 +4434,7 @@ Mỗi bug **một ảnh**, theo cách này khoảng 1–2 phút một ảnh.
 ---
 
 ## C62 | 12:51 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4399,6 +4461,7 @@ Mật khẩu `Test1234!` và email `@example.com` là dữ liệu của tài kho
 ---
 
 ## C63 | 12:52 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4514,6 +4577,7 @@ SV đã viết xong 16 file HW06/bugs/BUG-*.md, 8 ô lý do trong fail_groups.md
 ---
 
 ## C64 | 13:28 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4606,7 +4670,8 @@ G1: bug_parts/ chỉ giữ trên máy → thêm vào .git/info/exclude.
 
 ---
 
-## C65 | 13:36 08/12/2026 | Claude (không rõ model) | [...]
+## C65 | 13:36 08/12/2026 | Claude (không rõ model) | §6.2 Bug
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4723,7 +4788,8 @@ Commit B: bật ORD-SCH-08, chạy thử local cùng cấu hình CI trước khi
 
 ---
 
-## C66 | 13:48 08/12/2026 | Claude (không rõ model) | [...]
+## C66 | 13:48 08/12/2026 | Claude (không rõ model) | §6.2 Bug; §8 CI/CD
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4792,7 +4858,8 @@ Báo cáo ngắn.
 
 ---
 
-## C67 | 13:52 08/12/2026 | Claude (không rõ model) | [...]
+## C67 | 13:52 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4818,7 +4885,8 @@ Nếu Runner dừng ngay sau dòng fail đầu tiên thì bỏ tick **"Stop run 
 
 ---
 
-## C68 | 13:53 08/12/2026 | Claude (không rõ model) | [...]
+## C68 | 13:53 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4854,7 +4922,8 @@ Sau khi Claude Code thêm script, em tự chạy `npm run official:datadriven` v
 
 ---
 
-## C69 | 13:55 08/12/2026 | Claude (không rõ model) | [...]
+## C69 | 13:55 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4897,7 +4966,8 @@ và đổi tên ảnh `postman_runner_config.png`, `postman_runner_result.png` t
 
 ---
 
-## C70 | 13:57 08/12/2026 | Claude (không rõ model) | [...]
+## C70 | 13:57 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4928,7 +4998,8 @@ Có một chỗ cần để ý: lượt này có **11 assertion fail**. Claude C
 
 ---
 
-## C71 | 13:58 08/12/2026 | Claude (không rõ model) | [...]
+## C71 | 13:58 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4956,7 +5027,8 @@ Sau lệnh đó là phần report và Critique. Giờ là 13:58, đang khớp l�
 
 ---
 
-## C72 | 14:00 08/12/2026 | Claude (không rõ model) | [...]
+## C72 | 14:00 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -4991,7 +5063,8 @@ Không lưu thay đổi body ở bước 1 vào collection (hoặc hoàn tác sa
 
 ---
 
-## C73 | 14:01 08/12/2026 | Claude (không rõ model) | [...]
+## C73 | 14:01 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5016,7 +5089,8 @@ Sau đó hoàn tác body ở bước 1 về dạng biến CSV (đóng tab mà kh
 
 ---
 
-## C74 | 14:02 08/12/2026 | Claude (không rõ model) | [...]
+## C74 | 14:02 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5048,7 +5122,8 @@ Xong thì **không bấm Save** cho request, để body trong collection vẫn g
 
 ---
 
-## C75 | 14:03 08/12/2026 | Claude (không rõ model) | [...]
+## C75 | 14:03 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5076,7 +5151,8 @@ Nếu bước 2 lại vướng lỗi (ví dụ request đó cũng phụ thuộc 
 
 ---
 
-## C76 | 14:05 08/12/2026 | Claude (không rõ model) | [...]
+## C76 | 14:05 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5104,7 +5180,8 @@ Xong thì dán lệnh tổng hợp, kèm tên 2 ảnh mock.
 
 ---
 
-## C77 | 14:08 08/12/2026 | Claude (không rõ model) | [...]
+## C77 | 14:08 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5204,7 +5281,8 @@ CI đã khôi phục bằng commit `3eef0e6`; chạy local cùng cấu hình ra 
 
 ---
 
-## C78 | 14:12 08/12/2026 | Claude (không rõ model) | [...]
+## C78 | 14:12 08/12/2026 | Claude (không rõ model) | §7 Postman features đã dùng; §8 CI/CD
+*Ghi chú model:* [...]
 **Mục đích:** [...]
 
 **Prompt:**
@@ -5408,4 +5486,29 @@ Kiểm bằng chứng trong repo trước khi viết.
 
 ---
 
-**Tổng:** 114 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 34 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36).
+## #37 | 14:31 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+B6: (a) – dựng khung khoảng riêng cho 78 lượt C trong prompt_log_notes.toml (gom theo giờ/chủ đề, section = tên mục report), Mục đích/Xử lý để trống.
+B7: (a) – chuẩn bị chạy thử E2E skill ở phiên mới:
+ 1. Thêm chế độ demo cho api-spec-testgen: tham số/biến cho thư mục đầu ra; ở chế độ demo KHÔNG commit, KHÔNG đóng băng vào
+    HW06/appendix/ai-outputs/ (đóng băng vào thư mục demo), không đụng Excel/CI. Ghi trong SKILL.md.
+ 2. Tạo HW06/_demo/profile-mini/api.toml: PUT /api/users/me, chỉ biến phone (FR-04). Thêm HW06/_demo/ vào .git/info/exclude.
+ 3. Chạy lại check trên 3 API thật để chắc không hỏng. Chép lại bản nộp skills/. Commit "HW06: skill v1.1 – chế độ demo".
+Báo cáo ngắn rồi DỪNG (không chạy demo trong phiên này).
+```
+
+**Output:**
+```
+Tạo `profile-mini`, rồi thử chế độ demo bằng bản sao API Profile trong scratchpad (không phải lượt demo thật), và kiểm 3 API thật.
+
+3 API thật PASS mọi mức, file thật không đổi. Giờ ghi khung cho lượt C và commit.
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 115 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 35 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37).

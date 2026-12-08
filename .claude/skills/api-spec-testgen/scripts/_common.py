@@ -37,7 +37,23 @@ def load_api(api_dir):
     api.setdefault("sec_na", {})
     api.setdefault("min_tc", 35)
     api.setdefault("min_sv", 5)
+    api.setdefault("demo", False)
+    if not isinstance(api["demo"], bool):
+        die(f"{p}: demo phải là true hoặc false")
+    if "out" in api and not api["demo"]:
+        die(f"{p}: 'out' chỉ dùng khi demo = true")
     return api
+
+
+def out_root(api_dir):
+    """Nơi ghi bản đóng băng và collection: thư mục bài; chế độ demo: <api-dir>/<out>, mặc định _out."""
+    d, api = Path(api_dir).resolve(), load_api(api_dir)
+    if not api["demo"]:
+        return d.parent
+    root = (d / api.get("out", "_out")).resolve()
+    if root == d or not root.is_relative_to(d):
+        die(f"demo: thư mục đầu ra {root} phải nằm trong {d}")
+    return root
 
 
 def load_tc(path):
@@ -50,7 +66,7 @@ def load_tc(path):
 
 
 def frozen_dir(api_dir):
-    return Path(api_dir).resolve().parent / "appendix" / "ai-outputs"
+    return out_root(api_dir) / "appendix" / "ai-outputs"
 
 
 def latest_frozen(api_dir, step):

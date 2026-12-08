@@ -4,6 +4,7 @@
   python render_postman.py <api-dir> [--collection <file>]
 
 - Chạy check stage 5 trước; FAIL hoặc chưa khoá bước 5 → không ghi.
+- Chế độ demo: ghi vào <api-dir>/_out/postman/; lần đầu dựng từ script, biến và folder 00-setup của collection thật (chỉ đọc).
 - Chỉ thay folder trùng tên api-dir; folder khác, script và biến cấp collection giữ nguyên.
 - Setup chạy trong pre-request bằng pm.sendRequest; loại này không kế thừa script cấp collection nên tự gắn X-Student-Id.
 - Đọc lại và dọn là request riêng ngay sau request chính ('[mã] đọc lại…', '[mã] dọn…'). Không gộp vào test script:
@@ -15,7 +16,7 @@ import argparse
 import json
 from pathlib import Path
 
-from _common import die, enabled, latest_frozen, load_api
+from _common import die, enabled, latest_frozen, load_api, out_root
 from check_api_tc import Checker, report
 
 COMMON = r"""
@@ -152,6 +153,29 @@ def items(tc):
     return out
 
 
+def one_collection(d):
+    found = list((d / "postman").glob("*.postman_collection.json"))
+    if len(found) > 1:
+        die(f"{d / 'postman'} có {len(found)} collection, chỉ rõ bằng --collection")
+    return found[0] if found else None
+
+
+def demo_collection(api_dir, root, given):
+    """Collection riêng của demo. --collection ở chế độ demo chỉ là nguồn để dựng lần đầu, không bao giờ bị ghi."""
+    if p := one_collection(root):
+        return p
+    src = given or next((c for d in api_dir.resolve().parents if (c := one_collection(d))), None)
+    if not src:
+        die("demo: không thấy collection gốc ở các thư mục cha, chỉ rõ bằng --collection")
+    col = json.loads(src.read_text(encoding="utf-8"))
+    col["info"] = {k: v for k, v in col["info"].items() if k != "_postman_id"} | {"name": col["info"]["name"] + " [DEMO]"}
+    col["item"] = [x for x in col["item"] if x["name"] == "00-setup"]
+    p = root / "postman" / "demo.postman_collection.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(col, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return p
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("api_dir", type=Path)
@@ -164,16 +188,13 @@ def main():
     if not latest_frozen(a.api_dir, "5"):
         die("chưa khoá Expected: chạy freeze.py --step 5 trước")
     folder = a.api_dir.resolve().name
-    col_path = a.collection
+    api, root = load_api(a.api_dir), out_root(a.api_dir)
+    col_path = demo_collection(a.api_dir, root, a.collection) if api["demo"] else a.collection or one_collection(root)
     if not col_path:
-        found = list((a.api_dir.resolve().parent / "postman").glob("*.postman_collection.json"))
-        if len(found) != 1:
-            die(f"tìm thấy {len(found)} collection, chỉ rõ bằng --collection")
-        col_path = found[0]
+        die(f"không thấy collection trong {root / 'postman'}, chỉ rõ bằng --collection")
     col = json.loads(col_path.read_text(encoding="utf-8"))
     if "X-Student-Id" not in json.dumps(col.get("event", [])):
         die("pre-request cấp collection không gắn X-Student-Id")
-    api = load_api(a.api_dir)
     live = [t for t in data["tcs"] if enabled(t)]
     new = {"name": folder, "description": f"{api['method']} {api['endpoint']} – sinh từ {folder}/tc.json, không sửa tay.",
            "item": [x for t in live for x in items(t)]}

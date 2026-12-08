@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Đóng băng artifact vào <HW>/appendix/ai-outputs/ (ngoài postman/, Newman không nạp). Không ghi đè.
+Chế độ demo (api.toml demo = true): vào <api-dir>/_out/appendix/ai-outputs/.
 
   python freeze.py <api-dir> --step 0|2|3|4b|5 [--note "#12"] [--rebase "lý do SV nêu"]
 

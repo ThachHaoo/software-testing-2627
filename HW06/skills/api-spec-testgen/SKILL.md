@@ -53,6 +53,16 @@ min_sv = 5
 
 Lệnh dưới đây chạy từ gốc repo, `S=.claude/skills/api-spec-testgen/scripts`.
 
+## Chế độ demo
+
+Dùng để chạy thử hoặc quay video mà không đụng bài thật. Bật bằng `demo = true` trong `api.toml`. Các bước, điểm dừng và phần 🔒 giữ nguyên, chỉ khác:
+
+- **Không commit**, kể cả khi bước đó ghi "commit". Thư mục demo phải nằm trong `.git/info/exclude`; kiểm bằng `git check-ignore <api-dir>` trước khi làm, không được bỏ qua thì dừng và báo.
+- **Đầu ra nằm trong `<api-dir>/_out/`** (đổi tên bằng `out = "…"`, vẫn phải ở trong api-dir): bản đóng băng ở `_out/appendix/ai-outputs/`, collection ở `_out/postman/demo.postman_collection.json`. Script tự dựng collection này từ phần khung và folder `00-setup` của collection thật, collection thật chỉ được đọc.
+- **Không đụng Excel, CI**, `known_bugs`, report hay `<HW>/newman/`. Bước 6 chạy trong thư mục bài, thay đường dẫn collection và report bằng `<api-dir>/_out/postman/…` và `<api-dir>/_out/newman/…`; environment dùng `postman/env.local.json`. Bước 7 thay `--xlsx` bằng `--facts`, chỉ sinh `fail_facts.md`.
+- **Làm từ đặc tả**: không đọc hay chép `assumptions.md`, `tc.json`, `audit.md` của API thật cùng endpoint, nếu không thì lượt thử không cho biết skill tự chạy được hay không.
+- `vars = ["…"]` trong `api.toml` giới hạn biến được khảo sát và sinh TC; trường khác giữ một giá trị hợp lệ cố định. `min_tc`, `min_sv` đặt nhỏ theo phạm vi.
+
 ## Bước 0 — AI khảo sát
 
 1. Đọc `api.toml`, rồi đoạn FR/SEC và mục endpoint tương ứng trong `basis`, gồm cả endpoint cần để dựng và đọc lại trạng thái.
