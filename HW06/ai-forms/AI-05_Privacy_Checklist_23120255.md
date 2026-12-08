@@ -28,7 +28,7 @@
 - [x] Mọi artifact AI sinh đã được gắn tag trong AI Audit Report. — *AI-02 mục 3.1, 3.3, 3.4; `audit.md` của 3 API*
 - [ ] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại). (em tự xác nhận)
 - [x] Mọi code AI sinh đã được thực thi và test. — *3 lượt Newman chính thức, lượt data-driven (`newman/official/`), CI run #6, #8, #9 (`ci/CI_CD_Report.md`)*
-- [ ] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em chưa viết*
+- [ ] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em viết ở `ddebd03`, sửa ở `7950e1d`, `b03b51a`*
 - [x] Đoạn Mandatory Disclosure ở cuối báo cáo. — *report §12*
 - [x] Đính kèm AI Use Disclosure Form. — *`ai-forms/AI-03_Disclosure_Form_23120255.md`*
 - [ ] Sẵn sàng cho vấn đáp ngẫu nhiên 5–7 phút tuần kế nộp bài. (em tự xác nhận)

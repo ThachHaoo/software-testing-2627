@@ -40,7 +40,8 @@ PHASE = {
     "B": "Bug: khung dữ kiện (ô mô tả để trống), tạo 16 issue từ file em viết",
     "C": "CI/CD: workflow, bộ TC đã biết lỗi, commit A, commit B, commit khôi phục",
     "X": "Excel incremental, folder data-driven",
-    "P": "Report, README, CI report: khung, bảng số liệu, mô tả Postman features",
+    "P": "Report, README, CI report: khung, bảng số liệu, mô tả Postman features, pseudocode, kết quả E2E, link video",
+    "F": "Biểu mẫu AI-02, AI-03, AI-05; prompt log và khung ghi chú",
 }
 
 # hash → (nhóm, việc giao cho AI). Commit không có ở đây và không có trong SV → dừng.
@@ -98,6 +99,23 @@ AI = {
     "30257e8": ("C", "CI commit B: bật lại ORD-SCH-08"),
     "136f1ab": ("P", "CI report lượt B, mục Postman features; commit ảnh và lượt data-driven của em"),
     "3eef0e6": ("C", "CI khôi phục: bỏ qua lại TC đã biết lỗi"),
+    "9688953": ("P", "Chép nguyên văn gap analysis của em vào report §4.3; ghi link lượt CI khôi phục"),
+    "79d2463": ("P", "Chép bản nộp skill, nháp pseudocode ở report §9.2"),
+    "e6d90e7": ("F", "Viết forms_hw06.py, sinh khung AI-02, AI-03, AI-05, report §11–§12"),
+    "bba9542": ("F", "Sinh danh sách lượt prompt log, khung ghi chú theo mục report"),
+    "bfcf3a0": ("F", "Thêm phiên claude.ai vào prompt log, đánh số riêng C1–C78; cập nhật AI-03"),
+    "3cdfbb7": ("F", "Sửa lỗi --list --commits của extract_prompt_log.py"),
+    "561e7c4": ("K", "Thêm mục Liên quan vào SKILL.md"),
+    "75e0985": ("P", "Nháp report §9.3 kế thừa skill cũ, chép lại bản nộp skill"),
+    "d289003": ("F", "Dựng khung ghi chú 78 lượt claude.ai"),
+    "b13414f": ("K", "Skill v1.1: thêm chế độ demo"),
+    "70e5819": ("K", "Skill v1.2: sửa hướng dẫn theo E3–E7 của lượt E2E"),
+    "adfb227": ("P", "Ghi kết quả E2E v1.1 vào report §9.3, kèm E2E_REPORT"),
+    "6a95956": ("F", "Đếm lại tỉ lệ verdict AI-02 theo em chấm, cập nhật report §11"),
+    "b077deb": ("K", "Skill v1.3: cho bỏ qua phần điền ở điểm dừng SV, chỉ trong demo"),
+    "987238b": ("K", "Skill v1.3.1: điểm dừng demo phải chờ em, bỏ cảnh báo gap thừa"),
+    "8531913": ("P", "Ghi kết quả E2E v1.3 vào report §9.3, kèm E2E_REPORT_v13"),
+    "dfb9092": ("P", "Ghi link video demo skill, dọn thư mục demo"),
 }
 SV = {
     "e6ab0d9": "Duyệt giả định Profile", "0e60769": "Duyệt giả định Coupon", "0db6832": "Duyệt giả định Admin status",
@@ -106,6 +124,8 @@ SV = {
     "e16f28c": "Viết gap analysis 3 API", "8bb5621": "Sửa gap analysis",
     "a18825d": "Chạy Newman chính thức Profile, Admin status", "fb19b8b": "Chạy Newman chính thức Coupon", "b049995": "Chụp ảnh lượt Coupon",
     "4d67758": "Viết 16 bug, lý do không lập, chụp ảnh (AI ghép dọc ảnh)", "f577c3e": "Chụp lại ảnh, sửa trích dẫn (AI ghép dọc ảnh)",
+    "ddebd03": "Viết AI Critique", "7950e1d": "Sửa AI Critique", "b03b51a": "Rút gọn AI Critique",
+    "893a3b3": "Chấm AI-02", "216aa30": "Tự chấm điểm",
 }
 F.AI, F.SV = AI, SV  # cho các hàm dùng chung
 
@@ -161,7 +181,7 @@ def audit_lines(rows, until):
     out = ["| # | Thời điểm | Commit | Artifact (message) | (1) Prompt tóm tắt · #n | (2) Output (bản đóng băng hoặc file) | (3) Verdict | (4) Lý do | (5) Bản sửa sau đó ([SV] em sửa, [AI] AI sửa) |",
            "|" + "---|" * 9]
     out += [f"| {r['n']} | {r['d']} | `{r['h']}` | {esc(r['s'])} | {esc(r['prompt'])} | {esc(r['out'])} | {r['v']} | {r['why']} | {esc(r['fix'])} |" for r in rows]
-    return out + ["", f"- Sau mốc `{until}`: không chấm từng commit. Gồm: chép gap analysis vào report, bản nộp skill, pseudocode, biểu mẫu AI-02/03/05, prompt log, đóng gói (PDF, commit log, zip). Danh sách: `git log {until}..HEAD -- HW06`."]
+    return out + ["", f"- Sau mốc `{until}`: không chấm từng commit. Gồm: dời mốc cắt, sơ đồ `skill/design.png`, cập nhật biểu mẫu và prompt log, đóng gói (PDF, commit log, zip). Danh sách: `git log {until}..HEAD -- HW06`."]
 
 
 def ratio_lines(rows):
@@ -307,7 +327,7 @@ def skel05():
         "## 3. Trước khi nộp bài", "", "- [x] Mọi artifact AI sinh đã được gắn tag trong AI Audit Report. — *AI-02 mục 3.1, 3.3, 3.4; `audit.md` của 3 API*",
         f"- [ ] Mọi trích dẫn AI đã được xác minh (nguồn thực sự tồn tại). {me}",
         "- [x] Mọi code AI sinh đã được thực thi và test. — *3 lượt Newman chính thức, lượt data-driven (`newman/official/`), CI run #6, #8, #9 (`ci/CI_CD_Report.md`)*",
-        "- [ ] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em chưa viết*", "- [x] Đoạn Mandatory Disclosure ở cuối báo cáo. — *report §12*",
+        "- [ ] AI Critique 200–300 chữ đã có trong báo cáo. — *report §10, em viết ở `ddebd03`, sửa ở `7950e1d`, `b03b51a`*", "- [x] Đoạn Mandatory Disclosure ở cuối báo cáo. — *report §12*",
         "- [x] Đính kèm AI Use Disclosure Form. — *`ai-forms/AI-03_Disclosure_Form_23120255.md`*", f"- [ ] Sẵn sàng cho vấn đáp ngẫu nhiên 5–7 phút tuần kế nộp bài. {me}", "",
         "## 4. Cam đoan Cuối cùng", "", "`<SV xác nhận>`", ""] + F.SIGN + F.REFS)
 

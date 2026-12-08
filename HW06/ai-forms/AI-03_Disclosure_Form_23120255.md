@@ -25,10 +25,10 @@
 <!-- FORMS:tools:BEGIN -->
 | Kênh | Model ghi trong log | Số lượt | Dải #n |
 |---|---|---|---|
-| Claude Code | Claude Opus 5.5 | 46 | #1, #3–#8, #10–#48 |
+| Claude Code | Claude Opus 5.5 | 47 | #1, #3–#8, #10–#49 |
 | Claude Code | Claude (không rõ model) | 2 | #2, #9 |
 | claude.ai (phiên thảo luận) | Claude (không rõ model) | 78 | C1–C78 |
-| **Tổng** | | **126** | |
+| **Tổng** | | **127** | |
 
 Cách đánh số: `#n` là lượt Claude Code, `C<n>` là lượt của phiên thảo luận claude.ai; hai dãy đánh số riêng theo thời gian.
 Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/2026 đến 14:12 08/12/2026; bản xuất không ghi model. Số liệu theo `appendix/A_prompt_log.md`.
@@ -65,7 +65,7 @@ Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/
 
 <!-- FORMS:parts:BEGIN -->
 - Harness: khung bài, cấu hình prompt log, report_plan, CLAUDE.md, khai Audit (9 commit)
-- Agent Skill `api-spec-testgen`: viết theo thiết kế của em và các lần sửa (4 commit)
+- Agent Skill `api-spec-testgen`: viết theo thiết kế của em và các lần sửa (9 commit)
 - Skill bước 0, 2, 3: khảo sát đặc tả, sinh TC miền, trạng thái, bảo mật, schema (3 API) (9 commit)
 - Skill bước 4b: trả lời đã nghĩ / không nghĩ tới; đối chiếu dữ kiện gap analysis em viết (9 commit)
 - Skill bước 5: ghi quyết định của em, chép audit và TC của em vào `tc.json`, khoá Expected, render collection (4 commit)
@@ -73,7 +73,8 @@ Lượt claude.ai lấy từ bản xuất dữ liệu tài khoản, 17:06 03/12/
 - Bug: khung dữ kiện (ô mô tả để trống), tạo 16 issue từ file em viết (5 commit)
 - CI/CD: workflow, bộ TC đã biết lỗi, commit A, commit B, commit khôi phục (6 commit)
 - Excel incremental, folder data-driven (3 commit)
-- Report, README, CI report: khung, bảng số liệu, mô tả Postman features (2 commit)
+- Report, README, CI report: khung, bảng số liệu, mô tả Postman features, pseudocode, kết quả E2E, link video (8 commit)
+- Biểu mẫu AI-02, AI-03, AI-05; prompt log và khung ghi chú (6 commit)
 <!-- FORMS:parts:END -->
 
 **Phần em tự làm** (commit SV ở AI-02 mục 3.1):

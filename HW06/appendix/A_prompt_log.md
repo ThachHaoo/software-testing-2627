@@ -5944,10 +5944,33 @@ Báo cáo: AI có dừng đúng không, số lượt log mới, ô SV còn trố
 **Output:**
 ```
 Lượt quay là #45–#47. Xem trình tự tin nhắn và lệnh gọi trong transcript, không chỉ dựa vào log đã rút gọn.
+
+AI dừng thật ở cả hai điểm (lượt kết thúc, `--skip-sv` chỉ chạy sau tin "tiếp"). Dọn và ghi link.
 ```
 
 **Xử lý:** [...]
 
 ---
 
-**Tổng:** 126 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 46 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48).
+## #49 | 17:04 08/12/2026 | Claude Opus 5.5 | [...]
+**Mục đích:** [...]
+
+**Prompt:**
+```
+1. Dời mốc cắt AI-02 tới HEAD hiện tại (dfb9092): thêm các commit AI sau 3eef0e6 thành hàng chấm (verdict <SV chấm>), giữ nguyên các ô SV đã chấm.
+   Báo cáo số hàng mới + liệt kê (commit, việc, lỗi/sửa sau đó nếu có – chỉ dữ kiện, ví dụ b13414f chạy nhầm freeze trên API thật).
+2. Chép HW06/skill/design_draft.png → HW06/skill/design.png (ảnh SV vẽ, không chỉnh); report §9.1 trỏ tới design.png.
+3. Sửa chữ AI cũ: AI-05 dòng 31 (AI Critique đã viết – ddebd03/7950e1d). Sinh lại form (giữ ô SV).
+Commit "HW06: dời mốc cắt AI-02, sơ đồ design.png". Không push.
+```
+
+**Output:**
+```
+(không có output dạng văn bản)
+```
+
+**Xử lý:** [...]
+
+---
+
+**Tổng:** 127 lượt; Claude (không rõ model) 80 lượt (C1, C2, C3, C4, C5, C6, C7, C8, #2, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, #9, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C78); Claude Opus 5.5 47 lượt (#1, #3, #4, #5, #6, #7, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49).
