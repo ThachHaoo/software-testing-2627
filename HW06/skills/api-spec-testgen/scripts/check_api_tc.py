@@ -281,7 +281,8 @@ class Checker:
         gap = self.dir / "gap_analysis_sv.md"
         gap_text = gap.read_text(encoding="utf-8") if gap.exists() else ""
         self.skipped("gap_analysis_sv.md", gap_text)
-        if not gap_text or PLACEHOLDER in gap_text:
+        no_4b = skip and not filled  # demo: không có TC của SV nên bỏ qua bước 4b
+        if (not gap_text or PLACEHOLDER in gap_text) and not no_4b:
             self.warn.append("gap_analysis_sv.md chưa có hoặc chưa viết xong (bước 4b)")
         # khoá Expected
         base = latest_frozen(self.dir, "5")

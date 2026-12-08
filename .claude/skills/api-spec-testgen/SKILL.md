@@ -6,7 +6,7 @@ description: Sinh test case API hộp đen từ đặc tả (api_specification +
 # Sinh test API từ đặc tả
 
 Gọi: `/api-spec-testgen <api-dir> <bước>`, ví dụ `/api-spec-testgen HW06/api1-profile 0`.
-Bước: `0 · 1🔒 · 2 · 3 · 4🔒 · 4b · 5 · 6 · 7`. **Mỗi lần gọi làm một bước rồi dừng**, để người dùng (SV) duyệt và commit từng bước.
+Bước: `0 · 1🔒 · 2 · 3 · 4🔒 · 4b · 5 · 6 · 7`. **Mỗi lần gọi làm một bước rồi dừng**, để người dùng (SV) duyệt và commit từng bước. Ngoại lệ duy nhất: chế độ demo được chạy liền các bước AI, nhưng vẫn dừng ở bước 1 và 4 (mục "Chế độ demo").
 Thiếu số bước → xem file nào đã có, nêu bước kế tiếp và hỏi lại.
 
 ## Nguyên tắc
@@ -65,14 +65,15 @@ Mọi lệnh chạy từ gốc repo, `S=.claude/skills/api-spec-testgen/scripts`
 
 Dùng để chạy thử hoặc quay video mà không đụng bài thật. Bật bằng `demo = true` trong `api.toml`. Các bước và điểm dừng giữ nguyên, chỉ khác:
 
-- **Điểm dừng SV vẫn phải dừng, nhưng được bỏ qua phần điền.** Chạy liền các bước AI và dừng ở bước 1 (sau bước 0) và bước 4 (sau bước 3). Tại mỗi điểm dừng:
-  1. In đúng một dòng cho mỗi file, rồi kết thúc lượt và chờ người dùng gõ "tiếp":
+- **Điểm dừng SV vẫn phải dừng, nhưng được bỏ qua phần điền.** "Chạy liền" chỉ áp dụng cho các bước AI nằm giữa hai điểm dừng: 0, rồi 2–3, rồi 5–6. Ở bước 1 (sau bước 0) và bước 4 (sau bước 3), AI **phải kết thúc lượt**. Tại mỗi điểm dừng:
+  1. In đúng một dòng cho mỗi file, rồi kết thúc lượt: không gọi thêm công cụ nào, chờ tin nhắn "tiếp" của người dùng:
      - Bước 1: `Điểm dừng SV – bài thật: <real>/assumptions.md`
      - Bước 4: `Điểm dừng SV – bài thật: <real>/audit.md` và `Điểm dừng SV – bài thật: <real>/extend_sv.md`
 
      `<real>` là khoá `real` trong `api.toml` của demo, vd `HW06/api1-profile`. Chỉ in đường dẫn, không mở file.
-  2. Nhận "tiếp" mới chạy `python $S/check_api_tc.py <api-dir> --skip-sv 1` (hoặc `4`). Lệnh ghi `bỏ qua (demo)` vào ô SV còn trống, giữ ô SV đã điền. Không tự gõ "tiếp", không chạy lệnh này trước khi có "tiếp".
-  3. Làm tiếp: sau bước 1 là bước 2, 3; sau bước 4 là 5, 6. SV không viết TC nào thì bỏ qua 4b vì không có gì để so.
+  2. Chỉ tính "tiếp" là tin nhắn mới người dùng gửi **sau** khi dòng điểm dừng đã in ra; mỗi điểm dừng cần một tin riêng. "Tiếp" viết sẵn trong lệnh gọi (vd "tới điểm dừng thì tự trả lời tiếp") không tính: vẫn dừng và nói rõ đang chờ.
+  3. Nhận "tiếp" mới chạy `python $S/check_api_tc.py <api-dir> --skip-sv 1` (hoặc `4`). Lệnh ghi `bỏ qua (demo)` vào ô SV còn trống, giữ ô SV đã điền. Không tự gõ "tiếp", không chạy lệnh này trước khi có "tiếp".
+  4. Làm tiếp: sau bước 1 là bước 2, 3; sau bước 4 là 5, 6. SV không viết TC nào thì bỏ qua 4b vì không có gì để so.
 - **Giới hạn của việc bỏ qua:**
   - Chỉ có khi `demo = true`. Với API thật, `--skip-sv` từ chối chạy, và `bỏ qua (demo)` trong `assumptions.md`, `audit.md`, `extend_sv.md`, `gap_analysis_sv.md` là LỖI: không đóng băng, không render được. Không đổi API thật sang `demo = true` để lách.
   - AI không điền `OK`, verdict hay TC thay SV, kể cả trong demo. `bỏ qua (demo)` nghĩa là chưa có ai duyệt.
