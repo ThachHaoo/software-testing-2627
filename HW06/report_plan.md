@@ -112,6 +112,10 @@ Mỗi bước của mỗi API = 1 commit.
 - AI sai trong gap_ai_answers.md: PRO-SV-06 ("mỗi TC chỉ sai một thứ"), CPN-SV-07 (thiếu S-06), ORD-SV-04 (mô tả bản cũ) – ghi ở gap_review_ai.md, giữ nguyên bản đóng băng.
 - AI sửa skill ngoài lệnh: kiểm header không được có, tìm phần tử theo id – `6b29f7e`.
 - AI sửa extend_sv.md theo quyết định SV (Nguồn 10 TC, Expected CPN-SV-05/08) – `97ba23f` (chép sang tc.json ở `312484d`).
+- AI nới schema `known_bug` của skill (nhận `chờ issue: …`, `không lập bug: …`) và viết `scripts/known_bugs.py`, `ci/known_bugs.md`, sửa workflow – `6b09901`.
+- AI xuất Excel, `fail_facts.md`, viết `scripts/recalc_excel.ps1` – `7072fe6`, `c9f7f48`.
+- AI viết phần data-driven: `scripts/data_driven.py`, CSV, folder `04-data-driven-coupon`, `RUNNER.md` – `a859332`.
+- AI dựng khung report, README, CI report (phần mô tả quy trình, môi trường, Postman features do AI nháp, SV duyệt) và `scripts/render_report.py` – commit "HW06: khung report, README, CI report".
 - [...]
 
 ## 10. Danh sách cho Mandatory Disclosure (ghi dần)

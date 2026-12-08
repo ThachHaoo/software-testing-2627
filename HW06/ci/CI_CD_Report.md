@@ -1,0 +1,42 @@
+# CI/CD Report – HW06 API Testing
+
+Lê Tấn Hiệp – 23120255. `[...]` là ô chưa điền.
+
+## 1. Cấu hình pipeline
+
+File: `.github/workflows/hw06-newman.yml` (GitHub Actions, repo `ThachHaoo/software-testing-2627`).
+
+| Mục | Cấu hình |
+|---|---|
+| Kích hoạt | push đổi `HW06/postman/**`, `HW06/package.json`, `HW06/package-lock.json` hoặc file workflow; chạy tay (`workflow_dispatch`) |
+| Runner | `ubuntu-latest`, Node 24, `TZ=Asia/Ho_Chi_Minh`, tối đa 15 phút |
+| SUT | checkout `tkob-team/eshop-sut` tại SHA đầy đủ của `de0f48f`, `npm ci`, chạy `node server.js` nền, chờ cổng 3000 tối đa 60 giây |
+| Test | Newman chạy `00-setup` và 3 folder API với `postman/env.ci.json`, `SKIP_KNOWN_BUGS=true` |
+| Kết quả | Có assertion fail → Newman exit 1 → job đỏ. Report HTML và log server được upload thành artifact `hw06-newman-report`, kể cả khi fail |
+| Secret | Không dùng; tài khoản trong `env.ci.json` là tài khoản seed công khai của SUT |
+
+## 2. TC đã biết lỗi
+
+EShop có lỗi sẵn nên chạy toàn bộ TC thì pipeline luôn đỏ. TC Failed ở lượt chính thức được gắn `known_bug`; khi `SKIP_KNOWN_BUGS=true` collection bỏ qua chúng. "Pass hết" ở commit A nghĩa là **pass hết trừ các TC này**. Danh sách: `ci/known_bugs.md`.
+
+<!-- AUTO:ci -->
+| Chỉ số | Giá trị |
+|---|---|
+| TC đang bật | 206 |
+| TC đã biết lỗi, CI bỏ qua | 97 |
+| TC CI thực sự chạy | 109 |
+<!-- /AUTO:ci -->
+
+## 3. Hai commit mẫu
+
+| | Commit A – pass hết | Commit B – một TC fail |
+|---|---|---|
+| Commit | [...] | [...] |
+| Thay đổi | Gắn `known_bug` cho TC đã biết lỗi, workflow bật `SKIP_KNOWN_BUGS` | Bật lại đúng 1 TC đã biết lỗi: `ORD-SCH-08` |
+| Link lượt chạy | [...] | [...] |
+| Kết quả trên GitHub | [...] | [...] |
+| Ảnh | [...] | [...] |
+
+## 4. Nhận xét
+
+[...]
