@@ -136,7 +136,7 @@ Mỗi bước của mỗi API = 1 commit.
 - AI gom TC Failed theo dấu hiệu, dựng khung 16 file bug chỉ có dữ kiện. SV viết tiêu đề, các bước, mô tả, nhận định, severity, priority.
 - AI viết workflow CI, các script trong `HW06/scripts/`, phần data-driven, xuất Excel.
 - AI nháp phần mô tả của report, README, CI report và pseudocode của skill; chép nguyên văn phần SV viết vào report.
-- SV xem xét và sửa: `<SV viết>`
+- SV xem xét và sửa: duyệt toàn bộ giả định bước 1 (`assumptions.md`), chấm 191 TC AI sinh (`audit.md`), tự viết 20 TC mở rộng và phân tích khoảng trống (`extend_sv.md`, `gap_analysis_sv.md`), chạy 3 lượt Newman chính thức, tự viết 16 báo cáo lỗi (`BUG-*.md`) kèm lý do nhóm không lập bug (`fail_groups.md`), viết phần đánh giá AI Critique (§10) và chấm biểu mẫu Audit (`AI-02`).
 
 ## 11. Cây thư mục dự kiến
 ```
