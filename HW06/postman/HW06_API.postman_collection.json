@@ -45076,6 +45076,79 @@
           ]
         }
       ]
+    },
+    {
+      "name": "04-data-driven-coupon",
+      "description": "Data-driven: chạy bằng Collection Runner với postman/data/coupon_dom.csv, xem postman/RUNNER.md. Sinh bằng scripts/data_driven.py, không sửa tay.",
+      "item": [
+        {
+          "name": "Apply coupon – dữ liệu từ CSV",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Mỗi dòng CSV dùng một user mới để lượt dùng mã không ảnh hưởng nhau.",
+                  "if (!pm.iterationData.get('tc_id')) throw new Error('Chưa chọn file dữ liệu: postman/data/coupon_dom.csv (xem RUNNER.md)');",
+                  "const email = `ddt.${pm.variables.replaceIn('{{$guid}}')}@example.com`, password = 'Test1234!';",
+                  "const post = (path, body, cb) => pm.sendRequest({",
+                  "  url: pm.variables.replaceIn('{{baseUrl}}') + path, method: 'POST',",
+                  "  header: { 'Content-Type': 'application/json', 'X-Student-Id': pm.variables.get('studentId') },",
+                  "  body: { mode: 'raw', raw: JSON.stringify(body) }",
+                  "}, (err, res) => {",
+                  "  pm.test(`SETUP ${path}: 2xx`, () => { if (err) throw new Error(String(err)); pm.expect(res.code).to.be.within(200, 299); });",
+                  "  if (!err && res.code < 300) cb(res.json());",
+                  "});",
+                  "post('/api/register', { name: 'Nguyen Van A', email, password }, r => {",
+                  "  pm.variables.set('uid', r.id);",
+                  "  post('/api/login', { email, password }, l => pm.variables.set('tok', l.token));",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = k => pm.iterationData.get(k), id = d('tc_id');",
+                  "const body = pm.response.json();",
+                  "pm.test(`[${id}] ${d('code')} / ${d('total_amount')}: status ${d('expected_status')}`, () => pm.response.to.have.status(Number(d('expected_status'))));",
+                  "for (const [field, col] of [['discount_amount', 'expected_discount'], ['final_amount', 'expected_final']]) {",
+                  "  const want = d(col);",
+                  "  if (want === '' || want === undefined || want === null) pm.test(`[${id}] không có ${field}`, () => pm.expect(body[field]).to.equal(undefined));",
+                  "  else pm.test(`[${id}] ${field} = ${want}`, () => pm.expect(body[field]).to.equal(Number(want)));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/apply-coupon",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{code}}\", \"total_amount\": {{total_amount}}, \"user_id\": {{uid}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "variable": [
