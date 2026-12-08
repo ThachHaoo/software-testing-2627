@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api1-profile: lượt thử 2026-12-08 01:07:12 – `HW06/newman/_trial/run2/api1-profile.html` (không commit); lượt chính thức – `HW06/newman/official/api1-profile.html` (chưa có lúc tạo file này)
+- api1-profile: lượt chính thức (SV chạy) 2026-12-08 01:32:42 – `HW06/newman/official/api1-profile.html`
 
 ### P14 – `GET /api/admin/users`
 
@@ -79,5 +79,5 @@ Actual:
 ```
 200 OK
 
-[{"id":1,"name":"Admin User","email":"admin@eshop.com","role":"admin","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":2,"name":"Test User","email":"test@eshop.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":60,"name":"Le Van C","email":"pro.6b48301a-d2e9-49b6-9498-89de8f83397a@example.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":"123 Le Loi, Q1, TP.HCM"}]
+[{"id":1,"name":"Admin User","email":"admin@eshop.com","role":"admin","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":2,"name":"Test User","email":"test@eshop.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":60,"name":"Le Van C","email":"pro.f2b89e90-d5c1-4bf3-a391-42136bd3e9f0@example.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":"123 Le Loi, Q1, TP.HCM"}]
 ```

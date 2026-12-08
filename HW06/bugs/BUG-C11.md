@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api2-coupon: lượt thử 2026-12-08 01:07:37 – `HW06/newman/_trial/run2/api2-coupon.html` (không commit); lượt chính thức – `HW06/newman/official/api2-coupon.html` (chưa có lúc tạo file này)
+- api2-coupon: lượt chính thức (SV chạy) 2026-12-08 10:42:49 – `HW06/newman/official/api2-coupon.html`
 
 ### C11 – `POST /api/apply-coupon`
 
@@ -47,7 +47,7 @@ Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1N…
 X-Student-Id: 23120255
 
-{"code": "CPN1796666863633", "total_amount": 49999, "user_id": 21}
+{"code": "CPN179670137314", "total_amount": 49999, "user_id": 21}
 ```
 
 Actual:

@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api1-profile: lượt thử 2026-12-08 01:07:12 – `HW06/newman/_trial/run2/api1-profile.html` (không commit); lượt chính thức – `HW06/newman/official/api1-profile.html` (chưa có lúc tạo file này)
+- api1-profile: lượt chính thức (SV chạy) 2026-12-08 01:32:42 – `HW06/newman/official/api1-profile.html`
 
 ### P01 – `PUT /api/users/me`
 
@@ -78,7 +78,7 @@ Actual:
 ```
 200 OK
 
-{"id":5,"name":"Le Van C","email":"pro.f13935a2-6443-4846-a231-403ccb8997ba@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"091234567"}
+{"id":5,"name":"Le Van C","email":"pro.9985fbf8-d242-4888-8f7e-ca8bb28af393@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"091234567"}
 ```
 
 #### PRO-DOM-04
@@ -129,7 +129,7 @@ Actual:
 ```
 200 OK
 
-{"id":6,"name":"Le Van C","email":"pro.7725c955-95e7-4378-9cab-bda9b313300c@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"091234567890"}
+{"id":6,"name":"Le Van C","email":"pro.4d774456-c09c-4584-965f-a87ce9b44e67@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"091234567890"}
 ```
 
 #### PRO-DOM-05
@@ -180,7 +180,7 @@ Actual:
 ```
 200 OK
 
-{"id":7,"name":"Le Van C","email":"pro.92eda82e-d1b2-49e4-8569-1c06beb575de@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"1912345678"}
+{"id":7,"name":"Le Van C","email":"pro.6093cf65-3aac-4890-a3aa-2a1e61ffb20a@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"1912345678"}
 ```
 
 #### PRO-DOM-06
@@ -231,7 +231,7 @@ Actual:
 ```
 200 OK
 
-{"id":8,"name":"Le Van C","email":"pro.62d323c7-2655-4d4e-851e-f7cfa6f5b1e0@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"09123A5678"}
+{"id":8,"name":"Le Van C","email":"pro.2beda0f8-d2cf-45df-aa26-fe96eebc854a@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"09123A5678"}
 ```
 
 #### PRO-DOM-08
@@ -282,7 +282,7 @@ Actual:
 ```
 200 OK
 
-{"id":10,"name":"Le Van C","email":"pro.7d636203-f8d9-4a5c-8e40-c24fc399ed1a@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"+84912345678"}
+{"id":10,"name":"Le Van C","email":"pro.c76ca735-35c5-4f72-b4d1-98bca0d7daf2@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"+84912345678"}
 ```
 
 #### PRO-STA-04
@@ -333,7 +333,7 @@ Actual:
 ```
 200 OK
 
-{"id":37,"name":"","email":"pro.ae1df005-7558-4c75-9d3c-d6cc65f95430@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"12345"}
+{"id":37,"name":"","email":"pro.b27e6fa8-c23f-4044-bfce-798ae9d9244d@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"12345"}
 ```
 
 #### PRO-STA-05
@@ -384,7 +384,7 @@ Actual:
 ```
 200 OK
 
-{"id":38,"name":"Le Van C","email":"pro.d02ef1a7-bb92-4e2e-ab0a-3a9da7e5be74@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"12345"}
+{"id":38,"name":"Le Van C","email":"pro.3e4023a1-389b-4277-9403-aef3c750a314@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"12345"}
 ```
 
 #### PRO-SEC-08
@@ -435,5 +435,5 @@ Actual:
 ```
 200 OK
 
-{"id":49,"name":"Le Van C","email":"pro.a26be1b5-a88e-4065-bcba-2f8254d4dbc8@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"0912345678' OR '1'='1"}
+{"id":49,"name":"Le Van C","email":"pro.34616c59-35d4-4ff8-8c33-9e6ef8779ca3@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi, Q1, TP.HCM","phone":"0912345678' OR '1'='1"}
 ```

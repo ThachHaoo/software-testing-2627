@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api1-profile: lượt thử 2026-12-08 01:07:12 – `HW06/newman/_trial/run2/api1-profile.html` (không commit); lượt chính thức – `HW06/newman/official/api1-profile.html` (chưa có lúc tạo file này)
+- api1-profile: lượt chính thức (SV chạy) 2026-12-08 01:32:42 – `HW06/newman/official/api1-profile.html`
 
 ### P09 – `PUT /api/users/me`
 
@@ -74,7 +74,7 @@ Actual:
 ```
 200 OK
 
-{"id":51,"name":null,"email":"pro.14c3f0a5-6425-4b17-9abe-99afeac10514@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
+{"id":51,"name":null,"email":"pro.144ce4a6-c5aa-40c4-b1bb-6e104b98e493@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
 ```
 
 Đã gửi (đọc lại đăng nhập lại):
@@ -85,7 +85,7 @@ Content-Type: application/json
 X-Student-Id: 23120255
 
 {
-  "email": "pro.14c3f0a5-6425-4b17-9abe-99afeac10514@example.com",
+  "email": "pro.144ce4a6-c5aa-40c4-b1bb-6e104b98e493@example.com",
   "password": "Test1234!"
 }
 ```
@@ -95,5 +95,5 @@ Actual:
 ```
 200 OK
 
-{"message":"Login successful","token":"eyJ…","user":{"id":51,"name":null,"email":"pro.14c3f0a5-6425-4b17-9abe-99afeac10514@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
+{"message":"Login successful","token":"eyJ…","user":{"id":51,"name":null,"email":"pro.144ce4a6-c5aa-40c4-b1bb-6e104b98e493@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
 ```

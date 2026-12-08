@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Gom dữ kiện TC Failed theo dấu hiệu → HW06/bugs/fail_groups.md. Không mô tả bug, không nguyên nhân, không severity.
 
-  python HW06/scripts/fail_groups.py <thư mục lượt chính> [<thư mục lượt so sánh>]     (mỗi thư mục có <api-dir>.json)
+  python HW06/scripts/fail_groups.py <thư mục lượt chính> [<thư mục lượt so sánh>…]     (mỗi thư mục có <api-dir>.json)
 
 Gom theo TỪNG ASSERTION fail: một TC có thể nằm ở nhiều nhóm. Mỗi assertion fail vào nhóm đầu tiên khớp.
 Thêm --bugs: tạo khung bugs/BUG-<mã>.md cho nhóm SV chọn lập (chỉ dữ kiện; file đã có thì KHÔNG đụng vào).
+Thêm --refresh (kèm --bugs): file đã có thì làm mới phần "Dữ kiện", chỉ khi cả 6 ô <SV viết> còn trống; phần trên giữ nguyên.
+Lượt chính thức: JSON ở newman/_trial/official/, HTML ở newman/official/.
 Cột "Lý do (SV ghi)" trong fail_groups.md được giữ lại khi chạy lại.
 Assertion không thuộc nhóm nào, hoặc TC khai trong nhóm mà không fail → dừng, không ghi file (bảng nhóm đã cũ so với lượt chạy).
 """
@@ -105,6 +107,8 @@ BUGS = [["P01"], ["P09"], ["P14"], ["C01"], ["C03"], ["C05"], ["O01"], ["O03"], 
 NO_BUG = ["P07", "O04", "C07", "P02", "P03", "P04", "P13", "C10"]
 API_OF = {"P08": "PUT /api/users/me, GET /api/users/me", "P10": "GET /api/users/me", "P14": "GET /api/admin/users", "O05": "PUT /api/orders/:id/cancel"}
 SV = "<SV viết>"
+FACTS = "## Dữ kiện (AI chép bằng script)\n"
+OFFICIAL = HW / "newman" / "_trial" / "official"
 
 
 def shown(body, limit=260):
@@ -138,10 +142,12 @@ def bug_file(codes, data, run):
     apis = list(dict.fromkeys(data[c]["api"] for c in codes))
     out = [f"# BUG-{name}\n", f"- Tiêu đề: {SV}", f"- Severity: {SV}", f"- Priority: {SV}", f"- Ảnh: `HW06/evidence/bug_{name}.png` (SV chụp)\n",
            f"## Mô tả\n\n{SV}\n", f"## Steps\n\n{SV}\n", f"## Nhận định\n\n{SV}\n",
-           "## Dữ kiện (AI chép bằng script)\n", "SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm trong `HW06/bugs/fail_groups.md`: " + ", ".join(codes) + ".\n",
+           FACTS, "SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm trong `HW06/bugs/fail_groups.md`: " + ", ".join(codes) + ".\n",
            "Report:\n"]
-    out += [f"- {a}: lượt thử {next(d['started'] for d in data.values() if d['api'] == a)} – `{(run / (a + '.html')).resolve().relative_to(HW.parent).as_posix()}` (không commit); "
-            f"lượt chính thức – `HW06/newman/official/{a}.html` (chưa có lúc tạo file này)" for a in apis]
+    off = run.resolve() == OFFICIAL
+    folder = HW / "newman" / "official" if off else run.resolve()
+    out += [f"- {a}: {'lượt chính thức (SV chạy)' if off else 'lượt thử'} {next(d['started'] for d in data.values() if d['api'] == a)} – "
+            f"`{(folder / (a + '.html')).relative_to(HW.parent).as_posix()}`" for a in apis]
     for c in codes:
         d = data[c]
         out += [f"\n### {c} – `{API_OF.get(c, d['endpoint'])}`\n", f"- TC ({len(d['rows'])}): {', '.join(t['id'] for t, _, _ in d['rows'])}", f"- Nguồn của Expected: {d['basis']}\n"]
@@ -164,7 +170,7 @@ def code(v):
 def main():
     if len(sys.argv) < 2:
         die("thiếu thư mục lượt chạy")
-    runs = [Path(p) for p in sys.argv[1:] if p != "--bugs"][:2]
+    runs = [Path(p) for p in sys.argv[1:] if not p.startswith("--")]
     head, body, total, data = [], [], [], {}
     for api, (px, endpoint, groups) in GROUPS.items():
         tcs = {t["id"]: t for t in load_tc(HW / api / "tc.json")["tcs"]}
@@ -173,8 +179,8 @@ def main():
         left = {i: list(r["why"]) for i, r in failed.items()}
         count = {k: sum(r["status"] == k for r in res.values()) for k in ("Passed", "Failed", "Blocked", "ScriptError", "Skipped")}
         line = f"- **{api}**: lượt {started} – " + ", ".join(f"{k} {v}" for k, v in count.items())
-        if len(runs) > 1:
-            old, at = read_newman(runs[1] / f"{api}.json", tcs)
+        for other in runs[1:]:
+            old, at = read_newman(other / f"{api}.json", tcs)
             sig = lambda r: (r["status"], (r["ex"].get("response") or {}).get("code"), [w.split(": expected")[0] for w in r["why"]])
             diff = [i for i in tcs if (i in res) != (i in old) or (i in res and sig(res[i]) != sig(old[i]))]
             line += f"; so với lượt {at}: " + (f"**khác ở {', '.join(diff)}**" if diff else "không TC nào đổi trạng thái, mã HTTP hay danh sách assertion fail")
@@ -214,7 +220,7 @@ def main():
         decide.append(f"| {c} | {d['kind']} | {what} | {why} |")
     out.write_text("\n".join([
         "# Nhóm TC Failed theo dấu hiệu – HW06\n",
-        "AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON của Newman (lượt thử, không phải lượt chính thức). Đây là **dữ kiện, không phải bug report**: "
+        f"AI gom, script `scripts/fail_groups.py` trích số liệu từ report JSON của Newman ({'lượt chính thức do SV chạy' if runs[0].resolve() == OFFICIAL else 'lượt thử, không phải lượt chính thức'}). Đây là **dữ kiện, không phải bug report**: "
         "không mô tả bug, không nguyên nhân, không severity. SV chạy lại để xác nhận, quyết định nhóm nào là bug và tự viết 🔒.\n",
         "## Cách đọc\n",
         "- Gom theo từng assertion fail, nên một TC có thể nằm ở nhiều nhóm. Mọi assertion fail đều thuộc đúng một nhóm.",
@@ -231,7 +237,15 @@ def main():
         for b in BUGS:
             p, text = bug_file(b, data, runs[0])
             if p.exists():
-                print(f"Giữ nguyên {p.name} (đã có)")
+                now = p.read_text(encoding="utf-8")
+                top = now.split(FACTS)[0]
+                if "--refresh" not in sys.argv:
+                    print(f"Giữ nguyên {p.name} (đã có)")
+                elif now.count(FACTS) != 1 or top.count(SV) != 6:
+                    print(f"Giữ nguyên {p.name} (SV đã viết)")
+                else:
+                    p.write_text(top + FACTS + text.split(FACTS)[1], encoding="utf-8", newline="\n")
+                    print(f"Đã làm mới {p.name}")
             else:
                 p.write_text(text, encoding="utf-8", newline="\n")
                 print(f"Đã tạo {p.name}")

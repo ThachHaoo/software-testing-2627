@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api1-profile: lượt thử 2026-12-08 01:07:12 – `HW06/newman/_trial/run2/api1-profile.html` (không commit); lượt chính thức – `HW06/newman/official/api1-profile.html` (chưa có lúc tạo file này)
+- api1-profile: lượt chính thức (SV chạy) 2026-12-08 01:32:42 – `HW06/newman/official/api1-profile.html`
 
 ### P05 – `PUT /api/users/me`
 
@@ -78,7 +78,7 @@ Actual:
 ```
 200 OK
 
-{"id":33,"name":null,"email":"pro.fa408a6b-7c36-4a9b-bbde-e24d66b5caf7@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
+{"id":33,"name":null,"email":"pro.b01ff6a6-6d2f-4c3f-93cd-91cf941019ad@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
 ```
 
 
@@ -131,7 +131,7 @@ Actual:
 ```
 200 OK
 
-{"id":30,"name":"Le Van C","email":"pro.50942787-a935-40c1-9b0e-e0d451922e39@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
+{"id":30,"name":"Le Van C","email":"pro.4c634b7a-54b2-4f5a-86cf-bc7a0f18deed@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
 ```
 
 #### PRO-DOM-29
@@ -177,7 +177,7 @@ Actual:
 ```
 200 OK
 
-{"id":31,"name":null,"email":"pro.96cc9936-0f3b-4c63-8527-29b71ef265a8@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
+{"id":31,"name":null,"email":"pro.7be5688f-013e-4ea0-9f97-aae4308910b9@example.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
 ```
 
 #### PRO-SEC-10
@@ -223,5 +223,5 @@ Actual:
 ```
 200 OK
 
-{"id":51,"name":null,"email":"pro.14c3f0a5-6425-4b17-9abe-99afeac10514@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
+{"id":51,"name":null,"email":"pro.144ce4a6-c5aa-40c4-b1bb-6e104b98e493@example.com","password":"Test1234!","role":"admin","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}
 ```

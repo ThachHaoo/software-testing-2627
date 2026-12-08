@@ -23,7 +23,7 @@ SUT `tkob-team/eshop-sut` @ `de0f48f`, backend `http://localhost:3000`. Nhóm tr
 
 Report:
 
-- api3-order-status: lượt thử 2026-12-08 01:08:13 – `HW06/newman/_trial/run2/api3-order-status.html` (không commit); lượt chính thức – `HW06/newman/official/api3-order-status.html` (chưa có lúc tạo file này)
+- api3-order-status: lượt chính thức (SV chạy) 2026-12-08 01:33:30 – `HW06/newman/official/api3-order-status.html`
 
 ### O03 – `PUT /api/admin/orders/:id/status`
 
@@ -74,5 +74,5 @@ Actual:
 ```
 200 OK
 
-{"id":45,"user_id":47,"total_amount":200000,"status":"delivered","shipping_address":"123 Le Loi, TP.HCM","created_at":"2026-12-07 18:08:33"}
+{"id":45,"user_id":47,"total_amount":200000,"status":"delivered","shipping_address":"123 Le Loi, TP.HCM","created_at":"2026-12-07 18:33:42"}
 ```
